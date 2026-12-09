@@ -183,10 +183,10 @@ theorem flAasen_alpha_extraction (fp : FPModel) (n : ℕ) (A : Fin n → Fin n �
   apply Finset.sum_congr rfl
   intro p _
   by_cases hp : p.val + 1 = i.val
-  · rw [if_pos hp, if_pos hp,
+  · rw [ite_eq_left hp, ite_eq_left hp,
       That_iter_eq_flAasen fp n A i p i.val (by have := Nat.min_le_right i.val p.val; omega),
       Lhat_row_iter_eq_flAasen fp n A i p]
-  · rw [if_neg hp, if_neg hp]
+  · rw [ite_eq_right hp, ite_eq_right hp]
 
 /-! ### B2 — the `Ĥ = T̂ L̂ᵀ` residual -/
 
@@ -203,10 +203,10 @@ theorem sum_supported_on_prev_self (n : ℕ) (i : Fin n) (g : Fin n → ℝ)
     intro q
     by_cases h1 : q.val + 1 = i.val
     · have h2 : q ≠ i := by intro h; rw [h] at h1; omega
-      rw [if_pos h1, if_neg h2, add_zero]
+      rw [ite_eq_left h1, ite_eq_right h2, add_zero]
     · by_cases h2 : q = i
-      · rw [if_neg h1, if_pos h2, zero_add]
-      · rw [if_neg h1, if_neg h2, add_zero]
+      · rw [ite_eq_right h1, ite_eq_left h2, zero_add]
+      · rw [ite_eq_right h1, ite_eq_right h2, add_zero]
         have hqi : q.val ≠ i.val := fun h => h2 (Fin.ext h)
         exact hsupp q (by omega)
   calc (∑ q : Fin n, g q)
@@ -286,7 +286,7 @@ theorem flAasen_H_eq_TLT_residual_diag (fp : FPModel) (n : ℕ) (A : Fin n → F
           apply Finset.sum_le_sum
           intro p _
           by_cases hp : p.val + 1 = i.val
-          · rw [if_pos hp, if_pos hp, if_pos hp]
+          · rw [ite_eq_left hp, ite_eq_left hp, ite_eq_left hp]
             obtain ⟨δm, hδm, hmul⟩ := fp.model_mul (F.That i p) (F.Lhat i p)
             rw [hmul,
               show F.That i p * F.Lhat i p * (1 + δm) - F.That i p * F.Lhat i p
@@ -295,7 +295,7 @@ theorem flAasen_H_eq_TLT_residual_diag (fp : FPModel) (n : ℕ) (A : Fin n → F
                 ≤ |F.That i p * F.Lhat i p| * fp.u :=
                   mul_le_mul_of_nonneg_left hδm (abs_nonneg _)
               _ = fp.u * (|F.That i p| * |F.Lhat i p|) := by rw [abs_mul]; ring
-          · rw [if_neg hp, if_neg hp, if_neg hp, sub_zero, abs_zero]
+          · rw [ite_eq_right hp, ite_eq_right hp, ite_eq_right hp, sub_zero, abs_zero]
       _ = fp.u * maskedAbs := by
           rw [hMdef, Finset.mul_sum]
           apply Finset.sum_congr rfl
@@ -419,10 +419,10 @@ theorem sum_split_lt_self (n : ℕ) (c : Fin n) (g : Fin n → ℝ)
     intro j
     by_cases h1 : j.val < c.val
     · have h2 : j ≠ c := by intro h; rw [h] at h1; omega
-      rw [if_pos h1, if_neg h2, add_zero]
+      rw [ite_eq_left h1, ite_eq_right h2, add_zero]
     · by_cases h2 : j = c
-      · rw [if_neg h1, if_pos h2, zero_add]
-      · rw [if_neg h1, if_neg h2, add_zero]
+      · rw [ite_eq_right h1, ite_eq_left h2, zero_add]
+      · rw [ite_eq_right h1, ite_eq_right h2, add_zero]
         have hjc : j.val ≠ c.val := fun h => h2 (Fin.ext h)
         exact hsupp j (by omega)
   calc (∑ j : Fin n, g j)
@@ -443,8 +443,8 @@ theorem sum_split_le_next (n : ℕ) (i next : Fin n) (hnext : next.val = i.val +
   apply Finset.sum_congr rfl
   intro j _
   by_cases hj : j.val ≤ i.val
-  · rw [if_pos (by omega : j.val < next.val), if_pos hj]
-  · rw [if_neg (by omega : ¬ j.val < next.val), if_neg hj]
+  · rw [ite_eq_left (by omega : j.val < next.val), ite_eq_left hj]
+  · rw [ite_eq_right (by omega : ¬ j.val < next.val), ite_eq_right hj]
 
 /-- **B1, diagonal case** (`k = i`, ). The residual
 `(L̂ Ĥ)_{i,i} − A_{i,i}` is the rounding of the `fl_sub`/`fl_dotProduct` that
@@ -468,7 +468,6 @@ theorem flAasen_A_eq_LH_residual_diag (fp : FPModel) (n : ℕ) (A : Fin n → Fi
       abs_zero, zero_mul]
   have hsum_split := sum_split_lt_self n i (fun j => F.Lhat i j * F.Hhat j i) hsupp
   have habs_split := sum_split_lt_self n i (fun j => |F.Lhat i j| * |F.Hhat j i|) hsupp_abs
-  simp only at hsum_split habs_split
   have hrec : F.Hhat i i = fp.fl_sub (A i i)
       (fl_dotProduct fp n (fun j => if j.val < i.val then F.Lhat i j else 0)
         (fun j => if j.val < i.val then F.Hhat j i else 0)) := by
@@ -542,7 +541,6 @@ theorem flAasen_A_eq_LH_residual_subdiag (fp : FPModel) (n : ℕ) (A : Fin n →
       abs_zero, zero_mul]
   have hsum_split := sum_split_le_next n i k hk (fun j => F.Lhat k j * F.Hhat j i) hsupp
   have habs_split := sum_split_le_next n i k hk (fun j => |F.Lhat k j| * |F.Hhat j i|) hsupp_abs
-  simp only at hsum_split habs_split
   have hrec : F.Hhat k i = fp.fl_sub (A k i)
       (fl_dotProduct fp n (fun j => if j.val ≤ i.val then F.Lhat k j else 0)
         (fun j => if j.val ≤ i.val then F.Hhat j i else 0)) := by
@@ -629,7 +627,6 @@ theorem flAasen_A_eq_LH_residual_general (fp : FPModel) (n : ℕ) (A : Fin n →
     (fun j => F.Lhat k j * F.Hhat j i) hsupp
   have habs_split := sum_split_le_next n i next hnextval
     (fun j => |F.Lhat k j| * |F.Hhat j i|) hsupp_abs
-  simp only at hsum_split habs_split
   have hrec_L : F.Lhat k next = fp.fl_div
       (fp.fl_sub (A k i)
         (fl_dotProduct fp n (fun j => if j.val ≤ i.val then F.Lhat k j else 0)

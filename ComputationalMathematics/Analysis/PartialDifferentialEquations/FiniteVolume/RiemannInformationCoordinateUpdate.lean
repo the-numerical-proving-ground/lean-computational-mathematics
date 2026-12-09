@@ -65,7 +65,7 @@ theorem normalFaceFlux_of_admitted (area : D → (D → ℤ) → ℝ)
     CoordinateLineBalance.normalFaceFlux (guardedRule methods area fallback) d dt state cell =
       area d cell • selectedFaceFlux methods d dt state cell h := by
   unfold FaceAdmitted at h
-  simp only [CoordinateLineBalance.normalFaceFlux, guardedRule, dif_pos h, selectedFaceFlux]
+  simp only [CoordinateLineBalance.normalFaceFlux, guardedRule, dite_eq_left h, selectedFaceFlux]
 
 theorem admitted_face_observation (area : D → (D → ℤ) → ℝ)
     (fallback : D → (D → ℤ) → ℝ → (ℤ → Fin m → ℝ) → Fin m → ℝ)

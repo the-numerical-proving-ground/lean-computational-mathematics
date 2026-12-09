@@ -2,7 +2,7 @@
 SPDX-License-Identifier: MIT
 -/
 
-import Mathlib.Data.Real.Basic
+import Mathlib.Basic.Real.Basic
 
 /-!
 # Characteristic constancy on a finite pipe

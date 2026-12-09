@@ -1,6 +1,6 @@
 import Mathlib.Algebra.BigOperators.Group.Finset.Basic
 import Mathlib.Algebra.Order.BigOperators.Group.Finset
-import Mathlib.Data.Real.Basic
+import Mathlib.Basic.Real.Basic
 import Mathlib.LinearAlgebra.Matrix.NonsingularInverse
 import Mathlib.Logic.Equiv.Fin.Basic
 import Mathlib.Tactic.FieldSimp
@@ -445,7 +445,7 @@ theorem maxEntryNorm_matrix_mul_le_dim {r : ℕ} (hr : 0 < r)
     maxEntryNormRect_rectMatMul_le hr hr hr
       (fun i j => A i j) (fun i j => B i j)
   simpa [rectMatMul, Matrix.mul_apply, maxEntryNormRect_eq_maxEntryNorm hr]
-    using h
+    using! h
 
 /-- Triple square matrix-product max-entry bound with the unavoidable
     `r^2` factor for the entrywise max norm. -/

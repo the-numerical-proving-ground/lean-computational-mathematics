@@ -93,7 +93,6 @@ theorem linearUniformEvolution_modalAverage_of_CFL
   have havg := congrArg (fun v => basis.equivFun v p)
     (linearUniformEvolution_cellAverage_of_CFL coefficient basis speeds
       heigen origin width time hwidth htime hCFL old i)
-  dsimp only at havg
   rw [linearGodunovWaveStep_characteristic] at havg
   have hlinear := congrFun
     (oneDimensionalCellAverage_linearEquiv basis.equivFun field left right hint) p

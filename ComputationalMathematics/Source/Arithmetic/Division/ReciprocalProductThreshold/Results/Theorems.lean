@@ -159,7 +159,7 @@ theorem
   have hdivmod :
       (2 ^ 52 + j) * reciprocalProductThreshold_quadraticRemainderQuotient j +
           (2 * j * j) % (2 ^ 52 + j) = 2 * j * j := by
-    simpa [reciprocalProductThreshold_quadraticRemainderQuotient] using
+    simpa [reciprocalProductThreshold_quadraticRemainderQuotient] using!
       Nat.div_add_mod (2 * j * j) (2 ^ 52 + j)
   rw [hs] at hdivmod
   have hdiv29 :
@@ -452,7 +452,7 @@ theorem
   have hdivmod :
       (2 ^ 52 + j) * reciprocalProductThreshold_quadraticRemainderQuotient j +
           (2 * j * j) % (2 ^ 52 + j) = 2 * j * j := by
-    simpa [reciprocalProductThreshold_quadraticRemainderQuotient] using
+    simpa [reciprocalProductThreshold_quadraticRemainderQuotient] using!
       Nat.div_add_mod (2 * j * j) (2 ^ 52 + j)
   have hdiv :
       reciprocalProductThreshold_quadraticRemainderQuotient j * (2 ^ 52 + j) +
@@ -702,6 +702,7 @@ theorem reciprocalProductThreshold_sourceX_reciprocal_rounds_to_right_of_adjacen
     ((k + 1 : ℕ) : ℝ) * (2 : ℝ) ^ (-53 : ℤ)
   simpa [x, fmt, hb_value] using hround
 
+set_option maxRecDepth 10000 in
 theorem reciprocalProductThreshold_sourceX_reciprocal_rounds_to_left_of_scaled_interval_midpoint
     {j k : ℕ} (hjpos : 0 < j) (hj : j < reciprocalProductThreshold_candidateJ)
     (hm : ieeeDoubleFormat.normalizedMantissa k)
@@ -724,6 +725,7 @@ theorem reciprocalProductThreshold_sourceX_reciprocal_rounds_to_left_of_scaled_i
       (reciprocalProductThreshold_sourceX_reciprocal_left_closer_of_scaled_midpoint
         hstrict hmid)
 
+set_option maxRecDepth 10000 in
 theorem reciprocalProductThreshold_sourceX_reciprocal_rounds_to_right_of_scaled_interval_midpoint
     {j k : ℕ} (hjpos : 0 < j) (hj : j < reciprocalProductThreshold_candidateJ)
     (hm : ieeeDoubleFormat.normalizedMantissa k)
@@ -940,7 +942,7 @@ theorem reciprocalProductThreshold_sourceX_rounds_to_predecessor_of_sourceProduc
         (1 : ℝ) - (2 : ℝ) ^ (-53 : ℤ) :=
     reciprocalProduct_ieeeDouble_rounds_to_predecessor_of_mem_lower_half_cell
       hzrange hzlo hlt
-  simpa [reciprocalProductThreshold_sourceProduct, finiteRoundToEvenOp] using hround
+  simpa [reciprocalProductThreshold_sourceProduct, finiteRoundToEvenOp] using! hround
 
 theorem reciprocalProductThreshold_sourceX_rounds_to_one_of_lower_midpoint_le {j : ℕ}
     (hjpos : 0 < j) (hj : j < reciprocalProductThreshold_candidateJ)
@@ -962,7 +964,7 @@ theorem reciprocalProductThreshold_sourceX_rounds_to_one_of_lower_midpoint_le {j
         le_of_lt (lt_of_not_ge hle_one)
       exact reciprocalProduct_ieeeDouble_rounds_to_one_of_mem_upper_half_cell
         hzrange hone_le hzhi
-  simpa [reciprocalProductThreshold_sourceProduct, finiteRoundToEvenOp] using hround
+  simpa [reciprocalProductThreshold_sourceProduct, finiteRoundToEvenOp] using! hround
 
 theorem reciprocalProductThreshold_sourceX_rounds_to_one_iff_lower_midpoint_le {j : ℕ}
     (hjpos : 0 < j) (hj : j < reciprocalProductThreshold_candidateJ) :
@@ -1496,7 +1498,7 @@ theorem reciprocalProductThreshold_candidate_rounds_to_predecessor_of_sourceProd
         (1 : ℝ) - (2 : ℝ) ^ (-53 : ℤ) :=
     reciprocalProduct_ieeeDouble_rounds_to_predecessor_of_mem_lower_half_cell
       hzrange hzlo reciprocalProductThreshold_candidate_sourceProduct_lt_lower_midpoint
-  simpa [reciprocalProductThreshold_sourceProduct, finiteRoundToEvenOp] using hround
+  simpa [reciprocalProductThreshold_sourceProduct, finiteRoundToEvenOp] using! hround
 
 /-- The immediately preceding `j` still rounds its reciprocal downward, but
 not far enough to make the final product leave `1`'s round-to-even cell. -/

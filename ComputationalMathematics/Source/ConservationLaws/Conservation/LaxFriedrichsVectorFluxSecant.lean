@@ -33,11 +33,11 @@ theorem laxFriedrichs_vectorFluxTaylorError
   let pathDeriv : ℝ → Fin m → ℝ :=
     fun t => jacobian (path t) increment
   have hpath (t : ℝ) : HasDerivAt path increment t := by
-    simpa only [path, one_smul] using
+    simpa only [path, id_eq, one_smul] using!
       ((hasDerivAt_id (x := t)).smul_const increment).const_add base
   have hpathFlux (t : ℝ) :
       HasDerivAt pathFlux (pathDeriv t) t := by
-    simpa only [pathFlux, pathDeriv] using
+    simpa only [pathFlux, pathDeriv, Function.comp_def] using!
       (hflux (path t)).comp_hasDerivAt t (hpath t)
   have hpathDist (t s : ℝ) :
       ‖path t - path s‖ = |t - s| * ‖increment‖ := by

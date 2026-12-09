@@ -44,14 +44,14 @@ theorem printed_eitherSign_zeroBranch_discrepancy :
     apply (one_ne_zero : (1 : ℂ) ≠ 0)
     calc
       (1 : ℂ) = (0 - (0 : ℂ) / (3 * 0)) ^ 3 +
-          0 * (0 - (0 : ℂ) / (3 * 0)) + 1 := by norm_num; rfl
+          0 * (0 - (0 : ℂ) / (3 * 0)) + 1 := by norm_num
       _ = 0 := hzero
   · refine ⟨0, Or.inr hminus.symm, by norm_num, ?_⟩
     intro hzero
     apply (one_ne_zero : (1 : ℂ) ≠ 0)
     calc
       (1 : ℂ) = (0 - (0 : ℂ) / (3 * 0)) ^ 3 +
-          0 * (0 - (0 : ℂ) / (3 * 0)) + 1 := by norm_num; rfl
+          0 * (0 - (0 : ℂ) / (3 * 0)) + 1 := by norm_num
       _ = 0 := hzero
 
 end NumStability

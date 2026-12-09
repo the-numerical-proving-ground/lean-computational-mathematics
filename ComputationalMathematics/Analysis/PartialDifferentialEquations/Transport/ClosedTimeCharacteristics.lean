@@ -57,7 +57,7 @@ theorem local_linearAdvection_characteristic_eq_on_closedTime
       rw [hqt.unique ha,hqx.unique hb]
       exact hzero
     have hderiv : HasDerivAt curve speed τ := by
-      simpa only [mul_one,zero_add] using
+      simpa only [mul_one,zero_add] using!
         (hasDerivAt_const τ (x-speed*finish)).add ((hasDerivAt_id τ).const_mul speed)
     exact ⟨hspace.uniqueDiffOn _ hi.1,
       uniqueDiffWithinAt_of_mem_nhds (Icc_mem_nhds ht.1 ht.2),

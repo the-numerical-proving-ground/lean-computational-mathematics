@@ -6,7 +6,7 @@ import Mathlib.Analysis.InnerProductSpace.PiL2
 import Mathlib.Analysis.InnerProductSpace.Subspace
 import Mathlib.Analysis.Matrix.PosDef
 import Mathlib.Analysis.Matrix.Spectrum
-import Mathlib.Data.Real.Basic
+import Mathlib.Basic.Real.Basic
 import Mathlib.LinearAlgebra.Basis.VectorSpace
 import Mathlib.LinearAlgebra.Charpoly.ToMatrix
 import Mathlib.LinearAlgebra.Eigenspace.Charpoly
@@ -2167,7 +2167,7 @@ theorem rectMinNormSolution_zero_of_rhs_zero {m n : ℕ}
     simp [rectMatMulVec]
   · intro z _hz
     have hzero : vecNorm2 (0 : Fin n → ℝ) = 0 := by
-      simpa using (vecNorm2_zero (n := n))
+      simpa using! (vecNorm2_zero (n := n))
     rw [hzero]
     exact vecNorm2_nonneg z
 

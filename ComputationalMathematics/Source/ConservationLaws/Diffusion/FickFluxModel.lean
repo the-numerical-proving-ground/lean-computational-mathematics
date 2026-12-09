@@ -2,7 +2,7 @@
 SPDX-License-Identifier: MIT
 -/
 
-import Mathlib.Data.Real.Basic
+import Mathlib.Basic.Real.Basic
 
 /-!
 # Fick constitutive flux in one dimension

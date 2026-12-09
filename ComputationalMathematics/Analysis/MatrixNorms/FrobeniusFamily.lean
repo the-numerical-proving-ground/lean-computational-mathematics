@@ -126,7 +126,7 @@ noncomputable def complexFrobeniusFixedUnitaryInvariantNorm (m n : ℕ) :
     intro U A
     apply complexMatrixFrobenius_left_isometry
     have h := (Matrix.mem_unitaryGroup_iff' (A := U.val)).mp U.property
-    simpa only [Matrix.star_eq_conjTranspose] using h
+    simpa only [Matrix.star_eq_conjTranspose] using! h
   right_unitary := by
     intro A V
     have hV : complexMatrixMul (complexMatrixAdjoint

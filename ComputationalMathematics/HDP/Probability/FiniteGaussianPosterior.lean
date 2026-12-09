@@ -77,9 +77,9 @@ theorem vectorGaussianLikelihoodRatio_posterior {ι : Type u} [Fintype ι]
       ENNReal.ofReal_add (hpositive (fun j ↦ -(r j)) x).le (hpositive r x).le]
     simp [mul_add, add_comm]
   have hcFp : Measurable (c • Fplus) := by
-    simpa only [Pi.smul_apply, smul_eq_mul] using hFp.const_mul c
+    simpa only [Pi.smul_apply, smul_eq_mul] using! hFp.const_mul c
   have hcFm : Measurable (c • Fminus) := by
-    simpa only [Pi.smul_apply, smul_eq_mul] using hFm.const_mul c
+    simpa only [Pi.smul_apply, smul_eq_mul] using! hFm.const_mul c
   have hG : Measurable G := by rw [hGsplit]; exact hcFp.add hcFm
   have hGzero : ∀ x, G x ≠ 0 := by
     intro x

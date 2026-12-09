@@ -9,10 +9,10 @@ import Mathlib.Analysis.Calculus.LocalExtr.Basic
 import Mathlib.Analysis.InnerProductSpace.NormPow
 import Mathlib.Analysis.InnerProductSpace.Rayleigh
 import Mathlib.Analysis.Normed.Algebra.GelfandFormula
-import Mathlib.Analysis.Seminorm
+import Mathlib.Analysis.Normed.Module.Seminorm.Basic
 import Mathlib.Analysis.SpecialFunctions.Sqrt
 import Mathlib.Data.Fintype.BigOperators
-import Mathlib.Data.Real.Basic
+import Mathlib.Basic.Real.Basic
 import Mathlib.LinearAlgebra.Matrix.Irreducible.Defs
 import Mathlib.Order.Fin.Basic
 import Mathlib.Tactic.FieldSimp
@@ -156,7 +156,7 @@ theorem boyd_weighted_tangent_contraction_of_nondegenerate_hessian
     exact sub_pos.mpr hδ1
   · change (c : ℝ) < 1
     exact sub_lt_self (1 : ℝ) hδ0
-  · simpa [c] using hnorm
+  · simpa [c] using! hnorm
 
 /-- Strong corrected Boyd endpoint. The Hessian gap is a pure
 nondegeneracy hypothesis; symmetry, positive semidefiniteness, invariance,

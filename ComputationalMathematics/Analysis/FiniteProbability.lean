@@ -2,7 +2,7 @@
 --
 -- Lightweight finite probability spaces and elementary concentration kernels.
 
-import Mathlib.Data.Real.Basic
+import Mathlib.Basic.Real.Basic
 import Mathlib.Analysis.Calculus.Deriv.MeanValue
 import Mathlib.Analysis.Convex.Jensen
 import Mathlib.Analysis.SpecialFunctions.ExpDeriv
@@ -1030,12 +1030,12 @@ theorem log_mgf_div_sub_quadratic_antitoneOn_of_differential_le
     have hdiv :
         HasDerivAt (fun t : ℝ => F t / t)
           (((A lam / M lam) * lam - F lam * 1) / lam ^ 2) lam := by
-      simpa using hF.div (hasDerivAt_id lam) hlam_ne
+      simpa using! hF.div (hasDerivAt_id lam) hlam_ne
     have hlin :
         HasDerivAt (fun t : ℝ => c * t) c lam := by
       simpa using (hasDerivAt_id lam).const_mul c
     have hG := hdiv.sub hlin
-    simpa [G, one_mul] using hG
+    simpa [G, one_mul] using! hG
   have hcont : ContinuousOn G (Set.Ioi (0 : ℝ)) := by
     intro lam hlam
     exact (hderivAt lam hlam).continuousAt.continuousWithinAt

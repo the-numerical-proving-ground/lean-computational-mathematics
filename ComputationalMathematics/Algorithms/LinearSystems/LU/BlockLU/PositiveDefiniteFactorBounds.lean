@@ -373,7 +373,7 @@ theorem blockMatrixFirstSplit_fromBlocks_posDef_of_isSymPosDef_flatFin
         Matrix.fromBlocks (blockMatrixFirstSplitA11 A)
           (blockMatrixFirstSplitA12 A) (blockMatrixFirstSplitA21 A)
           (blockMatrixFirstSplitA22 A) := by
-    simpa [Matrix.submatrix] using blockMatrixFirstSplit_fromBlocks_eq A
+    simpa [Matrix.submatrix] using! blockMatrixFirstSplit_fromBlocks_eq A
   rw [heq] at hSum
   exact hSum
 

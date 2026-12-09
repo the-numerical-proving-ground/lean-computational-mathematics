@@ -6,7 +6,7 @@ import Mathlib.Analysis.InnerProductSpace.PiL2
 import Mathlib.Analysis.InnerProductSpace.Subspace
 import Mathlib.Analysis.Matrix.PosDef
 import Mathlib.Analysis.Matrix.Spectrum
-import Mathlib.Data.Real.Basic
+import Mathlib.Basic.Real.Basic
 import Mathlib.LinearAlgebra.Basis.VectorSpace
 import Mathlib.LinearAlgebra.Charpoly.ToMatrix
 import Mathlib.LinearAlgebra.Eigenspace.Charpoly
@@ -125,7 +125,7 @@ theorem exists_nonzero_rectMatMulVec_eq_zero_of_lt
   ext i
   have hi := congrFun hTx i
   simpa [T, rectMatMulVec, Matrix.mulVecLin, Matrix.mulVec,
-    dotProduct, Matrix.of] using hi
+    dotProduct, Matrix.of] using! hi
 
 /-- Unit-vector form of the strict rectangular nullspace witness. -/
 theorem exists_unit_rectMatMulVec_eq_zero_of_lt

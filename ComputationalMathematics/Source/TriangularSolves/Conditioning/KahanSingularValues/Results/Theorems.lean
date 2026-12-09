@@ -10,7 +10,7 @@
 
 import Mathlib.Data.Finset.Max
 import Mathlib.Data.Matrix.Basis
-import Mathlib.Data.Sign.Basic
+import Mathlib.Basic.Sign.Basic
 import Mathlib.LinearAlgebra.Matrix.ToLinearEquiv
 import Mathlib.Order.Interval.Finset.Fin
 import ComputationalMathematics.Algorithms.LU.GrowthFactor
@@ -571,7 +571,7 @@ private theorem svdTopSpan_finrank
     Module.finrank ℂ (↥(svdTopSpan A k)) = k.val + 1 := by
   rw [svdTopSpan]
   rw [finrank_span_eq_card]
-  · convert (Fintype.card_Iic k).trans (Fin.card_Iic k) using 2
+  · convert (Fintype.card_Iic k).trans (Fin.card_Iic k) using 2 <;> rfl
   · exact (complexMatrixGramEigenvectorBasis A).toBasis.linearIndependent.comp
       (fun i : {i : Fin n // i ≤ k} => (i : Fin n))
       (Subtype.val_injective)
@@ -582,7 +582,7 @@ private theorem svdTailSpan_finrank
     Module.finrank ℂ (↥(svdTailSpan A k)) = n - k.val := by
   rw [svdTailSpan]
   rw [finrank_span_eq_card]
-  · convert (Fintype.card_Ici k).trans (Fin.card_Ici k) using 2
+  · convert (Fintype.card_Ici k).trans (Fin.card_Ici k) using 2 <;> rfl
   · exact (complexMatrixGramEigenvectorBasis A).toBasis.linearIndependent.comp
       (fun i : {i : Fin n // k ≤ i} => (i : Fin n))
       (Subtype.val_injective)
@@ -1578,7 +1578,7 @@ private theorem realRectToCMatrix_euclideanLin_realVec_square {n : ℕ}
     (A : Fin n → Fin n → ℝ) (x : Fin n → ℝ) :
     complexMatrixEuclideanLin (realRectToCMatrix A) (realVecToEuclidean x) =
       realVecToEuclidean (matMulVec n A x) := by
-  simpa [matMulVec, rectMatMulVec] using
+  simpa [matMulVec, rectMatMulVec] using!
     realRectToCMatrix_euclideanLin_realVec A x
 
 
@@ -2063,7 +2063,7 @@ theorem kahan_secondSmallestGramEigenvalue_eq_candidate_of_interlacing
   have hmain : ∀ k, P k := by
     intro k
     induction k using Nat.strong_induction_on with
-    | h k ih =>
+    | ind k ih =>
         intro hk2
         by_cases hk_two : k = 2
         · subst k

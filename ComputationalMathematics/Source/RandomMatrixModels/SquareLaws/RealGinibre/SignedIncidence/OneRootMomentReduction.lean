@@ -83,14 +83,14 @@ private instance ginibreOrthogonalFiberMatrixMeasurableAdd (n : ℕ) :
     MeasurableAdd (RSqMat n) := {
   measurable_const_add := by
     intro C
-    refine measurable_pi_lambda _ fun i => measurable_pi_lambda _ fun j => ?_
+    refine Measurable.of_eval fun i => Measurable.of_eval fun j => ?_
     have hi : Measurable (fun A : RSqMat n => A i) := measurable_pi_apply i
     have hij : Measurable (fun A : RSqMat n => A i j) :=
       (measurable_pi_apply j).comp hi
     exact measurable_const.add hij
   measurable_add_const := by
     intro C
-    refine measurable_pi_lambda _ fun i => measurable_pi_lambda _ fun j => ?_
+    refine Measurable.of_eval fun i => Measurable.of_eval fun j => ?_
     have hi : Measurable (fun A : RSqMat n => A i) := measurable_pi_apply i
     have hij : Measurable (fun A : RSqMat n => A i j) :=
       (measurable_pi_apply j).comp hi
@@ -101,15 +101,21 @@ private instance ginibreOrthogonalFiberMatrixVolumeIsAddHaar (n : ℕ) :
   toIsFiniteMeasureOnCompacts := by
     change IsFiniteMeasureOnCompacts (Measure.pi (fun _ : Fin n =>
       Measure.pi (fun _ : Fin n => volume)))
-    infer_instance
+    letI : IsFiniteMeasureOnCompacts (Measure.pi (fun _ : Fin n => (volume : Measure ℝ))) :=
+      Measure.pi.isFiniteMeasureOnCompacts _
+    exact Measure.pi.isFiniteMeasureOnCompacts _
   toIsAddLeftInvariant := by
     change (Measure.pi (fun _ : Fin n =>
       Measure.pi (fun _ : Fin n => volume))).IsAddLeftInvariant
-    infer_instance
+    letI : Measure.IsAddLeftInvariant (Measure.pi (fun _ : Fin n => (volume : Measure ℝ))) :=
+      Measure.pi.isAddLeftInvariant _
+    exact Measure.pi.isAddLeftInvariant _
   toIsOpenPosMeasure := by
     change (Measure.pi (fun _ : Fin n =>
       Measure.pi (fun _ : Fin n => volume))).IsOpenPosMeasure
-    infer_instance }
+    letI : Measure.IsOpenPosMeasure (Measure.pi (fun _ : Fin n => (volume : Measure ℝ))) :=
+      Measure.pi.isOpenPosMeasure _
+    exact Measure.pi.isOpenPosMeasure _ }
 
 private local instance ginibreOrthogonalFiberMatrixVolumeSigmaFinite (n : ℕ) :
     SigmaFinite (volume : Measure (RSqMat n)) := by
@@ -179,7 +185,7 @@ theorem volume_preserving_ginibreCoordinateReorder (n : ℕ) :
       have hp := (MeasurePreserving.id (volume : Measure B)).prod
         (volume_preserving_prodAssoc : MeasurePreserving
           (MeasurableEquiv.prodAssoc : (C × D) × A ≃ᵐ C × (D × A)))
-      simpa [Prod.map] using hp
+      simpa [Prod.map] using! hp
   have h6 : MeasurePreserving
       (MeasurableEquiv.prodAssoc.symm : B × (C × (D × A)) ≃ᵐ
         (B × C) × (D × A)) := volume_preserving_prodAssoc.symm
@@ -189,7 +195,7 @@ theorem volume_preserving_ginibreCoordinateReorder (n : ℕ) :
       (ν := (volume : Measure C))).prod
         (MeasurePreserving.id (volume : Measure (D × A)))
   have h := h7.comp (h6.comp (h5.comp (h4.comp (h3.comp (h2.comp h1)))))
-  simpa [A, B, C, D, Function.comp_def] using h
+  simpa [A, B, C, D, Function.comp_def] using! h
 
 /-- Affine block assembly is a coordinate permutation, hence preserves the
 canonical product Lebesgue measure exactly. -/
@@ -215,12 +221,12 @@ theorem volume_preserving_ginibreCoordinatesFinMatrix (n : ℕ) :
       (fun p : (Fin n → ℝ) × (Fin n → LeftRow) =>
         fun i => rowSplit.symm (p.1 i, p.2 i)) := by
     have h := hpi.comp hpair
-    simpa [Function.comp_def] using h
+    simpa [Function.comp_def] using! h
   have hblocks : MeasurePreserving
       (fun p : (ℝ × LeftRow) × ((Fin n → ℝ) × (Fin n → LeftRow)) =>
         (rowSplit.symm p.1, fun i => rowSplit.symm (p.2.1 i, p.2.2 i))) := by
     have h := hrow.prod htop
-    simpa [Prod.map] using h
+    simpa [Prod.map] using! h
   have houter : MeasurePreserving outerSplit.symm :=
     (volume_preserving_piFinSuccAbove
       (fun _ : Fin (n + 1) => Row) (Fin.last n)).symm
@@ -362,7 +368,7 @@ theorem integral_ginibreSignedFixedFiber_of_orthogonal (n : ℕ)
               realGinibreDensityReal n (show RSqMat n from v.1.1) *
               (∏ i : Fin n, gaussianPDFReal 0 1 (v.1.2 i)) *
               gaussianPDFReal 0 1 v.2) := by
-      congr 1
+      apply congrArg (fun a : ℝ => w * a)
       apply integral_congr_ae
       filter_upwards with v
       exact ginibreSignedFixedFiber_integrand_eq n y Q hQ hcol H v
@@ -568,7 +574,7 @@ theorem lintegral_ginibreFixedFiber_of_orthogonal (n : ℕ)
                 realGinibreDensityReal n (show RSqMat n from v.1.1) *
                 (∏ i : Fin n, gaussianPDFReal 0 1 (v.1.2 i)) *
                 gaussianPDFReal 0 1 v.2) := by
-      congr 1
+      apply congrArg (fun a : ℝ≥0∞ => ENNReal.ofReal w * a)
       apply lintegral_congr
       intro v
       have hpoint := congrArg ENNReal.ofReal
@@ -961,7 +967,7 @@ theorem integral_ginibreAlternatingPair_eq_signedIncidence
       · simp [hmem]
     _ = ∑ k : Fin (m + 2),
           ∫ p, (image k).indicator (fun p => c k * h p) p ∂μ := by
-      exact integral_finset_sum Finset.univ (fun k hk => himageInt k)
+      exact integral_finsetSum Finset.univ (fun k hk => himageInt k)
     _ = ∑ k : Fin (m + 2),
           ∫ p in image k, c k * h p ∂μ := by
       apply Finset.sum_congr rfl
@@ -1116,8 +1122,12 @@ def ginibreNuisanceReorder (n : ℕ) :
       invFun := fun p => ((p.2.1, p.1), p.2.2)
       left_inv := by intro v; rfl
       right_inv := by intro p; rfl }
-  measurable_toFun := by fun_prop
-  measurable_invFun := by fun_prop
+  measurable_toFun := by
+    change Measurable (fun v : GinibreIncidenceNuisance n => (v.1.2, (v.1.1, v.2)))
+    fun_prop
+  measurable_invFun := by
+    change Measurable (fun p : (Fin n → ℝ) × (RSqMat n × ℝ) => ((p.2.1, p.1), p.2.2))
+    fun_prop
 
 @[simp] theorem ginibreNuisanceReorder_apply (n : ℕ)
     (v : GinibreIncidenceNuisance n) :
@@ -1142,7 +1152,7 @@ theorem measurePreserving_ginibreNuisanceReorder (n : ℕ) :
       (MeasurableEquiv.prodAssoc : (B × A) × C ≃ᵐ B × (A × C)) :=
     volume_preserving_prodAssoc
   have h := hassoc.comp hswap
-  simpa [A, B, C, ginibreNuisanceReorder, Function.comp_def] using h
+  simpa [A, B, C, ginibreNuisanceReorder, Function.comp_def] using! h
 
 /-- Eliminating the auxiliary bottom row turns the nuisance-coordinate
 integral into the signed one-root moment. -/
@@ -1289,7 +1299,7 @@ theorem expectedGinibreAlternatingPairCount_succ_eq_factor_mul_oneRootMoment
       have hfiber := integral_ginibreSignedFixedFiber_of_orthogonal
         n y Q hQ hcol H
       simpa [Φ, d, H, W, J,
-        ginibreAlternatingBelowCharpoly_charpoly] using hfiber
+        ginibreAlternatingBelowCharpoly_charpoly] using! hfiber
     _ = (∫ y : Fin n → ℝ, W y) *
           ((gaussianPDFReal 0 1 0) ^ n * J) := by
       rw [← integral_mul_const]
@@ -1454,9 +1464,9 @@ theorem integral_ginibreSignedTwoRootNuisance_eq_slice
       dsimp [G]
       rw [ginibreTruncatedExternalShiftWeight_charpoly]
       by_cases hpx : p.2 < x
-      · simp only [if_pos hpx]
+      · simp only [ite_eq_left hpx]
         ring_nf
-      · simp only [if_neg hpx]
+      · simp only [ite_eq_right hpx]
         simp
 
 /-- Conditional second incidence transfer at a fixed external parameter.
@@ -1509,12 +1519,12 @@ theorem integral_realGinibre_det_mul_alternatingBelow_eq_factor_mul_slice
     by_cases hqx : ginibreIncidenceEigenvalue q < x
     · have hmem : q ∈ {q : GinibreIncidenceCoordinates m |
           ginibreIncidenceEigenvalue q < x} := hqx
-      rw [Set.indicator_of_mem hmem, if_pos hqx]
+      rw [Set.indicator_of_mem hmem, ite_eq_left hqx]
       dsimp [below, f, h, g, d]
       ring
     · have hnot : q ∉ {q : GinibreIncidenceCoordinates m |
           ginibreIncidenceEigenvalue q < x} := hqx
-      rw [Set.indicator_of_notMem hnot, if_neg hqx]
+      rw [Set.indicator_of_notMem hnot, ite_eq_right hqx]
       simp
   have hΨ : Integrable Ψ (ginibreIncidenceLebesgueMeasure m) := by
     have hfOn := integrableOn_ginibreSignedIncidenceBelow
@@ -1594,7 +1604,7 @@ theorem integral_realGinibre_det_mul_alternatingBelow_eq_factor_mul_slice
       obtain ⟨Q, hQ, hcol⟩ := exists_orthogonal_lastColumn_affine m y
       have hfiber := integral_ginibreSignedFixedFiber_of_orthogonal
         m y Q hQ hcol H
-      simpa [Ψ, d, H, W, J] using hfiber
+      simpa [Ψ, d, H, W, J] using! hfiber
     _ = (∫ y : Fin m → ℝ, W y) *
           ((gaussianPDFReal 0 1 0) ^ m * J) := by
       rw [← integral_mul_const]

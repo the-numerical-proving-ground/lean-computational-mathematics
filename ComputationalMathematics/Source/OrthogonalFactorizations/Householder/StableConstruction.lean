@@ -377,7 +377,7 @@ theorem SBReflectionMatrix_toEuclideanLin {n : Nat}
   by_cases hv : v = 0
   · subst v
     simp [idMatrix]
-  · rw [if_neg hv]
+  · rw [ite_eq_right hv]
     have hinner : inner Real v x =
         ∑ j : Fin n, v j * x j := by
       simp only [PiLp.inner_apply]
@@ -447,7 +447,7 @@ noncomputable def SBOrthogonalIsometry {n : Nat}
       rw [← Matrix.toLpLin_mul_same]
       have hQtQ : Q.conjTranspose * Q = 1 := by
         have hm := (SBOrthogonalGroup Q hQ).property
-        simpa only [Matrix.star_eq_conjTranspose] using
+        simpa only [Matrix.star_eq_conjTranspose] using!
           (Matrix.UnitaryGroup.star_mul_self (SBOrthogonalGroup Q hQ))
       rw [hQtQ, Matrix.toLpLin_one]
     calc

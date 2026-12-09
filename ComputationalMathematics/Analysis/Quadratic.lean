@@ -2,8 +2,8 @@
 --
 -- Exact quadratic-equation algebra for,.
 
-import Mathlib.Data.Real.Basic
-import Mathlib.Data.Real.Sqrt
+import Mathlib.Basic.Real.Basic
+import Mathlib.Analysis.Real.Sqrt
 import Mathlib.Tactic.FieldSimp
 import Mathlib.Tactic.FinCases
 import Mathlib.Tactic.Linarith
@@ -1861,12 +1861,12 @@ theorem flQuadraticRootLargeByBSignRoundedDiscriminantSqrt_abs_error_le
   by_cases hb : 0 ≤ b
   · simpa [flQuadraticRootLargeByBSignRoundedDiscriminantSqrt,
       quadraticRootLargeByBSign,
-      flQuadraticRoundedDiscriminantSqrtRootLargeAbsErrorBound, hb] using
+      flQuadraticRoundedDiscriminantSqrtRootLargeAbsErrorBound, hb] using!
       flQuadraticRootMinusRoundedDiscriminantSqrt_abs_error_le
         fp a b c ha hdiscSep h3
   · simpa [flQuadraticRootLargeByBSignRoundedDiscriminantSqrt,
       quadraticRootLargeByBSign,
-      flQuadraticRoundedDiscriminantSqrtRootLargeAbsErrorBound, hb] using
+      flQuadraticRoundedDiscriminantSqrtRootLargeAbsErrorBound, hb] using!
       flQuadraticRootPlusRoundedDiscriminantSqrt_abs_error_le
         fp a b c ha hdiscSep h3
 
@@ -2056,16 +2056,8 @@ theorem quadraticOverflowExample_b_square_single_finiteOverflowRange :
       ((-3 * quadraticOverflowScale) ^ 2) := by
   rw [FloatingPointFormat.finiteOverflowRange]
   rw [abs_of_nonneg (sq_nonneg _)]
-  have hmax :
-      FloatingPointFormat.maxFiniteMagnitude FloatingPointFormat.ieeeSingleFormat <
-        (2 : ℝ) ^ (128 : ℕ) := by
-    simpa [FloatingPointFormat.ieeeSingleFormat, FloatingPointFormat.betaR] using
-      (FloatingPointFormat.maxFiniteMagnitude_lt_beta_pow_emax
-        FloatingPointFormat.ieeeSingleFormat)
-  have hpow : (2 : ℝ) ^ (128 : ℕ) < (-3 * quadraticOverflowScale) ^ 2 := by
-    unfold quadraticOverflowScale
-    norm_num
-  exact lt_trans hmax hpow
+  norm_num [FloatingPointFormat.maxFiniteMagnitude, FloatingPointFormat.ieeeSingleFormat,
+    FloatingPointFormat.betaR, quadraticOverflowScale, zpow_neg]
 
 /-- In IEEE double finite-format range, the unscaled displayed overflow
 example's `b*b` intermediate is a normal finite quantity.  This is the concrete
@@ -2785,6 +2777,7 @@ theorem quadraticOverflowExample_discriminant_path_doubleRounded_ieeeRoundToNear
             (y := quadraticOverflowExample_four_ac_doubleRounded)
             (finiteNormalRange_not_finiteOverflowRange hsub_norm))⟩
 
+set_option maxRecDepth 1024 in
 /-- twice-precision trace for the displayed overflow
 example: the corresponding single-precision `b*b` primitive overflows the
 finite range, while the double-precision rounded-intermediate discriminant
@@ -2838,10 +2831,11 @@ theorem quadraticOverflowExample_singleOverflow_doubleRoundedDiscriminantTrace :
           quadraticOverflowExample_b_square_doubleRounded
           quadraticOverflowExample_four_ac_doubleRounded).value.toReal? =
           some quadraticOverflowExample_discriminant_doubleRounded) := by
-  exact ⟨quadraticOverflowExample_b_square_single_finiteOverflowRange,
-    quadraticOverflowExample_discriminant_path_doubleRounded_finiteNormalRange,
-    quadraticOverflowExample_discriminant_path_doubleRounded_ieeeRoundToNearestEvenOpResult_noFlags,
-    quadraticOverflowExample_discriminant_path_doubleRounded_ieeeRoundToNearestEvenOpResult_toReal⟩
+  refine ⟨?_, ?_, ?_, ?_⟩
+  · exact quadraticOverflowExample_b_square_single_finiteOverflowRange
+  · exact quadraticOverflowExample_discriminant_path_doubleRounded_finiteNormalRange
+  · exact quadraticOverflowExample_discriminant_path_doubleRounded_ieeeRoundToNearestEvenOpResult_noFlags
+  · exact quadraticOverflowExample_discriminant_path_doubleRounded_ieeeRoundToNearestEvenOpResult_toReal
 
 /-- After dividing the first displayed overflow equation by `10^20`, the
 `b*b` intermediate is an IEEE single normal-range value. -/

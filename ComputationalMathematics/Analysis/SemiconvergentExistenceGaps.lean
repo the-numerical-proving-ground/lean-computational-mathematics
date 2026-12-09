@@ -359,7 +359,7 @@ theorem exists_diag_infNorm_conj_lt_one_of_upperTriangular
           have hval : (δ ^ (i : ℕ))⁻¹ * T i i * δ ^ (i : ℕ) = T i i := by
             rw [mul_comm ((δ ^ (i : ℕ))⁻¹) (T i i), mul_assoc, inv_mul_cancel₀ hnej,
               mul_one]
-          rw [hval, if_pos rfl]
+          rw [hval, ite_eq_left rfl]
           have hd : |T i i| ≤ ρ := hdiag i
           nlinarith [abs_nonneg (T i i)]
         · have hgt : (i : ℕ) < (j : ℕ) := by
@@ -367,7 +367,7 @@ theorem exists_diag_infNorm_conj_lt_one_of_upperTriangular
             · exact absurd hh hji
             · exact absurd (Fin.eq_of_val_eq hh) heq
             · exact hh
-          rw [if_neg heq, add_zero]
+          rw [ite_eq_right heq, add_zero]
           have hne : δ ^ (i : ℕ) ≠ 0 := (pow_pos hδpos _).ne'
           have hfac : (δ ^ (i : ℕ))⁻¹ * T i j * δ ^ (j : ℕ)
               = δ ^ ((j : ℕ) - (i : ℕ)) * T i j := by
@@ -389,7 +389,7 @@ theorem exists_diag_infNorm_conj_lt_one_of_upperTriangular
           Finset.sum_le_sum fun j _ => hterm j
       _ = δ * ∑ j : Fin n, |T i j| + ρ := by
           rw [Finset.sum_add_distrib, ← Finset.mul_sum,
-            Finset.sum_ite_eq' Finset.univ i (fun _ => ρ), if_pos (Finset.mem_univ i)]
+            Finset.sum_ite_eq' Finset.univ i (fun _ => ρ), ite_eq_left (Finset.mem_univ i)]
       _ ≤ ρ + δ * M := by
           have hle : ∑ j : Fin n, |T i j| ≤ M := by
             rw [hM]

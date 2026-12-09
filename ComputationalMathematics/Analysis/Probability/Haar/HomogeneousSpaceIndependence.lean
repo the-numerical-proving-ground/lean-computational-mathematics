@@ -108,7 +108,7 @@ theorem indepFun_fst_snd_of_invariant_probability_of_pretransitive
   have hind_measure :
       (∫⁻ p : A × X, (Prod.fst ⁻¹' s).indicator (fun _ => 1) p ∂mu) =
         mu (Prod.fst ⁻¹' s) := by
-    simpa only using
+    simpa only using!
       (lintegral_indicator_one (μ := mu) (hs.preimage measurable_fst))
   calc
     (∫⁻ p : A × X, s.indicator (fun _ => 1) p.1 * F x0 ∂mu) =

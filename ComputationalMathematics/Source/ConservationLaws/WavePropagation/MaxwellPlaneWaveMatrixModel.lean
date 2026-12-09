@@ -4,7 +4,7 @@ SPDX-License-Identifier: MIT
 
 import Mathlib.Data.Matrix.Basic
 import Mathlib.Data.Fin.VecNotation
-import Mathlib.Data.Real.Basic
+import Mathlib.Basic.Real.Basic
 import Mathlib.LinearAlgebra.Matrix.Notation
 
 /-!

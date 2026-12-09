@@ -1,7 +1,7 @@
 import Mathlib.Algebra.BigOperators.Group.Finset.Basic
 import Mathlib.Algebra.Order.BigOperators.Group.Finset
 import Mathlib.Analysis.SpecificLimits.Basic
-import Mathlib.Data.Real.Basic
+import Mathlib.Basic.Real.Basic
 import Mathlib.Topology.Algebra.InfiniteSum.Real
 import ComputationalMathematics.Algorithms.LinearSystems.Iterative.Stationary.Projectors.Drazin.Algebra
 import ComputationalMathematics.Algorithms.LinearSystems.Iterative.Stationary.Semiconvergence.BlockForm.ProjectorLimit
@@ -38,15 +38,15 @@ theorem bottomProjector_apply_bottom {n r : ℕ} {k : Fin n}
     bottomProjector n r k l = if k = l then 1 else 0 := by
   unfold bottomProjector
   by_cases h : k = l
-  · rw [if_pos ⟨h, hk⟩, if_pos h]
-  · rw [if_neg (fun hc => h hc.1), if_neg h]
+  · rw [ite_eq_left ⟨h, hk⟩, ite_eq_left h]
+  · rw [ite_eq_right (fun hc => h hc.1), ite_eq_right h]
 
 /-- Top rows of `bottomProjector` vanish. -/
 theorem bottomProjector_apply_top {n r : ℕ} {k : Fin n}
     (hk : (k : ℕ) < r) (l : Fin n) :
     bottomProjector n r k l = 0 := by
   unfold bottomProjector
-  exact if_neg (fun hc => hc.2 hk)
+  exact ite_eq_right (fun hc => hc.2 hk)
 
 /-- The top and bottom coordinate projectors are complementary:
     `diag(I_r, 0) + diag(0, I_{n−r}) = I`. -/
@@ -55,11 +55,11 @@ theorem topProjector_add_bottomProjector (n r : ℕ) (i j : Fin n) :
   unfold topProjector bottomProjector idMatrix
   by_cases hij : i = j
   · by_cases hi : (i : ℕ) < r
-    · rw [if_pos ⟨hij, hi⟩, if_neg (fun hc => hc.2 hi), if_pos hij]
+    · rw [ite_eq_left ⟨hij, hi⟩, ite_eq_right (fun hc => hc.2 hi), ite_eq_left hij]
       ring
-    · rw [if_neg (fun hc => hi hc.2), if_pos ⟨hij, hi⟩, if_pos hij]
+    · rw [ite_eq_right (fun hc => hi hc.2), ite_eq_left ⟨hij, hi⟩, ite_eq_left hij]
       ring
-  · rw [if_neg (fun hc => hij hc.1), if_neg (fun hc => hij hc.1), if_neg hij]
+  · rw [ite_eq_right (fun hc => hij hc.1), ite_eq_right (fun hc => hij hc.1), ite_eq_right hij]
     ring
 
 /-- Right multiplication by `bottomProjector` selects the bottom columns. -/
@@ -76,16 +76,16 @@ theorem matMul_bottomProjector_right (n r : ℕ) (B : Fin n → Fin n → ℝ)
           (fun k _ hk => by
             have hzero : bottomProjector n r k j = 0 := by
               unfold bottomProjector
-              exact if_neg (fun hc => hk hc.1)
+              exact ite_eq_right (fun hc => hk hc.1)
             rw [hzero, mul_zero])
           (fun h => absurd (Finset.mem_univ j) h)
   rw [hsum]
   by_cases hj : (j : ℕ) < r
-  · rw [if_neg (not_not_intro hj), bottomProjector_apply_top hj j, mul_zero]
-  · rw [if_pos hj]
+  · rw [ite_eq_right (not_not_intro hj), bottomProjector_apply_top hj j, mul_zero]
+  · rw [ite_eq_left hj]
     have hone : bottomProjector n r j j = 1 := by
       unfold bottomProjector
-      exact if_pos ⟨rfl, hj⟩
+      exact ite_eq_left ⟨rfl, hj⟩
     rw [hone, mul_one]
 
 /-- Left multiplication by `bottomProjector` selects the bottom rows. -/
@@ -94,10 +94,10 @@ theorem matMul_bottomProjector_left (n r : ℕ) (B : Fin n → Fin n → ℝ)
     matMul n (bottomProjector n r) B i j =
       if ¬(i : ℕ) < r then B i j else 0 := by
   by_cases hi : (i : ℕ) < r
-  · rw [if_neg (not_not_intro hi)]
+  · rw [ite_eq_right (not_not_intro hi)]
     exact matMul_row_zero n (bottomProjector n r) B i j
       (bottomProjector_apply_top hi)
-  · rw [if_pos hi]
+  · rw [ite_eq_left hi]
     exact matMul_row_id n (bottomProjector n r) B i j
       (bottomProjector_apply_bottom hi)
 
@@ -108,9 +108,9 @@ theorem bottomProjector_idempotent (n r : ℕ) :
   ext i j
   rw [matMul_bottomProjector_left]
   by_cases hi : (i : ℕ) < r
-  · rw [if_neg (not_not_intro hi)]
+  · rw [ite_eq_right (not_not_intro hi)]
     exact (bottomProjector_apply_top hi j).symm
-  · rw [if_pos hi]
+  · rw [ite_eq_left hi]
 
 -- ============================================================
 --   B. Entrywise (I − ·) multiplication helpers
@@ -208,7 +208,7 @@ theorem matSub_id_J_cross (n r : ℕ) (J : Fin n → Fin n → ℝ)
     matSub_id n J i j = 0 := by
   unfold matSub_id idMatrix
   rw [hJcross i j hi hj,
-    if_neg (fun h : i = j => hi (by rw [h]; exact hj))]
+    ite_eq_right (fun h : i = j => hi (by rw [h]; exact hj))]
   ring
 
 -- ============================================================
@@ -235,9 +235,9 @@ theorem W_mul_bottomProjector (n r : ℕ) (W : Fin n → Fin n → ℝ)
   ext i j
   rw [matMul_bottomProjector_right]
   by_cases hj : (j : ℕ) < r
-  · rw [if_neg (not_not_intro hj)]
+  · rw [ite_eq_right (not_not_intro hj)]
     exact (hWshape i j (Or.inr hj)).symm
-  · rw [if_pos hj]
+  · rw [ite_eq_left hj]
 
 /-- Under the block hypotheses, `I − J` absorbs the bottom
     projector on the right: `(I − J)·diag(0, I_{n−r}) = I − J`. -/
@@ -248,11 +248,11 @@ theorem matSub_id_J_mul_bottomProjector (n r : ℕ) (J : Fin n → Fin n → ℝ
   ext i j
   rw [matMul_bottomProjector_right]
   by_cases hj : (j : ℕ) < r
-  · rw [if_neg (not_not_intro hj)]
+  · rw [ite_eq_right (not_not_intro hj)]
     by_cases hi : (i : ℕ) < r
     · exact (matSub_id_J_top_row n r J hJtop hi j).symm
     · exact (matSub_id_J_cross n r J hJcross hi hj).symm
-  · rw [if_pos hj]
+  · rw [ite_eq_left hj]
 
 /-- ** at the data level** (
 ): the candidate
@@ -497,7 +497,7 @@ theorem stationary_limit (n : ℕ)
           matPow n (iterMatrix n M_inv N) (m + 1) i j * v j)
         Filter.atTop
         (nhds (∑ j : Fin n, oneEigenProjector n r X X_inv i j * v j)) :=
-      tendsto_finset_sum _ (fun j _ => (hshift j).mul_const (v j))
+      tendsto_finsetSum _ (fun j _ => (hshift j).mul_const (v j))
     exact hsum
   -- the consistent split of the exact iterates
   have hsplit := singular_stationary_iterate_consistent_split n A M N M_inv
@@ -573,7 +573,7 @@ theorem matPow_J_cross (n r : ℕ) (J : Fin n → Fin n → ℝ)
       intro i j hi hj
       rw [matPow_zero]
       unfold idMatrix
-      exact if_neg (fun h : i = j => hi (by rw [h]; exact hj))
+      exact ite_eq_right (fun h : i = j => hi (by rw [h]; exact hj))
   | succ m ih =>
       intro i j hi hj
       rw [matPow_succ]
@@ -596,16 +596,16 @@ theorem bottomProjector_matPow_J_comm (n r : ℕ) (J : Fin n → Fin n → ℝ)
   ext i j
   rw [matMul_bottomProjector_left, matMul_bottomProjector_right]
   by_cases hi : (i : ℕ) < r
-  · rw [if_neg (not_not_intro hi)]
+  · rw [ite_eq_right (not_not_intro hi)]
     by_cases hj : (j : ℕ) < r
-    · rw [if_neg (not_not_intro hj)]
-    · rw [if_pos hj, matPow_J_top_entry n r J hJtop m i j hi,
-        if_neg (fun h : i = j => hj (h ▸ hi))]
-  · rw [if_pos hi]
+    · rw [ite_eq_right (not_not_intro hj)]
+    · rw [ite_eq_left hj, matPow_J_top_entry n r J hJtop m i j hi,
+        ite_eq_right (fun h : i = j => hj (h ▸ hi))]
+  · rw [ite_eq_left hi]
     by_cases hj : (j : ℕ) < r
-    · rw [if_neg (not_not_intro hj)]
+    · rw [ite_eq_right (not_not_intro hj)]
       exact matPow_J_cross n r J hJcross m i j hi hj
-    · rw [if_pos hj]
+    · rw [ite_eq_left hj]
 
 /-- **, block form** (
 ): `GⁱE = X·diag(0, Γⁱ)·X⁻¹`,
@@ -719,9 +719,9 @@ theorem infNorm_matPow_J_bottomProjector_le (n r : ℕ)
         intro j
         rw [matMul_bottomProjector_right]
         by_cases hj : (j : ℕ) < r
-        · rw [if_neg (not_not_intro hj)]
-        · rw [if_pos hj, matPow_J_top_entry n r J hJtop i k j hk]
-          exact if_neg (fun h : k = j => hj (h ▸ hk))
+        · rw [ite_eq_right (not_not_intro hj)]
+        · rw [ite_eq_left hj, matPow_J_top_entry n r J hJtop i k j hk]
+          exact ite_eq_right (fun h : k = j => hj (h ▸ hk))
       calc ∑ j : Fin n, |matMul n (matPow n J i) (bottomProjector n r) k j|
           = ∑ j : Fin n, (0 : ℝ) :=
             Finset.sum_congr rfl fun j _ => by rw [hz j, abs_zero]
@@ -732,9 +732,9 @@ theorem infNorm_matPow_J_bottomProjector_le (n r : ℕ)
             refine Finset.sum_le_sum fun j _ => ?_
             rw [matMul_bottomProjector_right]
             by_cases hj : (j : ℕ) < r
-            · rw [if_neg (not_not_intro hj), abs_zero]
+            · rw [ite_eq_right (not_not_intro hj), abs_zero]
               exact abs_nonneg _
-            · rw [if_pos hj]
+            · rw [ite_eq_left hj]
         _ ≤ q ^ i := matPow_J_bottom_row_sum n r J hJcross q hq0 hGamma i k hk
   · exact pow_nonneg hq0 i
 
@@ -1215,12 +1215,12 @@ theorem hasSum_GiE_entry_drazinIG (n r : ℕ)
       intro k
       rw [matMul_bottomProjector_right]
       by_cases hd : (d : ℕ) < r
-      · rw [if_neg (not_not_intro hd), abs_zero]
+      · rw [ite_eq_right (not_not_intro hd), abs_zero]
         exact pow_nonneg hq0 k
-      · rw [if_pos hd]
+      · rw [ite_eq_left hd]
         by_cases hc : (c : ℕ) < r
         · rw [matPow_J_top_entry n r J hJtop k c d hc,
-            if_neg (fun h : c = d => hd (h ▸ hc)), abs_zero]
+            ite_eq_right (fun h : c = d => hd (h ▸ hc)), abs_zero]
           exact pow_nonneg hq0 k
         · calc |matPow n J k c d|
               ≤ ∑ e : Fin n, |matPow n J k c e| :=

@@ -361,10 +361,10 @@ theorem uniformSubGaussianTail_of_psiTwoGauge_le
         (psiTwoGauge_eq_zero_iff_ae_eq_zero (hX i)).mp hGaugeZero
       have hEvent : {ω | |X i ω| ≥ s} =ᵐ[μ] (∅ : Set Ω) := by
         filter_upwards [hXZero] with ω hω
-        change (s ≤ |X i ω|) = False
+        change (s ≤ |X i ω|) ↔ False
         rw [hω, abs_zero]
-        exact propext (iff_false_intro
-          (not_le_of_gt (lt_of_le_of_ne hs (Ne.symm hsZero))))
+        exact iff_false_intro
+          (not_le_of_gt (lt_of_le_of_ne hs (Ne.symm hsZero)))
       rw [Measure.real_def, measure_congr hEvent]
       simp only [measure_empty, ENNReal.toReal_zero]
       positivity

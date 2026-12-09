@@ -146,14 +146,14 @@ theorem augmented_factorization_of_repaired_factor
   . intro j k
     have h := hQ j.castSucc k.castSucc
     simpa [GramSchmidtOrthonormalColumns, rectangularGram, leadingQ,
-      idMatrix] using h
+      idMatrix] using! h
   . intro j
     have h := hQ j.castSucc (Fin.last n)
     simpa [GramSchmidtOrthonormalColumns, rectangularGram, leadingQ, lastQ,
-      idMatrix] using h
+      idMatrix] using! h
   . have h := hQ (Fin.last n) (Fin.last n)
     simpa [GramSchmidtOrthonormalColumns, rectangularGram, lastQ,
-      vecNorm2Sq, idMatrix, pow_two] using h
+      vecNorm2Sq, idMatrix, pow_two] using! h
 /-- Folding `DeltaR` into the leading repaired factor preserves the exact
 augmented factorization. -/
 theorem folded_augmented_factorization
@@ -199,7 +199,7 @@ theorem orthonormal_columns_action_norm_eq {m n : Nat}
     have hgram : forall j : Fin n,
         (∑ k : Fin m, Q k i * Q k j) = if i = j then 1 else 0 := by
       intro j
-      simpa [GramSchmidtOrthonormalColumns, rectangularGram, idMatrix] using
+      simpa [GramSchmidtOrthonormalColumns, rectangularGram, idMatrix] using!
         hQ i j
     unfold rectMatMulVec finiteTranspose
     calc
@@ -357,7 +357,7 @@ theorem augmented_fl_backSub_columnwise_backward_error_of_globalRepair
   have hQ1 : GramSchmidtOrthonormalColumns Q1 := by
     intro i j
     simpa [Q1, leadingQ, GramSchmidtOrthonormalColumns, rectangularGram,
-      idMatrix] using hQ i.castSucc j.castSucc
+      idMatrix] using! hQ i.castSucc j.castSucc
   have hDeltaA0 : forall j,
       columnFrob DeltaA0 j <= eta * columnFrob A j := by
     intro j
@@ -365,7 +365,7 @@ theorem augmented_fl_backSub_columnwise_backward_error_of_globalRepair
       columnFrob_eq_vecNorm2] using hDeltaAug j.castSucc
   have hDeltab0 : vecNorm2 Deltab0 <= eta * vecNorm2 b := by
     simpa [Deltab0, rhsPerturbation, augmentedInput,
-      columnFrob_eq_vecNorm2] using hDeltaAug (Fin.last n)
+      columnFrob_eq_vecNorm2] using! hDeltaAug (Fin.last n)
   have hRupper : forall i j : Fin n, j.val < i.val -> R i j = 0 := by
     intro i j hji
     exact hupper i.castSucc j.castSucc (by simpa using hji)
@@ -449,7 +449,7 @@ theorem augmented_mgs_fl_backSub_columnwise_backward_error
   have hQ1 : GramSchmidtOrthonormalColumns Q1 := by
     intro i j
     simpa [Q1, leadingQ, GramSchmidtOrthonormalColumns, rectangularGram,
-      idMatrix] using hQ i.castSucc j.castSucc
+      idMatrix] using! hQ i.castSucc j.castSucc
   have hDeltaA0 : forall j,
       columnFrob DeltaA0 j <= (c3 * u) * columnFrob A j := by
     intro j
@@ -458,7 +458,7 @@ theorem augmented_mgs_fl_backSub_columnwise_backward_error
       hDeltaAug j.castSucc
   have hDeltab0 : vecNorm2 Deltab0 <= (c3 * u) * vecNorm2 b := by
     simpa [Deltab0, rhsPerturbation, augmentedInput,
-      columnFrob_eq_vecNorm2] using hDeltaAug (Fin.last n)
+      columnFrob_eq_vecNorm2] using! hDeltaAug (Fin.last n)
   have hupper : forall i j : Fin n, j.val < i.val -> R i j = 0 := by
     intro i j hji
     exact hMGS.upper i.castSucc j.castSucc (by simpa using hji)

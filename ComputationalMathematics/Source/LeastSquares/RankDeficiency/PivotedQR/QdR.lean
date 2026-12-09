@@ -330,7 +330,7 @@ theorem pivotedStoredQR_QdR_entrywise_le_of_prefixReady
           (Wave19.Qacc (pivotedStoredQRPseq fp hmn A) n)
           (rectTopBlock (m := m) dR) i j =
         Wave19.applyProd P 0 n f i := by
-    simpa [P, v, beta, f, pivotedStoredQRPseq] using
+    simpa [P, v, beta, f, pivotedStoredQRPseq] using!
       qacc_matMulRect_eq_applyProd P
         (fun k => householder_symmetric m (v k) (beta k)) n
         (rectTopBlock (m := m) dR) i j
@@ -448,7 +448,7 @@ theorem pivotedStoredQR_QdR_entrywise_le
           (Wave19.Qacc (pivotedStoredQRPseq fp hmn A) n)
           (rectTopBlock (m := m) dR) i j =
         Wave19.applyProd P 0 n f i := by
-    simpa [P, v, beta, f, pivotedStoredQRPseq] using
+    simpa [P, v, beta, f, pivotedStoredQRPseq] using!
       qacc_matMulRect_eq_applyProd P
         (fun k => householder_symmetric m (v k) (beta k)) n
         (rectTopBlock (m := m) dR) i j

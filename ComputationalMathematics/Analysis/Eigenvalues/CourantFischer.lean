@@ -21,27 +21,27 @@ noncomputable section
 /-- The decreasingly ordered eigenvalues of a real Hermitian matrix. -/
 def hermitianOrderedEigenvalue {n : ℕ} {A : Matrix (Fin n) (Fin n) ℝ}
     (hA : A.IsHermitian) : Fin n → ℝ :=
-  (Matrix.isHermitian_iff_isSymmetric.mp hA).eigenvalues
+  (Matrix.isSymmetric_toEuclideanLin_iff.mpr hA).eigenvalues
     finrank_euclideanSpace_fin
 
 /-- An orthonormal eigenbasis aligned with `hermitianOrderedEigenvalue`. -/
 def hermitianOrderedEigenbasis {n : ℕ} {A : Matrix (Fin n) (Fin n) ℝ}
     (hA : A.IsHermitian) :
     OrthonormalBasis (Fin n) ℝ (EuclideanSpace ℝ (Fin n)) :=
-  (Matrix.isHermitian_iff_isSymmetric.mp hA).eigenvectorBasis
+  (Matrix.isSymmetric_toEuclideanLin_iff.mpr hA).eigenvectorBasis
     finrank_euclideanSpace_fin
 
 theorem hermitianOrderedEigenvalue_antitone {n : ℕ}
     {A : Matrix (Fin n) (Fin n) ℝ} (hA : A.IsHermitian) :
     Antitone (hermitianOrderedEigenvalue hA) :=
-  (Matrix.isHermitian_iff_isSymmetric.mp hA).eigenvalues_antitone
+  (Matrix.isSymmetric_toEuclideanLin_iff.mpr hA).eigenvalues_antitone
     finrank_euclideanSpace_fin
 
 theorem hermitianOrderedEigenbasis_apply {n : ℕ}
     {A : Matrix (Fin n) (Fin n) ℝ} (hA : A.IsHermitian) (a : Fin n) :
     A.toEuclideanLin (hermitianOrderedEigenbasis hA a) =
       hermitianOrderedEigenvalue hA a • hermitianOrderedEigenbasis hA a :=
-  (Matrix.isHermitian_iff_isSymmetric.mp hA).apply_eigenvectorBasis
+  (Matrix.isSymmetric_toEuclideanLin_iff.mpr hA).apply_eigenvectorBasis
     finrank_euclideanSpace_fin a
 
 theorem hermitianOrderedEigenbasis_orthonormal {n : ℕ}
@@ -76,7 +76,7 @@ theorem matrixRayleighForm_eq_sum {n : ℕ}
         rw [b.repr_apply_apply]
         exact real_inner_comm (b a) x
       have hcoord :=
-        (Matrix.isHermitian_iff_isSymmetric.mp hA).eigenvectorBasis_apply_self_apply
+        (Matrix.isSymmetric_toEuclideanLin_iff.mpr hA).eigenvectorBasis_apply_self_apply
           finrank_euclideanSpace_fin x a
       change b.repr (T x) a = hermitianOrderedEigenvalue hA a * b.repr x a at hcoord
       have hinnerT : inner ℝ (b a) (T x) = b.repr (T x) a := by

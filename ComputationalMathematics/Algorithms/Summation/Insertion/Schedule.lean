@@ -1,7 +1,7 @@
 -- Algorithms/Summation/Insertion/Schedule.lean
 
 import Mathlib.Data.List.Permutation
-import Mathlib.Data.Real.Basic
+import Mathlib.Basic.Real.Basic
 import Mathlib.Tactic.FinCases
 import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.Ring

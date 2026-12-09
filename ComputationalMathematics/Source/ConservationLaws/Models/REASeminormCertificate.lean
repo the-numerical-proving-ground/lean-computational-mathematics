@@ -3,7 +3,7 @@ SPDX-License-Identifier: MIT
 -/
 
 import ComputationalMathematics.Source.ConservationLaws.Conservation.REAGeneralPrescribedCertificate
-import Mathlib.Analysis.Seminorm
+import Mathlib.Analysis.Normed.Module.Seminorm.Basic
 
 /-!
 # REA certificates measured directly by prescribed raw-field seminorms

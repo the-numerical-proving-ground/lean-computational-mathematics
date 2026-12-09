@@ -4,7 +4,7 @@ import Mathlib.Algebra.Order.AbsoluteValue.Basic
 import Mathlib.Algebra.Order.BigOperators.Group.Finset
 import Mathlib.Analysis.Asymptotics.Lemmas
 import Mathlib.Data.Finset.Max
-import Mathlib.Data.Real.Basic
+import Mathlib.Basic.Real.Basic
 import Mathlib.GroupTheory.Perm.Basic
 import Mathlib.LinearAlgebra.Matrix.Orthogonal
 import Mathlib.Logic.Equiv.Basic
@@ -761,7 +761,7 @@ theorem gjeSourceFamilyPabs_isBigOOne
   have hprod := gjeCumulativeProduct_family_isBigOOne
     Nabs 1 (n - 1) hidx hN
   simpa [gjeSourceFamilyPabs, gjeSourcePabs,
-    matrixInverseAbsCumProd, Nabs] using hprod
+    matrixInverseAbsCumProd, Nabs] using! hprod
 
 theorem gjeSourceFamilyQ_isBigOOne
     {iota : Type*} {l : Filter iota} {n : Nat}
@@ -778,7 +778,7 @@ theorem gjeSourceFamilyQ_isBigOOne
   have hprod := gjeInvCumProd_family_isBigOOne
     Ninv 1 (n - 1) hidx hN
   simpa [gjeSourceFamilyQ, gjeSourceQ,
-    gjeSourceInvStages, Ninv] using hprod
+    gjeSourceInvStages, Ninv] using! hprod
 
 theorem gjeSourceFamilyXabs_isBigOOne
     {iota : Type*} {l : Filter iota} {n : Nat}
@@ -791,7 +791,7 @@ theorem gjeSourceFamilyXabs_isBigOOne
   have hmul := matrixFamily_mul_family_isBigOOne hQ hP
   simpa [gjeSourceFamilyXabs, gjeSourceXabs,
     gjeXabs, gjeSourceFamilyQ,
-    gjeSourceFamilyPabs] using hmul
+    gjeSourceFamilyPabs] using! hmul
 
 /-- Instantiate the generic printed-envelope closure with the actual source
 trace.  Both proximity fields are proved by the source-active accumulation;
@@ -877,7 +877,7 @@ noncomputable def gjeSourcePrintedEnvelopeFamily
   exact_envelope_isBigO_one := by
     simpa [gjeExactQPEnvelope, gjeSourceFamilyQ,
       gjeSourceFamilyPabs, gjeSourceFamilyXabs,
-      gjeSourceXabs, gjeXabs] using
+      gjeSourceXabs, gjeXabs] using!
       gjeSourceFamilyXabs_isBigOOne R
 
 noncomputable def gjeResidualPrintedEnvelopeCorrection

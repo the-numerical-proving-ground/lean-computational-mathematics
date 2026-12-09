@@ -70,7 +70,7 @@ theorem spd_source_scaling_bound
     unfold matMul matTranspose
     exact (hGram i j).symm
   have hArect : A = rectMatMul (finiteTranspose R) R := by
-    simpa [rectMatMul, finiteTranspose, matMul, matTranspose] using hAeq
+    simpa [rectMatMul, finiteTranspose, matMul, matTranspose] using! hAeq
   have hsym : IsSymmetricFiniteMatrix A :=
     IsSymmetricFiniteMatrix_of_eq_rectMatMul_transpose_self R hArect
   have hpsd : finitePSD A :=
@@ -816,10 +816,8 @@ theorem mul {ι : Type*} {n : ℕ} {l : Filter ι} {s r : ι → ℝ}
     MatrixFamilyAsymptotics l (fun t => s t * r t)
       (fun t => A t * B t) := by
   intro i j
-  simp only [Matrix.mul_apply]
-  apply Asymptotics.IsBigO.sum
-  intro k _hk
-  exact (hA i k).mul (hB k j)
+  simpa only [Matrix.mul_apply, Finset.sum_fn] using!
+    (Asymptotics.IsBigO.sum (s := Finset.univ) (fun k _ => (hA i k).mul (hB k j)))
 
 theorem unit_mul_unit {ι : Type*} {n : ℕ} {l : Filter ι} {u : ι → ℝ}
     {A B : ι → Matrix (Fin n) (Fin n) ℝ}

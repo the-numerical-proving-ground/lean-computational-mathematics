@@ -3878,7 +3878,7 @@ theorem abs_row_sum_le_of_two_nonzero
             simp at hp
           change Finset.sum (Finset.univ : Finset (Fin n)) f =
             f p + Finset.sum (Finset.univ.erase p) f
-          rw [Finset.sum_eq_add_sum_diff_singleton
+          rw [Finset.sum_eq_add_sum_sdiff_singleton
             (s := (Finset.univ : Finset (Fin n))) p f hpzero]
           simp [Finset.sdiff_singleton_eq_erase]
     _ = |L r p| + |L r q| := by

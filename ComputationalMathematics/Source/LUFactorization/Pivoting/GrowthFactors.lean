@@ -1222,7 +1222,7 @@ theorem hadamard_det_sq_le_pow_maxEntryNorm {n : ℕ} (hn : 0 < n)
           rw [Finset.sum_const, Finset.card_univ, Fintype.card_fin, nsmul_eq_mul]
   have h2 : ∏ i, ∑ j, (A i j) ^ 2
       ≤ ∏ _i : Fin n, (n : ℝ) * (maxEntryNorm hn A) ^ 2 := by
-    apply Finset.prod_le_prod
+    apply Finset.prod_le_prod₀
     · intro i _; exact Finset.sum_nonneg (fun j _ => sq_nonneg _)
     · intro i _; exact hrow i
   have h3 : ∏ _i : Fin n, (n : ℝ) * (maxEntryNorm hn A) ^ 2
@@ -1285,9 +1285,9 @@ theorem hadamardInv_isRightInverse {n : ℕ} (hn : 0 < n)
     ring
   rw [hfac, horth i j]
   by_cases hij : i = j
-  · simp only [if_pos hij]
+  · simp only [ite_eq_left hij]
     exact one_div_mul_cancel hnpos.ne'
-  · simp only [if_neg hij, mul_zero]
+  · simp only [ite_eq_right hij, mul_zero]
 
 /-- application **, the lower-bound
 candidate `θ = (αβ)⁻¹` equals `n` for a Hadamard matrix and its scaled-transpose
@@ -1696,13 +1696,13 @@ theorem cos_sum_pos_lt_two_mul (N m : ℕ) (hN : 1 < N)
       if Even m then -1 else 0 := by
   classical
   by_cases hEven : Even m
-  · rw [if_pos hEven]
+  · rw [ite_eq_left hEven]
     rcases hEven with ⟨q, hq⟩
     have hm_eq : m = 2 * q := by simpa [two_mul] using hq
     rw [hm_eq] at hmlt ⊢
     have hqpos : 0 < q := by omega
     simpa using cos_sum_even N q hN hmlt hqpos
-  · rw [if_neg hEven]
+  · rw [ite_eq_right hEven]
     have hOdd : Odd m := Nat.not_even_iff_odd.mp hEven
     rcases hOdd with ⟨q, hq⟩
     have hm_eq : m = 2 * q + 1 := by
@@ -1934,9 +1934,8 @@ theorem sineMatrix_mul_self {n : ℕ} (hn : 0 < n) (i j : Fin n) :
                 (c * Real.sin ((((k.val + 1 : ℕ) : ℝ) * (q : ℝ) * Real.pi) / (N : ℝ))) := by
             apply Finset.sum_congr rfl
             intro k _
-            unfold sineMatrix
-            dsimp [c, p, q, N]
-            congr 2 <;> (norm_num [Nat.cast_add]; try ring_nf)
+            rw [sineMatrix_symm i k] <;>
+              simp only [sineMatrix, c, p, q, N, Nat.cast_add, Nat.cast_one]
       _ = c * c *
           (∑ k : Fin n,
             Real.sin ((((k.val + 1 : ℕ) : ℝ) * (p : ℝ) * Real.pi) / (N : ℝ)) *
@@ -1948,8 +1947,8 @@ theorem sineMatrix_mul_self {n : ℕ} (hn : 0 < n) (i j : Fin n) :
   by_cases hij : i = j
   · subst j
     have hpq : p = q := by dsimp [p, q]
-    rw [if_pos rfl]
-    rw [hmain, hprod_sum, if_pos hpq, hscale_sq]
+    rw [ite_eq_left rfl]
+    rw [hmain, hprod_sum, ite_eq_left hpq, hscale_sq]
     dsimp [N]
     have hnR : (n : ℝ) + 1 ≠ 0 := by positivity
     field_simp [hnR]
@@ -1960,8 +1959,8 @@ theorem sineMatrix_mul_self {n : ℕ} (hn : 0 < n) (i j : Fin n) :
       apply Fin.ext
       dsimp [p, q] at hpq
       omega
-    rw [if_neg hij]
-    rw [hmain, hprod_sum, if_neg hpq]
+    rw [ite_eq_right hij]
+    rw [hmain, hprod_sum, ite_eq_right hpq]
     ring
 
 /-- inverse formula for the sine matrix:
@@ -2808,7 +2807,6 @@ theorem complex_exists_entry_ne_zero_of_det_ne_zero {m : ℕ}
   have hdet_zero :
       Matrix.det (0 : Matrix (Fin (m + 1)) (Fin (m + 1)) ℂ) = 0 := by
     rw [Matrix.det_zero]
-    exact ⟨0⟩
   exact hdet hdet_zero
 
 /-- A nonsingular complex matrix admits a nonzero first complete pivot. -/
@@ -2887,7 +2885,7 @@ theorem complexLUFactSpec_of_firstSchurComplement_explicit {m : ℕ}
         intro h
         subst h
         exact (Nat.not_lt_zero _ hij).elim
-      simp only [L, complexLUFirstStepL, dif_neg hi, dif_neg hj]
+      simp only [L, complexLUFirstStepL, dite_eq_right hi, dite_eq_right hj]
       exact hS.L_upper_zero (i.pred hi) (j.pred hj) (by
         have hival := Fin.val_pred i hi
         have hjval := Fin.val_pred j hj
@@ -2901,7 +2899,7 @@ theorem complexLUFactSpec_of_firstSchurComplement_explicit {m : ℕ}
     · by_cases hj : j = 0
       · subst hj
         simp [U, complexLUFirstStepU, hi]
-      · simp only [U, complexLUFirstStepU, dif_neg hi, dif_neg hj]
+      · simp only [U, complexLUFirstStepU, dite_eq_right hi, dite_eq_right hj]
         exact hS.U_lower_zero (i.pred hi) (j.pred hj) (by
           have hival := Fin.val_pred i hi
           have hjval := Fin.val_pred j hj
@@ -3009,7 +3007,7 @@ theorem complex_firstPivotRowColSwap_det_ne_zero {m : ℕ}
       have hperm :=
         Matrix.det_permute (R := ℂ) e
           (Matrix.of A : Matrix (Fin (m + 1)) (Fin (m + 1)) ℂ)
-      simpa [B, e, sigma, Matrix.of_apply] using hperm
+      simpa [B, e, sigma, Matrix.of_apply] using! hperm
     rw [hdet_eq]
     exact mul_ne_zero (by simp) hdet
   let eTau : Equiv.Perm (Fin (m + 1)) :=
@@ -3025,7 +3023,7 @@ theorem complex_firstPivotRowColSwap_det_ne_zero {m : ℕ}
       Matrix.det_permute' eTau
         (Matrix.of B : Matrix (Fin (m + 1)) (Fin (m + 1)) ℂ)
     simpa [B, sigma, tau, eTau, complexRowColPermutedMatrix,
-      Matrix.of_apply] using hperm
+      Matrix.of_apply] using! hperm
   rw [hdet_eq]
   exact mul_ne_zero (by simp) hB_det
 
@@ -4463,7 +4461,7 @@ lemma completePivotWilkinsonProduct_ge_one (n : ℕ) :
       (Finset.Icc 2 n).prod (fun _ : ℕ => (1 : ℝ)) ≤
         (Finset.Icc 2 n).prod
           (fun k => (k : ℝ) ^ ((1 : ℝ) / ((k : ℝ) - 1))) := by
-    apply Finset.prod_le_prod
+    apply Finset.prod_le_prod₀
     · intro k hk
       norm_num
     · intro k hk
@@ -4885,7 +4883,7 @@ theorem completePivot_growthFactorEntry_le_wilkinsonBound {n : ℕ}
   have hpval : ∀ k, ∀ (h : k - 1 < n),
       p k = |U ⟨k - 1, h⟩ ⟨k - 1, h⟩| := by
     intro k h
-    simp [hp, dif_pos h]
+    simp [hp, dite_eq_left h]
   have hpos : ∀ k, 1 ≤ k → k ≤ n → 0 < p k := by
     intro k hk1 hkn
     rw [hpval k (by omega)]
@@ -5847,7 +5845,7 @@ theorem rowReversedMatrix_det_ne_zero {n : ℕ}
       Matrix.det_permute (R := ℝ) e
         (Matrix.of A : Matrix (Fin n) (Fin n) ℝ)
     simpa [e, rowReversedMatrix,
-      rowPermutedMatrix, Matrix.of_apply] using hperm
+      rowPermutedMatrix, Matrix.of_apply] using! hperm
   rw [hdet_eq]
   have hsign : ((Equiv.Perm.sign e : ℤ) : ℝ) ≠ 0 := by
     rcases Int.units_eq_one_or (Equiv.Perm.sign e) with hs | hs <;> simp [hs]
@@ -6038,7 +6036,7 @@ theorem pairRowSwap_det_ne_zero {n : ℕ}
       Matrix.det_permute (R := ℝ) e
         (Matrix.of A : Matrix (Fin n) (Fin n) ℝ)
     simpa [e, pairRowSwap, rowPermutedMatrix,
-      Matrix.of_apply] using hperm
+      Matrix.of_apply] using! hperm
   rw [hdet_eq]
   have hsign : ((Equiv.Perm.sign e : ℤ) : ℝ) ≠ 0 := by
     rcases Int.units_eq_one_or (Equiv.Perm.sign e) with hs | hs <;> simp [hs]
@@ -6197,7 +6195,7 @@ theorem pairPivotToLeftMatrix_det_ne_zero {n : ℕ}
   unfold pairPivotToLeftMatrix
   unfold pairPivotToLeftSwap
   by_cases hp : pairPivotRow A k p q = p
-  · simpa [hp, rowPermutedMatrix] using hdet
+  · simpa [hp, rowPermutedMatrix] using! hdet
   · simpa [hp] using pairRowSwap_det_ne_zero A p q hdet
 
 /-- / pairwise pivoting**, the natural two-row pivot rule bounds
@@ -9471,7 +9469,7 @@ theorem apply_left_inverse_of_matMulVec_eq {n : ℕ}
     d = matMulVec n A_inv rhs := by
   have hprod : matMul n A_inv A = idMatrix n := by
     ext r c
-    simpa [matMul] using hInv r c
+    simpa [matMul] using! hInv r c
   ext r
   calc
     d r = matMulVec n (idMatrix n) d r := by

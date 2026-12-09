@@ -7,7 +7,7 @@ import Mathlib.Analysis.Calculus.LocalExtr.Basic
 import Mathlib.Analysis.InnerProductSpace.NormPow
 import Mathlib.Analysis.SpecialFunctions.Sqrt
 import Mathlib.Data.Fintype.BigOperators
-import Mathlib.Data.Real.Basic
+import Mathlib.Basic.Real.Basic
 import Mathlib.LinearAlgebra.Matrix.Irreducible.Defs
 import Mathlib.Order.Fin.Basic
 import Mathlib.Tactic.FieldSimp
@@ -89,7 +89,7 @@ theorem rect_general_stopsAt_iff_xnext_eq {m n : ℕ} (hn : 0 < n)
     have hxdual : x = realLpDual hpq.symm (P.zof x) :=
       realLpNormer_eq_dual hpq (P.zof x) x hz hxunit heq.symm
     change realLpDualUnit hn hpq.symm (P.zof x) = x
-    rw [realLpDualUnit, if_neg hz]
+    rw [realLpDualUnit, ite_eq_right hz]
     exact hxdual.symm
   · intro hfixed
     change realVecLpNorm q (P.zof x) ≤
@@ -144,7 +144,7 @@ theorem rect_general_zof_ne_zero_of_mem_boydCarrier {m n : ℕ}
   have hpair := P.normEstimate_rectangular x
   rw [hzero] at hpair
   simp at hpair
-  exact (ne_of_gt hynorm) (by simpa [P] using hpair.symm)
+  exact (ne_of_gt hynorm) (by simpa [P] using! hpair.symm)
 
 theorem rect_general_xnext_mem_boydCarrier {m n : ℕ}
     [Nontrivial (Fin n)] (hn : 0 < n) {p q : ℝ}
@@ -260,14 +260,14 @@ theorem rectGram_mulVec_zero_at_zero_of_fixed {m n : ℕ}
     have hgradpos : 0 < realLpGradient q (P.zof x) j :=
       realLpGradient_pos_of_pos_coord hpq.symm.lt (P.zof x) hzne j hzpos
     change realLpDualUnit hn hpq.symm (P.zof x) j = 0 at hxnextj
-    rw [realLpDualUnit, if_neg hzne,
+    rw [realLpDualUnit, ite_eq_right hzne,
       realLpDual_eq_realLpGradient hpq.symm (P.zof x) hzne] at hxnextj
     exact (ne_of_gt hgradpos) hxnextj
   have htermzero : ∀ i : Fin m,
       A i j * realLpDual hpq (P.yof x) i = 0 := by
     have hsum : (∑ i : Fin m,
         A i j * realLpDual hpq (P.yof x) i) = 0 := by
-      simpa [P, RectPNormPair.zof] using hzj
+      simpa [P, RectPNormPair.zof] using! hzj
     exact fun i =>
       (Finset.sum_eq_zero_iff_of_nonneg
         (s := Finset.univ)
@@ -315,7 +315,7 @@ theorem boydCarrier_fixedPoint_pos {m n : ℕ}
       apply (Finset.sum_eq_zero_iff_of_nonneg
         (s := Finset.univ)
         (fun r _ => mul_nonneg (hMnonneg i r) (hx.1 r))).mp
-      · simpa [Matrix.mulVec] using hmulzero
+      · simpa [Matrix.mulVec] using! hmulzero
       · exact Finset.mem_univ k
     exact (mul_eq_zero.mp htermzero).resolve_right (ne_of_gt hxk)
   have hpow_zero : ∀ r : ℕ, ∀ i, x i = 0 →

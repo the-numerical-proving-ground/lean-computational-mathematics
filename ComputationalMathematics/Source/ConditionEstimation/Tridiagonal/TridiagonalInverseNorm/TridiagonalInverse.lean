@@ -41,10 +41,10 @@ theorem transposeData_matrix {n : ℕ} (T : TridiagData n)
     · have hi : 0 < i.val := by omega
       have hnotrev : i.val + 1 ≠ j.val := by omega
       simp only [tridiag_to_matrix]
-      rw [if_neg hdiag, if_pos hsub]
+      rw [ite_eq_right hdiag, ite_eq_left hsub]
       have hdiag' : i.val ≠ j.val := Ne.symm hdiag
-      rw [if_neg hdiag', if_neg hnotrev, if_pos hsub]
-      simp only [transposeData, hi, dif_pos]
+      rw [ite_eq_right hdiag', ite_eq_right hnotrev, ite_eq_left hsub]
+      simp only [transposeData, hi, dite_eq_left]
       congr 1
       apply Fin.ext
       simp
@@ -53,10 +53,10 @@ theorem transposeData_matrix {n : ℕ} (T : TridiagData n)
       · have hnext : i.val + 1 < n := by omega
         have hnotrev : j.val + 1 ≠ i.val := by omega
         simp only [tridiag_to_matrix]
-        rw [if_neg hdiag, if_neg hsub, if_pos hsuper]
+        rw [ite_eq_right hdiag, ite_eq_right hsub, ite_eq_left hsuper]
         have hdiag' : i.val ≠ j.val := Ne.symm hdiag
-        rw [if_neg hdiag', if_pos hsuper]
-        simp only [transposeData, hnext, dif_pos]
+        rw [ite_eq_right hdiag', ite_eq_left hsuper]
+        simp only [transposeData, hnext, dite_eq_left]
         congr 1
         apply Fin.ext
         exact hsuper

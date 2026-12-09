@@ -28,7 +28,6 @@ theorem rigidRotationStrain : rigidRotationStrainTarget := by
           norm_num [planarQuarterTurn, Matrix.mul_apply, Fin.sum_univ_two] <;> rfl
       · constructor
         · norm_num [planarQuarterTurn, Matrix.det_fin_two_of]
-          rfl
         · ext i j
           fin_cases i <;> fin_cases j <;>
             norm_num [infinitesimalStrain, planarQuarterTurn,

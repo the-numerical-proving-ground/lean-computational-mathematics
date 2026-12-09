@@ -14,6 +14,7 @@ import ComputationalMathematics.Analysis.Probability.Haar.HomogeneousSpaceUnique
 import ComputationalMathematics.Analysis.TestMatrices.Gaussian.GaussianDirection
 import ComputationalMathematics.Analysis.TestMatrices.Orthogonal.OrthogonalHaar
 import ComputationalMathematics.Analysis.TestMatrices.Orthogonal.OrthogonalSphere
+import ComputationalMathematics.Analysis.Probability.MathlibCompatibility
 
 /-!
 # NumStability Analysis TestMatrices Orthogonal OrthogonalCoordinates
@@ -138,7 +139,7 @@ theorem orthogonalHaarFirstColumnMeasure_invariant (d : ℕ)
     (continuous_orthogonalFirstColumn d).measurable
   have hact : Measurable
       (fun x : OrthogonalSphere (d + 1) => R • x) :=
-    (continuous_const.smul continuous_id).measurable
+    (continuous_const_smul R).measurable
   rw [orthogonalHaarFirstColumnMeasure,
     Measure.map_map hact hcol]
   have hcomp : (fun x : OrthogonalSphere (d + 1) => R • x) ∘

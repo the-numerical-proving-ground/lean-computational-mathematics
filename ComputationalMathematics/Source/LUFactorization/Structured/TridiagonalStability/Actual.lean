@@ -279,7 +279,7 @@ theorem exactFP_product_eq_source {n : ℕ}
         subst j
         by_cases hi : 0 < i.val
         · have hrec := exactPivotVec_of_pos T i hi
-          simp only [tridiag_to_matrix, if_pos,
+          simp only [tridiag_to_matrix, ite_eq_left,
             roundedProductData,
             roundedPivotVec_exactFPModel_eq,
             roundedMultiplierVec_exactFPModel_eq]
@@ -1077,8 +1077,8 @@ theorem actual_bidiagonal_solve_perturbation_model_corrected
           (c i + usuper i) * xhat ⟨i.val + 1, h⟩
        else (u i + udiag i) * xhat i) = yhat i
     by_cases hi : i.val + 1 < n
-    · simpa only [dif_pos hi] using hUeq i
-    · simpa only [dif_neg hi, add_zero] using hUeq i
+    · simpa only [dite_eq_left hi] using hUeq i
+    · simpa only [dite_eq_right hi, add_zero] using hUeq i
   · intro i j
     by_cases hd : j = i
     · subst j
@@ -1856,7 +1856,7 @@ theorem exactPivotVec_eq_U_diag_of_LUFactSpec {n : ℕ}
     (tridiag_to_matrix_isTridiagonal T) hUdiag
   intro i
   induction hi_val : i.val using Nat.strong_induction_on generalizing i with
-  | h k ih =>
+  | ind k ih =>
     by_cases hk : k = 0
     · have hi0 : i.val = 0 := by omega
       have hdiag := exact_LU_diag_rel L U (tridiag_to_matrix T)
@@ -1939,7 +1939,7 @@ theorem exactPivotVec_ne_zero_of_leadingPrincipalBlock_det_ne_zero
       n (tridiag_to_matrix T) hlead
   have hdet : Matrix.det
       (Matrix.of (tridiag_to_matrix T) : Matrix (Fin n) (Fin n) ℝ) ≠ 0 := by
-    simpa using hlead n le_rfl (ne_of_gt hn)
+    simpa using! hlead n le_rfl (ne_of_gt hn)
   exact exactPivotVec_ne_zero_of_LUFactSpec T L U hLU
     (hLU.det_ne_zero_iff_U_diag_ne_zero.mp hdet)
 
@@ -1963,7 +1963,7 @@ theorem exactPivotVec_pos_of_leadingPrincipalBlock_det_pos
       n (tridiag_to_matrix T) hlead_ne
   have hdet : Matrix.det
       (Matrix.of (tridiag_to_matrix T) : Matrix (Fin n) (Fin n) ℝ) ≠ 0 := by
-    simpa using hlead_ne n le_rfl (ne_of_gt hn)
+    simpa using! hlead_ne n le_rfl (ne_of_gt hn)
   have hUdiag : ∀ i : Fin n, U i i ≠ 0 :=
     hLU.det_ne_zero_iff_U_diag_ne_zero.mp hdet
   have hpivot_eq :=
@@ -1971,7 +1971,7 @@ theorem exactPivotVec_pos_of_leadingPrincipalBlock_det_pos
   intro i
   rw [hpivot_eq i]
   induction hi_val : i.val using Nat.strong_induction_on generalizing i with
-  | h m ih =>
+  | ind m ih =>
       let k := m + 1
       have hk : k ≤ n := by
         dsimp [k]
@@ -1982,7 +1982,7 @@ theorem exactPivotVec_pos_of_leadingPrincipalBlock_det_pos
       have hprod_pos : 0 < ∏ r : Fin k, f r := by
         rw [← LUFactSpec_leadingSubmatrix_det_eq_prod_U_diag
           hLU hk]
-        simpa [k] using hlead k hk (by simp [k])
+        simpa [k] using! hlead k hk (by simp [k])
       have hrest_pos :
           0 < ∏ r ∈ Finset.univ.erase ilast, f r := by
         apply Finset.prod_pos
@@ -2040,7 +2040,7 @@ theorem leadingPrincipalBlock_det_pos_of_symPosDef {n : ℕ}
   intro k hk _hk0
   have hpos := posDef_leadingPrincipalBlock hk (Matrix.of A)
     (isSymPosDef_to_matrix_posDef A hSPD)
-  simpa using hpos.det_pos
+  simpa using! hpos.det_pos
 
 /--  source sign: all exact recurrence pivots of an SPD
 tridiagonal source are positive. -/
@@ -2219,7 +2219,7 @@ theorem properM_firstSchur_rightInverse {m : ℕ}
   have h0' :
       A 0 0 * Ainv 0 j.succ +
         ∑ k : Fin m, A 0 k.succ * Ainv k.succ j.succ = 0 := by
-    simpa using h0
+    simpa using! h0
   have ht' :
       A i.succ 0 * Ainv 0 j.succ +
         ∑ k : Fin m, A i.succ k.succ * Ainv k.succ j.succ =
@@ -3323,7 +3323,6 @@ theorem smallUDiagDominantCounterexample_roundedPivot_one_eq_zero :
     roundedMultiplier, natExtension,
     tenthRoundUpMulDivModel,
     smallUDiagDominantCounterexampleData]
-  rfl
 
 /-- Even restricting the bare model to `u < 1/2`, nonsingular row/column
 diagonal dominance does not guarantee nonbreakdown of the actual recurrence. -/

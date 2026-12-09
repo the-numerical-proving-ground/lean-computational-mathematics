@@ -6,7 +6,7 @@ import Mathlib.Analysis.Calculus.LocalExtr.Basic
 import Mathlib.Analysis.InnerProductSpace.NormPow
 import Mathlib.Analysis.SpecialFunctions.Sqrt
 import Mathlib.Data.Fintype.BigOperators
-import Mathlib.Data.Real.Basic
+import Mathlib.Basic.Real.Basic
 import Mathlib.Tactic.FieldSimp
 import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.Ring
@@ -52,7 +52,7 @@ theorem subdifferential_singleton_general {n : ℕ} (hn : 0 < n)
         realLpDual hpq (fun r => ∑ k : Fin n, A r k * x k) i := by
   let S := SmoothPNormPair.general hn hpq A
   simpa [S, SmoothPNormPair.general, pNormPair_general,
-    PNormPair.yof, PNormPair.zof] using
+    PNormPair.yof, PNormPair.zof] using!
     S.subdifferential_singleton x hfull hx
 
 /-- literal rectangular source strength.** For a full

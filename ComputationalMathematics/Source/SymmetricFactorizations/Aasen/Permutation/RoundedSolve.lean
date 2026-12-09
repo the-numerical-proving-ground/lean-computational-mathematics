@@ -153,7 +153,6 @@ theorem printed_coordinate_return_is_false :
   · intro i j
     fin_cases i <;> fin_cases j <;>
       norm_num [cycleP, identity3, Fin.sum_univ_three]
-    omega
   constructor
   · simp [aasenSolveChain, identity3,
       cycleY, cycleW, printedX,

@@ -533,7 +533,7 @@ theorem linearJumpEvolution_eq_localFan_ae
   have hgood : ∀ᵐ x ∂volume,
       x ∉ linearFanFronts indices interface speedBound t := by
     rw [ae_iff]
-    simpa only [not_not] using
+    simpa only [not_not, Set.ofPred_mem_eq] using
       linearFanFronts_measure_zero indices interface speedBound t
   filter_upwards [hgood] with x hx
   intro j hj hxj
@@ -649,7 +649,7 @@ theorem linearJumpEvolution_eq_fanPartition_offFronts
          else 0) := by
     intro i hi
     by_cases hfan : x ∈ acousticFanInterior (interface i) speedBound t
-    · simp only [if_pos hfan]
+    · simp only [ite_eq_left hfan]
       abel
     · have hcone : x < interface i - speedBound * t ∨
           interface i + speedBound * t < x := by
@@ -660,7 +660,7 @@ theorem linearJumpEvolution_eq_fanPartition_offFronts
       rw [linearRiemann_eq_jumpData_outsideCone
         eigenbasis eigenvalues (originState i) (jump i)
         (interface i) speedBound x t hspeed hbound ht hcone]
-      simp only [if_neg hfan, add_zero]
+      simp only [ite_eq_right hfan, add_zero]
   unfold linearJumpEvolution
   have hsum := Finset.sum_congr (rfl : indices = indices) hterm
   rw [hsum, Finset.sum_add_distrib]
@@ -694,7 +694,7 @@ theorem linearJumpEvolution_fanPartition_cellAverage
   have hgood : ∀ᵐ x ∂volume,
       x ∉ linearFanFronts indices interface speedBound t := by
     rw [ae_iff]
-    simpa only [not_not] using
+    simpa only [not_not, Set.ofPred_mem_eq] using
       linearFanFronts_measure_zero indices interface speedBound t
   apply cellAverage_eq_of_ae_on_fan
     (fan := Set.univ) (hcell := hcell)
@@ -993,7 +993,7 @@ theorem variableTwoFanEvolution_eq_ae_of_offFronts
       x ∉ variableTwoFanFronts interface i
         leftSpeed rightSpeed τ := by
     rw [ae_iff]
-    simpa only [not_not] using
+    simpa only [not_not, Set.ofPred_mem_eq] using
       variableTwoFanFronts_measure_zero
         interface i leftSpeed rightSpeed τ
   filter_upwards [hgood] with x hx

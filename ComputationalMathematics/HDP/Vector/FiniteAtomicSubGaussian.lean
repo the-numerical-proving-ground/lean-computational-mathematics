@@ -164,7 +164,7 @@ theorem atom_exp_norm_sq_le_two
   by_cases hxzero : x i = 0
   · have hpi : (p i : ℝ) ≤ 1 := by
       have hpile : p i ≤ ∑ j, p j :=
-        Finset.single_le_sum (fun j _ ↦ (zero_le (p j))) (Finset.mem_univ i)
+        Finset.single_le_sum (fun _ _ ↦ zero_le) (Finset.mem_univ i)
       rw [hp] at hpile
       exact_mod_cast hpile
     simp [hxzero, NumStability.vecNorm2Sq]

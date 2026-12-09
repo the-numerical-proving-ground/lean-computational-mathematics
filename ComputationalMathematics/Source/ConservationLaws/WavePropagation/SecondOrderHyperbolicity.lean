@@ -3,7 +3,7 @@ SPDX-License-Identifier: MIT
 -/
 
 import ComputationalMathematics.Analysis.PartialDifferentialEquations.SecondOrder.Classification
-import Mathlib.Data.Real.Sqrt
+import Mathlib.Analysis.Real.Sqrt
 
 /-!
 # Second-order wave classification

@@ -1,5 +1,5 @@
 import Mathlib.Algebra.BigOperators.Group.Finset.Basic
-import Mathlib.Data.Real.Basic
+import Mathlib.Basic.Real.Basic
 import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.Ring
 import ComputationalMathematics.Analysis.LinearOperators.MatrixPowers.JordanScaling.Complex
@@ -110,11 +110,11 @@ theorem complexVecLpNorm_shift_le {n : ℕ} {p : ℝ} (hp : 1 ≤ p) (x : CVec n
       0 ≤ (if h : m < n then ‖x ⟨m, h⟩‖ ^ p else 0) := by
     intro m
     by_cases h : m < n
-    · rw [dif_pos h]
+    · rw [dite_eq_left h]
       exact Real.rpow_nonneg (norm_nonneg _) p
-    · rw [dif_neg h]
+    · rw [dite_eq_right h]
   have hFn : (if h : n < n then ‖x ⟨n, h⟩‖ ^ p else 0) = 0 :=
-    dif_neg (lt_irrefl n)
+    dite_eq_right (lt_irrefl n)
   have hleft : ∑ i : Fin n, ‖cShiftVec x i‖ ^ p
       = ∑ m ∈ Finset.range n,
           (if h : m + 1 < n then ‖x ⟨m + 1, h⟩‖ ^ p else 0) := by
@@ -124,12 +124,12 @@ theorem complexVecLpNorm_shift_le {n : ℕ} {p : ℝ} (hp : 1 ≤ p) (x : CVec n
     by_cases h : (i : ℕ) + 1 < n
     · have h2 : cShiftVec x i = x ⟨(i : ℕ) + 1, h⟩ := by
         unfold cShiftVec
-        exact dif_pos h
-      rw [h2, dif_pos h]
+        exact dite_eq_left h
+      rw [h2, dite_eq_left h]
     · have h2 : cShiftVec x i = 0 := by
         unfold cShiftVec
-        exact dif_neg h
-      rw [h2, dif_neg h, norm_zero]
+        exact dite_eq_right h
+      rw [h2, dite_eq_right h, norm_zero]
       exact Real.zero_rpow hp0.ne'
   have hright : ∑ i : Fin n, ‖x i‖ ^ p
       = ∑ m ∈ Finset.range n,
@@ -137,7 +137,7 @@ theorem complexVecLpNorm_shift_le {n : ℕ} {p : ℝ} (hp : 1 ≤ p) (x : CVec n
     rw [← Fin.sum_univ_eq_sum_range
       (fun m => if h : m < n then ‖x ⟨m, h⟩‖ ^ p else 0) n]
     refine Finset.sum_congr rfl (fun i _ => ?_)
-    rw [dif_pos i.isLt]
+    rw [dite_eq_left i.isLt]
   refine Real.rpow_le_rpow ?_ ?_ (inv_nonneg.mpr hp0.le)
   · exact Finset.sum_nonneg (fun i _ => Real.rpow_nonneg (norm_nonneg _) p)
   · rw [hleft, hright]
@@ -185,7 +185,7 @@ theorem hasComplexMatrixLpBound_bidiagonal {n : ℕ} {p : ℝ} (hp : 1 ≤ p)
       M i i * x i + (if h : (i : ℕ) + 1 < n then
         M i ⟨(i : ℕ) + 1, h⟩ * x ⟨(i : ℕ) + 1, h⟩ else 0)
     by_cases hi : (i : ℕ) + 1 < n
-    · rw [dif_pos hi]
+    · rw [dite_eq_left hi]
       have hii' : i ≠ (⟨(i : ℕ) + 1, hi⟩ : Fin n) := by
         intro h
         have h1 : (i : ℕ) = (i : ℕ) + 1 := congrArg Fin.val h
@@ -203,7 +203,7 @@ theorem hasComplexMatrixLpBound_bidiagonal {n : ℕ} {p : ℝ} (hp : 1 ≤ p)
         simp only [Finset.mem_insert, Finset.mem_singleton, not_or] at hj
         rw [hzero j hj.1 hj.2, zero_mul]
       rw [← hsub, Finset.sum_pair hii']
-    · rw [dif_neg hi, add_zero]
+    · rw [dite_eq_right hi, add_zero]
       have hzero : ∀ j : Fin n, j ≠ i → M i j = 0 := by
         intro j hj
         apply hshape i j
@@ -233,16 +233,16 @@ theorem hasComplexMatrixLpBound_bidiagonal {n : ℕ} {p : ℝ} (hp : 1 ≤ p)
     by_cases h : (i : ℕ) + 1 < n
     · have h1 : (if h' : (i : ℕ) + 1 < n then
           M i ⟨(i : ℕ) + 1, h'⟩ * x ⟨(i : ℕ) + 1, h'⟩ else 0)
-          = M i ⟨(i : ℕ) + 1, h⟩ * x ⟨(i : ℕ) + 1, h⟩ := dif_pos h
+          = M i ⟨(i : ℕ) + 1, h⟩ * x ⟨(i : ℕ) + 1, h⟩ := dite_eq_left h
       have h2 : cShiftVec x i = x ⟨(i : ℕ) + 1, h⟩ := by
         unfold cShiftVec
-        exact dif_pos h
+        exact dite_eq_left h
       rw [h1, h2, norm_mul]
       exact mul_le_mul_of_nonneg_right
         (hsupbd i ⟨(i : ℕ) + 1, h⟩ rfl) (norm_nonneg _)
     · have h1 : (if h' : (i : ℕ) + 1 < n then
           M i ⟨(i : ℕ) + 1, h'⟩ * x ⟨(i : ℕ) + 1, h'⟩ else 0) = (0 : ℂ) :=
-        dif_neg h
+        dite_eq_right h
       rw [h1, norm_zero]
       exact mul_nonneg hβ0 (norm_nonneg _)
   calc complexVecLpNorm (ENNReal.ofReal p) (complexMatrixVecMul M x)

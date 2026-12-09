@@ -1,5 +1,5 @@
 import ComputationalMathematics.HDP.Metric.Euclidean
-import Mathlib.Data.ENNReal.Inv
+import Mathlib.Basic.ENNReal.Inv
 import Mathlib.MeasureTheory.Covering.BesicovitchVectorSpace
 
 /-!

@@ -36,7 +36,7 @@ private theorem pi_norm_pow [Nonempty (Fin n)] (v : Fin n → ℂ) (k : ℕ) :
   have hrhs : ‖v‖₊ ^ k = Finset.univ.sup (fun i => ‖v i‖₊ ^ k) := by
     rw [Pi.nnnorm_def]
     have hmono : Monotone (fun x : NNReal => x ^ k) := fun a b hab => pow_le_pow_left' hab k
-    exact Finset.comp_sup_eq_sup_comp_of_nonempty hmono Finset.univ_nonempty
+    exact Finset.apply_sup_eq_sup_comp_of_nonempty hmono Finset.univ_nonempty
   rw [hlhs, hrhs]
 
 /-- The `l2` operator norm of the identity `n × n` matrix (`n ≥ 1`) is `1`.

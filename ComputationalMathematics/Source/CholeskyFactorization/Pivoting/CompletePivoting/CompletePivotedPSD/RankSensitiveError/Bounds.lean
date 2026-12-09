@@ -1,9 +1,9 @@
 import Mathlib.Algebra.BigOperators.Field
 import Mathlib.Algebra.BigOperators.Group.Finset.Basic
 import Mathlib.Algebra.Order.BigOperators.Group.Finset
-import Mathlib.Data.Complex.Basic
-import Mathlib.Data.Real.Basic
-import Mathlib.Data.Real.Sqrt
+import Mathlib.Basic.Complex.Basic
+import Mathlib.Basic.Real.Basic
+import Mathlib.Analysis.Real.Sqrt
 import Mathlib.LinearAlgebra.Matrix.Block
 import Mathlib.LinearAlgebra.Matrix.NonsingularInverse
 import Mathlib.LinearAlgebra.Matrix.Rank
@@ -227,7 +227,7 @@ theorem rank_sensitive_bridge {r s : ℕ} (hr0 : 0 < r)
       ((r : ℝ) * cB ^ 2) := by
     rw [hsqR] at hGabs0
     intro x
-    simpa [opNorm2Le, rectOpNorm2Le, matMulVec, rectMatMulVec] using hGabs0 x
+    simpa [opNorm2Le, rectOpNorm2Le, matMulVec, rectMatMulVec] using! hGabs0 x
 
   have hCbase : rectOpNorm2Le C cC :=
     rectOpNorm2Le_of_complexMatrixOp2_realRectToCMatrix_le C le_rfl
@@ -342,7 +342,7 @@ private lemma trunc_abs_gram_computed (fp : FPModel) {n : ℕ}
   by_cases hk : k.val < r
   · simp [hk]
   · have hki : i.val < k.val := lt_of_lt_of_le hi (Nat.le_of_not_gt hk)
-    rw [if_neg hk, abs_zero, zero_mul,
+    rw [ite_eq_right hk, abs_zero, zero_mul,
       fl_cholesky_strict_lower fp n A k i hki, abs_zero, zero_mul]
 
 /-- The absolute Gram mass of the truncated factor is exactly the `Fin r`
@@ -589,7 +589,7 @@ theorem truncated_cholesky_entrywise_rank_error (fp : FPModel) {n : ℕ}
               (A i j)| := by positivity
       have hfold' := hfold.trans
         (mul_le_mul_of_nonneg_right hγmono hmass0)
-      rw [sourceError, sourceTrailing, if_pos ⟨hir, hjr⟩]
+      rw [sourceError, sourceTrailing, ite_eq_left ⟨hir, hjr⟩]
       rw [fl_choleskyTrunc_gram]
       have hsum :
           (∑ k ∈ Finset.univ.filter (fun k : Fin n => k.val < r),

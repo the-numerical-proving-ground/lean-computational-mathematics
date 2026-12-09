@@ -197,7 +197,7 @@ theorem image_puncturedUnitBall (n : ℕ) :
           ({0}ᶜ : Set (EuclideanAmbient n))) : EuclideanAmbient n)‖ < 1
       rw [homeomorphUnitSphereProd_symm_apply_coe, norm_smul,
         Real.norm_eq_abs, abs_of_pos p.2.2]
-      simpa [Metric.mem_sphere] using hr
+      simpa [Metric.mem_sphere] using! hr
     · simp
 
 /-- The independently normalized angular and radial factors are the
@@ -323,11 +323,10 @@ theorem map_cond_comap_puncturedUnitBall (n : ℕ) (hn : 0 < n) :
       (measure_diff_null (s := Metric.ball (0 : EuclideanAmbient n) 1)
         (measure_singleton (0 : EuclideanAmbient n)))
   unfold ProbabilityTheory.cond
-  rw [Measure.map_smul, hmap_restrict, hmass, ht_measure]
+  rw [Measure.map_smul _ measurable_subtype_coe.aemeasurable, hmap_restrict, hmass, ht_measure]
   congr 1
   apply Measure.restrict_congr_set
   filter_upwards [(volume : Measure (EuclideanAmbient n)).ae_ne 0] with x hx
-  apply propext
   change (x ∈ Metric.ball (0 : EuclideanAmbient n) 1 \ {0}) ↔
     x ∈ Metric.ball (0 : EuclideanAmbient n) 1
   constructor
@@ -415,9 +414,9 @@ theorem map_cond_euclidean_unitBall (n : ℕ) :
   have hp : MeasurePreserving e
       (volume : Measure (EuclideanAmbient n))
       (volume : Measure (Fin n → ℝ)) := by
-    simpa [e] using (PiLp.volume_preserving_ofLp (Fin n))
+    simpa [e] using! (PiLp.volume_preserving_ofLp (Fin n))
   unfold NumStability.HDP.Convex.uniformConvexBodyMeasure
-  simpa [e, functionUnitBall] using
+  simpa [e, functionUnitBall] using!
     NumStability.HDP.Convex.map_cond_of_measurableEquiv
       e (volume : Measure (EuclideanAmbient n))
       (volume : Measure (Fin n → ℝ))
@@ -499,11 +498,11 @@ theorem map_uniform_functionUnitBall_scale (n : ℕ) (hn : 0 < n) :
   have hct : c ≠ ⊤ := ENNReal.ofReal_ne_top
   have hmap : Measure.map e (volume : Measure (Fin n → ℝ)) =
       c • (volume : Measure (Fin n → ℝ)) := by
-    simpa [e, u, c] using
+    simpa [e, u, c] using!
       (Measure.map_addHaar_smul
         (volume : Measure (Fin n → ℝ)) hsqrt)
   unfold NumStability.HDP.Convex.uniformConvexBodyMeasure
-  simpa [e, u, functionSqrtDimensionBall] using
+  simpa [e, u, functionSqrtDimensionBall] using!
     NumStability.HDP.Convex.map_cond_of_measurableEquiv
       e (volume : Measure (Fin n → ℝ))
       (volume : Measure (Fin n → ℝ)) (functionUnitBall n)

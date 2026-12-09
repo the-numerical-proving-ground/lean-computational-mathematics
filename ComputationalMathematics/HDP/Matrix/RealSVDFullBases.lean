@@ -36,7 +36,7 @@ theorem exists_orthonormalBasis_extending_fin_head
     change (if hi : i.val.val < r then u ⟨i.val.val, hi⟩ else 0) =
       u ⟨i.val.val, i.property⟩
     have hi : i.val.val < r := i.property
-    rw [dif_pos hi]
+    rw [dite_eq_left hi]
   have hOrtho : Orthonormal ℝ (s.restrict seed) := by
     rw [hSeed]
     exact hu.comp e he
@@ -46,7 +46,7 @@ theorem exists_orthonormalBasis_extending_fin_head
   refine ⟨U, ?_⟩
   intro k
   have hMem : Fin.castLE hrd k ∈ s := k.isLt
-  simpa only [seed, Fin.val_castLE, dif_pos k.isLt] using hU (Fin.castLE hrd k) hMem
+  simpa only [seed, Fin.val_castLE, dite_eq_left k.isLt] using hU (Fin.castLE hrd k) hMem
 
 /-- A real rectangular matrix has an SVD whose rank-length singular families
 are the initial blocks of full orthonormal bases. The construction extends the
@@ -150,7 +150,7 @@ theorem exists_realMatrixSVD_full_orthonormal_bases_all_gram_relations
     by_cases hp : p.val < r
     · let k : Fin r := ⟨p.val, hp⟩
       have hk : Fin.castLE hm k = p := Fin.ext rfl
-      simpa only [dif_pos hp, hk] using h.leftGram_eigenvector k i
+      simpa only [dite_eq_left hp, hk] using! h.leftGram_eigenvector k i
     · have hortho : ∀ k : Fin r, ⟪U (Fin.castLE hm k), U p⟫_ℝ = 0 := by
         intro k
         have hne : Fin.castLE hm k ≠ p := by
@@ -166,7 +166,7 @@ theorem exists_realMatrixSVD_full_orthonormal_bases_all_gram_relations
             (by simpa only [Matrix.conjTranspose_eq_transpose_of_trivial] using hker)
       have hi := congrFun hgram i
       simpa only [Matrix.mulVec, dotProduct, Matrix.mul_apply, Matrix.transpose_apply,
-        dif_neg hp, zero_mul, Pi.zero_apply] using hi
+        dite_eq_right hp, zero_mul, Pi.zero_apply] using hi
   · intro q j
     by_cases hq : q.val < r
     · let k : Fin r := ⟨q.val, hq⟩
@@ -199,14 +199,14 @@ theorem realMatrixSVD_leftGramSpectrum_antitone {m n r : ℕ} (hn : r ≤ n)
   intro p q hpq
   by_cases hq : q.val < r
   · have hp : p.val < r := lt_of_le_of_lt hpq hq
-    simp only [dif_pos hp, dif_pos hq]
+    simp only [dite_eq_left hp, dite_eq_left hq]
     have hpq' : (⟨p.val, lt_of_lt_of_le hp hn⟩ : Fin n) ≤
         ⟨q.val, lt_of_lt_of_le hq hn⟩ := hpq
     exact pow_le_pow_left₀ (hnon _) (hs hpq') 2
   · by_cases hp : p.val < r
-    · simp only [dif_pos hp, dif_neg hq]
+    · simp only [dite_eq_left hp, dite_eq_right hq]
       positivity
-    · simp only [dif_neg hp, dif_neg hq]
+    · simp only [dite_eq_right hp, dite_eq_right hq]
       exact le_refl _
 
 /-- Ordering, nonnegativity and rank-zero tails for the two full Gram lists
@@ -234,14 +234,14 @@ theorem IsRealMatrixSVD.fullGramSpectrum_order_and_tail
     ?_, ?_, ?_, ?_⟩
   · intro p
     by_cases hp : p.val < r
-    · simp only [dif_pos hp]
+    · simp only [dite_eq_left hp]
       exact sq_nonneg _
-    · simp only [dif_neg hp]
+    · simp only [dite_eq_right hp]
       exact le_refl _
   · intro q
     exact sq_nonneg _
   · intro p hp
-    simp only [dif_neg (Nat.not_lt.mpr hp)]
+    simp only [dite_eq_right (Nat.not_lt.mpr hp)]
   · intro q hq
     rw [h.singularValues_zero_of_rank_le q hq]
     norm_num

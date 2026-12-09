@@ -42,6 +42,7 @@ theorem rectangleReference_mass_derivative
   exact sub_eq_iff_eq_add.mp (hq.2.2 a (Ioo_subset_Icc_self ha)
     b (Ioo_subset_Icc_self hb) t (Ioo_subset_Icc_self ht) r (Ioo_subset_Icc_self hr))
 
+set_option maxHeartbeats 600000 in
 theorem rectangleReference_contDiffOn_two_interior_classical
     {m : ℕ} {q : ℝ → ℝ → (Fin m → ℝ)} {flux : (Fin m → ℝ) → (Fin m → ℝ)}
     {L R H x t : ℝ}
@@ -51,9 +52,10 @@ theorem rectangleReference_contDiffOn_two_interior_classical
       (Function.uncurry (fun y τ => flux (q y τ))) (Icc L R ×ˢ Icc 0 H))
     (hx : x ∈ Ioo L R) (ht : t ∈ Ioo 0 H) :
     qt q x t + qx (fun y τ => flux (q y τ)) x t = 0 := by
-  let F := fun y τ => flux (q y τ)
+  let F : ℝ → ℝ → (Fin m → ℝ) := fun y τ => flux (q y τ)
   have hs := hq.mono (prod_mono Ioo_subset_Icc_self Ioo_subset_Icc_self)
-  have hf := hflux.mono (prod_mono Ioo_subset_Icc_self Ioo_subset_Icc_self)
+  have hf : ContDiffOn ℝ 2 (Function.uncurry F) (Ioo L R ×ˢ Ioo 0 H) :=
+    hflux.mono (prod_mono Ioo_subset_Icc_self Ioo_subset_Icc_self)
   have hcq := hs.continuousOn_fderiv_of_isOpen (isOpen_Ioo.prod isOpen_Ioo) (by norm_num)
   have hcf := hf.continuousOn_fderiv_of_isOpen (isOpen_Ioo.prod isOpen_Ioo) (by norm_num)
   have hp : ContinuousOn (Function.uncurry (qt q)) (Ioo L R ×ˢ Ioo 0 H) ∧
@@ -83,14 +85,20 @@ theorem rectangleReference_contDiffOn_two_interior_classical
   have hbox : Icc l r ×ˢ Icc c d ⊆ Ioo L R ×ˢ Ioo 0 H :=
     prod_mono hspace htime
   have htinner : t ∈ Ioo c d := by dsimp [c,d]; constructor <;> linarith [ht.1,ht.2]
+  have hcx : ContinuousOn (fun y => qx F y t) (Icc l r) := by
+    have hslice : Continuous (fun y : ℝ => (y, t)) :=
+      continuous_id.prodMk continuous_const
+    have hmap : Set.MapsTo (fun y : ℝ => (y, t)) (Icc l r) (Ioo L R ×ˢ Ioo 0 H) :=
+      fun _ hy => ⟨hspace hy, ht⟩
+    exact ContinuousOn.comp' (g := Function.uncurry (qx F))
+      (f := fun y : ℝ => (y, t)) hfp.2 hslice.continuousOn hmap
   have h := local_vectorConservation_of_sectionBalance q (qt q) F
     (fun y => qx F y t) l r c d t (by dsimp [l,r]; linarith [hx.1,hx.2]) htinner
     (hs.continuousOn.mono hbox) (hp.1.mono hbox)
     (fun τ hτ y hy => partial_time (hdq y τ
       (hspace hy) (htime (Ioo_subset_Icc_self hτ))))
     (fun y hy => (partial_space (hdf y t (hspace hy) ht)).hasDerivWithinAt)
-    ((hfp.2.comp (continuous_id.prodMk continuous_const).continuousOn
-      (fun _ hy => ⟨hspace hy,ht⟩)))
+    hcx
     (fun a ha b hb _ => rectangleReference_mass_derivative hreference hflux.continuousOn
       (hspace ha) (hspace hb) ht) x
     (show x ∈ Icc l r by dsimp [l,r]; constructor <;> linarith [hx.1,hx.2])

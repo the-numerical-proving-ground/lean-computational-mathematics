@@ -87,7 +87,7 @@ theorem skewPairArgmax_indices_of_pos {n : ℕ} (hn2 : 2 ≤ n)
     simpa [qp] using hbad'
   have hz : skewPivotMagnitude hn2 A = 0 := by
     unfold skewPivotMagnitude skewPairScore
-    rw [if_neg hbadArg]
+    rw [ite_eq_right hbadArg]
   linarith
 
 /-- The selected magnitude is exactly the magnitude of the selected entry

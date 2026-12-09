@@ -109,7 +109,7 @@ theorem power_orlicz_gauge_formula :
       (μ : Measure Ω) (p : NNReal),
       0 < p →
       (∀ x : ℝ, 0 ≤ x → ψ x = x ^ (p : ℝ)) →
-      (∀ X : Ω → ℝ,
+      (∀ X : Ω → ℝ, AEStronglyMeasurable X μ →
         NumStability.HDP.Scalar.SubExponential.orliczGauge ψ μ X =
           eLpNorm X (p : ENNReal) μ) ∧
       (∀ X : Ω → ℝ, AEStronglyMeasurable X μ →

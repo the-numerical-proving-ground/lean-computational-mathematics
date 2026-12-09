@@ -225,7 +225,7 @@ theorem independentSumMGFBound
         (∏ i, ∫ ω, Real.exp (lam * (1 * X i ω)) ∂μ) ≤
           ∏ i, Real.exp (((∫ ω, X i ω ^ 2 ∂μ) / K ^ 2) *
             (Real.exp (lam * K) - 1 - lam * K)) := by
-      refine Finset.prod_le_prod ?_ ?_
+      refine Finset.prod_le_prod₀ ?_ ?_
       · intro i _
         exact integral_nonneg (fun ω => Real.exp_nonneg _)
       · intro i _
@@ -286,7 +286,6 @@ theorem independentSumTail_eq_zero_of_variance_eq_zero
   have hEventNull : μ {ω | ∑ i, X i ω ≥ t} = 0 := by
     have hEventAE : {ω | ∑ i, X i ω ≥ t} =ᵐ[μ] (∅ : Set Ω) := by
       filter_upwards [hSumZero] with ω hω
-      apply propext
       change (t ≤ ∑ i, X i ω) ↔ False
       rw [hω]
       exact iff_false_intro (not_le_of_gt ht)

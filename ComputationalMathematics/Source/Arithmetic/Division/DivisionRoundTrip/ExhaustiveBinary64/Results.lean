@@ -40,6 +40,9 @@ namespace NumStability
 
 namespace FloatingPointFormat
 
+-- The exact binary64 arithmetic proofs inspect numerals with more than a thousand bits.
+set_option maxRecDepth 4096
+
 private theorem divisionRoundTrip_ieeeDoubleFormat_minNormalMagnitude_le_one_third :
     ieeeDoubleFormat.minNormalMagnitude ≤ (1 / 3 : ℝ) := by
   norm_num [ieeeDoubleFormat, minNormalMagnitude, betaR, zpow_neg]
@@ -1773,7 +1776,6 @@ theorem divisionRoundTrip_ieeeDouble_one_plus_two_pow_neg54_rounds_to_one :
   have ha_value : a = (1 : ℝ) := by
     norm_num [a, fmt, ieeeDoubleFormat, normalizedValue, signValue, betaR,
       minNormalMantissa, zpow_neg]
-    rfl
   have hb_value : b = (1 : ℝ) + (2 : ℝ) ^ (-52 : ℤ) := by
     norm_num [b, fmt, ieeeDoubleFormat, normalizedValue, signValue, betaR,
       minNormalMantissa, zpow_neg]
@@ -1956,7 +1958,6 @@ theorem divisionRoundTrip_ieeeDouble_two_plus_two_pow_neg53_rounds_to_two :
   have ha_value : a = (2 : ℝ) := by
     norm_num [a, fmt, ieeeDoubleFormat, normalizedValue, signValue, betaR,
       minNormalMantissa, zpow_neg]
-    rfl
   have hb_value : b = (2 : ℝ) + (2 : ℝ) ^ (-51 : ℤ) := by
     norm_num [b, fmt, ieeeDoubleFormat, normalizedValue, signValue, betaR,
       minNormalMantissa, zpow_neg]
@@ -2145,7 +2146,6 @@ theorem divisionRoundTrip_ieeeDouble_three_minus_two_pow_neg53_rounds_to_three :
   have hb_value : b = (3 : ℝ) := by
     norm_num [b, fmt, ieeeDoubleFormat, normalizedValue, signValue, betaR,
       minNormalMantissa, zpow_neg]
-    rfl
   have hstrict : a < x ∧ x < b := by
     rw [ha_value, hb_value]
     norm_num [x, zpow_neg]
@@ -24738,7 +24738,6 @@ theorem divisionRoundTrip_ieeeDouble_midpoint_below_two_rounds_to_two :
   have hb_value : b = (2 : ℝ) := by
     norm_num [b, fmt, ieeeDoubleFormat, normalizedValue, signValue, betaR,
       minNormalMantissa, zpow_neg]
-    rfl
   have hstrict : a < x ∧ x < b := by
     rw [ha_value, hb_value]
     norm_num [x, zpow_neg]
@@ -24941,7 +24940,6 @@ theorem divisionRoundTrip_ieeeDouble_midpoint_below_four_rounds_to_four :
   have hb_value : b = (4 : ℝ) := by
     norm_num [b, fmt, ieeeDoubleFormat, normalizedValue, signValue, betaR,
       minNormalMantissa, zpow_neg]
-    rfl
   have hstrict : a < x ∧ x < b := by
     rw [ha_value, hb_value]
     norm_num [x, zpow_neg]
@@ -25109,7 +25107,6 @@ theorem divisionRoundTrip_ieeeDouble_midpoint_below_eight_rounds_to_eight :
   have hb_value : b = (8 : ℝ) := by
     norm_num [b, fmt, ieeeDoubleFormat, normalizedValue, signValue, betaR,
       minNormalMantissa, zpow_neg]
-    rfl
   have hstrict : a < x ∧ x < b := by
     rw [ha_value, hb_value]
     norm_num [x, zpow_neg]
@@ -25277,7 +25274,6 @@ theorem divisionRoundTrip_ieeeDouble_midpoint_below_sixteen_rounds_to_sixteen :
   have hb_value : b = (16 : ℝ) := by
     norm_num [b, fmt, ieeeDoubleFormat, normalizedValue, signValue, betaR,
       minNormalMantissa, zpow_neg]
-    rfl
   have hstrict : a < x ∧ x < b := by
     rw [ha_value, hb_value]
     norm_num [x, zpow_neg]
@@ -25445,7 +25441,6 @@ theorem divisionRoundTrip_ieeeDouble_midpoint_below_thirtytwo_rounds_to_thirtytw
   have hb_value : b = (32 : ℝ) := by
     norm_num [b, fmt, ieeeDoubleFormat, normalizedValue, signValue, betaR,
       minNormalMantissa, zpow_neg]
-    rfl
   have hstrict : a < x ∧ x < b := by
     rw [ha_value, hb_value]
     norm_num [x, zpow_neg]

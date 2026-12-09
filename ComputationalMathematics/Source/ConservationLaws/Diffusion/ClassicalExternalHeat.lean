@@ -22,7 +22,7 @@ theorem classicalExternalHeat : classicalExternalHeatTarget := by
     _hopen _hx _htime _hspace hgradient hflux hbalance
   have hfourier : HasDerivAt
       (fun ξ => fourierHeatFlux conductivity (gradient ξ)) (-(conductivity * qxx)) x := by
-    simpa only [fourierHeatFlux] using (hgradient.const_mul conductivity).neg
+    simpa only [fourierHeatFlux] using! (hgradient.const_mul conductivity).neg
   have hvalue : fluxDerivative = -(conductivity * qxx) := hflux.unique hfourier
   rw [hvalue] at hbalance
   linarith

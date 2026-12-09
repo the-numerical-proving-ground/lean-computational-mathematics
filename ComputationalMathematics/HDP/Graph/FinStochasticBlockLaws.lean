@@ -37,11 +37,11 @@ theorem measure_finite_configuration {n : ℕ} (community : Fin n → Fin 2)
     constructor
     · intro hx e _
       by_cases he : e ∈ S
-      · simpa only [if_pos he, Set.mem_singleton_iff] using hx e he
-      · simp only [if_neg he, Set.mem_univ]
+      · simpa only [ite_eq_left he, Set.mem_singleton_iff] using hx e he
+      · simp only [ite_eq_right he, Set.mem_univ]
     · intro hx e he
       have h := hx e (Set.mem_univ e)
-      simpa only [if_pos he, Set.mem_singleton_iff] using h
+      simpa only [ite_eq_left he, Set.mem_singleton_iff] using h
   have hmass (e : UpperPair n) :
       (PMF.bernoulli (upperProbability community θ e)
         (upperProbability_le_one community θ e)).toMeasure {v e} =

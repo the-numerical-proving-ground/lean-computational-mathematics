@@ -4,7 +4,7 @@ import Mathlib.Algebra.Order.AbsoluteValue.Basic
 import Mathlib.Algebra.Order.BigOperators.Group.Finset
 import Mathlib.Analysis.Asymptotics.Lemmas
 import Mathlib.Data.Finset.Max
-import Mathlib.Data.Real.Basic
+import Mathlib.Basic.Real.Basic
 import Mathlib.GroupTheory.Perm.Basic
 import Mathlib.LinearAlgebra.Matrix.Orthogonal
 import Mathlib.Logic.Equiv.Basic
@@ -157,7 +157,7 @@ theorem gjeFinalizedSourceStepMatrix_preserves_left {n : Nat}
     intro h
     exact (Nat.not_le_of_lt hjk) h.2
   rw [gjeFinalizedSourceStepMatrix]
-  simp only [if_neg hzero]
+  simp only [ite_eq_right hzero]
   simp [gjeSourceStepMatrix, hinactive]
 
 /-- Finalization never changes a diagonal entry. -/
@@ -174,14 +174,14 @@ theorem gjeFinalizedSourceStepMatrix_diag {n : Nat}
       omega
     have hzero : Not (i.val < k.val /\ i = k) := by aesop
     rw [gjeFinalizedSourceStepMatrix]
-    simp only [if_neg hzero]
+    simp only [ite_eq_right hzero]
     simp [gjeSourceStepMatrix, hinactive]
   · have hzero : Not (i.val < k.val /\ i = k) := by aesop
     have hinactive : Not (gjeSourceActive k i i) := by
       intro h
       omega
     rw [gjeFinalizedSourceStepMatrix]
-    simp only [if_neg hzero]
+    simp only [ite_eq_right hzero]
     simp [gjeSourceStepMatrix, hinactive]
 
 /-- The exact elementary row operation annihilates an active entry of the
@@ -225,7 +225,7 @@ theorem gjeFinalizedSourceStepMatrix_local_error {n : Nat}
     exact mul_nonneg (gamma_nonneg fp h3)
       (Finset.sum_nonneg fun l _ => mul_nonneg (abs_nonneg _) (abs_nonneg _))
   · rw [gjeFinalizedSourceStepMatrix]
-    simp only [if_neg hzero]
+    simp only [ite_eq_right hzero]
     exact (gjeSource_local_matrix fp U k hUpper hpiv h3).2.1 i j
 
 /-- A finalized step preserves upper-triangular storage. -/
@@ -238,7 +238,7 @@ theorem gjeFinalizedSourceStepMatrix_upper {n : Nat}
   by_cases hzero : i.val < k.val /\ j = k
   · simp [gjeFinalizedSourceStepMatrix, hzero]
   · rw [gjeFinalizedSourceStepMatrix]
-    simp only [if_neg hzero]
+    simp only [ite_eq_right hzero]
     exact gjeSourceStepMatrix_upper fp U k hUpper i j hji
 
 /-- One coupled finalized matrix/RHS step.  The RHS follows the same rounded

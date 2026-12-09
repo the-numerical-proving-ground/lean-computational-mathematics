@@ -17,9 +17,9 @@ namespace NumStability.ConservationLaws
 
 private theorem phase_time_deriv (direction position : MaxwellVector) (speed time : ℝ) :
     HasDerivAt (fun τ => maxwellWavePhase direction position speed τ) (-speed) time := by
-  convert (hasDerivAt_const time (dotProduct direction position)).sub
-    ((hasDerivAt_id time).const_mul speed) using 1
-  simp
+  simpa only [mul_one, zero_sub] using!
+    (hasDerivAt_const time (dotProduct direction position)).sub
+      ((hasDerivAt_id time).const_mul speed)
 
 private theorem phase_space_deriv (direction position : MaxwellVector)
     (speed time : ℝ) (coordinate : Fin 3) :
@@ -129,13 +129,13 @@ theorem propagatingWaveEvolutionExperiment
         speed * (state ∘ Sum.inl) i := by
     have hi := congrFun heigen (Sum.inl i)
     rw [Matrix.toLin'_apply, (haction i).1] at hi
-    simpa only [Pi.smul_apply, smul_eq_mul] using hi
+    simpa only [Function.comp_apply, Pi.smul_apply, smul_eq_mul] using hi
   have hB (i : Fin 3) :
       crossProduct direction (state ∘ Sum.inl) i =
         speed * (state ∘ Sum.inr) i := by
     have hi := congrFun heigen (Sum.inr i)
     rw [Matrix.toLin'_apply, (haction i).2] at hi
-    simpa only [Pi.smul_apply, smul_eq_mul] using hi
+    simpa only [Function.comp_apply, Pi.smul_apply, smul_eq_mul] using hi
   constructor
   · intro position time component
     rw [wave_time_deriv profile direction (state ∘ Sum.inl) speed hprofile,

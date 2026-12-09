@@ -58,7 +58,7 @@ theorem opNorm2_eq_of_orthogonal_eigenbasis_attained {n : ℕ}
     apply finiteMatrix_eq_orthogonal_diagonalization_of_eigenvector_columns hQ
     intro k
     simpa [finiteMatVec, Matrix.mulVec, dotProduct, Pi.smul_apply,
-      smul_eq_mul] using heig k
+      smul_eq_mul] using! heig k
   apply le_antisymm
   · exact opNorm2_le_of_isOrthogonal_diagonalization hdiag hQ hL hbound
   · let x : RVec n := fun i => Q i kmax
@@ -66,7 +66,7 @@ theorem opNorm2_eq_of_orthogonal_eigenbasis_attained {n : ℕ}
       simpa [x] using hQ.column_vecNorm2_eq_one kmax
     have hop := opNorm2Le_opNorm2 M x
     have hMx : matMulVec n M x = d kmax • x := by
-      simpa [x, matMulVec, Matrix.mulVec, dotProduct] using heig kmax
+      simpa [x, matMulVec, Matrix.mulVec, dotProduct] using! heig kmax
     rw [hMx] at hop
     change vecNorm2 (fun i => d kmax * x i) ≤ opNorm2 M * vecNorm2 x at hop
     rw [vecNorm2_smul] at hop
@@ -182,7 +182,7 @@ theorem tendsto_secondDifferenceHalfAngle :
     have hadd : Tendsto (fun n : ℕ => (n : ℝ) + 1) atTop atTop :=
       hncast.atTop_add tendsto_const_nhds
     exact hadd.const_mul_atTop (by norm_num)
-  simpa [secondDifferenceHalfAngle] using
+  simpa [secondDifferenceHalfAngle] using!
     (tendsto_const_nhds.div_atTop hden :
       Tendsto (fun n : ℕ => Real.pi / ((2 : ℝ) * ((n : ℝ) + 1)))
         atTop (nhds 0))
@@ -235,7 +235,7 @@ theorem secondDifferenceClosedForm_isEquivalent_invHalfAngleSq :
   have hcosT : Tendsto
       (fun n : ℕ => Real.cos (secondDifferenceHalfAngle n))
       atTop (nhds 1) := by
-    simpa using Real.continuous_cos.continuousAt.tendsto.comp hx
+    simpa using! Real.continuous_cos.continuousAt.tendsto.comp hx
   have hcos : IsEquivalent atTop
       (fun n : ℕ => Real.cos (secondDifferenceHalfAngle n))
       (fun _ : ℕ => (1 : ℝ)) := by

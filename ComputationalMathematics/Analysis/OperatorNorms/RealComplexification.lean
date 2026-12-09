@@ -113,8 +113,8 @@ theorem realMatrixOperatorNorm_one (r : Nat) (hr : 0 < r) :
     ext x i
     simp
   rw [hlin]
-  simpa using (ContinuousLinearMap.norm_id (𝕜 := Real)
-    (E := EuclideanSpace Real (Fin r)))
+  change ‖ContinuousLinearMap.id ℝ (EuclideanSpace ℝ (Fin r))‖ = 1
+  exact ContinuousLinearMap.norm_id
 
 /-- The constants in the real operator/Frobenius comparison are optimal.
 

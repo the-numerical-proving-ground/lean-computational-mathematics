@@ -7,7 +7,7 @@ import Mathlib.Analysis.Calculus.LocalExtr.Basic
 import Mathlib.Analysis.InnerProductSpace.NormPow
 import Mathlib.Analysis.SpecialFunctions.Sqrt
 import Mathlib.Data.Fintype.BigOperators
-import Mathlib.Data.Real.Basic
+import Mathlib.Basic.Real.Basic
 import Mathlib.LinearAlgebra.Matrix.Irreducible.Defs
 import Mathlib.Order.Fin.Basic
 import Mathlib.Tactic.FieldSimp
@@ -133,7 +133,7 @@ theorem boyd_global_of_compact_unique_optimal_fixed
   refine ⟨hxlim, ?_⟩
   have hglim : Tendsto (fun k => g (P.xseq x0 k)) atTop
       (nhds (g xbar)) := hg.continuousAt.tendsto.comp hxlim
-  simpa [RectPNormPair.gammaSeq, g, P, hoptimal] using hglim
+  simpa [RectPNormPair.gammaSeq, g, P, hoptimal] using! hglim
 
 end NormEstimation
 end NumStability

@@ -28,12 +28,12 @@ theorem maxwellPropagatingModeGeometry :
           crossProduct direction magnetic i = speed * electric i := by
     have hi := congrFun heigen (Sum.inl i)
     rw [Matrix.toLin'_apply, (haction i).1] at hi
-    simpa only [Pi.smul_apply, smul_eq_mul] using hi
+    simpa only [electric, magnetic, Function.comp_apply, Pi.smul_apply, smul_eq_mul] using hi
   have hB (i : Fin 3) :
       crossProduct direction electric i = speed * magnetic i := by
     have hi := congrFun heigen (Sum.inr i)
     rw [Matrix.toLin'_apply, (haction i).2] at hi
-    simpa only [Pi.smul_apply, smul_eq_mul] using hi
+    simpa only [electric, magnetic, Function.comp_apply, Pi.smul_apply, smul_eq_mul] using hi
   have hEvec : speed • electric =
       (-(1 / (permittivity * permeability))) •
         crossProduct direction magnetic := by
@@ -87,7 +87,7 @@ theorem maxwellPropagatingMode_nonvacuous :
       rw [Matrix.toLin'_apply, h]
       fin_cases i <;>
         norm_num [direction, electric, magnetic, state, cross_apply,
-          Matrix.cons_val_two] ; rfl
+          Matrix.cons_val_two]
     · have h := (haction i).2
       rw [Matrix.toLin'_apply, h]
       fin_cases i <;>

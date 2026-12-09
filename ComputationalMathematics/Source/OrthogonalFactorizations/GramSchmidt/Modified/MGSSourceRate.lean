@@ -311,7 +311,7 @@ theorem literal_mgs_source_rate_of_coefficient_bounds
       ((etaE + etaD) * (rhoA / (1 - rhoA * etaD))) := by
     apply commonR_difference_rectOpNorm2Le_of_perturbation_bounds_mul_right_inverse
       hEid hrepair
-    · simpa [matMulRect_eq_rectMatMul] using hRright
+    · simpa [matMulRect_eq_rectMatMul] using! hRright
     · exact hEop
     · exact hdA2op
     · exact hRinvOp

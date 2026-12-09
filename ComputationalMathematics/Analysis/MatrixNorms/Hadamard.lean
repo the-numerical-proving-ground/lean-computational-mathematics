@@ -79,9 +79,9 @@ lemma IsRealHadamardMatrix.scaled_isOrthogonal {n : Nat} (hn : 0 < n)
             rw [hH.2.1 i j]
       _ = if i = j then 1 else 0 := by
             by_cases hij : i = j
-            · rw [if_pos hij, if_pos hij]
+            · rw [ite_eq_left hij, ite_eq_left hij]
               exact real_sqrt_nat_inv_sq_mul_self hn
-            · rw [if_neg hij, if_neg hij]
+            · rw [ite_eq_right hij, ite_eq_right hij]
               ring
   · intro i j
     unfold realHadamardScaled matTranspose
@@ -100,9 +100,9 @@ lemma IsRealHadamardMatrix.scaled_isOrthogonal {n : Nat} (hn : 0 < n)
             rw [hH.2.2 i j]
       _ = if i = j then 1 else 0 := by
             by_cases hij : i = j
-            · rw [if_pos hij, if_pos hij]
+            · rw [ite_eq_left hij, ite_eq_left hij]
               exact real_sqrt_nat_inv_sq_mul_self hn
-            · rw [if_neg hij, if_neg hij]
+            · rw [ite_eq_right hij, ite_eq_right hij]
               ring
 
 lemma IsRealHadamardMatrix.rectOpNorm2Le_sqrt {n : Nat} (hn : 0 < n)

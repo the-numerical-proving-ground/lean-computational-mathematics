@@ -41,7 +41,7 @@ theorem orthonormalBasisMatrix_transpose_mul_self {n : ℕ}
   have h := b.inner_eq_ite i j
   rw [PiLp.inner_apply] at h
   simp_rw [real_inner_eq_re_inner, RCLike.inner_apply] at h
-  simpa [orthonormalBasisMatrix, Matrix.mul_apply, mul_comm] using h
+  simpa [orthonormalBasisMatrix, Matrix.mul_apply, Matrix.one_apply, mul_comm] using! h
 
 theorem orthonormalBasisMatrix_mul_transpose {n : ℕ}
     (b : OrthonormalBasis (Fin n) ℝ (EuclideanSpace ℝ (Fin n))) :
@@ -134,7 +134,7 @@ theorem nonsingInv_eq_inverseSVDFormula {n : ℕ}
   intro i j
   have h := congrArg (fun M : Matrix (Fin n) (Fin n) ℝ => M i j)
     (inverseSVDFormula_isRightInverse A s u v hs hsvd)
-  simpa [Matrix.mul_apply] using h
+  simpa [Matrix.mul_apply, Matrix.one_apply] using! h
 
 end
 

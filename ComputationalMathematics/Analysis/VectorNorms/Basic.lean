@@ -370,14 +370,14 @@ lemma exists_unit_interval_scale_of_abs_le {n : ℕ} (x y : CVec n)
     by_cases hy : ‖y i‖ = 0
     · simp [θ, hy]
     · dsimp [θ]
-      rw [if_neg hy]
+      rw [ite_eq_right hy]
       exact div_nonneg (norm_nonneg (x i)) (norm_nonneg (y i))
   · intro i
     by_cases hy : ‖y i‖ = 0
     · simp [θ, hy]
     · have hypos : 0 < ‖y i‖ := lt_of_le_of_ne (norm_nonneg (y i)) (Ne.symm hy)
       dsimp [θ]
-      rw [if_neg hy]
+      rw [ite_eq_right hy]
       exact (div_le_one hypos).mpr (hxy i)
   · ext i
     have hreal : ‖x i‖ = θ i * ‖y i‖ := by
@@ -387,7 +387,7 @@ lemma exists_unit_interval_scale_of_abs_le {n : ℕ} (x y : CVec n)
         simp [θ, hy, hx0]
       · have hyne : ‖y i‖ ≠ 0 := hy
         dsimp [θ]
-        rw [if_neg hy]
+        rw [ite_eq_right hy]
         field_simp [hyne]
     have hc := congrArg (fun r : ℝ => (r : ℂ)) hreal
     simpa [complexAbsVec, scaleOn, Complex.ofReal_mul] using hc
@@ -1410,7 +1410,9 @@ instance : AddCommGroup (NormedCVec n ν) :=
   (NormedCVec.equiv n ν).addCommGroup
 
 noncomputable instance : Module ℂ (NormedCVec n ν) :=
-  (NormedCVec.equiv n ν).module ℂ
+  AddEquiv.module ℂ
+    { toEquiv := NormedCVec.equiv n ν
+      map_add' := fun _ _ => rfl }
 
 @[simp] lemma val_zero : (0 : NormedCVec n ν).val = 0 := rfl
 @[simp] lemma val_add (x y : NormedCVec n ν) : (x + y).val = x.val + y.val := rfl

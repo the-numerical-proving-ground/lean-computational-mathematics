@@ -141,7 +141,7 @@ theorem sun_mixed_resolvent_normalized_bounds
           Z (rectMatMul R C) hRCnonneg
           (by
             intro r c
-            simpa [WZ] using hZmajor r c) i j
+            simpa [WZ] using! hZmajor r c) i j
       _ = strilPart
           (rectMatMul R (absMatrix n G)) i j := by rfl
   · intro i j
@@ -152,7 +152,7 @@ theorem sun_mixed_resolvent_normalized_bounds
           T (rectMatMul C R) hCRnonneg
           (by
             intro r c
-            simpa [WT] using hTmajor r c) i j
+            simpa [WT] using! hTmajor r c) i j
       _ = luFactorTriuPart
           (rectMatMul (absMatrix n G) R) i j := by rfl
 

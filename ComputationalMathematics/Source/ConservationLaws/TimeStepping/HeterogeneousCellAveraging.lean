@@ -43,10 +43,10 @@ theorem heterogeneousMaterialCellAverage_nonvacuity :
     cases cell
     · change IsOneDimensionalCellAverage (fun x : ℝ => x) 0 1 ((1 : ℝ) / 2)
       refine ⟨by norm_num, intervalIntegral.intervalIntegrable_id, ?_⟩
-      (norm_num [oneDimensionalCellAverage]; rfl)
+      norm_num [oneDimensionalCellAverage]
     · change IsOneDimensionalCellAverage (fun x : ℝ => x) 1 2 ((3 : ℝ) / 2)
       refine ⟨by norm_num, intervalIntegral.intervalIntegrable_id, ?_⟩
-      (norm_num [oneDimensionalCellAverage]; rfl)
+      norm_num [oneDimensionalCellAverage]
   · intro field₁ field₂ cell hlocal
     unfold oneDimensionalCellAverage
     rw [intervalIntegral.integral_congr hlocal]

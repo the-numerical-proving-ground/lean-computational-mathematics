@@ -1,4 +1,5 @@
 import ComputationalMathematics.HDP.Graph.FinStochasticBlockExpectedAdjacency
+import ComputationalMathematics.Analysis.Probability.MathlibCompatibility
 import ComputationalMathematics.HDP.Matrix.SymmetricOperatorNormBounded
 import Mathlib.MeasureTheory.Integral.Pi
 import Mathlib.Probability.ProbabilityMassFunction.Integrals

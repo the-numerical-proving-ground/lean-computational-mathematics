@@ -339,7 +339,7 @@ theorem rectSchulzRightResidual_matPow_mul_moorePenrose_tendsto_zero
       atTop (nhds 0) :=
     by
       simpa using
-        tendsto_finset_sum (Finset.univ : Finset (Fin n))
+        tendsto_finsetSum (Finset.univ : Finset (Fin n))
           (fun a _ => hterm a)
   apply hsum.congr'
   filter_upwards [] with k

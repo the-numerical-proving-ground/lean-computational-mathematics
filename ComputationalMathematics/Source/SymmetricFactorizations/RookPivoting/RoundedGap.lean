@@ -159,7 +159,7 @@ theorem rookGapRoundedA2_recursive_rook_scalar :
   have hcol : rookColumnMax
       (flSchurCompl 1 rookGapRoundedDivFP rookGapRoundedA2) (0 : Fin 1) = 0 := by
     unfold rookColumnMax
-    rw [if_pos (Subsingleton.elim _ _)]
+    rw [ite_eq_left (Subsingleton.elim _ _)]
     simp
   simp [rookPivotSize, hcol]
 

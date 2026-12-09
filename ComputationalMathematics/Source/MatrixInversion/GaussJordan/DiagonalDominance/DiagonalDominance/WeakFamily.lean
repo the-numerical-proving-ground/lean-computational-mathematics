@@ -2,7 +2,7 @@ import Mathlib.Algebra.BigOperators.Group.Finset.Basic
 import Mathlib.Algebra.BigOperators.Ring.Finset
 import Mathlib.Algebra.Order.BigOperators.Group.Finset
 import Mathlib.Analysis.Asymptotics.Lemmas
-import Mathlib.Data.Real.Basic
+import Mathlib.Basic.Real.Basic
 import Mathlib.LinearAlgebra.Matrix.Orthogonal
 import Mathlib.Tactic.FieldSimp
 import Mathlib.Tactic.Linarith
@@ -87,7 +87,7 @@ theorem matrixFamily_mul_isBigO
     MatrixFamilyIsBigO l (fun t => matMul n (M t) (N t))
       (fun t => f t * g t) := by
   intro i j
-  simpa only [matMul] using
+  simpa only [matMul, Finset.sum_fn] using!
     (Asymptotics.IsBigO.sum (s := Finset.univ) (fun k _ =>
       (hM i k).mul (hN k j)))
 
@@ -98,7 +98,7 @@ theorem matrixFamily_mul_isBigOOne
     (hN : MatrixFamilyIsBigOOne l N) :
     MatrixFamilyIsBigOOne l (fun t => matMul n (M t) (N t)) := by
   intro i j
-  simpa only [matMul, mul_one] using
+  simpa only [matMul, mul_one, Finset.sum_fn] using!
     (Asymptotics.IsBigO.sum (s := Finset.univ) (fun k _ =>
       (hM i k).mul (hN k j)))
 
@@ -111,7 +111,7 @@ theorem matrixVectorFamily_mul_isBigO
     VectorFamilyIsBigO l (fun t => matMulVec n (M t) (x t))
       (fun t => f t * g t) := by
   intro i
-  simpa only [matMulVec] using
+  simpa only [matMulVec, Finset.sum_fn] using!
     (Asymptotics.IsBigO.sum (s := Finset.univ) (fun k _ =>
       (hM i k).mul (hx k)))
 
@@ -122,7 +122,7 @@ theorem matrixVectorFamily_mul_isBigOOne
     (hx : VectorFamilyIsBigOOne l x) :
     VectorFamilyIsBigOOne l (fun t => matMulVec n (M t) (x t)) := by
   intro i
-  simpa only [matMulVec, mul_one] using
+  simpa only [matMulVec, mul_one, Finset.sum_fn] using!
     (Asymptotics.IsBigO.sum (s := Finset.univ) (fun k _ =>
       (hM i k).mul (hx k)))
 
@@ -156,7 +156,7 @@ theorem matrixFamily_productDifference_isBigO
       (fun t => Finset.sum Finset.univ (fun k : Fin n =>
         (M t i k - A i k) * N t k j + A i k * (N t k j - B k j)))
         =O[l] u := by
-    apply Asymptotics.IsBigO.sum
+    apply Asymptotics.IsBigO.fun_sum
     intro k _
     have h1 : (fun t => (M t i k - A i k) * N t k j) =O[l] u := by
       simpa only [mul_one] using (hMdiff i k).mul (hN k j)
@@ -185,7 +185,7 @@ theorem matrixVectorFamily_actionDifference_isBigO
   have hsum :
       (fun t => Finset.sum Finset.univ
         (fun k : Fin n => (M t i k - A i k) * x t k)) =O[l] u := by
-    apply Asymptotics.IsBigO.sum
+    apply Asymptotics.IsBigO.fun_sum
     intro k _
     simpa only [mul_one] using (hMdiff i k).mul (hx k)
   convert hsum using 1
@@ -206,7 +206,7 @@ theorem vectorFamily_infNorm_isBigO
   let total : ι -> Real := fun t => Finset.sum Finset.univ (fun i : Fin n => |v t i|)
   have htotal : total =O[l] g := by
     dsimp [total]
-    apply Asymptotics.IsBigO.sum
+    apply Asymptotics.IsBigO.fun_sum
     intro i _
     simpa only [Real.norm_eq_abs] using (hv i).norm_left
   have hnorm : (fun t => infNormVec (v t)) =O[l] total := by
@@ -236,7 +236,7 @@ theorem matrixVectorFamily_productDifference_isBigO
   have hsum :
       (fun t => Finset.sum Finset.univ (fun k : Fin n =>
         (M t i k - A i k) * x t k + A i k * (x t k - y t k))) =O[l] u := by
-    apply Asymptotics.IsBigO.sum
+    apply Asymptotics.IsBigO.fun_sum
     intro k _
     have h1 : (fun t => (M t i k - A i k) * x t k) =O[l] u := by
       simpa only [mul_one] using (hMdiff i k).mul (hx k)
@@ -488,7 +488,7 @@ theorem gjeRowDominantWeak_residualLeading_difference_isBigO
       (absMatrix n (gjeRowDominantWeakExactX n U U_inv))
       (matMulVec n (absMatrix n U) (fun i => |F.run.x_hat t i|)))
     (by simpa only [absMatrix] using hLabsDiff) hXactionDiff hXactionOne
-  simpa only [gjeResidualS2, absMatrix, absVec] using hfinal
+  simpa only [gjeResidualS2, absMatrix, absVec] using! hfinal
 
 /-- A fixed matrix preserves a componentwise asymptotic difference between
 two vector families. -/
@@ -503,7 +503,7 @@ theorem fixedMatrix_vectorDifference_isBigO
   have hsum :
       (fun t => Finset.sum Finset.univ
         (fun k : Fin n => A i k * (x t k - y t k))) =O[l] u := by
-    apply Asymptotics.IsBigO.sum
+    apply Asymptotics.IsBigO.fun_sum
     intro k _
     exact (hxy k).const_mul_left (A i k)
   convert hsum using 1
@@ -579,7 +579,7 @@ theorem gjeRowDominantWeak_forwardT1_difference_isBigO
       (by simpa only [absMatrix] using hLabsDiff) hUactionDiff hUactionOne
   have hfinal := fixedMatrix_vectorDifference_isBigO
     (absMatrix n A_inv) hLactionDiff
-  simpa only [gjeForwardT1, absMatrix, absVec] using hfinal
+  simpa only [gjeForwardT1, absMatrix, absVec] using! hfinal
 
 /-- The inverse-based forward leading object `T2` changes by `O(u)`. -/
 theorem gjeRowDominantWeak_forwardT2_difference_isBigO
@@ -632,7 +632,7 @@ theorem gjeRowDominantWeak_forwardT2_difference_isBigO
     (y := fun t => matMulVec n (absMatrix n U)
       (fun i => |F.run.x_hat t i|))
     (by simpa only [absMatrix] using hInvAbsDiff) hUactionDiff hUactionOne
-  simpa only [gjeForwardT2, absMatrix, absVec] using hfinal
+  simpa only [gjeForwardT2, absMatrix, absVec] using! hfinal
 
 /-- The combined forward core `T1 + 3*T2` changes by `O(u)`. -/
 theorem gjeRowDominantWeak_forwardCore_difference_isBigO

@@ -122,7 +122,7 @@ theorem opNorm2_randsvdMatrix_eq_of_attained_bound {n : ℕ}
     have hAx' :
         matMulVec n (randsvdMatrix U sigma V) x =
           sigma k.val • (fun i ↦ U i k) := by
-      simpa [x, matMulVec, Matrix.mulVec, dotProduct] using hAx
+      simpa [x, matMulVec, Matrix.mulVec, dotProduct] using! hAx
     rw [hAx'] at hop
     change
       vecNorm2 (fun i => sigma k.val * U i k) ≤
@@ -171,7 +171,7 @@ theorem randsvdMatrix_isInverse {n : ℕ}
       simp_rw [hidx]
       simp [hsigma i]
     · have hval : i.val ≠ j.val := fun h => hij (Fin.ext h)
-      rw [if_neg hij]
+      rw [ite_eq_right hij]
       apply Finset.sum_eq_zero
       intro x _
       by_cases hxi : x.val = i.val
@@ -179,11 +179,11 @@ theorem randsvdMatrix_isInverse {n : ℕ}
         change
           (if i.val = x.val then sigma i.val else 0) *
               (if x.val = j.val then (sigma x.val)⁻¹ else 0) = 0
-        rw [if_pos hxi.symm, if_neg hxj, mul_zero]
+        rw [ite_eq_left hxi.symm, ite_eq_right hxj, mul_zero]
       · change
           (if i.val = x.val then sigma i.val else 0) *
               (if x.val = j.val then (sigma x.val)⁻¹ else 0) = 0
-        rw [if_neg (Ne.symm hxi), zero_mul]
+        rw [ite_eq_right (Ne.symm hxi), zero_mul]
   have hDiD : Di * D = (1 : RSqMat n) := by
     ext i j
     simp only [Matrix.mul_apply, D, Di, rectangularDiagonal,
@@ -196,7 +196,7 @@ theorem randsvdMatrix_isInverse {n : ℕ}
       simp_rw [hidx]
       simp [hsigma i]
     · have hval : i.val ≠ j.val := fun h => hij (Fin.ext h)
-      rw [if_neg hij]
+      rw [ite_eq_right hij]
       apply Finset.sum_eq_zero
       intro x _
       by_cases hxi : x.val = i.val
@@ -204,11 +204,11 @@ theorem randsvdMatrix_isInverse {n : ℕ}
         change
           (if i.val = x.val then (sigma i.val)⁻¹ else 0) *
               (if x.val = j.val then sigma x.val else 0) = 0
-        rw [if_pos hxi.symm, if_neg hxj, mul_zero]
+        rw [ite_eq_left hxi.symm, ite_eq_right hxj, mul_zero]
       · change
           (if i.val = x.val then (sigma i.val)⁻¹ else 0) *
               (if x.val = j.val then sigma x.val else 0) = 0
-        rw [if_neg (Ne.symm hxi), zero_mul]
+        rw [ite_eq_right (Ne.symm hxi), zero_mul]
   constructor
   · intro i j
     have hmat :
@@ -223,7 +223,7 @@ theorem randsvdMatrix_isInverse {n : ℕ}
         _ = V * (Di * D) * V.transpose := by noncomm_ring
         _ = V * V.transpose := by rw [hDiD, Matrix.mul_one]
         _ = 1 := hVVt
-    simpa [Matrix.mul_apply, matMul] using congrFun (congrFun hmat i) j
+    simpa [Matrix.mul_apply, matMul] using! congrFun (congrFun hmat i) j
   · intro i j
     have hmat :
         randsvdMatrix U sigma V * randsvdInverseMatrix U V sigma =
@@ -237,7 +237,7 @@ theorem randsvdMatrix_isInverse {n : ℕ}
         _ = U * (D * Di) * U.transpose := by noncomm_ring
         _ = U * U.transpose := by rw [hDDi, Matrix.mul_one]
         _ = 1 := hUUt
-    simpa [Matrix.mul_apply, matMul] using congrFun (congrFun hmat i) j
+    simpa [Matrix.mul_apply, matMul] using! congrFun (congrFun hmat i) j
 
 theorem kappa2_randsvdMatrix_eq_of_attained_bounds {n : ℕ}
     (U V : RSqMat n) (sigma : ℕ → ℝ)

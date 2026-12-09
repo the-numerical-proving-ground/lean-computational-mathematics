@@ -43,7 +43,7 @@ theorem truncatedElementwiseProbability_eventProb_of_pos {m n s : ℕ}
       (sqMagTraceProbability (steps := s) (elementwiseTruncate tau A) hden).eventProb
         {samples | some samples ∈ E} := by
   classical
-  simp only [truncatedElementwiseProbability, dif_pos hden]
+  simp only [truncatedElementwiseProbability, dite_eq_left hden]
   exact FiniteProbability.eventProb_onSome _ _
 
 theorem truncatedElementwiseProbability_eventProb_of_not_pos {m n s : ℕ}

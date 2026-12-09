@@ -1001,7 +1001,7 @@ theorem literalStructuredMixedStability_identity
   let QInv := OneAddInverse K hK
   have hx : xHat =
       ((FInv + Delta3) * (1 + E) * DInv * (F + Delta2)).mulVec b := by
-    simpa [n, F, FInv, d, g, hHat, xHat, Delta2, Delta3, E, DInv] using
+    simpa [n, F, FInv, d, g, hHat, xHat, Delta2, Delta3, E, DInv] using!
       literalRoundedCirculantSolve_composed
         fp hgamma4 weight mu hmu hw t c b hvalid hd
   have heq := circulantSolve_inverse_perturbation_identity F FInv D DInv E EInv Delta2 Delta3 QInv

@@ -2,8 +2,8 @@ import Mathlib.Algebra.BigOperators.Group.Finset.Basic
 import Mathlib.Algebra.BigOperators.Ring.Finset
 import Mathlib.Algebra.Order.BigOperators.Group.Finset
 import Mathlib.Analysis.Asymptotics.Lemmas
-import Mathlib.Data.Real.Basic
-import Mathlib.Data.Real.Sqrt
+import Mathlib.Basic.Real.Basic
+import Mathlib.Analysis.Real.Sqrt
 import Mathlib.LinearAlgebra.Matrix.SchurComplement
 import Mathlib.Logic.Equiv.Fin.Basic
 import Mathlib.Tactic.Abel
@@ -936,7 +936,7 @@ theorem exists_blockLUOneStep_fact_norms_from_matrix_stage_history_first_split_t
       rw [hA11_inv]
       exact congr_fun
         (congr_fun (invOf_mul_self (blockMatrixFirstSplitA11 Ablk)) s) t
-    simpa [Matrix.mul_apply, blockMatrixFirstSplitA11] using hmul
+    simpa [Matrix.mul_apply, blockMatrixFirstSplitA11] using! hmul
   let L := blockLUOneStepL Ablk (pivotInv 0) L_S
   let U := blockLUOneStepU Ablk U_S
   have hBounds :=
@@ -1574,7 +1574,7 @@ theorem exists_blockLUOneStep_fact_product_from_matrix_stage_history_first_split
       rw [hA11_inv]
       exact congr_fun
         (congr_fun (invOf_mul_self (blockMatrixFirstSplitA11 Ablk)) s) t
-    simpa [Matrix.mul_apply, blockMatrixFirstSplitA11] using hmul
+    simpa [Matrix.mul_apply, blockMatrixFirstSplitA11] using! hmul
   let L := blockLUOneStepL Ablk (pivotInv 0) L_S
   let U := blockLUOneStepU Ablk U_S
   refine ⟨L, U, ?_, ?_⟩
@@ -1723,7 +1723,7 @@ theorem blockLUExists_blockLUOneStep_fact_product_from_matrix_stage_history_firs
       rw [hA11_inv]
       exact congr_fun
         (congr_fun (invOf_mul_self (blockMatrixFirstSplitA11 Ablk)) s) t
-    simpa [Matrix.mul_apply, blockMatrixFirstSplitA11] using hmul
+    simpa [Matrix.mul_apply, blockMatrixFirstSplitA11] using! hmul
   let L := blockLUOneStepL Ablk (pivotInv 0) L_S
   let U := blockLUOneStepU Ablk U_S
   refine ⟨L, U, ?_, ?_⟩

@@ -2,8 +2,8 @@ import Mathlib.Algebra.BigOperators.Group.Finset.Basic
 import Mathlib.Algebra.BigOperators.Ring.Finset
 import Mathlib.Algebra.Order.BigOperators.Group.Finset
 import Mathlib.Analysis.Asymptotics.Lemmas
-import Mathlib.Data.Real.Basic
-import Mathlib.Data.Real.Sqrt
+import Mathlib.Basic.Real.Basic
+import Mathlib.Analysis.Real.Sqrt
 import Mathlib.LinearAlgebra.Matrix.SchurComplement
 import Mathlib.Logic.Equiv.Fin.Basic
 import Mathlib.Tactic.Abel
@@ -1639,14 +1639,15 @@ theorem active_column_dom_step_of_local_schur_bound {m : ℕ}
         stageNorm k j p + ∑ i ∈ tail, (if i = j then 0 else stageNorm k i p) := by
     rw [hactive_eq, Finset.sum_insert hp_not]
     simp only [if_true, zero_add]
-    have htail_insert_j :
-        tail = insert j (tail.erase j) := by
-      rw [Finset.insert_erase]
-      simpa [tail, activeBlockIndices, hj]
-    rw [htail_insert_j]
-    have hj_not_erase : j ∉ tail.erase j := by simp
-    rw [Finset.sum_insert hj_not_erase]
-    simp [hp_ne_j.symm]
+    have hj_mem : j ∈ tail := by simpa [tail, activeBlockIndices] using hj
+    have hleft := Finset.sum_erase_add tail
+      (fun i => if i = p then 0 else stageNorm k i p) hj_mem
+    have hright := Finset.sum_erase_add tail
+      (fun i => if i = j then 0 else stageNorm k i p) hj_mem
+    rw [← hleft, ← hright]
+    simp only [if_pos rfl, if_true, add_zero, if_neg hp_ne_j.symm]
+    rw [add_comm (stageNorm k j p)]
+    apply congrArg (fun total => total + stageNorm k j p)
     apply Finset.sum_congr rfl
     intro i hi
     have hij : i ≠ j := by

@@ -61,7 +61,6 @@ theorem exponentGap_nineteen_finiteNormalRange :
           (90 : ℝ) := by
       norm_num [FloatingPointFormat.decimalOneDigitTwoExponentFormat,
         FloatingPointFormat.maxFiniteMagnitude, FloatingPointFormat.betaR]
-      rfl
     simpa [hmax] using (by norm_num : (19 : ℝ) ≤ 90)
 
 /-- In the one-digit decimal format, `20 - 1` rounds to `20`, because the exact
@@ -103,9 +102,6 @@ theorem exponentGap_sub_twenty_one_rounds_to_twenty :
       FloatingPointFormat.decimalOneDigitTwoExponentFormat,
       FloatingPointFormat.normalizedValue, FloatingPointFormat.signValue,
       FloatingPointFormat.betaR]
-    change (1 : ℝ) < |(9 : ℝ)|
-    rw [abs_of_pos (by norm_num : (0 : ℝ) < 9)]
-    norm_num
   have hround : fmt.finiteRoundToEven x = b :=
     fmt.sourceRoundToEvenEvidence_eq_right_of_realOrderAdjacent_strict_between_right_closer
       hpolicy hadj hstrict hrightCloser

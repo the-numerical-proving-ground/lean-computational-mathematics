@@ -392,7 +392,7 @@ theorem independentWeightedSumLocalMGF
     have hProd :
         (∏ i, ∫ ω, Real.exp (lam * (a i * X i ω)) ∂μ) ≤
           ∏ i, Real.exp ((a i * K i) ^ 2 * lam ^ 2) := by
-      refine Finset.prod_le_prod ?_ ?_
+      refine Finset.prod_le_prod₀ ?_ ?_
       · intro i _; exact integral_nonneg (fun ω => Real.exp_nonneg _)
       · intro i _; exact (hfac i).2
     calc
@@ -546,7 +546,7 @@ lemma expRemainder_le_geometric {x : ℝ} (hx : 0 ≤ x) (hx3 : x < 3) :
   have hsumL : Summable (fun n : ℕ => x ^ (n + 2) / ((n + 2).factorial : ℝ)) := by
     have hinj : Function.Injective (fun n : ℕ => n + 2) := fun a b hab =>
       Nat.add_right_cancel hab
-    simpa [f] using hsum.comp_injective hinj
+    simpa [f, Function.comp_def] using! hsum.comp_injective hinj
   have hsumR : Summable (fun n : ℕ => (x ^ 2 / 2) * (x / 3) ^ n) :=
     (summable_geometric_of_lt_one hr0 hr1).mul_left _
   calc
@@ -702,7 +702,7 @@ private theorem boundedSumMGF
         (∏ i, ∫ ω, Real.exp (lam * (1 * X i ω)) ∂μ) ≤
           ∏ i, Real.exp (((lam ^ 2 / 2) / (1 - lam * K / 3)) *
             ∫ ω, X i ω ^ 2 ∂μ) := by
-      refine Finset.prod_le_prod ?_ ?_
+      refine Finset.prod_le_prod₀ ?_ ?_
       · intro i _; exact integral_nonneg (fun ω => Real.exp_nonneg _)
       · intro i _; simpa using (hcoord i).2
     calc
@@ -862,7 +862,6 @@ theorem bernsteinBoundedTailOfMGFBound
     have hEventNull : μ {ω | |∑ i, X i ω| ≥ t} = 0 := by
       have hEventAE : {ω | |∑ i, X i ω| ≥ t} =ᵐ[μ] (∅ : Set Ω) := by
         filter_upwards [hSumZero] with ω hω
-        apply propext
         change (t ≤ |∑ i, X i ω|) ↔ False
         rw [hω, abs_zero]
         exact iff_false_intro (not_le_of_gt htpos)
@@ -1088,6 +1087,7 @@ theorem bernsteinTailPsiOne
     rw [hFzero]; positivity
   have hden2 : 2 * (psiOneScale * (m + 0)) ≠ 0 := by
     simp only [add_zero]; positivity
+  have hmAdd : Continuous (fun e : ℝ => m + e) := continuous_const.add continuous_id
   have hgcont : ContinuousAt g 0 := by
     rw [hg]
     have h1 : ContinuousAt (fun e : ℝ => t ^ 2 / (4 * (psiOneScale ^ 2 * F e))) 0 :=
@@ -1095,7 +1095,7 @@ theorem bernsteinTailPsiOne
         ((continuous_const.mul (continuous_const.mul hFcont)).continuousAt) hden1
     have h2 : ContinuousAt
         (fun e : ℝ => t / (2 * (psiOneScale * (m + e)))) 0 :=
-      ContinuousAt.div continuousAt_const (by fun_prop) hden2
+      ContinuousAt.div continuousAt_const ((continuous_const.mul (continuous_const.mul hmAdd)).continuousAt) hden2
     exact continuousAt_const.mul
       ((Real.continuous_exp.continuousAt).comp ((h1.min h2).neg))
   have hlim : Filter.Tendsto g (nhdsWithin 0 (Set.Ioi 0)) (nhds (g 0)) :=
@@ -1274,14 +1274,17 @@ theorem bernsteinWeightedTailPsiOne :
     simp only [add_zero]; positivity
   have hden2 : 2 * (psiOneScale * (m + 0) * Ainf) ≠ 0 := by
     simp only [add_zero]; positivity
+  have hmAdd : Continuous (fun e : ℝ => m + e) := continuous_const.add continuous_id
   have hgcont : ContinuousAt g 0 := by
     rw [hg]
     have h1 : ContinuousAt
         (fun e : ℝ => t ^ 2 / (4 * (psiOneScale ^ 2 * (m + e) ^ 2 * A2))) 0 :=
-      ContinuousAt.div continuousAt_const (by fun_prop) hden1
+      ContinuousAt.div continuousAt_const
+        ((continuous_const.mul ((continuous_const.mul (hmAdd.pow 2)).mul continuous_const)).continuousAt) hden1
     have h2 : ContinuousAt
         (fun e : ℝ => t / (2 * (psiOneScale * (m + e) * Ainf))) 0 :=
-      ContinuousAt.div continuousAt_const (by fun_prop) hden2
+      ContinuousAt.div continuousAt_const
+        ((continuous_const.mul ((continuous_const.mul hmAdd).mul continuous_const)).continuousAt) hden2
     exact continuousAt_const.mul
       ((Real.continuous_exp.continuousAt).comp ((h1.min h2).neg))
   have hlim : Filter.Tendsto g (nhdsWithin 0 (Set.Ioi 0)) (nhds (g 0)) :=
@@ -1406,14 +1409,17 @@ theorem bernsteinAverageTailPsiOne
   have hden2 : 2 * ((Fintype.card ι : ℝ)⁻¹ *
       (psiOneScale * (m + 0))) ≠ 0 := by
     simp only [add_zero]; positivity
+  have hmAdd : Continuous (fun e : ℝ => m + e) := continuous_const.add continuous_id
   have hgcont : ContinuousAt g 0 := by
     rw [hg]
     have h1 : ContinuousAt (fun e : ℝ => t ^ 2 /
         (4 * ((Fintype.card ι : ℝ)⁻¹ * (psiOneScale * (m + e)) ^ 2))) 0 :=
-      ContinuousAt.div continuousAt_const (by fun_prop) hden1
+      ContinuousAt.div continuousAt_const
+        ((continuous_const.mul (continuous_const.mul ((continuous_const.mul hmAdd).pow 2))).continuousAt) hden1
     have h2 : ContinuousAt (fun e : ℝ => t /
         (2 * ((Fintype.card ι : ℝ)⁻¹ * (psiOneScale * (m + e))))) 0 :=
-      ContinuousAt.div continuousAt_const (by fun_prop) hden2
+      ContinuousAt.div continuousAt_const
+        ((continuous_const.mul (continuous_const.mul (continuous_const.mul hmAdd))).continuousAt) hden2
     exact continuousAt_const.mul
       ((Real.continuous_exp.continuousAt).comp ((h1.min h2).neg))
   have hlim : Filter.Tendsto g (nhdsWithin 0 (Set.Ioi 0)) (nhds (g 0)) :=

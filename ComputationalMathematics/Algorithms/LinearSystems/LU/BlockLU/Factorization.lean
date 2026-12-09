@@ -191,7 +191,7 @@ theorem det_blockMatrixFlat_eq_blockMatrixFlatFin {m r : ℕ}
     rcases jt with ⟨j, t⟩
     simp [blockMatrixFlat, blockMatrixFlatFin]
   rw [hflat]
-  simpa [Matrix.submatrix] using
+  simpa [Matrix.submatrix] using!
     (Matrix.det_submatrix_equiv_self
       (finProdFinEquiv : Fin m × Fin r ≃ Fin (m * r))
       (blockMatrixFlatFin A :
@@ -511,24 +511,8 @@ noncomputable def blockMatrixFirstSplitToFlatProductEquiv {m r : ℕ} :
     · subst i
       dsimp
       simp
-    · have hsucc : Fin.succ (i.pred hi) = i := Fin.succ_pred i hi
-      dsimp
+    · dsimp
       simp [hi]
-      constructor
-      · have hpair :
-            finProdFinEquiv.symm (finProdFinEquiv (i.pred hi, s)) =
-              (i.pred hi, s) :=
-          finProdFinEquiv.symm_apply_apply (i.pred hi, s)
-        have hfst := congrArg Prod.fst hpair
-        change (finProdFinEquiv (i.pred hi, s)).divNat = i.pred hi at hfst
-        rw [hfst, hsucc]
-      · have hpair :
-            finProdFinEquiv.symm (finProdFinEquiv (i.pred hi, s)) =
-              (i.pred hi, s) :=
-          finProdFinEquiv.symm_apply_apply (i.pred hi, s)
-        have hsnd := congrArg Prod.snd hpair
-        change (finProdFinEquiv (i.pred hi, s)).modNat = s at hsnd
-        exact hsnd
 
 /-- Reindex the first-split scalar ordering `Fin (r + m*r)` to the uniform
     flat ordering `Fin ((m+1)*r)`. -/
@@ -896,7 +880,7 @@ theorem det_blockMatrixFirstSplitFlat_eq_blockMatrixFlatFin
       Matrix.det (blockMatrixFlatFin A :
         Matrix (Fin ((m + 1) * r)) (Fin ((m + 1) * r)) ℝ) := by
   rw [blockMatrixFirstSplitFlat_eq_blockMatrixFlatFin_reindex A]
-  simpa [Matrix.submatrix] using
+  simpa [Matrix.submatrix] using!
     (Matrix.det_submatrix_equiv_self
       (blockMatrixFirstSplitToFlatFinEquiv :
         Fin (r + m * r) ≃ Fin ((m + 1) * r))
@@ -925,7 +909,7 @@ theorem matrix_invOf_eq_of_isRightInverse {r : ℕ}
   symm
   apply invOf_eq_right_inv
   ext i j
-  simpa [Matrix.mul_apply] using hRight i j
+  simpa [Matrix.mul_apply, Matrix.one_apply] using hRight i j
 
 /-- The determinant of the sum-indexed first-split block matrix agrees with
     the determinant of the uniform flattening of the same block matrix. -/

@@ -232,7 +232,6 @@ theorem hypotenuseNormalization_decimalOneDigitThreeExponent_mul_three_halves_ro
     · have hmax : fmt.maxFiniteMagnitude = 90 := by
         norm_num [fmt, decimalOneDigitThreeExponentFormat,
           maxFiniteMagnitude, betaR]
-        rfl
       simpa [x, hmax] using (by norm_num : (9 / 4 : ℝ) ≤ 90)
   have hpolicy :
       fmt.sourceRoundToEvenEvidence x (fmt.finiteRoundToEven x) :=
@@ -322,7 +321,6 @@ theorem hypotenuseNormalization_decimalOneDigitThreeExponent_exact_trace_range_a
     · have hmax : fmt.maxFiniteMagnitude = (90 : ℝ) := by
         norm_num [fmt, decimalOneDigitThreeExponentFormat,
           maxFiniteMagnitude, betaR]
-        rfl
       rw [hmax]
       norm_num [BasicOp.exact]
   have hzero :
@@ -339,7 +337,6 @@ theorem hypotenuseNormalization_decimalOneDigitThreeExponent_exact_trace_range_a
     · have hmax : fmt.maxFiniteMagnitude = (90 : ℝ) := by
         norm_num [fmt, decimalOneDigitThreeExponentFormat,
           maxFiniteMagnitude, betaR]
-        rfl
       rw [hmax]
       norm_num [BasicOp.exact]
   have hsqrt : fmt.finiteNormalRange (Real.sqrt (2 : ℝ)) := by
@@ -360,7 +357,6 @@ theorem hypotenuseNormalization_decimalOneDigitThreeExponent_exact_trace_range_a
       have hmax : fmt.maxFiniteMagnitude = (90 : ℝ) := by
         norm_num [fmt, decimalOneDigitThreeExponentFormat,
           maxFiniteMagnitude, betaR]
-        rfl
       rw [hmax]
       linarith
   have hdiv :
@@ -372,7 +368,6 @@ theorem hypotenuseNormalization_decimalOneDigitThreeExponent_exact_trace_range_a
     · have hmax : fmt.maxFiniteMagnitude = (90 : ℝ) := by
         norm_num [fmt, decimalOneDigitThreeExponentFormat,
           maxFiniteMagnitude, betaR]
-        rfl
       rw [hmax]
       norm_num [BasicOp.exact]
   exact ⟨hmul, hzero, hadd, hsqrt, hdiv⟩

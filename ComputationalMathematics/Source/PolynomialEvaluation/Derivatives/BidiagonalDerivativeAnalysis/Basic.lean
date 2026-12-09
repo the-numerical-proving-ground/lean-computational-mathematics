@@ -1,5 +1,5 @@
 import Mathlib.Data.List.TakeDrop
-import Mathlib.Data.Real.Basic
+import Mathlib.Basic.Real.Basic
 import Mathlib.Tactic
 import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.Ring
@@ -53,7 +53,7 @@ theorem derivativeBidiagonalUInv_square_entry
         ((j.val - i.val + 1 : ℕ) : ℝ) * r ^ (j.val - i.val)
       else 0 := by
   by_cases hij : i.val ≤ j.val
-  · rw [if_pos hij]
+  · rw [ite_eq_left hij]
     have hterm : ∀ k : Fin n,
         derivativeBidiagonalUInv r n i k * derivativeBidiagonalUInv r n k j =
           if k ∈ Finset.Icc i j then r ^ (j.val - i.val) else 0 := by
@@ -94,7 +94,7 @@ theorem derivativeBidiagonalUInv_square_entry
         have hcard : j.val + 1 - i.val = j.val - i.val + 1 := by omega
         rw [Finset.sum_const, Fin.card_Icc]
         simp [hcard, nsmul_eq_mul]
-  · rw [if_neg hij]
+  · rw [ite_eq_right hij]
     apply Finset.sum_eq_zero
     intro k _hk
     by_cases hik : i.val ≤ k.val

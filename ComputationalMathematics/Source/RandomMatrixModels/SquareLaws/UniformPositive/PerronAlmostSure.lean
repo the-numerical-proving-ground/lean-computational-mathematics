@@ -66,7 +66,6 @@ theorem uniformUnitIntervalMatrixMeasure_strictlyPositive (n : ℕ) :
         exact ⟨hx, hx.le, hx1⟩
     rw [hinter, Real.volume_Ioc]
     norm_num
-    rfl
   calc
     (Measure.pi (fun _ : Fin n ↦
         Measure.pi (fun _ : Fin n ↦ volume.restrict (Set.Icc (0 : ℝ) 1))))

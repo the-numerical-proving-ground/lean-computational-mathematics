@@ -195,7 +195,7 @@ theorem flDGTTRFRun_perm_eq_dgttrfPermEquivRun (fp : FPModel) (n : ℕ)
             simp [t, flDGTTRFStepAt, hchoice, ip]
           have htbit : t.ipiv i = true := by
             simp [t, flDGTTRFStepAt, hchoice]
-          rw [htperm, htbit, if_pos rfl, hprefix]
+          rw [htperm, htbit, ite_eq_left rfl, hprefix]
           funext j
           have hipi : ip ≠ i := by
             intro h
@@ -250,9 +250,8 @@ theorem flDGTTRFRun_du2_eq_zero_of_steps_le_val (fp : FPModel) (n : ℕ)
           ⟨steps, Nat.lt_trans (Nat.lt_succ_self steps) hstep⟩
         have hji : j ≠ i := by
           intro h
-          have := Fin.mk.inj h
-          simp at this
-          omega
+          have hval : j.val = steps := congrArg Fin.val h
+          exact (Nat.ne_of_lt (Nat.lt_of_lt_of_le (Nat.lt_succ_self steps) hj)) hval.symm
         rw [flDGTTRFStepAt_du2_of_ne fp _ _ _ hstep hji]
         exact ih j (by omega)
       · exact ih j (by omega)

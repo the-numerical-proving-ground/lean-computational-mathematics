@@ -37,14 +37,14 @@ theorem expMeasureOne_real_Ioi (a : ℝ) (ha : 0 ≤ a) :
   have hcompl := probReal_add_probReal_compl
     (μ := expMeasure 1) (s := Iic a) measurableSet_Iic
   rw [← ProbabilityTheory.cdf_eq_real,
-    ProbabilityTheory.cdf_expMeasure_eq (by norm_num), if_pos ha] at hcompl
+    ProbabilityTheory.cdf_expMeasure_eq (by norm_num), ite_eq_left ha] at hcompl
   simp only [compl_Iic] at hcompl
   simp only [one_mul] at hcompl
   linarith
 
 /-- The obstruction variable is measurable. -/
 theorem measurable_centeredScaledExponential : Measurable centeredScaledExponential := by
-  simpa [centeredScaledExponential] using
+  simpa [centeredScaledExponential] using!
     (measurable_const.mul measurable_id).sub measurable_const
 
 /-- The obstruction variable is integrable under the rate-one exponential law. -/
@@ -75,7 +75,7 @@ theorem psiOneGauge_centeredScaledExponential_lt_top :
       ENNReal.ofReal_lt_top
   have hadd := psiOneGauge_add_le (μ := expMeasure 1)
     (X := fun x : ℝ ↦ 2 * x) (Y := fun _x : ℝ ↦ (-2 : ℝ))
-  exact lt_of_le_of_lt (by simpa [centeredScaledExponential] using hadd)
+  exact lt_of_le_of_lt (by simpa [centeredScaledExponential] using! hadd)
     (ENNReal.add_lt_top.mpr ⟨hscaled, hconst⟩)
 
 /-- A singleton family of copies of the obstruction variable is independent. -/

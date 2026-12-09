@@ -298,13 +298,13 @@ theorem sourceConstructedPivotedStoredQRSwapSeq_fix_prefix
       subst j
       exact Nat.lt_irrefl k hj
     have hqge : k ≤ q.val := by
-      simpa [q, col] using householderActiveMaxPivotColumn_ge row col
+      simpa [q, col] using! householderActiveMaxPivotColumn_ge row col
         (fl_sourceConstructedPivotedStoredQRMatrixSeq fp hn hmn A k)
     have hjq : j ≠ q := by
       intro h
       subst j
       omega
-    simp only [sourceConstructedPivotedStoredQRSwapSeq, dif_pos hk]
+    simp only [sourceConstructedPivotedStoredQRSwapSeq, dite_eq_left hk]
     exact Equiv.swap_apply_of_ne_of_ne hjc hjq
   · simp [sourceConstructedPivotedStoredQRSwapSeq, hk]
 /-- Executed column exchanges map the active suffix into itself. -/
@@ -319,9 +319,9 @@ theorem sourceConstructedPivotedStoredQRSwapSeq_maps_active
     let q := householderActiveMaxPivotColumn row col
       (fl_sourceConstructedPivotedStoredQRMatrixSeq fp hn hmn A k)
     have hqge : k ≤ q.val := by
-      simpa [q, col] using householderActiveMaxPivotColumn_ge row col
+      simpa [q, col] using! householderActiveMaxPivotColumn_ge row col
         (fl_sourceConstructedPivotedStoredQRMatrixSeq fp hn hmn A k)
-    simp only [sourceConstructedPivotedStoredQRSwapSeq, dif_pos hk]
+    simp only [sourceConstructedPivotedStoredQRSwapSeq, dite_eq_left hk]
     by_cases hjc : j = col
     · subst j
       rw [Equiv.swap_apply_left]
@@ -512,13 +512,13 @@ theorem sourceConstructedPivotedStoredQRSwappedPanel_pivotColumn_eq_zero_of_inpu
     rw [hSinv]
     exact Nat.not_lt.mpr hi
   have hpoint := congrFun hx (S i)
-  simp only [sourceConstructedPivotedStoredQRActiveInput, dif_pos hk,
+  simp only [sourceConstructedPivotedStoredQRActiveInput, dite_eq_left hk,
     sourceConstructedActiveInput,
     sourceConstructedActivePanelPerm] at hpoint
   change (if (S (S i)).val < k then 0 else
       sourceConstructedPivotedStoredQRSwappedPanel fp hn hmn A k
         (S (S i)) (pivotedQRActiveCol k hk)) = 0 at hpoint
-  rw [if_neg hactive, hSinv] at hpoint
+  rw [ite_eq_right hactive, hSinv] at hpoint
   exact hpoint
 /-- The exact raw shadow vector has the same zero prefix as the executed
 active-tail constructor. -/
@@ -547,7 +547,7 @@ theorem sourceConstructedPivotedStoredQRExactRawVector_zero_prefix
   have hSS : S (S i) = i := by
     simp [hS]
   have hxSi : x (S i) = 0 := by
-    simp only [x, sourceConstructedPivotedStoredQRActiveInput, dif_pos hk,
+    simp only [x, sourceConstructedPivotedStoredQRActiveInput, dite_eq_left hk,
       sourceConstructedActiveInput]
     change sourceConstructedActivePanelPerm k S
       (sourceConstructedPivotedStoredQRSwappedPanel fp hn hmn A k)
@@ -666,7 +666,7 @@ theorem fl_sourceConstructedPivotedStoredQRMatrixSeq_succ_eq_swappedPanel_of_inp
     simpa [hm, row, col, As, sourceConstructedPivotedStoredQRActiveInput,
       sourceConstructedPivotedStoredQRRowSwap, hk] using hx
   simp only [fl_householderCoxHighamConstructedPanelStep]
-  rw [dif_pos hxDirect]
+  rw [dite_eq_left hxDirect]
   by_cases hjPrev : j.val < k
   · simp [hjPrev]
   by_cases hiPrev : i.val < k
@@ -722,7 +722,7 @@ theorem sourceConstructedPivotedStoredQRExactRawVectorPerm_zero_of_masked
     rw [hrowval] at hq
     omega
   have hxq : x q = 0 := by
-    simp only [x, sourceConstructedPivotedStoredQRActiveInput, dif_pos hk,
+    simp only [x, sourceConstructedPivotedStoredQRActiveInput, dite_eq_left hk,
       sourceConstructedActiveInput]
     change sourceConstructedActivePanelPerm k S
       (sourceConstructedPivotedStoredQRSwappedPanel fp hn hmn A k)
@@ -730,7 +730,7 @@ theorem sourceConstructedPivotedStoredQRExactRawVectorPerm_zero_of_masked
     change (if (S q).val < k then 0 else
       sourceConstructedPivotedStoredQRSwappedPanel fp hn hmn A k
         (S q) (pivotedQRActiveCol k hk)) = 0
-    rw [if_pos (by simpa [S] using hq)]
+    rw [ite_eq_left (by simpa [S] using hq)]
   rw [show sourceConstructedPivotedStoredQRExactRawVectorPerm fp hn hmn A k =
       householderVector hm x by rfl]
   rw [householderVector_tail hm x q hqFirst, hxq]
@@ -780,7 +780,7 @@ theorem sourceConstructedPivotedStoredQRPseq_matMulVec_eq_work
       simp [hv0]
     · change v0 q * b (S q) =
         v0 q * (if (S q).val < k then 0 else b (S q))
-      rw [if_neg hq]
+      rw [ite_eq_right hq]
   have hmask := matMulVec_householder_eq_of_coordinate_weighted_eq
     v0 bp c beta (S i) hcoord hweighted
   rw [show sourceConstructedPivotedStoredQRPseq fp hn hmn A k =
@@ -824,7 +824,7 @@ theorem sourceConstructedPivotedStoredQREseq_activeTrailing_abs_le
     rfl
   have hxdef : x = sourceConstructedActiveInput k S As col := by
     dsimp [x]
-    rw [sourceConstructedPivotedStoredQRActiveInput, dif_pos hk]
+    rw [sourceConstructedPivotedStoredQRActiveInput, dite_eq_left hk]
   have hv0def : v0 = householderVector hm x := by
     rfl
   have hbetadef : beta = householderBetaFromScale hm x := by
@@ -849,7 +849,7 @@ theorem sourceConstructedPivotedStoredQREseq_activeTrailing_abs_le
     exact Nat.not_lt.mpr hi
   have hAp : Ap (S i) j = As i j := by
     change (if (S (S i)).val < k then 0 else As (S (S i)) j) = As i j
-    rw [if_neg hWorkActive, hSinv]
+    rw [ite_eq_right hWorkActive, hSinv]
   have hv : v0 (S i) =
       sourceConstructedPivotedStoredQRExactRawVector fp hn hmn A k i := by
     rfl
@@ -871,7 +871,7 @@ theorem sourceConstructedPivotedStoredQREseq_activeTrailing_abs_le
     rw [← hSdef, ← hxdef]
     exact hx
   simp only [fl_householderCoxHighamConstructedPanelStep]
-  rw [dif_neg hxDirect]
+  rw [dite_eq_right hxDirect]
   simp only [hjPrev, if_false, Nat.not_lt.mpr hi, hjPivot]
   simp only [fl_householderApplyMatrixRect]
   rw [← hSdef, ← hApdef, ← hxdef]

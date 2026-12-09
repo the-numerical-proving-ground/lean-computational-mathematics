@@ -1,8 +1,8 @@
 import Mathlib.Algebra.BigOperators.Field
 import Mathlib.Algebra.BigOperators.Group.Finset.Basic
 import Mathlib.Algebra.Order.BigOperators.Group.Finset
-import Mathlib.Data.Real.Basic
-import Mathlib.Data.Real.Sqrt
+import Mathlib.Basic.Real.Basic
+import Mathlib.Analysis.Real.Sqrt
 import Mathlib.LinearAlgebra.Matrix.Block
 import Mathlib.LinearAlgebra.Matrix.NonsingularInverse
 import Mathlib.LinearAlgebra.Matrix.Rank
@@ -220,24 +220,24 @@ theorem pivoted_spec_rank_R {n : ℕ} {A R : Fin n → Fin n → ℝ}
       (if i.val = k.val then (1:ℝ) else 0) * R ⟨k.val, by omega⟩ j
     by_cases hi : i.val < r
     · rw [Finset.sum_eq_single (⟨i.val, hi⟩ : Fin r)]
-      · rw [if_pos rfl, one_mul]
+      · rw [ite_eq_left rfl, one_mul]
       · intro b _ hb
-        rw [if_neg (fun hbe => hb (Fin.ext hbe.symm)), zero_mul]
+        rw [ite_eq_right (fun hbe => hb (Fin.ext hbe.symm)), zero_mul]
       · intro h
         exact absurd (Finset.mem_univ _) h
     · rw [hspec.R_rank_zero i j (by omega)]
       symm
       apply Finset.sum_eq_zero
       intro k _
-      rw [if_neg (by omega), zero_mul]
+      rw [ite_eq_right (by omega), zero_mul]
   have hfac2 : Rtop = E' * Matrix.of R := by
     ext k j
     show R ⟨k.val, by omega⟩ j = ∑ i : Fin n,
       (if k.val = i.val then (1:ℝ) else 0) * R i j
     rw [Finset.sum_eq_single (⟨k.val, by omega⟩ : Fin n)]
-    · rw [if_pos rfl, one_mul]
+    · rw [ite_eq_left rfl, one_mul]
     · intro b _ hb
-      rw [if_neg (fun hbe => hb (Fin.ext hbe.symm)), zero_mul]
+      rw [ite_eq_right (fun hbe => hb (Fin.ext hbe.symm)), zero_mul]
     · intro h
       exact absurd (Finset.mem_univ _) h
   have hfac3 : Matrix.of (fun i j : Fin r =>
@@ -246,9 +246,9 @@ theorem pivoted_spec_rank_R {n : ℕ} {A R : Fin n → Fin n → ℝ}
     show R ⟨k.val, by omega⟩ ⟨k'.val, by omega⟩ = ∑ j : Fin n,
       R ⟨k.val, by omega⟩ j * (if j.val = k'.val then (1:ℝ) else 0)
     rw [Finset.sum_eq_single (⟨k'.val, by omega⟩ : Fin n)]
-    · rw [if_pos rfl, mul_one]
+    · rw [ite_eq_left rfl, mul_one]
     · intro b _ hb
-      rw [if_neg (fun hbe => hb (Fin.ext hbe)), mul_zero]
+      rw [ite_eq_right (fun hbe => hb (Fin.ext hbe)), mul_zero]
     · intro h
       exact absurd (Finset.mem_univ _) h
   have hMrank : (Matrix.of (fun i j : Fin r =>

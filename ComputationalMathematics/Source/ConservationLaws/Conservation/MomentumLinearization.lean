@@ -17,13 +17,13 @@ theorem momentumLinearization : momentumLinearizationTarget := by
   have hdensity : HasDerivAt
       (fun amplitude : ℝ => densityBackground + amplitude * densityPerturbation)
       densityPerturbation 0 := by
-    simpa only [one_smul] using
+    simpa only [one_smul] using!
       ((hasDerivAt_id (x := (0 : ℝ))).smul_const densityPerturbation).const_add
         densityBackground
   have hvelocity : HasDerivAt
       (fun amplitude : ℝ => velocityBackground + amplitude * velocityPerturbation)
       velocityPerturbation 0 := by
-    simpa only [one_smul] using
+    simpa only [one_smul] using!
       ((hasDerivAt_id (x := (0 : ℝ))).smul_const velocityPerturbation).const_add
         velocityBackground
   convert hdensity.mul hvelocity using 1

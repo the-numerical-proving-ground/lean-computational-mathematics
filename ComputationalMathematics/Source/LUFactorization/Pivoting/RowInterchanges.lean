@@ -108,7 +108,7 @@ theorem firstPivotRowSwap_det_ne_zero {m : ℕ}
     have hperm :=
       Matrix.det_permute (R := ℝ) e
         (Matrix.of A : Matrix (Fin (m + 1)) (Fin (m + 1)) ℝ)
-    simpa [e, rowPermutedMatrix, Matrix.of_apply] using hperm
+    simpa [e, rowPermutedMatrix, Matrix.of_apply] using! hperm
   rw [hdet_eq]
   have hsign : ((Equiv.Perm.sign e : ℤ) : ℝ) ≠ 0 := by
     rcases Int.units_eq_one_or (Equiv.Perm.sign e) with hs | hs <;> simp [hs]
@@ -1259,7 +1259,7 @@ theorem det_eq_pivot_mul_firstSchurComplement_det {m : ℕ}
       intro h
       rw [h] at hab'
       simp at hab'
-    simp only [hE, Matrix.of_apply, if_neg hne, if_neg hb0]
+    simp only [hE, Matrix.of_apply, ite_eq_right hne, ite_eq_right hb0]
   have hEdet : E.det = 1 := by
     rw [Matrix.det_of_lowerTriangular _ hEtri]
     refine Finset.prod_eq_one (fun i _ => ?_)
@@ -1271,7 +1271,7 @@ theorem det_eq_pivot_mul_firstSchurComplement_det {m : ℕ}
     · subst hi
       rw [Finset.sum_eq_single (0 : Fin (m + 1))
         (fun t _ ht => by
-          rw [if_neg (Ne.symm ht), if_neg ht, zero_mul])
+          rw [ite_eq_right (Ne.symm ht), ite_eq_right ht, zero_mul])
         (fun h => absurd (Finset.mem_univ _) h)]
       simp
     · have hne0i : (0 : Fin (m + 1)) ≠ i := Ne.symm hi
@@ -1279,7 +1279,7 @@ theorem det_eq_pivot_mul_firstSchurComplement_det {m : ℕ}
         (Finset.subset_univ ({0, i} : Finset (Fin (m + 1))))
         (fun t _ ht => by
           simp only [Finset.mem_insert, Finset.mem_singleton, not_or] at ht
-          rw [if_neg (fun h => ht.2 h.symm), if_neg ht.1, zero_mul])]
+          rw [ite_eq_right (fun h => ht.2 h.symm), ite_eq_right ht.1, zero_mul])]
       rw [Finset.sum_pair hne0i]
       by_cases hj : j = 0
       · subst hj
@@ -1300,7 +1300,7 @@ theorem det_eq_pivot_mul_firstSchurComplement_det {m : ℕ}
     ext i j
     simp only [Matrix.submatrix_apply, hR, Matrix.of_apply, Fin.zero_succAbove,
       luFirstSchurComplement]
-    rw [if_neg (Fin.succ_ne_zero i), if_neg (Fin.succ_ne_zero j)]
+    rw [ite_eq_right (Fin.succ_ne_zero i), ite_eq_right (Fin.succ_ne_zero j)]
   have hRdet : R.det
       = A 0 0 *
         (Matrix.of (luFirstSchurComplement A) : Matrix (Fin m) (Fin m) ℝ).det := by
@@ -1500,7 +1500,7 @@ theorem leadingPrincipalBlock_det_eq_pivot_product {n k : ℕ}
               L (Fin.castLE hk i) r * U r (Fin.castLE hk j) := hsum.symm
         _ = A (Fin.castLE hk i) (Fin.castLE hk j) := hprod
         _ = Aₖ i j := by simp [Aₖ]
-  simpa [Aₖ, Uₖ] using hLUₖ.det_eq_prod_U_diag
+  simpa [Aₖ, Uₖ] using! hLUₖ.det_eq_prod_U_diag
 
 /-- / support**, nonzero leading determinant
 consequence for an exact LU certificate: a leading principal block is
@@ -1781,7 +1781,7 @@ theorem rowColPermutedMatrix_det_ne_zero {n : ℕ}
       have hperm :=
         Matrix.det_permute' eTau
           (Matrix.of A : Matrix (Fin n) (Fin n) ℝ)
-      simpa [B, eTau, colPermutedMatrix, Matrix.of_apply] using hperm
+      simpa [B, eTau, colPermutedMatrix, Matrix.of_apply] using! hperm
     rw [hdet_eq]
     have hsign : ((Equiv.Perm.sign eTau : ℤ) : ℝ) ≠ 0 := by
       rcases Int.units_eq_one_or (Equiv.Perm.sign eTau) with hs | hs <;>
@@ -1797,7 +1797,7 @@ theorem rowColPermutedMatrix_det_ne_zero {n : ℕ}
       Matrix.det_permute (R := ℝ) eSigma
         (Matrix.of B : Matrix (Fin n) (Fin n) ℝ)
     simpa [B, eSigma, rowColPermutedMatrix,
-      rowPermutedMatrix, Matrix.of_apply] using hperm
+      rowPermutedMatrix, Matrix.of_apply] using! hperm
   rw [hdet_eq]
   have hsign : ((Equiv.Perm.sign eSigma : ℤ) : ℝ) ≠ 0 := by
     rcases Int.units_eq_one_or (Equiv.Perm.sign eSigma) with hs | hs <;>
@@ -1899,7 +1899,7 @@ theorem completePivot_firstSchurComplement_maxEntryNorm_le_two {m : ℕ}
   calc
     maxEntryNorm hm (luFirstSchurComplement B)
         ≤ 2 * maxEntryNorm (Nat.succ_pos m) B := by
-          simpa [B, firstPivotRowSwap, rowPermutedMatrix] using
+          simpa [B, firstPivotRowSwap, rowPermutedMatrix] using!
             hpartial_bound
     _ = 2 * maxEntryNorm (Nat.succ_pos m) A := by rw [hBmax]
 
@@ -1938,7 +1938,7 @@ theorem firstPivotRowColSwap_det_ne_zero {m : ℕ}
         (Matrix.of B : Matrix (Fin (m + 1)) (Fin (m + 1)) ℝ)
     simpa [B, sigma, tau, eTau, rowColPermutedMatrix,
       rowPermutedMatrix, colPermutedMatrix, Matrix.of_apply]
-      using hperm
+      using! hperm
   rw [hdet_eq]
   exact mul_ne_zero (by simp) hB_det
 
@@ -1959,7 +1959,7 @@ theorem permutedLUFactSpec_to_CompletePermutedLUFactSpec_id {n : ℕ}
   refine ⟨?_, ?_⟩
   · show IsPermutation n (fun j : Fin n => j)
     exact Function.bijective_id
-  · simpa [colPermutedMatrix] using hLU
+  · simpa [colPermutedMatrix] using! hLU
 
 /-- a source `PAQ = LU` certificate is an ordinary exact
 LU certificate for the row-and-column permuted matrix. -/
@@ -3391,7 +3391,7 @@ theorem rectDoolittleUWorkAbs_le_of_exact_product_margin
     doolittleUWorkAbs_le_of_exact_product_margin
       (n := n) (fp := fp) (A := Arow) (L_hat := Lrow)
       (U_hat := U) (k := k) (j := j) hmargin'
-  simpa [Arow, Lrow, rectDoolittleUWorkAbs] using hraw
+  simpa [Arow, Lrow, rectDoolittleUWorkAbs] using! hraw
 
 /-- The same rectangular upper exact-product margin also dominates the upper
 exact-product term itself. -/
@@ -3443,7 +3443,7 @@ theorem rectDoolittleLWorkAbs_le_of_exact_product_margin
     doolittleLWorkAbs_le_of_exact_product_margin
       (n := n) (fp := fp) (A := Arow) (L_hat := Lrow)
       (U_hat := U) (i := k) (k := k) hmargin'
-  simpa [Arow, Lrow, rectDoolittleLWorkAbs] using hraw
+  simpa [Arow, Lrow, rectDoolittleLWorkAbs] using! hraw
 
 /-- The same rectangular lower exact-product margin also dominates the lower
 exact-product term itself. -/
@@ -3503,7 +3503,7 @@ theorem rectDoolittleLNumeratorAbs_le_of_exact_product_numerator_margin
       (n := n) (fp := fp) (A := Arow) (L_hat := Lrow)
       (U_hat := U) (i := k) (k := k) hk hmargin'
   simpa [Arow, Lrow, rectDoolittleLNumeratorAbs,
-    rectFlDoolittleLNumerator, flDoolittleLNumerator] using hraw
+    rectFlDoolittleLNumerator, flDoolittleLNumerator] using! hraw
 
 /-- Exact upper-entry target before floating-point subtraction in the
 rectangular literal Doolittle row fold. -/
@@ -3974,7 +3974,7 @@ theorem rectAbsBudgetCertificate_of_literal_doolittle_source_budgets
     have hres :=
       rectFlDoolittleUEntry_residual_abs_le
         fp hmn A L U k j hk
-    simpa [hU_entry_eq k j hkj] using hres
+    simpa [hU_entry_eq k j hkj] using! hres
   U_budget_le_compression := hU_budget_le
   L_abs_residual := by
     intro i k hki
@@ -4577,7 +4577,7 @@ theorem rectDenseLoopCertificate_to_squareDenseLoopCertificate
   U_lower_zero := hC.U_lower_zero
   U_entry_eq := by
     intro k j hkj
-    simpa [rectFlDoolittleUEntry, rectRow] using
+    simpa [rectFlDoolittleUEntry, rectRow] using!
       hC.U_entry_eq k j hkj
   L_entry_eq := by
     intro i k hki
@@ -4610,7 +4610,7 @@ theorem rectAbsBudgetCertificate_to_squareAbsBudgetCertificate
   U_lower_zero := hC.U_lower_zero
   U_entry_eq := by
     intro k j hkj
-    simpa [rectFlDoolittleUEntry, rectRow] using
+    simpa [rectFlDoolittleUEntry, rectRow] using!
       hC.U_entry_eq k j hkj
   L_entry_eq := by
     intro i k hki

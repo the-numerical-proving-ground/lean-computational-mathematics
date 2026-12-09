@@ -9,10 +9,10 @@ import Mathlib.Analysis.Calculus.LocalExtr.Basic
 import Mathlib.Analysis.InnerProductSpace.NormPow
 import Mathlib.Analysis.InnerProductSpace.Rayleigh
 import Mathlib.Analysis.Normed.Algebra.GelfandFormula
-import Mathlib.Analysis.Seminorm
+import Mathlib.Analysis.Normed.Module.Seminorm.Basic
 import Mathlib.Analysis.SpecialFunctions.Sqrt
 import Mathlib.Data.Fintype.BigOperators
-import Mathlib.Data.Real.Basic
+import Mathlib.Basic.Real.Basic
 import Mathlib.LinearAlgebra.Matrix.Irreducible.Defs
 import Mathlib.Order.Fin.Basic
 import Mathlib.Tactic.FieldSimp
@@ -79,7 +79,7 @@ theorem rect_general_xnext_eq_boydSmoothRectUpdate {m n : ℕ}
     rw [hdp]
     rfl
   change realLpDualUnit hn hpq.symm (P.zof x) = _
-  rw [realLpDualUnit, if_neg (by simpa [hzof] using hz),
+  rw [realLpDualUnit, ite_eq_right (by simpa [hzof] using hz),
     realLpDual_eq_realLpGradient hpq.symm (P.zof x)]
   · simp [boydSmoothRectUpdate, hzof]
   · simpa [hzof] using hz

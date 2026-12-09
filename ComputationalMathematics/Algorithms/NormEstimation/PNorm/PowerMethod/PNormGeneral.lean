@@ -6,7 +6,7 @@ import Mathlib.Analysis.Calculus.LocalExtr.Basic
 import Mathlib.Analysis.InnerProductSpace.NormPow
 import Mathlib.Analysis.SpecialFunctions.Sqrt
 import Mathlib.Data.Fintype.BigOperators
-import Mathlib.Data.Real.Basic
+import Mathlib.Basic.Real.Basic
 import Mathlib.Tactic.FieldSimp
 import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.Ring
@@ -67,7 +67,7 @@ noncomputable def pNormPair_general {n : ℕ} (hn : 0 < n)
       (m := n) (n := n) hn p (le_of_lt hpq.lt) (realRectToCMatrix A)
     have hbound := hval.1 (fun j : Fin n => (v j : ℂ))
     simpa [realMatrixLpNorm, realVecLpNorm, complexMatrixVecMul,
-      realRectToCMatrix] using hbound
+      realRectToCMatrix] using! hbound
 
 /-- Fully concrete smooth general-`p` instance (`1 < p,q < infinity`) for
 the,, and the relation. -/

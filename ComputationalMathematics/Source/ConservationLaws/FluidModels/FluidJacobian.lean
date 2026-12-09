@@ -38,7 +38,7 @@ private theorem fluidStateFlux_hasFDerivAt
     have hsum := hquot.add hp
     change HasFDerivAt
       (fun state : Fin 2 → ℝ => state 1 * state 1 / state 0 + pressureLaw (state 0)) _ state
-    convert hsum using 1
+    convert! hsum using 1
     ext v
     simp [state, fluidFluxJacobian, fluidConservedState, Matrix.toLin'_apply,
       Matrix.vecHead, Matrix.vecTail, div_eq_mul_inv]

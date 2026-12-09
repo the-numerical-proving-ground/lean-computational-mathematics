@@ -134,10 +134,10 @@ theorem burgersSelectedField_entropy_rectangle_forward
     simp
   have ht : 0 < t := lt_of_le_of_ne hst (Ne.symm ht0)
   by_cases horder : left ≤ right
-  · simpa only [burgersSelectedField, if_pos horder] using
+  · simpa only [burgersSelectedField, ite_eq_left horder] using
       (burgersRarefactionGlobalCandidate_entropy_rectangle_from_initial
         left right reference a b t horder ht).le
-  · simpa only [burgersSelectedField, if_neg horder] using
+  · simpa only [burgersSelectedField, ite_eq_right horder] using
       travelingRiemannJump_entropy_rectangle left right ((left + right) / 2)
         (fun u => |u - reference|) (burgersKruzkovFlux reference)
         (burgersKruzkovFlux_shock_dissipation left right reference (le_of_not_ge horder))
@@ -157,7 +157,7 @@ theorem burgersSelectedField_entropy_flux_integrable_forward
       simp
     have hup : 0 < u := lt_of_le_of_ne hu (Ne.symm hu0)
     by_cases horder : left ≤ right
-    · simpa only [burgersSelectedField, if_pos horder] using
+    · simpa only [burgersSelectedField, ite_eq_left horder] using
         burgersRarefactionGlobalCandidate_entropy_flux_integrable_from_initial
           left right reference x u horder hup
     · have heq : (fun τ => burgersKruzkovFlux reference
@@ -166,7 +166,7 @@ theorem burgersSelectedField_entropy_flux_integrable_forward
             (riemannData (burgersKruzkovFlux reference left) (burgersKruzkovFlux reference right)
               (burgersKruzkovFlux reference right)) ((left + right) / 2) x τ) := by
         funext τ
-        simp only [burgersSelectedField, if_neg horder, travelingWave, riemannData]
+        simp only [burgersSelectedField, ite_eq_right horder, travelingWave, riemannData]
         split_ifs <;> rfl
       rw [heq]
       exact travelingWave_intervalIntegrable_time _ (riemannData_intervalIntegrable _ _ _)

@@ -589,7 +589,7 @@ theorem givens_stored_replay_rowwise_backward_stable
                   (Fin.castAdd k i) j)) b)
             (0 : Fin k -> Real)) := by
     simpa [GivensStoredRoundedOutput,
-      GivensRoundedY1, GivensRoundedRTop] using
+      GivensRoundedY1, GivensRoundedRTop] using!
       happ.replay_eq
   simpa [GivensRoundedRowwiseCoefficient] using
     (q_method_fixed_accumulation_rowwise_backward_stable

@@ -63,7 +63,7 @@ theorem entrywiseConjugateMatrix_norm {n : ℕ}
     intro x
     rw [haction]
     rw [conjugateEuclidean_norm]
-    simpa only [conjugateEuclidean_norm] using
+    simpa only [conjugateEuclidean_norm] using!
       (((Matrix.toEuclideanCLM (n := Fin n) (𝕜 := ℂ)) M).le_opNorm
         (ConjugateEuclidean x))
   apply le_antisymm (hle A)

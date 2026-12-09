@@ -182,7 +182,7 @@ theorem signedPascalConvolutionInt (i j : ℕ) :
         · have hsub : i - j ≠ 0 := by omega
           simp [hij, hsub]
   · have hij : i ≠ j := by omega
-    rw [if_neg hij]
+    rw [ite_eq_right hij]
     apply Finset.sum_eq_zero
     intro k hk
     have hki : k ≤ i := Nat.lt_succ_iff.mp (Finset.mem_range.mp hk)

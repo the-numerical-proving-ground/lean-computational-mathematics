@@ -1,4 +1,5 @@
 import ComputationalMathematics.HDP.Scalar.IndependentSums.PoissonChernoff
+import ComputationalMathematics.Analysis.Probability.MathlibCompatibility
 
 /-! contract for Remark 2.3.4. -/
 

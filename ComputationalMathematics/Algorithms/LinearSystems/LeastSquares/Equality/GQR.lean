@@ -1,7 +1,7 @@
 import Mathlib.Algebra.BigOperators.Group.Finset.Basic
 import Mathlib.Algebra.Order.BigOperators.Group.Finset
 import Mathlib.Data.Fin.Tuple.Sort
-import Mathlib.Data.Real.Basic
+import Mathlib.Basic.Real.Basic
 import Mathlib.LinearAlgebra.Dual.Lemmas
 import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.Ring
@@ -1411,7 +1411,7 @@ theorem GQRAQTallCase.exists_of_qr_reversed_cols_with_bottom_reversed_columns
             have horth :
                 (∑ i : Fin (r + q), Q2 i (Fin.rev row) * Q2 i k) =
                   idMatrix q (Fin.rev row) k := by
-              simpa [GramSchmidtOrthonormalColumns, rectangularGram] using
+              simpa [GramSchmidtOrthonormalColumns, rectangularGram] using!
                 hQ2 (Fin.rev row) k
             rw [horth]
       _ = R (Fin.rev row) (Fin.rev col) := by
@@ -1485,7 +1485,7 @@ theorem GQRAQTallCase.exists_of_square_qr_reversed_cols_with_bottom_reversed_col
   have hQ2' : GramSchmidtOrthonormalColumns Q2' := by
     intro a b
     simpa [Q2', Qfull', GramSchmidtOrthonormalColumns, rectangularGram,
-      idMatrix, Fin.castAdd] using
+      idMatrix, Fin.castAdd] using!
       hQfull'.col_orthonormal (Fin.castAdd r a) (Fin.castAdd r b)
   have hR : IsUpperTriangular q R := by
     intro i j hji
@@ -1589,7 +1589,7 @@ theorem GQRAQTallCase.exists_of_exact_householder_reversed_cols {r q : ℕ}
   have hQ2' : GramSchmidtOrthonormalColumns Q2' := by
     intro a b
     simpa [Q2', GramSchmidtOrthonormalColumns, rectangularGram, idMatrix,
-      Fin.castAdd] using
+      Fin.castAdd] using!
       hQfull.col_orthonormal (Fin.castAdd r a) (Fin.castAdd r b)
   have hR : IsUpperTriangular q R := by
     intro i j hji
@@ -2763,7 +2763,7 @@ theorem GeneralizedQRFactorization.constraint_eq {r p q : ℕ}
   calc
     rectMatMulVec B (matMulVec (p + q) h.Q y)
         = rectMatMulVec (rectMatMul B h.Q) y := by
-            simpa [y, matMulVec] using
+            simpa [y, matMulVec] using!
               (rectMatMulVec_rectMatMul B h.Q y).symm
     _ = rectMatMulVec (matMulRect p (p + q) (p + q) B h.Q) y := rfl
     _ = rectMatMulVec (gqrBQBlock h.S) y := by rw [h.bq_eq]
@@ -2841,7 +2841,7 @@ theorem GeneralizedQRFactorization.objective_eq_transformed {r p q : ℕ}
               (matMulRect (r + q) (p + q) (p + q) A h.Q)
               b y h.orthU.transpose
     _ = lsObjective A b (matMulVec (p + q) h.Q y) := by
-            simpa [matMulVec, rectMatMulVec] using
+            simpa [matMulVec, rectMatMulVec] using!
               lsObjective_matMulRect_right (r + q) (p + q) (p + q)
                 A h.Q b y
 /-- Block-form version of `objective_eq_transformed`: after rewriting
@@ -2928,7 +2928,7 @@ private theorem GeneralizedQRFactorization.transformed_A_action_eq
                 rectMatMulVec
                     (matMulRect (r + q) (p + q) (p + q) A h.Q) y =
                   rectMatMulVec A (matMulVec (p + q) h.Q y) := by
-              simpa [matMulRect, matMulVec] using
+              simpa [matMulRect, matMulVec] using!
                 rectMatMulVec_rectMatMul A h.Q y
             rw [hy]
 private theorem GeneralizedQRFactorization.transformed_A_zero_of_A_zero
@@ -3359,7 +3359,7 @@ theorem GeneralizedQRFactorization.rectOpNorm2Le_reduced_delta_of_gqrAQ2Block
 theorem frobNormRect_gqrBQBlock {p q : ℕ}
     (S : Fin p → Fin p → ℝ) :
     frobNormRect (gqrBQBlock (q := q) S) = frobNormRect S := by
-  simpa [gqrBQBlock] using
+  simpa [gqrBQBlock] using!
     (frobNormRect_zeroRightCols_append (m := p) (p := p) (q := q) S)
 /-- With no trailing columns, the displayed GQR constraint block is exactly
     its square triangular block. -/
@@ -3446,7 +3446,7 @@ theorem GeneralizedQRFactorization.sourceBFromBlocks_eq {r p q : ℕ}
     gqrSourceBFromBlocks h.Q h.S = B := by
   have hbq :
       matMulRectRight B h.Q = gqrBQBlock h.S := by
-    simpa [matMulRectRight] using h.bq_eq
+    simpa [matMulRectRight] using! h.bq_eq
   have hright : rectMatMul h.Q (matTranspose h.Q) = idMatrix (p + q) := by
     ext i j
     simpa [rectMatMul, idMatrix] using h.orthQ.right_inv i j
@@ -3469,7 +3469,7 @@ theorem GeneralizedQRFactorization.frobNormRect_S_eq_sourceB {r p q : ℕ}
     frobNormRect h.S = frobNormRect B := by
   have hbq :
       matMulRectRight B h.Q = gqrBQBlock h.S := by
-    simpa [matMulRectRight] using h.bq_eq
+    simpa [matMulRectRight] using! h.bq_eq
   calc
     frobNormRect h.S = frobNormRect (gqrBQBlock (q := q) h.S) := by
       exact (frobNormRect_gqrBQBlock h.S).symm
@@ -3607,7 +3607,7 @@ theorem GeneralizedQRFactorization.sourceAFromBlocks_eq {r p q : ℕ}
     gqrAQBlock h.L11 h.L21 h.L22
   let AQ : Fin (r + q) → Fin (p + q) → ℝ := matMulRectRight A h.Q
   have haq : matMulRectLeft (matTranspose h.U) AQ = M := by
-    simpa [M, AQ, matMulRectRight] using h.aq_eq
+    simpa [M, AQ, matMulRectRight] using! h.aq_eq
   have hUright : rectMatMul h.U (matTranspose h.U) = idMatrix (r + q) := by
     ext i j
     simpa [rectMatMul, idMatrix] using h.orthU.right_inv i j
@@ -3654,7 +3654,7 @@ theorem GeneralizedQRFactorization.frobNormRect_L22_le_sourceA {r p q : ℕ}
   let M : Fin (r + q) → Fin (p + q) → ℝ :=
     gqrAQBlock h.L11 h.L21 h.L22
   have haq : matMulRectLeft (matTranspose h.U) (matMulRectRight A h.Q) = M := by
-    simpa [M, matMulRectRight] using h.aq_eq
+    simpa [M, matMulRectRight] using! h.aq_eq
   have hMnorm : frobNormRect M = frobNormRect A := by
     calc
       frobNormRect M =

@@ -72,7 +72,7 @@ theorem eventually_budget_and_confidence
     nlinarith
   have hconfidence : Tendsto (fun m : ℕ => Real.exp (-2 * (m : ℝ) * gap ^ 2))
       atTop (𝓝 0) := by
-    simpa only [mul_assoc, mul_comm, mul_left_comm] using
+    simpa only [mul_assoc, mul_comm, mul_left_comm] using!
       Real.tendsto_exp_atBot.comp (hcast.const_mul_atTop_of_neg hcoefficient)
   have hbudgetEventually := hbudget.eventually_lt_const hright
   have hconfidenceEventually := hconfidence.eventually_lt_const

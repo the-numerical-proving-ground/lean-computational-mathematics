@@ -307,7 +307,7 @@ theorem coordinateMean_canonical_partitionFailure_lower_succ
       (mul_le_mul_right (measure_mono hneg) _)
   have hsplit : μ (sourceBad ∪ labelBad) = raw Q := by
     simpa [μ, raw, Q, e, side, latentNoiseCoordinateSplitEquiv',
-      latentNoiseCoordinateResidualMeasure] using
+      latentNoiseCoordinateResidualMeasure] using!
       latentNoiseSampleMeasure_apply_split'_outer
         (Fin.last (m + 1)) (0 : Fin (n + 1)) (sourceBad ∪ labelBad)
   have hlabelZero : μ labelBad = 0 := by

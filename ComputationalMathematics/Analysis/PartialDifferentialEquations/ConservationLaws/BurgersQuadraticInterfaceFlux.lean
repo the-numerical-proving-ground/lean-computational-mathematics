@@ -2,7 +2,7 @@
 SPDX-License-Identifier: MIT
 -/
 
-import Mathlib.Data.Real.Basic
+import Mathlib.Basic.Real.Basic
 import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.Ring
 
@@ -44,13 +44,13 @@ theorem burgers_zeroRayFlux_of_quadratic_comparisons (left right velocity : ℝ)
       else velocity ^ 2 / 2 - right * velocity) ≤ -(min 0 right) ^ 2 / 2) :
     velocity ^ 2 / 2 = max ((max 0 left) ^ 2 / 2) ((min 0 right) ^ 2 / 2) := by
   by_cases hu : 0 ≤ velocity
-  · rw [if_pos hu] at hleft hright
+  · rw [ite_eq_left hu] at hleft hright
     have hm := nonnegative_minimizer left velocity hu hleft
     have hdom : (min 0 right) ^ 2 / 2 ≤ (max 0 left) ^ 2 / 2 := by
       rw [hm.2] at hright
       linarith
     rw [max_eq_left hdom, hm.1]
-  · rw [if_neg hu] at hleft hright
+  · rw [ite_eq_right hu] at hleft hright
     have hr : max 0 (-right) = -(min 0 right) := by
       by_cases hq : 0 ≤ right
       · rw [min_eq_left hq, max_eq_left (neg_nonpos.mpr hq), neg_zero]

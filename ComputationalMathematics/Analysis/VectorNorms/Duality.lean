@@ -268,9 +268,8 @@ variable {n : ℕ} {ν : CVec n → ℝ}
 theorem exists_normingFunctionalAt_of_unit_vector (hν : IsComplexVectorNorm ν)
     {x : CVec n} (hx : ν x = 1) :
     ∃ φ : CVec n → ℂ, IsNormingFunctionalAt ν x φ := by
-  letI : NormedAddCommGroup (NormedCVec n ν) := normedAddCommGroup hν
-  letI : Module ℂ (NormedCVec n ν) :=
-    (NormedCVec.equiv n ν).module ℂ
+  letI : NormedAddCommGroup (NormedCVec n ν) :=
+    NormedAddCommGroup.ofCore (𝕜 := ℂ) (normedSpaceCore hν)
   letI : NormedSpace ℂ (NormedCVec n ν) :=
     NormedSpace.ofCore (𝕜 := ℂ) (normedSpaceCore hν)
   let x' : NormedCVec n ν := ⟨x⟩
@@ -292,12 +291,9 @@ theorem exists_normingFunctionalAt_of_unit_vector (hν : IsComplexVectorNorm ν)
       exact map_add g ⟨u⟩ ⟨v⟩
     · intro a v
       change g ⟨complexVecSMul a v⟩ = a * g ⟨v⟩
-      have hwrap : (⟨complexVecSMul a v⟩ : NormedCVec n ν) =
-          a • (⟨v⟩ : NormedCVec n ν) := by
-        ext i
-        simp [complexVecSMul]
-      rw [hwrap]
-      exact map_smul g a ⟨v⟩
+      convert g.map_smul a (⟨v⟩ : NormedCVec n ν) using 2
+      ext i
+      rfl
   · intro v
     have hle := g.le_opNorm (⟨v⟩ : NormedCVec n ν)
     rw [hg_norm] at hle

@@ -2,8 +2,8 @@ import Mathlib.Algebra.BigOperators.Group.Finset.Basic
 import Mathlib.Algebra.BigOperators.Ring.Finset
 import Mathlib.Algebra.Order.BigOperators.Group.Finset
 import Mathlib.Analysis.Asymptotics.Lemmas
-import Mathlib.Data.Real.Basic
-import Mathlib.Data.Real.Sqrt
+import Mathlib.Basic.Real.Basic
+import Mathlib.Analysis.Real.Sqrt
 import Mathlib.LinearAlgebra.Matrix.SchurComplement
 import Mathlib.Logic.Equiv.Fin.Basic
 import Mathlib.Tactic.Abel
@@ -463,7 +463,7 @@ theorem
             f i +
               ∑ j ∈ (Finset.univ.filter
                 (fun j : Fin m => i.val ≤ j.val)) \ {i}, f j := by
-          exact Finset.sum_eq_add_sum_diff_singleton i f (by simp)
+          exact Finset.sum_eq_add_sum_sdiff_singleton i f (by simp)
         _ = f i +
               ∑ j ∈ Finset.univ.filter (fun j : Fin m => i.val < j.val), f j := by
           rw [htailset]
@@ -743,7 +743,7 @@ theorem dhs_block_back_fixed_rows_spec_from_suffix_rows_and
             g i +
               ∑ j ∈ (Finset.univ.filter
                 (fun j : Fin m => i.val ≤ j.val)) \ {i}, g j := by
-          exact Finset.sum_eq_add_sum_diff_singleton i g (by simp)
+          exact Finset.sum_eq_add_sum_sdiff_singleton i g (by simp)
         _ = g i +
               ∑ j ∈ Finset.univ.filter (fun j : Fin m => i.val < j.val),
                 g j := by
@@ -773,7 +773,7 @@ theorem dhs_block_back_fixed_rows_spec_from_suffix_rows_and
       have hij : i.val < j.val := by
         simpa only [Finset.mem_filter, Finset.mem_univ, true_and] using hj
       have hneji : j ≠ i := by omega
-      simp only [DeltaU, if_neg hneji, add_zero, Matrix.add_mul]
+      simp only [DeltaU, ite_eq_right hneji, add_zero, Matrix.add_mul]
     rw [hTailExpand]
     simp only [DhatCombined]
     calc
@@ -825,7 +825,7 @@ theorem dhs_block_back_fixed_rows_spec_from_suffix_rows_and
   · intro i j s t
     by_cases hji : j = i
     · subst j
-      simp only [DeltaU, if_pos]
+      simp only [DeltaU, ite_eq_left]
       calc
         |DeltaSuffix i i s t + DeltaDiag i s t| ≤
             |DeltaSuffix i i s t| + |DeltaDiag i s t| := abs_add_le _ _
@@ -836,7 +836,7 @@ theorem dhs_block_back_fixed_rows_spec_from_suffix_rows_and
           add_le_add le_rfl
             (Finset.le_sup' (fun k => maxEntryNorm hr (DeltaDiag k))
               (Finset.mem_univ i))
-    · simp only [DeltaU, if_neg hji, add_zero]
+    · simp only [DeltaU, ite_eq_right hji, add_zero]
       calc
         |DeltaSuffix i j s t| ≤ suffixPerturbBound :=
           hSuffix.entry_bound i j s t
@@ -1014,7 +1014,7 @@ theorem dhs_two_block_back_rhs_perturbation_from_matmul_subtraction_specs
     · intro s
       calc
         |residual s| ≤ |DeltaC s 0| + |Fsub s 0| := by
-          simpa [sub_eq_add_neg, abs_neg] using
+          simpa [sub_eq_add_neg, abs_neg] using!
             abs_sub_le (DeltaC s 0) 0 (Fsub s 0)
         _ ≤ maxEntryNormRect hr (Nat.succ_pos 0) DeltaC +
             maxEntryNormRect hr (Nat.succ_pos 0) Fsub :=
@@ -1871,7 +1871,7 @@ theorem dhs_block_back_conventional_rhs_eq_zero_of_upper_suffix_zero_and
       (dhsBlockBackUpperTailRowFlat i (U i)) 0 hγ s k
     apply abs_eq_zero.mp
     apply le_antisymm
-    · simpa using herr
+    · simpa using! herr
     · exact abs_nonneg
         (fl_matMul fp r (m * r) 1
           (dhsBlockBackUpperTailRowFlat i (U i)) 0 s k)
@@ -2296,7 +2296,7 @@ theorem dhs_block_back_conventional_rhs_scale_of_small_roundoff_and_diagonal_bou
           ((U i i + DeltaDiag) * X i) ≤
           (r : ℝ) * maxEntryNormRect hr hr (U i i + DeltaDiag) *
             maxEntryNormRect hr (Nat.succ_pos 0) (X i) := by
-        simpa [rectMatMul, Matrix.mul_apply] using
+        simpa [rectMatMul, Matrix.mul_apply] using!
           maxEntryNormRect_rectMatMul_le hr hr (Nat.succ_pos 0)
             (U i i + DeltaDiag) (X i)
       _ ≤ (r : ℝ) * (2 * normU) * suffixNorm := by
@@ -3433,7 +3433,7 @@ theorem dhs_lu_solve_perturbation_firstOrder_from_conventional_single_rhs
         fp hn normA Lhat Uhat b hA hLdiag hlower hUdiag hupper hγ with
     ⟨DeltaL, DeltaU, ⟨_hDeltaL, hForward⟩, ⟨_hDeltaU, hBack⟩, hCross⟩
   refine ⟨DeltaL, DeltaU, ?_, ?_⟩
-  · simpa [rectMatMul, Matrix.mul_apply] using
+  · simpa [rectMatMul, Matrix.mul_apply] using!
       (dhs_lu_solve_perturbation_identity
         A E Lhat Uhat DeltaL DeltaU
         (fun i (_j : Fin 1) =>

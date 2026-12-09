@@ -107,8 +107,8 @@ theorem basisColMatrix_isRightInverse (b : Module.Basis (Fin n) ℝ (Fin n → �
     apply Finset.sum_congr rfl; intro k _; ring
   rw [hcomm, ← hexp]
   by_cases hij : i = j
-  · subst hij; rw [if_pos rfl]; simp [Pi.single_eq_same]
-  · rw [if_neg hij]; simp [hij]
+  · subst hij; rw [ite_eq_left rfl]; simp [Pi.single_eq_same]
+  · rw [ite_eq_right hij]; simp [hij]
 
 /-- **The column matrix is a right inverse of the coordinate matrix**
     (): `basisRowMatrix b · basisColMatrix b = I`. This is

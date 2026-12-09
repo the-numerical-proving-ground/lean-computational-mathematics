@@ -10,7 +10,7 @@ import Mathlib.Algebra.Star.UnitaryStarAlgAut
 import Mathlib.Analysis.Matrix.Order
 import Mathlib.Analysis.Matrix.Spectrum
 import Mathlib.Analysis.Normed.Algebra.Spectrum
-import Mathlib.Data.Real.Star
+import Mathlib.Basic.Real.Star
 import ComputationalMathematics.Analysis.MatrixAlgebra
 
 namespace NumStability
@@ -170,7 +170,7 @@ theorem SchulzRightResidual_tendsto_zero_of_norm_lt_one {n : Nat}
     tendsto_pow_atTop_nhds_zero_of_norm_lt_one h0
   have htwo : Tendsto (fun k : Nat => 2 ^ k) atTop atTop :=
     tendsto_pow_atTop_atTop_of_one_lt (by norm_num)
-  simpa only [SchulzRightResidual_iterate] using hpow.comp htwo
+  simpa only [SchulzRightResidual_iterate, Function.comp_def] using hpow.comp htwo
 
 /-- Precise left-residual convergence criterion: if `‖I - X0A‖₂ < 1`,
 then the exact Schulz residual converges to zero. -/
@@ -187,7 +187,7 @@ theorem SchulzLeftResidual_tendsto_zero_of_norm_lt_one {n : Nat}
     tendsto_pow_atTop_nhds_zero_of_norm_lt_one h0
   have htwo : Tendsto (fun k : Nat => 2 ^ k) atTop atTop :=
     tendsto_pow_atTop_atTop_of_one_lt (by norm_num)
-  simpa only [SchulzLeftResidual_iterate] using hpow.comp htwo
+  simpa only [SchulzLeftResidual_iterate, Function.comp_def] using hpow.comp htwo
 
 /-- The right-residual criterion yields convergence to any supplied left
 inverse.  For square matrices the inverse is unique, so this is the exact
@@ -199,7 +199,7 @@ theorem SchulzIterate_tendsto_inverse_of_rightResidual_norm_lt_one
     Tendsto (SchulzIterate A X0) atTop (nhds Ainv) := by
   have hInvMat : Ainv * A = (1 : RSqMat n) := by
     ext i j
-    simpa [Matrix.mul_apply] using hInv i j
+    simpa [Matrix.mul_apply, Matrix.one_apply] using hInv i j
   have hrepr : SchulzIterate A X0 =
       fun k => Ainv - Ainv * SchulzRightResidual A
         (SchulzIterate A X0 k) := by
@@ -224,7 +224,7 @@ theorem SchulzIterate_tendsto_inverse_of_leftResidual_norm_lt_one
     Tendsto (SchulzIterate A X0) atTop (nhds Ainv) := by
   have hInvMat : A * Ainv = (1 : RSqMat n) := by
     ext i j
-    simpa [Matrix.mul_apply] using hInv i j
+    simpa [Matrix.mul_apply, Matrix.one_apply] using hInv i j
   have hrepr : SchulzIterate A X0 =
       fun k => Ainv - SchulzLeftResidual A
         (SchulzIterate A X0 k) * Ainv := by

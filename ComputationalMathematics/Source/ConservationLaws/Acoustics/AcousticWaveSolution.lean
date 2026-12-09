@@ -73,7 +73,7 @@ theorem solution_formula
           acousticWaveSolutionInitialPressure (x + soundSpeed * t)) /
           (2 * acousticImpedance density soundSpeed)] := by
   simpa only [acousticWaveSolutionSolution,
-    acousticWaveSolutionInitialVelocity] using
+    acousticWaveSolutionInitialVelocity] using!
     acousticZeroVelocity_formula density soundSpeed hZ
       acousticWaveSolutionInitialPressure x t
 
@@ -96,14 +96,18 @@ theorem initialPressure_support (x : ℝ) :
 theorem initialPressure_intervalIntegrable (a b : ℝ) :
     IntervalIntegrable acousticWaveSolutionInitialPressure volume a b := by
   rw [intervalIntegrable_iff]
-  have hc (v : ℝ) :
-      Integrable (fun _ : ℝ => v) (volume.restrict (Set.uIoc a b)) :=
-    (intervalIntegrable_const (a := a) (b := b) (c := v)).def'
-  have hp := Integrable.piecewise (μ := volume.restrict (Set.uIoc a b))
-    (s := Set.Icc (1 : ℝ) 2) measurableSet_Icc
-    (hc 1).integrableOn (hc 0).integrableOn
-  simpa only [Set.piecewise, Set.mem_Icc,
-    acousticWaveSolutionInitialPressure] using hp
+  have hc : Integrable (fun _ : ℝ => (1 : ℝ)) (volume.restrict (Set.uIoc a b)) :=
+    (intervalIntegrable_const (a := a) (b := b) (c := (1 : ℝ))).def'
+  have hpressure : acousticWaveSolutionInitialPressure =
+      (Set.Icc (1 : ℝ) 2).indicator (fun _ => 1) := by
+    funext x
+    by_cases hx : x ∈ Set.Icc (1 : ℝ) 2
+    · rw [Set.indicator_of_mem hx]
+      exact ite_eq_left hx
+    · rw [Set.indicator_of_notMem hx]
+      exact ite_eq_right hx
+  rw [hpressure]
+  exact hc.indicator measurableSet_Icc
 
 /-- The left-going wave strength for. -/
 noncomputable def leftStrength
@@ -161,7 +165,7 @@ theorem waveSolution_weak
         (rightStrength_intervalIntegrable density soundSpeed)
         _ _ (linearAcousticsMatrix_mulVec_rightEigenvector
           bulkModulus density soundSpeed hdensity hmaterial)
-  simpa [waveSolution, q, Fin.sum_univ_succ] using
+  simpa [waveSolution, q, Fin.sum_univ_succ] using!
     finite_sum_isRectangleSolution (linearAcousticsMatrix bulkModulus density) q hq
 
 theorem waveSolution_eq

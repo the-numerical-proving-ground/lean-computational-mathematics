@@ -86,7 +86,7 @@ theorem singleHouseholder_randsvd_eq_diagonal_add_rankTwo {m n : ℕ}
   have hVsym :
       (show RSqMat n from householder n v gamma).transpose =
         (show RSqMat n from householder n v gamma) := by
-    simpa [matTranspose] using householder_symmetric n v gamma
+    simpa [matTranspose] using! householder_symmetric n v gamma
   unfold randsvdMatrix
   rw [hVsym]
   exact singleHouseholder_product_factorization

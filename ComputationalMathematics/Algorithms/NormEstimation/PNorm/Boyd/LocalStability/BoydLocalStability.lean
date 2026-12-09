@@ -7,10 +7,10 @@ import Mathlib.Analysis.Calculus.FDeriv.Comp
 import Mathlib.Analysis.Calculus.LocalExtr.Basic
 import Mathlib.Analysis.InnerProductSpace.NormPow
 import Mathlib.Analysis.Normed.Algebra.GelfandFormula
-import Mathlib.Analysis.Seminorm
+import Mathlib.Analysis.Normed.Module.Seminorm.Basic
 import Mathlib.Analysis.SpecialFunctions.Sqrt
 import Mathlib.Data.Fintype.BigOperators
-import Mathlib.Data.Real.Basic
+import Mathlib.Basic.Real.Basic
 import Mathlib.LinearAlgebra.Matrix.Irreducible.Defs
 import Mathlib.Order.Fin.Basic
 import Mathlib.Tactic.FieldSimp
@@ -108,21 +108,10 @@ theorem powerAdaptedSeminorm_apply
     (L : E →L[ℝ] E) (c : NNReal) (N : ℕ) (x : E) :
     powerAdaptedSeminorm L c N x =
       ∑ k ∈ Finset.range N, ((c ^ k)⁻¹ : NNReal) * ‖(L ^ k) x‖ := by
-  let f : ℕ → Seminorm ℝ E := fun k =>
-    (c ^ k)⁻¹ • (normSeminorm ℝ E).comp (L ^ k).toLinearMap
-  have hsum : ∀ s : Finset ℕ,
-      (∑ k ∈ s, f k) x =
-        ∑ k ∈ s, (((c ^ k)⁻¹ : NNReal) : ℝ) * ‖(L ^ k) x‖ := by
-    intro s
-    induction s using Finset.induction_on with
-    | empty => simp
-    | @insert k s hk ih =>
-        simp [hk, ih, f]
-        change (((((c ^ k)⁻¹ : NNReal) : ℝ) * ‖(L ^ k) x‖) =
-          ((c : ℝ) ^ k)⁻¹ * ‖(L ^ k) x‖)
-        push_cast
-        rfl
-  simpa [powerAdaptedSeminorm, f] using hsum (Finset.range N)
+  let evaluation : Seminorm ℝ E →+ (E → ℝ) := FunLike.coeAddMonoidHom _ _ _
+  change (evaluation (∑ k ∈ Finset.range N,
+    (c ^ k)⁻¹ • (normSeminorm ℝ E).comp (L ^ k).toLinearMap)) x = _
+  rw [map_sum, Finset.sum_apply] <;> rfl
 
 /-- The adapted seminorm is separating when at least one derivative power is
 included.  This is the lower half of its equivalence with the original norm. -/

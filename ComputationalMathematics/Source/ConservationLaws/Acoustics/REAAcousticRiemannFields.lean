@@ -233,7 +233,7 @@ theorem acousticREAClosedEvolution_face_profile
   have hx : origin + (j : ℝ) * width ∈ Set.Ioo
       (origin + (j : ℝ) * width + (-soundSpeed) * time)
       (origin + (j : ℝ) * width + soundSpeed * time) := by
-    constructor <;> dsimp <;> nlinarith [mul_pos hsound htime]
+    constructor <;> nlinarith [mul_pos hsound htime]
   have hselected := reaBoundedEvolution_eq_profile
     states fields (fun _ => -soundSpeed) (fun _ => soundSpeed)
     origin width soundSpeed step hwidth hsound.le hstep hspeeds

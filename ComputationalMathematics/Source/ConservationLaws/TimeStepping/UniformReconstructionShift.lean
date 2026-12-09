@@ -45,13 +45,13 @@ theorem uniformReconstruction_shift_nonneg
     simp only [uniformInterface, Int.cast_sub, Int.cast_one]
     ring
   by_cases hsplit : x ≤ uniformInterface origin width (i - 1) + shift
-  · rw [if_pos hsplit]
+  · rw [ite_eq_left hsplit]
     apply uniformReconstruction_eq_of_mem_Ioc origin width hwidth old (i - 1)
     constructor
     · rw [hprev]
       linarith [hx.1, hshift.2]
     · linarith
-  · rw [if_neg hsplit]
+  · rw [ite_eq_right hsplit]
     apply uniformReconstruction_eq_of_mem_Ioc origin width hwidth old i
     constructor
     · have hfront : uniformInterface origin width (i - 1) + shift < x :=
@@ -75,14 +75,14 @@ theorem uniformReconstruction_shift_nonpos
     simp only [uniformInterface, Int.cast_add, Int.cast_one]
     ring
   by_cases hsplit : uniformInterface origin width i + shift < x
-  · rw [if_pos hsplit]
+  · rw [ite_eq_left hsplit]
     apply uniformReconstruction_eq_of_mem_Ioc origin width hwidth old (i + 1)
     constructor
     · simp only [add_sub_cancel_right]
       linarith
     · rw [hnext]
       linarith [hx.2, hshift.1]
-  · rw [if_neg hsplit]
+  · rw [ite_eq_right hsplit]
     apply uniformReconstruction_eq_of_mem_Ioc origin width hwidth old i
     constructor
     · linarith [hx.1, hshift.2]

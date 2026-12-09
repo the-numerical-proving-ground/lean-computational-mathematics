@@ -59,7 +59,7 @@ theorem decimal4HalfUlp_pos : 0 < decimal4HalfUlp := by
 /-- A displayed row certifies itself under the four-decimal interval predicate. -/
 theorem decimal4DisplaysAs_self (x : ℝ) : decimal4DisplaysAs x x := by
   have hpos := decimal4HalfUlp_pos
-  constructor <;> dsimp [decimal4DisplaysAs] <;> linarith
+  constructor <;> linarith
 
 /-- Componentwise self-certification for the four-decimal display predicate. -/
 theorem vectorDecimal4DisplaysAs_self {n : ℕ} (x : Fin n → ℝ) :
@@ -410,6 +410,7 @@ theorem kahanAbsoluteFiniteSquareSteps_ieeeDouble_oneHundredThirtyFourMillionTwo
   simp [kahanAbsoluteFiniteSquareSteps,
     kahanAbsoluteIeeeDouble_square_oneHundredThirtyFourMillionTwoHundredSeventeenThousandSevenHundredTwentyEightUlpsBelowOne_eq_twoHundredSixtyEightMillionFourHundredThirtyFiveThousandFourHundredFiftyFourUlpsBelowOne]
 
+set_option maxRecDepth 10000 in
 /-- If the exact square of the current IEEE-double square phase is strictly
 below half the smallest subnormal magnitude, the finite round-to-even squaring
 operation underflows to zero. -/
@@ -428,6 +429,7 @@ theorem kahanAbsoluteIeeeDouble_square_eq_zero_of_abs_mul_lt_half_minSubnormal
     FloatingPointFormat.ieeeDoubleFormat.nearestRoundingToFinite_eq_zero_of_abs_lt_half_minSubnormalMagnitude
       hnear (by simpa [BasicOp.exact, pow_two] using hsmall)
 
+set_option maxRecDepth 10000 in
 /-- Once one exact square in the IEEE-double square phase is strictly below the
 half-min-subnormal threshold, that rounded square is zero and all later square
 steps stay zero. -/

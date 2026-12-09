@@ -2,6 +2,7 @@ import ComputationalMathematics.Analysis.FirstOrder.AsymptoticFamilies
 import ComputationalMathematics.Analysis.TestMatrices.Orthogonal.OrthogonalFibers
 import ComputationalMathematics.Analysis.TestMatrices.RandomSVD.StewartMeasurability
 import ComputationalMathematics.Upstream.Lindemann.MonoidAlgebraCompat
+import ComputationalMathematics.Analysis.Probability.MathlibCompatibility
 
 /-!
 Relocated from the historical wave owners the related development under the R09/R10 completion waves; reusable-tier destination per the reviewed route ledger.

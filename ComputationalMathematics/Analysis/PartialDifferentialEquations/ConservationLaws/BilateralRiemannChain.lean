@@ -3,7 +3,7 @@ SPDX-License-Identifier: MIT
 -/
 
 import ComputationalMathematics.Analysis.PartialDifferentialEquations.ConservationLaws.FiniteRiemannChainWindow
-import Mathlib.Data.Real.Basic
+import Mathlib.Basic.Real.Basic
 import Mathlib.Order.Interval.Set.Basic
 
 /-!
@@ -92,7 +92,7 @@ theorem bilateralRiemannChainEvolution_eq_window {E : Type*} [AddCommGroup E]
     (hradius : IsRiemannChainWindow states (fun j => fields j x time) radius) :
     bilateralRiemannChainEvolution states fields horizon hfinite x time =
       integerRiemannChainWindow states (fun j => fields j x time) radius := by
-  simp only [bilateralRiemannChainEvolution, dif_pos htime]
+  simp only [bilateralRiemannChainEvolution, dite_eq_left htime]
   exact bilateralRiemannChainAssembly_eq_window _ _ _ radius hradius
 
 /-- Increasing the radius preserves constant exterior tails. -/

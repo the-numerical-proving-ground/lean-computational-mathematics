@@ -291,7 +291,7 @@ theorem absStage_eq_entrywise_norm (t k : ℕ) :
   by_cases h : pa = qa
   · subst qa
     simp only [Matrix.kroneckerMap, Matrix.of_apply, Matrix.one_apply,
-      if_pos, one_mul]
+      ite_eq_left, one_mul]
     exact congrFun (congrFun
       (absButterfly_eq_entrywise_norm (k - 1)) pb) qb
   · simp [Matrix.kroneckerMap, h]
@@ -505,7 +505,7 @@ theorem computedStage_sub (t k : ℕ)
     StagePerturbation, Matrix.kronecker, Matrix.sub_apply]
   by_cases h : pa = qa
   · subst qa
-    simp only [Matrix.kroneckerMap, Matrix.of_apply, Matrix.one_apply, if_pos,
+    simp only [Matrix.kroneckerMap, Matrix.of_apply, Matrix.one_apply, ite_eq_left,
       one_mul]
     simpa [Nat.sub_add_cancel hk] using
       congrFun (congrFun
@@ -1260,7 +1260,7 @@ theorem binaryAbsTopStage_norm (t : ℕ) :
             (RadixTwoBitIndex (t + 1)) ℂ => M (0, j0) (0, j0)) hzero
       have h' : BinaryAbsTopStageMatrix t (0, j0) (0, j0) =
           (0 : ℂ) := by
-        simpa only [Pi.zero_apply] using h
+        simpa only [Pi.zero_apply] using! h
       simp [BinaryAbsTopStageMatrix] at h'
     exact one_ne_zero hentry
   exact hgram.resolve_right hne

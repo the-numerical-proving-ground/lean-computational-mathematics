@@ -58,7 +58,7 @@ theorem integrable_ginibreOrderedGaussianKernelIntegrand (m : ℕ) :
         ((m.factorial : ℝ) / (k.factorial : ℝ)) *
           ((p.1 - p.2) * (p.1 * p.2) ^ k))
       ((gaussianReal 0 1).prod (gaussianReal 0 1)) := by
-    apply integrable_finset_sum
+    apply integrable_finsetSum
     intro k hk
     exact (integrable_ginibreSignedGaussianMonomial k).const_mul
       ((m.factorial : ℝ) / (k.factorial : ℝ))

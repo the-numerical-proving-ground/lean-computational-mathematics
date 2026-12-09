@@ -5,6 +5,7 @@ import ComputationalMathematics.Analysis.TestMatrices.RandomSVD.StewartRecursion
 import ComputationalMathematics.Source.RandomMatrixModels.OrthogonalInvariance.GaussianQRInvariantLaws.StewartHaar.HaarConclusion
 import ComputationalMathematics.Source.RandomMatrixModels.OrthogonalInvariance.GaussianQRInvariantLaws.StewartHaar.StewartRawFiber
 import ComputationalMathematics.Upstream.Lindemann.MonoidAlgebraCompat
+import ComputationalMathematics.Analysis.Probability.MathlibCompatibility
 
 /-!
 Relocated from the historical wave owners the related development under the R09/R10 completion waves; source-tier destination per the reviewed route ledger.
@@ -127,14 +128,14 @@ theorem stewartOrthogonalGroupLaw_eq_normalizedOrthogonalHaar (n : ℕ) :
   | zero => exact stewartOrthogonalGroupLaw_zero
   | succ d hd =>
       apply stewartOrthogonalGroupLaw_succ d hd
-      simpa [stewartGaussianFiberProducer] using stewartRawFiberLaw d
+      simpa [stewartGaussianFiberProducer] using! stewartRawFiberLaw d
 
 /-- The exact Haar-distribution conclusion of the. -/
 theorem stewartHaarConclusion (n : ℕ) :
     StewartHaarConclusion n := by
   constructor
   · rw [stewartOrthogonalGroupLaw_eq_normalizedOrthogonalHaar]
-    infer_instance
+    exact normalizedOrthogonalHaar_isHaarMeasure n
   · exact stewartOrthogonalGroupLaw_univ n
 
 end NumStability

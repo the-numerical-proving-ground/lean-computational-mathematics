@@ -1,5 +1,5 @@
 import Mathlib.Algebra.BigOperators.Group.Finset.Piecewise
-import Mathlib.Data.Real.Basic
+import Mathlib.Basic.Real.Basic
 import Mathlib.LinearAlgebra.Dimension.Constructions
 import Mathlib.LinearAlgebra.FiniteDimensional.Lemmas
 import Mathlib.LinearAlgebra.Pi
@@ -68,7 +68,7 @@ theorem finrank_communityZeroSumSubspace {k : ℕ} (hk : 0 < k) :
   have hdim' :
       2 + Module.finrank ℝ (communityZeroSumSubspace k) = 2 * k := by
     simpa only [Module.finrank_fintype_fun_eq_card,
-      Fintype.card_prod, Fintype.card_fin, communityZeroSumSubspace] using hdim
+      Fintype.card_prod, Fintype.card_fin, communityZeroSumSubspace] using! hdim
   exact Nat.eq_sub_of_add_eq' hdim'
 
 end NumStability.HDP.Graph

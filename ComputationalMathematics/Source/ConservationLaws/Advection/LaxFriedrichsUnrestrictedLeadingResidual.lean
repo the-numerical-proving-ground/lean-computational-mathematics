@@ -93,15 +93,15 @@ theorem laxFriedrichs_unrestrictedLocalAdvectionLeadingResidual
   have he := ht (center - speed * ratio * width) hs
   have hlt : |old (i - 1) - (g center - width * g' center + width ^ 2 * g'' center / 2)| ≤
       (K * (1 + |speed * ratio|) ^ 3) * width ^ 3 := by
-    rw [hleft]; convert hl using 1 <;> dsimp [reach] <;> ring
+    rw [hleft]; convert hl using 1 <;> (try dsimp [reach]) <;> ring
   have hrt : |old (i + 1) - (g center + width * g' center + width ^ 2 * g'' center / 2)| ≤
       (K * (1 + |speed * ratio|) ^ 3) * width ^ 3 := by
-    rw [hright]; convert hr using 1 <;> dsimp [reach] <;> ring
+    rw [hright]; convert hr using 1 <;> (try dsimp [reach]) <;> ring
   have hst : |g (center - speed * ratio * width) -
       (g center - (speed * ratio) * width * g' center +
         ((speed * ratio) * width) ^ 2 * g'' center / 2)| ≤
       (K * (1 + |speed * ratio|) ^ 3) * width ^ 3 := by
-    convert he using 1 <;> dsimp [reach] <;> ring
+    convert he using 1 <;> (try dsimp [reach]) <;> ring
   have hb := laxFriedrichs_unrestrictedQuadraticTaylorLeadingError
     (speed * ratio) width (g center) (g' center) (g'' center)
     (old (i - 1)) (old (i + 1)) (g (center - speed * ratio * width))

@@ -64,7 +64,7 @@ theorem binaryHamming_covering_packing_binomial_bounds (n m : ℕ) :
     refine ⟨x, hxC, ?_⟩
     change edist (Hamming.toHamming y) x ≤ ((m : ℝ≥0) : ℝ≥0∞) at hxy
     rw [edist_nndist, Hamming.nndist_eq_hammingDist] at hxy
-    simpa [hammingDist_comm] using hxy
+    simpa [hammingDist_comm] using! hxy
   have hsepNat : ∀ x ∈ P, ∀ z ∈ P, x ≠ z → m < hammingDist x z := by
     intro x hx z hz hxz
     have h := hPsep hx hz hxz
@@ -77,10 +77,10 @@ theorem binaryHamming_covering_packing_binomial_bounds (n m : ℕ) :
     card_mul_hammingBallVolume_half_le_of_separated P hPfin hsepNat
   have hcoverCast : (2 ^ n : ℕ∞) ≤
       (Set.ncard C : ℕ∞) * hammingBallVolume n m := by
-    simpa only [Nat.cast_mul] using ENat.coe_le_coe.mpr hcoverCard
+    simpa only [Nat.cast_mul, Nat.cast_pow, Nat.cast_ofNat] using! ENat.natCast_le_natCast.mpr hcoverCard
   have hpackingCast : (Set.ncard P : ℕ∞) *
       hammingBallVolume n (m / 2) ≤ (2 ^ n : ℕ∞) := by
-    simpa only [Nat.cast_mul] using ENat.coe_le_coe.mpr hpackingCard
+    simpa only [Nat.cast_mul, Nat.cast_pow, Nat.cast_ofNat] using! ENat.natCast_le_natCast.mpr hpackingCard
   have hCcard : C.encard = binaryHammingCoveringNumber n m := by
     exact Metric.encard_minimalCover (binaryHammingCoveringNumber_ne_top n m)
   have hPcard : P.encard = binaryHammingPackingNumberAt n m := by

@@ -6,7 +6,7 @@ import Mathlib.Analysis.InnerProductSpace.PiL2
 import Mathlib.Analysis.InnerProductSpace.Subspace
 import Mathlib.Analysis.Matrix.PosDef
 import Mathlib.Analysis.Matrix.Spectrum
-import Mathlib.Data.Real.Basic
+import Mathlib.Basic.Real.Basic
 import Mathlib.LinearAlgebra.Basis.VectorSpace
 import Mathlib.LinearAlgebra.Charpoly.ToMatrix
 import Mathlib.LinearAlgebra.Eigenspace.Charpoly
@@ -507,14 +507,14 @@ theorem sne_source_abs_action_change
     calc
       vecNorm2 wd <= frobNormRect (finiteTranspose (absMatrixRect A)) *
           vecNorm2 (fun i => |ybar i - yhat i|) := by
-        simpa [wd, rectTransposeMulVec] using
+        simpa [wd, rectTransposeMulVec] using!
           vecNorm2_rectMatMulVec_le_frobNormRect_mul
             (finiteTranspose (absMatrixRect A))
             (fun i => |ybar i - yhat i|)
       _ = frobNorm A * vecNorm2 (fun i => ybar i - yhat i) := by
         rw [frobNormRect_finiteTranspose]
         rw [show frobNormRect (absMatrixRect A) = frobNormRect A by
-          simpa [absMatrixRect] using frobNormRect_abs A]
+          simpa [absMatrixRect] using! frobNormRect_abs A]
         rw [frobNormRect_eq_frobNormFn]
         rw [show vecNorm2 (fun i => |ybar i - yhat i|) =
             vecNorm2 (fun i => ybar i - yhat i) by

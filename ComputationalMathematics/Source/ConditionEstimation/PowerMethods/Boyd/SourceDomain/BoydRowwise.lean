@@ -10,10 +10,10 @@ import Mathlib.Analysis.Calculus.LocalExtr.Basic
 import Mathlib.Analysis.InnerProductSpace.NormPow
 import Mathlib.Analysis.InnerProductSpace.Rayleigh
 import Mathlib.Analysis.Normed.Algebra.GelfandFormula
-import Mathlib.Analysis.Seminorm
+import Mathlib.Analysis.Normed.Module.Seminorm.Basic
 import Mathlib.Analysis.SpecialFunctions.Sqrt
 import Mathlib.Data.Fintype.BigOperators
-import Mathlib.Data.Real.Basic
+import Mathlib.Basic.Real.Basic
 import Mathlib.LinearAlgebra.Matrix.Irreducible.Defs
 import Mathlib.Order.Fin.Basic
 import Mathlib.Tactic.FieldSimp
@@ -77,7 +77,7 @@ theorem rect_general_xnext_hasFDerivAt_boyd_of_rowwise_lt_two
   have hzcont : ContinuousAt
       (fun u : Fin n -> Real => boydRectTransposeActionCLM A
         (realLpGradient p (boydRectActionCLM A u))) x := by
-    simpa [boydRectNormalMap, boydRectInnerNormalMap] using
+    simpa [boydRectNormalMap, boydRectInnerNormalMap] using!
       (differentiableAt_boydRectNormalMap_of_rowwise
         hpq.lt A x hy hrowwise).continuousAt
   have hey : ∀ᶠ u in nhds x, boydRectActionCLM A u ≠ 0 :=

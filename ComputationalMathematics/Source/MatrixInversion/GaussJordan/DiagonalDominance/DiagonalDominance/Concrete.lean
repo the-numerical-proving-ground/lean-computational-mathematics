@@ -1,7 +1,7 @@
 import Mathlib.Algebra.BigOperators.Group.Finset.Basic
 import Mathlib.Algebra.BigOperators.Ring.Finset
 import Mathlib.Algebra.Order.BigOperators.Group.Finset
-import Mathlib.Data.Real.Basic
+import Mathlib.Basic.Real.Basic
 import Mathlib.Tactic.FieldSimp
 import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.Ring
@@ -408,7 +408,7 @@ theorem gjeRowDominant_gjeXabs_le_printed_add_correction
       P_abs a b <= AU_inv a b +
         c * matMul n (matMul n P_abs AU) AU_inv a b := by
     intro a b
-    simpa [AU_inv] using
+    simpa [AU_inv] using!
       abs_signed_le_abs_rightInverse_add n P P_abs (V start) U_inv c
         hPeq hUinv hResidual a b
   have hQP : matMul n Q P = idMatrix n := by
@@ -418,7 +418,7 @@ theorem gjeRowDominant_gjeXabs_le_printed_add_correction
     intro a b
     have h := abs_leftInverse_le_abs_factor_add
       n Q P P_abs (V start) c hQP hResidual a b
-    simpa [AU, X_abs, Q, gjeXabs] using h
+    simpa [AU, X_abs, Q, gjeXabs] using! h
   have hXfirst :
       X_abs i j <= matMul n AU P_abs i j +
         c * matMul n (matMul n X_abs AU) P_abs i j := by

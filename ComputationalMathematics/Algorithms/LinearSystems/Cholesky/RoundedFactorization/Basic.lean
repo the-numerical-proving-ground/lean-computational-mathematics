@@ -1,8 +1,8 @@
 import Mathlib.Algebra.BigOperators.Field
 import Mathlib.Algebra.BigOperators.Group.Finset.Basic
 import Mathlib.Algebra.Order.BigOperators.Group.Finset
-import Mathlib.Data.Real.Basic
-import Mathlib.Data.Real.Sqrt
+import Mathlib.Basic.Real.Basic
+import Mathlib.Analysis.Real.Sqrt
 import Mathlib.LinearAlgebra.Matrix.Block
 import Mathlib.LinearAlgebra.Matrix.NonsingularInverse
 import Mathlib.Tactic.FieldSimp
@@ -179,7 +179,7 @@ theorem fl_cholesky_offdiag_eq (fp : FPModel) (n : ℕ)
         (fl_cholesky fp n A i i) := by
   show fl_cholEntry fp n A i.val j.val = _
   rw [fl_cholEntry.eq_1]
-  rw [dif_pos (⟨i.isLt, j.isLt⟩ : i.val < n ∧ j.val < n), dif_pos hij]
+  rw [dite_eq_left (⟨i.isLt, j.isLt⟩ : i.val < n ∧ j.val < n), dite_eq_left hij]
   rfl
 
 /-- diagonal recurrence, matrix form**:
@@ -194,8 +194,8 @@ theorem fl_cholesky_diag_eq (fp : FPModel) (n : ℕ)
           (A j j)) := by
   show fl_cholEntry fp n A j.val j.val = _
   rw [fl_cholEntry.eq_1]
-  rw [dif_pos (⟨j.isLt, j.isLt⟩ : j.val < n ∧ j.val < n),
-      dif_neg (lt_irrefl j.val), dif_pos rfl]
+  rw [dite_eq_left (⟨j.isLt, j.isLt⟩ : j.val < n ∧ j.val < n),
+      dite_eq_right (lt_irrefl j.val), dite_eq_left rfl]
   rfl
 
 /-- **Factor-level subtraction-fold expansion** (bookkeeping
@@ -247,7 +247,7 @@ theorem fl_sub_fold_local_factors (fp : FPModel) (m : ℕ)
                 then 1 + (Fin.snoc δ' δl : Fin (m + 1) → ℝ) j.castSucc
                 else 1) = 1 := by
             intro j
-            rw [if_neg]
+            rw [ite_eq_right]
             simp only [Fin.val_last, Fin.val_castSucc]
             exact Nat.not_le.mpr j.isLt
           rw [Finset.prod_congr rfl (fun j _ => h1 j)]
@@ -291,8 +291,8 @@ theorem fl_cholEntry_leading_principal (fp : FPModel) {n k : ℕ}
       have hd := ihd hi hi
       conv_lhs => rw [fl_cholEntry.eq_1]
       conv_rhs => rw [fl_cholEntry.eq_1]
-      simp only [dif_pos h, dif_pos (⟨hi, hj⟩ : i < k ∧ j < k),
-        dif_pos hij]
+      simp only [dite_eq_left h, dite_eq_left (⟨hi, hj⟩ : i < k ∧ j < k),
+        dite_eq_left hij]
       simp only [hx, hy, hd]
   | case2 j h hjj ih =>
       intro hj _
@@ -303,15 +303,15 @@ theorem fl_cholEntry_leading_principal (fp : FPModel) {n k : ℕ}
         funext fun k' => ih k' (Nat.lt_trans k'.isLt hj) hj
       conv_lhs => rw [fl_cholEntry.eq_1]
       conv_rhs => rw [fl_cholEntry.eq_1]
-      simp only [dif_pos h, dif_pos (⟨hj, hj⟩ : j < k ∧ j < k),
-        dif_neg hjj]
+      simp only [dite_eq_left h, dite_eq_left (⟨hj, hj⟩ : j < k ∧ j < k),
+        dite_eq_right hjj]
       simp only [hx]
   | case3 i j h hij hji =>
       intro hi hj
       conv_lhs => rw [fl_cholEntry.eq_1]
       conv_rhs => rw [fl_cholEntry.eq_1]
-      simp only [dif_pos h, dif_pos (⟨hi, hj⟩ : i < k ∧ j < k),
-        dif_neg hij, dif_neg hji]
+      simp only [dite_eq_left h, dite_eq_left (⟨hi, hj⟩ : i < k ∧ j < k),
+        dite_eq_right hij, dite_eq_right hji]
   | case4 i j h =>
       intro hi hj
       exact absurd ⟨by omega, by omega⟩ h

@@ -32,6 +32,5 @@ theorem bounded_sum_hoeffding_source
       le_antisymm (le_of_not_gt hv) hnonneg
     rw [hzero]
     norm_num
-    exact (measureReal_le_one (μ := μ)).trans (by norm_num)
 
 end NumStability.HDP.Contract

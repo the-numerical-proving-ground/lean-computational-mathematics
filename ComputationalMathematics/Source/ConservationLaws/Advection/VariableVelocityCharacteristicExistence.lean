@@ -2,6 +2,7 @@
 SPDX-License-Identifier: MIT
 -/
 
+import Mathlib.Analysis.ODE.ExistUnique
 import ComputationalMathematics.Source.ConservationLaws.Advection.VariableVelocityCharacteristicExistenceTarget
 
 /-!

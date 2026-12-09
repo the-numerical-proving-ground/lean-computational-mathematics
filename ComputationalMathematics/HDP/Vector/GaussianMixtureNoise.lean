@@ -23,7 +23,7 @@ theorem canonicalNoise_isStandardNormal {m n : ℕ} (i : Fin m) :
     NumStability.HDP.Vector.Gaussian.IsStandardNormal
       (latentNoiseSampleMeasure m n)
       (fun j ω ↦ canonicalNoise ω i j) := by
-  simpa [canonicalNoise, Function.comp_def] using
+  simpa [canonicalNoise, Function.comp_def] using!
     (latentNoise_isStandardNormal n).fun_comp (canonicalRow_hasLaw m n i)
 
 /-- The canonical Gaussian noise rows are mutually independent. -/

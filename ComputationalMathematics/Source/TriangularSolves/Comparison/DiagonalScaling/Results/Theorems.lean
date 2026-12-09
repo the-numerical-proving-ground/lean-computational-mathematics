@@ -10,7 +10,7 @@
 
 import Mathlib.Data.Finset.Max
 import Mathlib.Data.Matrix.Basis
-import Mathlib.Data.Sign.Basic
+import Mathlib.Basic.Sign.Basic
 import Mathlib.LinearAlgebra.Matrix.ToLinearEquiv
 import Mathlib.Order.Interval.Finset.Fin
 import ComputationalMathematics.Algorithms.LU.GrowthFactor

@@ -72,10 +72,10 @@ theorem fl_givensQRTaskStepOfTask_other_row (fp : FPModel)
   unfold fl_givensQRTaskStepOfTask fl_givensQRTaskStep
   by_cases hzero : B t.row t.col = 0
   · simp [hzero]
-  · rw [if_neg hzero]
+  · rw [ite_eq_right hzero]
     by_cases hj : j.val < t.col.val
     · simp [hj]
-    · rw [if_neg hj, if_neg hiq]
+    · rw [ite_eq_right hj, ite_eq_right hiq]
       unfold fl_givensApplyMatrixRect
       exact fl_givensApply_other fp m t.pivot t.row i _ _ _ hip hiq
 
@@ -88,7 +88,7 @@ theorem givensQRFixedExactTaskStep_other_row (m cols : Nat)
   unfold givensQRFixedExactTaskStep givensQRTaskRotation matMulRect
   by_cases hzero : B t.row t.col = 0
   · simp [hzero, idMatrix]
-  · rw [if_neg hzero]
+  · rw [ite_eq_right hzero]
     exact givensRotation_matMulVec_other m t.pivot t.row i _ _ _ hip hiq
 
 theorem fl_givensQRTaskList_other_row (fp : FPModel)
@@ -145,12 +145,12 @@ theorem fl_givensQRTaskStepOfTask_pair_congr (fp : FPModel)
     · have hzeroY : Y t.row t.col = 0 := by rw [← hqcol]; exact hzero
       simp [hzero, hzeroY, hp j]
     · have hzeroY : Y t.row t.col ≠ 0 := by rwa [← hqcol]
-      rw [if_neg hzero, if_neg hzeroY]
+      rw [ite_eq_right hzero, ite_eq_right hzeroY]
       by_cases hj : j.val < t.col.val
       · simp [hj, hp j]
-      · rw [if_neg hj, if_neg hj]
+      · rw [ite_eq_right hj, ite_eq_right hj]
         have hpne : t.pivot ≠ t.row := t.pivot_ne_row
-        simp only [if_neg hpne]
+        simp only [ite_eq_right hpne]
         unfold fl_givensApplyMatrixRect
         simp [hp, hq]
   · intro j
@@ -159,13 +159,13 @@ theorem fl_givensQRTaskStepOfTask_pair_congr (fp : FPModel)
     · have hzeroY : Y t.row t.col = 0 := by rw [← hqcol]; exact hzero
       simp [hzero, hzeroY, hq j]
     · have hzeroY : Y t.row t.col ≠ 0 := by rwa [← hqcol]
-      rw [if_neg hzero, if_neg hzeroY]
+      rw [ite_eq_right hzero, ite_eq_right hzeroY]
       by_cases hj : j.val < t.col.val
       · simp [hj, hq j]
-      · rw [if_neg hj, if_neg hj]
+      · rw [ite_eq_right hj, ite_eq_right hj]
         by_cases hjcol : j = t.col
         · simp [hjcol]
-        · rw [if_neg hjcol, if_neg hjcol]
+        · rw [ite_eq_right hjcol, ite_eq_right hjcol]
           unfold fl_givensApplyMatrixRect
           simp [fl_givensApply_q, t.pivot_ne_row, hp, hq]
 
@@ -185,7 +185,7 @@ theorem givensQRFixedExactTaskStep_pair_congr (m cols : Nat)
     unfold givensQRFixedExactTaskStep
     by_cases hzero : B t.row t.col = 0
     · simp [givensQRTaskRotation, hzero, matMulRect_id_left, hp j]
-    · simp only [givensQRTaskRotation, if_neg hzero]
+    · simp only [givensQRTaskRotation, ite_eq_right hzero]
       change matMulVec m _ (fun k => X k j) t.pivot =
         matMulVec m _ (fun k => Y k j) t.pivot
       rw [givensRotation_matMulVec_p m t.pivot t.row _ _ _ t.pivot_ne_row]
@@ -195,7 +195,7 @@ theorem givensQRFixedExactTaskStep_pair_congr (m cols : Nat)
     unfold givensQRFixedExactTaskStep
     by_cases hzero : B t.row t.col = 0
     · simp [givensQRTaskRotation, hzero, matMulRect_id_left, hq j]
-    · simp only [givensQRTaskRotation, if_neg hzero]
+    · simp only [givensQRTaskRotation, ite_eq_right hzero]
       change matMulVec m _ (fun k => X k j) t.row =
         matMulVec m _ (fun k => Y k j) t.row
       rw [givensRotation_matMulVec_q m t.pivot t.row _ _ _ t.pivot_ne_row]
@@ -232,14 +232,14 @@ theorem fl_givensQRTaskStepOfTask_pair_sq_residual_le_gamma6
         givensC (B t.pivot t.col) (B t.row t.col) * B t.pivot j +
           givensS (B t.pivot t.col) (B t.row t.col) * B t.row j := by
       unfold givensQRFixedExactTaskStep
-      simp only [givensQRTaskRotation, if_neg hactive]
+      simp only [givensQRTaskRotation, ite_eq_right hactive]
       change matMulVec m _ (fun k => B k j) t.pivot = _
       exact givensRotation_matMulVec_p m t.pivot t.row _ _ _ t.pivot_ne_row
     have hexact_q : givensQRFixedExactTaskStep m cols t B B t.row j =
         givensC (B t.pivot t.col) (B t.row t.col) * B t.row j -
           givensS (B t.pivot t.col) (B t.row t.col) * B t.pivot j := by
       unfold givensQRFixedExactTaskStep
-      simp only [givensQRTaskRotation, if_neg hactive]
+      simp only [givensQRTaskRotation, ite_eq_right hactive]
       change matMulVec m _ (fun k => B k j) t.row = _
       exact givensRotation_matMulVec_q m t.pivot t.row _ _ _ t.pivot_ne_row
     have hfull := fl_givensApply_computed_pair_sq_error_le_gamma6
@@ -274,7 +274,7 @@ theorem fl_givensQRTaskStepOfTask_pair_sq_residual_le_gamma6
           exact fl_givensQRTaskStep_target fp m cols t.pivot t.row t.col B
         have hexactq0 : givensQRFixedExactTaskStep m cols t B B t.row t.col = 0 := by
           unfold givensQRFixedExactTaskStep
-          simp only [givensQRTaskRotation, if_neg hactive]
+          simp only [givensQRTaskRotation, ite_eq_right hactive]
           exact givensRotation_constructed_matMulRect_target_zero
             m cols t.pivot t.row t.col B t.pivot_ne_row
         rw [hactp, hactq, hexact_p, hexactq0]
@@ -714,9 +714,9 @@ theorem fl_givensQRStageFold_sequence_columnFrob_backward_error_gamma6_of_local
       m cols r Aseq Pseq (Real.sqrt 2 * gamma fp 6) hc hP hStep
   refine ⟨Q, dA, hQ, ?_, ?_⟩
   · intro i j
-    simpa [r, Aseq] using hrepr i j
+    simpa [r, Aseq] using! hrepr i j
   · intro j
-    simpa [r, Aseq, gammaTildeDimIndepGamma6] using hbound j
+    simpa [r, Aseq, gammaTildeDimIndepGamma6] using! hbound j
 
 theorem fl_givensQRStageFold_sequence_columnFrob_backward_error_gamma6
     (fp : FPModel) (m cols : Nat)

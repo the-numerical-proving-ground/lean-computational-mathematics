@@ -49,7 +49,7 @@ theorem burgersFiniteActionEvolution_positive {N : ℕ}
     (old : Fin (N + 2) → ℝ) (origin width x time : ℝ) (htime : 0 < time) :
     burgersFiniteActionEvolution old origin width x time =
       burgersFiniteActionVelocity old origin width x time :=
-  if_neg (not_le_of_gt htime)
+  ite_eq_right (not_le_of_gt htime)
 
 @[simp]
 theorem burgersFiniteActionForwardPotential_initial {N : ℕ}
@@ -62,7 +62,7 @@ theorem burgersFiniteActionForwardPotential_positive {N : ℕ}
     (old : Fin (N + 2) → ℝ) (origin width x time : ℝ) (htime : 0 < time) :
     burgersFiniteActionForwardPotential old origin width x time =
       burgersFiniteActionPotential old origin width x time :=
-  if_neg (not_le_of_gt htime)
+  ite_eq_right (not_le_of_gt htime)
 
 theorem burgersFiniteActionEvolution_joint_measurable {N : ℕ}
     (old : Fin (N + 2) → ℝ) (origin width : ℝ) :
@@ -115,20 +115,20 @@ private theorem forwardPotential_time_ordered_bound {N : ℕ}
       burgersFiniteActionForwardPotential old origin width x t| ≤
         burgersPrimitiveBound old ^ 2 * (t - s) := by
   by_cases ht : t ≤ 0
-  · simp only [burgersFiniteActionForwardPotential, if_pos ht, if_pos (hst.trans ht),
+  · simp only [burgersFiniteActionForwardPotential, ite_eq_left ht, ite_eq_left (hst.trans ht),
       sub_self, abs_zero]
     exact mul_nonneg (sq_nonneg _) (sub_nonneg.mpr hst)
   · have htpos : 0 < t := lt_of_not_ge ht
     by_cases hs : s ≤ 0
-    · rw [burgersFiniteActionForwardPotential, if_pos hs,
-        burgersFiniteActionForwardPotential, if_neg ht]
+    · rw [burgersFiniteActionForwardPotential, ite_eq_left hs,
+        burgersFiniteActionForwardPotential, ite_eq_right ht]
       have hb := burgersFiniteActionPotential_abs_sub_initial_le old origin width x t hwidth htpos
       rw [abs_sub_comm] at hb
       have hK := sq_nonneg (burgersPrimitiveBound old)
       have hKs := mul_nonpos_of_nonneg_of_nonpos hK hs
       nlinarith
-    · rw [burgersFiniteActionForwardPotential, if_neg hs,
-        burgersFiniteActionForwardPotential, if_neg ht]
+    · rw [burgersFiniteActionForwardPotential, ite_eq_right hs,
+        burgersFiniteActionForwardPotential, ite_eq_right ht]
       have hb := burgersFiniteActionPotential_time_abs_sub_le old origin width x s t
         hwidth (lt_of_not_ge hs) htpos
       rwa [abs_of_nonpos (sub_nonpos.mpr hst), neg_sub] at hb
@@ -151,7 +151,7 @@ theorem burgersFiniteActionForwardPotential_time_lipschitz {N : ℕ}
       (fun time => burgersFiniteActionForwardPotential old origin width x time) := by
   apply LipschitzWith.of_dist_le_mul
   intro s t
-  simpa only [Real.dist_eq, NNReal.coe_mk] using
+  simpa only [Real.dist_eq, NNReal.coe_mk] using!
     burgersFiniteActionForwardPotential_time_abs_sub_le old origin width x s t hwidth
 
 end NumStability

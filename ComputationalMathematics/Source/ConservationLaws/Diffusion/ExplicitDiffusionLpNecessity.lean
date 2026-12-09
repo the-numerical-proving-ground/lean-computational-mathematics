@@ -99,7 +99,7 @@ theorem explicitDiffusionFiniteLp_face_bound
   have hnorm := hs u 0 1 (by simpa using ht)
   have hv : ‖v‖ ≤ bound := by
     have hu : ‖(toLp p (u - 0) : PiLp p (fun _ : Fin cells => ℝ))‖ = 1 := by
-      simp [u, PiLp.norm_toLp_single]
+      simp [u, PiLp.toLp_single, PiLp.norm_single]
     change explicitDiffusionPhysicalWeight p width * ‖v‖ ≤
       bound * (explicitDiffusionPhysicalWeight p width *
         ‖(toLp p (u - 0) : PiLp p (fun _ : Fin cells => ℝ))‖) at hnorm

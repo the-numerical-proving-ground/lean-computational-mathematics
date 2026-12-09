@@ -10,7 +10,7 @@
 
 import Mathlib.Data.Finset.Max
 import Mathlib.Data.Matrix.Basis
-import Mathlib.Data.Sign.Basic
+import Mathlib.Basic.Sign.Basic
 import Mathlib.LinearAlgebra.Matrix.ToLinearEquiv
 import Mathlib.Order.Interval.Finset.Fin
 import ComputationalMathematics.Algorithms.LU.GrowthFactor
@@ -231,7 +231,7 @@ private theorem relative_infNorm_bound_of_componentwise_backward_error
       (by intro i; simp)
       hLeft hAx (by simpa using hPerturbed)
       (condSkeel n hn A A_inv) hM hεcond hx
-  simpa [SkeelCondAtSolutionInf] using hmain
+  simpa [SkeelCondAtSolutionInf] using! hmain
 
 
 /-- for the repository back-substitution routine:

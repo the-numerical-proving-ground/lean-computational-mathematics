@@ -57,7 +57,7 @@ theorem fairBernoulliSum_chebyshev
     exact Finset.measurable_sum Finset.univ (fun i _ ↦ hXmeas i)
   have hSmem : MemLp S 2 μ := by
     dsimp [S]
-    exact memLp_finset_sum Finset.univ (fun i _ ↦ hXmem i)
+    exact memLp_finsetSum Finset.univ (fun i _ ↦ hXmem i)
   have hMom := fairBernoulliSum_mean_variance hB hIndep hLaw
   have hMean : NumStability.HDP.Scalar.Preliminaries.expectation μ S = n / 2 := by
     simpa [NumStability.HDP.Scalar.Preliminaries.expectation, S, X, n] using hMom.1

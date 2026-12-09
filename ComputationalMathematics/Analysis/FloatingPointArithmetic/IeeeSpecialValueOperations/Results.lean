@@ -9,7 +9,7 @@
 -- only the approved P0005 module-prefix normalization.
 
 import Mathlib.Data.Nat.Digits.Lemmas
-import Mathlib.Data.Real.Basic
+import Mathlib.Basic.Real.Basic
 import Mathlib.Tactic.FieldSimp
 import Mathlib.Tactic.Ring
 import ComputationalMathematics.Analysis.Error.Measures.All

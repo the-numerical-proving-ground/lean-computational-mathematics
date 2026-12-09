@@ -32,6 +32,7 @@ import ComputationalMathematics.Analysis.Probability.Haar.HomogeneousSpaceUnique
 import ComputationalMathematics.Analysis.TestMatrices.Gaussian.GaussianOrthogonal
 import ComputationalMathematics.Analysis.TestMatrices.Orthogonal.OrthogonalHaar
 import ComputationalMathematics.Source.RandomMatrixModels.SquareLaws.RealGinibre.ProbabilityLaw.GinibreMeasure
+import ComputationalMathematics.Analysis.Probability.MathlibCompatibility
 
 /-!
 # StewartHaar GaussianQRHaar
@@ -59,7 +60,7 @@ theorem standardGaussianVectorMeasure_eq_withDensity_volume (n : ℕ) :
     (fun _ => integrable_gaussianPDFReal 0 1)
     (fun _ => gaussianPDFReal_nonneg 0 1)
   simpa [standardGaussianVectorMeasure, gaussianReal_of_var_ne_zero,
-    gaussianPDF, volume_pi] using h
+    gaussianPDF, volume_pi] using! h
 
 theorem standardGaussianVectorMeasure_absolutelyContinuous_volume (n : ℕ) :
     standardGaussianVectorMeasure n ≪ (volume : Measure (Fin n → ℝ)) := by
@@ -273,7 +274,7 @@ theorem continuous_matrixDet (n : ℕ) :
   have hmat : Continuous
       (fun A : RSqMat n => (fun i j => A i j : Matrix (Fin n) (Fin n) ℝ)) := by
     fun_prop
-  simpa only [] using hmat.matrix_det
+  simpa only [] using! hmat.matrix_det
 
 theorem measurable_matrixDet (n : ℕ) :
     Measurable (fun A : RSqMat n => (Matrix.of A).det) :=
@@ -287,7 +288,7 @@ theorem rectMatMulVec_injective_of_det_ne_zero {n : ℕ} (A : RSqMat n)
     (Matrix.isUnit_iff_isUnit_det _).mpr hunitDet
   have hinj : Function.Injective (Matrix.of A).mulVec :=
     Matrix.mulVec_injective_iff_isUnit.mpr hunit
-  simpa [rectMatMulVec, Matrix.mulVec, dotProduct, Matrix.of] using hinj
+  simpa [rectMatMulVec, Matrix.mulVec, dotProduct, Matrix.of] using! hinj
 
 theorem modifiedGramSchmidtQ_mem_orthogonalGroup_of_det_ne_zero {n : ℕ}
     (A : RSqMat n) (hdet : (Matrix.of A).det ≠ 0) :
@@ -312,11 +313,11 @@ theorem gaussianQRQMatrix_mem_orthogonalGroup (n : ℕ) (A : RSqMat n) :
     Matrix.of (gaussianQRQMatrix n A) ∈
       Matrix.orthogonalGroup (Fin n) ℝ := by
   by_cases hdet : (Matrix.of A).det = 0
-  · rw [gaussianQRQMatrix, if_pos hdet]
+  · rw [gaussianQRQMatrix, ite_eq_left hdet]
     rw [Matrix.mem_orthogonalGroup_iff' (Fin n) ℝ]
     change (1 : Matrix (Fin n) (Fin n) ℝ).transpose * 1 = 1
     simp
-  · rw [gaussianQRQMatrix, if_neg hdet]
+  · rw [gaussianQRQMatrix, ite_eq_right hdet]
     exact modifiedGramSchmidtQ_mem_orthogonalGroup_of_det_ne_zero A hdet
 
 noncomputable def gaussianQRQ (n : ℕ) (A : RSqMat n) :
@@ -370,8 +371,8 @@ theorem gaussianQRQ_orthogonalLeftMul_of_det_ne_zero {n : ℕ}
       (gaussianQRQMatrix n (orthogonalLeftMulMatrix n U A)) =
     (U : Matrix (Fin n) (Fin n) ℝ) *
       Matrix.of (gaussianQRQMatrix n A)
-  rw [gaussianQRQMatrix, if_neg hdetUA, gaussianQRQMatrix, if_neg hdet]
-  simpa [orthogonalLeftMulMatrix, Matrix.mul_apply] using congrArg Matrix.of
+  rw [gaussianQRQMatrix, ite_eq_right hdetUA, gaussianQRQMatrix, ite_eq_right hdet]
+  simpa [orthogonalLeftMulMatrix, Matrix.mul_apply] using! congrArg Matrix.of
     (modifiedGramSchmidtQ_orthogonalLeftMul n U A)
 
 /-- Distribution of the positive-diagonal QR `Q` factor of an iid standard
@@ -409,9 +410,9 @@ theorem standardGaussianVectorMeasure_map_scale (n : ℕ) (σ : ℝ) :
         (gaussianReal 0 (gaussianScaleVariance σ)) := by
     intro i
     refine ⟨by fun_prop, ?_⟩
-    simpa [gaussianScaleVariance] using
+    simpa [gaussianScaleVariance] using!
       (gaussianReal_map_const_mul (μ := 0) (v := (1 : NNReal)) σ)
-  simpa [standardGaussianVectorMeasure, gaussianScaleVector] using
+  simpa [standardGaussianVectorMeasure, gaussianScaleVector] using!
     (measurePreserving_pi
       (fun _ : Fin n => gaussianReal 0 1)
       (fun _ : Fin n =>

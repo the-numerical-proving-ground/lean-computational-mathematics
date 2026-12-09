@@ -37,7 +37,7 @@ theorem one_sub_partitionSign_mul (S : Finset V) (u v : V) :
 /-- The subgraph consisting exactly of the edges crossing `S | Sᶜ`. -/
 def crossingSubgraph (G : SimpleGraph V) (S : Finset V) : SimpleGraph V where
   Adj u v := G.Adj u v ∧ (u ∈ S) ≠ (v ∈ S)
-  symm _ _ h := ⟨G.symm h.1, not_congr eq_comm |>.mp h.2⟩
+  symm := ⟨fun _ _ h ↦ ⟨G.adj_symm h.1, not_congr eq_comm |>.mp h.2⟩⟩
   loopless := ⟨fun v h ↦ G.loopless.irrefl v h.1⟩
 
 instance (G : SimpleGraph V) [DecidableRel G.Adj] (S : Finset V) :
@@ -130,11 +130,6 @@ theorem signCutValue_partitionSign (G : SimpleGraph V) [DecidableRel G.Adj]
           2 * (if G.Adj i j ∧ (i ∈ S) ≠ (j ∈ S) then (1 : ℝ) else 0)) =
         2 * (∑ i : V, ∑ j : V,
           if G.Adj i j ∧ (i ∈ S) ≠ (j ∈ S) then (1 : ℝ) else 0) := by
-    change
-      Finset.univ.sum (fun i ↦ Finset.univ.sum (fun j ↦
-          2 * (if G.Adj i j ∧ (i ∈ S) ≠ (j ∈ S) then (1 : ℝ) else 0))) =
-        2 * Finset.univ.sum (fun i ↦ Finset.univ.sum (fun j ↦
-          if G.Adj i j ∧ (i ∈ S) ≠ (j ∈ S) then (1 : ℝ) else 0))
     rw [Finset.mul_sum]
     apply Finset.sum_congr rfl
     intro i hi

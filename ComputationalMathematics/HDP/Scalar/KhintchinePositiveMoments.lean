@@ -214,10 +214,10 @@ theorem independentSubGaussianKhintchinePosLtTwo :
       isSubGaussian_memLp_of_one_le (hSub i) (p := 3) (by norm_num)
   have hSTwo : MemLp S 2 μ := by
     dsimp [S]
-    exact memLp_finset_sum Finset.univ fun i _ => (hXTwo i).const_mul (a i)
+    exact memLp_finsetSum Finset.univ fun i _ => (hXTwo i).const_mul (a i)
   have hSThree : MemLp S 3 μ := by
     dsimp [S]
-    exact memLp_finset_sum Finset.univ fun i _ => (hXThree i).const_mul (a i)
+    exact memLp_finsetSum Finset.univ fun i _ => (hXThree i).const_mul (a i)
   have hp_le_two : ENNReal.ofReal p ≤ 2 := by
     rw [← ENNReal.ofReal_ofNat]
     exact ENNReal.ofReal_le_ofReal hp2.le
@@ -235,10 +235,10 @@ theorem independentSubGaussianKhintchinePosLtTwo :
     norm_num [A, Real.sqrt_eq_rpow]
   have hUpperP : lpNorm S (ENNReal.ofReal p) μ ≤ A := by
     have he : eLpNorm S (ENNReal.ofReal p) μ ≤ eLpNorm S 2 μ :=
-      eLpNorm_le_eLpNorm_of_exponent_le hp_le_two hSP.aestronglyMeasurable
+      eLpNorm_le_eLpNorm_of_exponent_le hp_le_two
     have hr : lpNorm S (ENNReal.ofReal p) μ ≤ lpNorm S 2 μ := by
-      rw [← toReal_eLpNorm hSP.aestronglyMeasurable,
-        ← toReal_eLpNorm hSTwo.aestronglyMeasurable]
+      rw [← toReal_eLpNorm,
+        ← toReal_eLpNorm]
       exact ENNReal.toReal_mono hSTwo.eLpNorm_ne_top he
     simpa [hNormTwo] using hr
   have hThreeKhin := (hKhin hSub hCenter hVariance hIndep a 3 (by norm_num)).2

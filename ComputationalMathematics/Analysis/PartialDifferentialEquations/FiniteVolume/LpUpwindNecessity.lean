@@ -73,7 +73,7 @@ theorem lpUpwindStep_cfl_of_eventually_l1_power_bounded (courant : ℝ)
     simpa [R] using alternatingPairing_upwindStep courant u
   have hpow (n : ℕ) : (R ^ n) (alternatingPairing test) =
       alternatingPairing (((lpUpwindStep courant).toLinearMap ^ n) test) := by
-    simpa only [Module.End.pow_apply] using (hsem.iterate_right n test).symm
+    simpa only [Module.End.pow_apply] using! (hsem.iterate_right n test).symm
   have heigen : R 1 = (1 - 2 * |courant|) • (1 : ℝ) := by simp [R]
   have heigbound : abs (1 - 2 * |courant|) ≤ 1 := by
     apply abs_eigenvalue_le_one_of_eventually_bounded_orbit R
@@ -143,7 +143,7 @@ theorem lpUpwindOneNormRefinementStable_iff_cfl
     have hiter := lpUpwindStep_iterate_error habs u (fun _ => 0) k ‖u‖ 0
       (by simp) (by intro j _hj; simp)
     have hnorm : ‖((lpUpwindStep (speed * ratio)).toLinearMap ^ k) u‖ ≤ ‖u‖ := by
-      simpa only [Module.End.pow_apply,sub_zero,mul_zero,add_zero] using hiter
+      simpa only [Module.End.pow_apply,sub_zero,mul_zero,add_zero] using! hiter
     rw [fixedRatioCourant_identity speed finalTime ratio n hT hr hn0,one_mul]
     exact mul_le_mul_of_nonneg_left hnorm
       (div_nonneg hT.le (mul_nonneg hr.le (Nat.cast_nonneg n)))

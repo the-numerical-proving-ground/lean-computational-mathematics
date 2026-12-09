@@ -1,8 +1,8 @@
 import Mathlib.Algebra.BigOperators.Group.Finset.Basic
 import Mathlib.Algebra.Order.BigOperators.Group.Finset
 import Mathlib.Analysis.SpecialFunctions.Pow.Real
-import Mathlib.Data.Real.Basic
-import Mathlib.Data.Real.Sqrt
+import Mathlib.Basic.Real.Basic
+import Mathlib.Analysis.Real.Sqrt
 import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.Ring
 import ComputationalMathematics.Algorithms.LU.GaussianElimination
@@ -646,11 +646,11 @@ theorem tridiagonalTwoByTwoLiftTrailingPerturbation_bound
       tridiagonalTwoByTwoTrailingSubproblemIndex n a = i
   · by_cases hj : ∃ b : Fin (n + 1),
         tridiagonalTwoByTwoTrailingSubproblemIndex n b = j
-    · rw [tridiagonalTwoByTwoLiftTrailingPerturbation, dif_pos hi, dif_pos hj]
+    · rw [tridiagonalTwoByTwoLiftTrailingPerturbation, dite_eq_left hi, dite_eq_left hj]
       exact hEbound (Classical.choose hi) (Classical.choose hj)
-    · rw [tridiagonalTwoByTwoLiftTrailingPerturbation, dif_pos hi, dif_neg hj]
+    · rw [tridiagonalTwoByTwoLiftTrailingPerturbation, dite_eq_left hi, dite_eq_right hj]
       simpa using hβ
-  · rw [tridiagonalTwoByTwoLiftTrailingPerturbation, dif_neg hi]
+  · rw [tridiagonalTwoByTwoLiftTrailingPerturbation, dite_eq_right hi]
     simpa using hβ
 
 /-- The lifted recursive trailing perturbation is supported entirely in the
@@ -687,7 +687,7 @@ theorem tridiagonalTwoByTwoLiftTrailingPerturbation_leadingBlockSupport
       tridiagonalTwoByTwoTrailingSubproblemIndex n a = i
   · by_cases hj : ∃ b : Fin (n + 1),
         tridiagonalTwoByTwoTrailingSubproblemIndex n b = j
-    · rw [tridiagonalTwoByTwoLiftTrailingPerturbation, dif_pos hi, dif_pos hj]
+    · rw [tridiagonalTwoByTwoLiftTrailingPerturbation, dite_eq_left hi, dite_eq_left hj]
       apply hEsupp
       rcases hlead with hilt | hjlt
       · left
@@ -706,8 +706,8 @@ theorem tridiagonalTwoByTwoLiftTrailingPerturbation_leadingBlockSupport
         have hsum : (Classical.choose hj).val + 2 < offset + 2 := by
           rwa [hval]
         exact (Nat.add_lt_add_iff_right (k := 2)).1 hsum
-    · rw [tridiagonalTwoByTwoLiftTrailingPerturbation, dif_pos hi, dif_neg hj]
-  · rw [tridiagonalTwoByTwoLiftTrailingPerturbation, dif_neg hi]
+    · rw [tridiagonalTwoByTwoLiftTrailingPerturbation, dite_eq_left hi, dite_eq_right hj]
+  · rw [tridiagonalTwoByTwoLiftTrailingPerturbation, dite_eq_right hi]
 
 /-- Package the recursive trailing perturbation lift with its ambient bound,
 shifted zero-prefix support, and embedded-entry identity. -/

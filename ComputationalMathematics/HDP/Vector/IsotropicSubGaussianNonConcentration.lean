@@ -273,7 +273,7 @@ def jointModelVector (n : ℕ) : SampleSpace n → (Fin n → ℝ) :=
 
 lemma measurable_jointModelVector (n : ℕ) :
     Measurable (jointModelVector n) := by
-  exact measurable_pi_lambda _ (measurable_modelVector n)
+  exact Measurable.of_eval (measurable_modelVector n)
 
 /-- The canonical law of the radial-spike counterexample. -/
 def counterexampleMeasure (n : ℕ) : Measure (Fin n → ℝ) :=
@@ -325,7 +325,7 @@ theorem counterexampleMeasure_norm_deviation_one {n : ℕ} (hn : 0 < n) :
     rw [hpreimage]
     simp
   · exact measurableSet_le measurable_const
-      ((NumStability.continuous_vecNorm2.measurable.sub measurable_const).abs)
+      (continuous_abs.measurable.comp (NumStability.continuous_vecNorm2.measurable.sub measurable_const))
 
 /-- There is a dimension-free family of isotropic sub-Gaussian vectors whose
 Euclidean norms fail to concentrate at their natural scale in the strongest

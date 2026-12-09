@@ -97,7 +97,7 @@ theorem exists_pointwise_first_case_whitening
       ext j k
       have hprod := (hZLaw i).comp
         ((measurable_pi_apply j).mul (measurable_pi_apply k))
-      simpa only [Covariance.secondMomentMatrix, Function.comp_def] using hprod.integral_eq
+      simpa only [Covariance.secondMomentMatrix, Function.comp_def] using! hprod.integral_eq
     exact hMoments.trans hIso
   have hWJoint : iIndepFun W μ :=
     (canonical_raw_population_whitening_samples_independent_iff_original

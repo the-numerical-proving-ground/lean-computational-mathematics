@@ -230,7 +230,7 @@ for future Golden-Thompson/Lieb-style trace-MGF arguments. -/
 theorem cstarMatrixTrace_mul_comm {ι : Type*} [Fintype ι] [DecidableEq ι]
     (M N : CStarMatrix ι ι ℂ) :
     cstarMatrixTrace (M * N) = cstarMatrixTrace (N * M) := by
-  simpa [cstarMatrixTrace, Matrix.trace, CStarMatrix.mul_apply] using
+  simpa [cstarMatrixTrace, Matrix.trace, CStarMatrix.mul_apply] using!
     (Matrix.trace_mul_comm (CStarMatrix.ofMatrix.symm M)
       (CStarMatrix.ofMatrix.symm N))
 
@@ -242,7 +242,7 @@ theorem cstarMatrixTrace_star_mul_self_re_nonneg
   have hpsd :
       (Matrix.PosSemidef
         ((CStarMatrix.ofMatrix.symm (star S * S)) : Matrix ι ι ℂ)) := by
-    simpa [CStarMatrix.mul_apply, CStarMatrix.conjTranspose_apply] using
+    simpa [CStarMatrix.mul_apply, CStarMatrix.conjTranspose_apply] using!
       (Matrix.posSemidef_conjTranspose_mul_self
         (CStarMatrix.ofMatrix.symm S : Matrix ι ι ℂ))
   have htrace :
@@ -446,7 +446,12 @@ theorem cstarMatrixTrace_normedSpace_exp_re_le_card_mul_exp_of_le_real_smul_one
   have htrace' :
       (cstarMatrixTrace (NormedSpace.exp H)).re ≤
         Real.exp c * (Fintype.card ι : ℝ) := by
-    simpa [Complex.ofReal_exp] using htrace
+    have hcast : (Real.exp c : ℂ) * (Fintype.card ι : ℂ) =
+        ((Real.exp c * (Fintype.card ι : ℝ) : ℝ) : ℂ) := by
+      push_cast
+      rfl
+    rw [hcast, Complex.ofReal_re] at htrace
+    exact htrace
   simpa [mul_comm] using htrace'
 
 end NumStability

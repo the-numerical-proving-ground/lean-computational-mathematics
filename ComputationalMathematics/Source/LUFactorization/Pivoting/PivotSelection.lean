@@ -195,7 +195,6 @@ theorem exists_entry_ne_zero_of_det_ne_zero {m : ℕ}
   have hdet_zero :
       Matrix.det (0 : Matrix (Fin (m + 1)) (Fin (m + 1)) ℝ) = 0 := by
     rw [Matrix.det_zero]
-    exact ⟨0⟩
   exact hdet hdet_zero
 
 /-- a nonsingular matrix admits a nonzero first complete

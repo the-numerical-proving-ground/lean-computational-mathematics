@@ -1,6 +1,6 @@
 import Mathlib.Algebra.BigOperators.Group.Finset.Basic
 import Mathlib.Algebra.Order.BigOperators.Group.Finset
-import Mathlib.Data.Real.Basic
+import Mathlib.Basic.Real.Basic
 import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.Ring
 import ComputationalMathematics.Algorithms.LinearSystems.Cholesky.Factorization.Spec
@@ -105,7 +105,7 @@ theorem perturbed_transpose_factorization
         fun j =>
           rectMatMulVec (finiteTranspose A) y j +
             rectMatMulVec (finiteTranspose DeltaA) y j := by
-      simpa only [finiteTranspose] using
+      simpa only [finiteTranspose] using!
         (rectMatMulVec_mat_add
           (finiteTranspose A) (finiteTranspose DeltaA) y)
     _ = fun j => z j + rectMatMulVec (finiteTranspose C) z j := by
@@ -222,7 +222,7 @@ theorem perturbed_gram_det_ne_zero_of_right_inverse
       (finiteTranspose (fun i j => A i j + DeltaA i j))
       (perturbed_transpose_injective_of_right_inverse
         A Aplus DeltaA hRight hProduct hc hc_lt)
-  simpa [rectLSGram, rectGram, finiteTranspose] using hdet
+  simpa [rectLSGram, rectGram, finiteTranspose] using! hdet
 
 /-- Canonical determinant-facing wrapper with
     `Aplus = A^T (A A^T)^{-1}`. -/

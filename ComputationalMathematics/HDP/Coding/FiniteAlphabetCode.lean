@@ -56,7 +56,7 @@ noncomputable def qaryCodeOfSeparated {q k n r : ℕ} (hq : 0 < q)
   corrects := by
     intro x y hy
     let h : ∃ x' : QaryWord q k, hammingDist y (encode x') ≤ r := ⟨x, hy⟩
-    rw [qarySeparatedDecode, dif_pos h]
+    rw [qarySeparatedDecode, dite_eq_left h]
     exact qarySeparatedUniqueNearby encode hsep y (Classical.choose_spec h) hy
 
 /-- The Hamming metric on `q`-ary words. -/

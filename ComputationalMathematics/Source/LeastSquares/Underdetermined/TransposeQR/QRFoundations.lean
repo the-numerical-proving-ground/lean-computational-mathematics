@@ -1,6 +1,6 @@
 import Mathlib.Algebra.BigOperators.Group.Finset.Basic
 import Mathlib.Algebra.Order.BigOperators.Group.Finset
-import Mathlib.Data.Real.Basic
+import Mathlib.Basic.Real.Basic
 import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.Ring
 import ComputationalMathematics.Algorithms.LinearSystems.Cholesky.Factorization.Spec
@@ -60,7 +60,7 @@ theorem rectGram_det_ne_zero_of_transpose_full_col_rank
         (rectLSGram (finiteTranspose A) : Matrix (Fin m) (Fin m) ℝ) ≠ 0 :=
     rectLSGram_det_ne_zero_of_rectMatMulVec_injective
       (finiteTranspose A) hinj
-  simpa [rectLSGram, rectGram, finiteTranspose] using hdet
+  simpa [rectLSGram, rectGram, finiteTranspose] using! hdet
 
 /-- Under an exact factorization `A^T = Q [R;0]`, full row rank of `A`
     forces the square top factor `R` to be nonsingular. -/

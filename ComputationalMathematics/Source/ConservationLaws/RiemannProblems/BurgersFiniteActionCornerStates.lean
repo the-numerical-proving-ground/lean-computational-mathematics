@@ -83,8 +83,8 @@ theorem burgersFiniteAction_minimizingFace_state_bounds {N : ℕ}
   have hleft : old kL * time ≤ x - burgersActionFace origin width j.val := by
     by_cases hj0 : j.val = 0
     · have hL' : origin = min (x - old kL * time) origin := by
-        simpa only [burgersClampedFoot, kL, hj0, if_pos rfl,
-          burgersActionFace_eq, Nat.cast_zero, zero_mul, add_zero] using hL
+        simpa only [burgersClampedFoot, kL, hj0, ite_eq_left rfl,
+          burgersActionFace_eq, Nat.cast_zero, zero_mul, add_zero] using! hL
       have h := min_le_left (x - old kL * time) origin
       rw [← hL'] at h
       simp only [burgersActionFace_eq, hj0, Nat.cast_zero, zero_mul, add_zero]
@@ -92,8 +92,8 @@ theorem burgersFiniteAction_minimizingFace_state_bounds {N : ℕ}
     · have hL' : burgersActionFace origin width j.val =
           max (burgersActionFace origin width (j.val - 1))
             (min (burgersActionFace origin width j.val) (x - old kL * time)) := by
-        simpa only [burgersClampedFoot, kL, if_neg hj0,
-          if_neg (show j.val ≠ N + 1 by omega), burgersActionFace_eq] using hL
+        simpa only [burgersClampedFoot, kL, ite_eq_right hj0,
+          ite_eq_right (show j.val ≠ N + 1 by omega), burgersActionFace_eq] using hL
       have hb := upper_of_clamp_eq_upper _ _ _
         (burgersActionFace_strictMono origin width hwidth
           (show j.val - 1 < j.val by omega)) hL'
@@ -103,7 +103,7 @@ theorem burgersFiniteAction_minimizingFace_state_bounds {N : ℕ}
     · have hR' : burgersActionFace origin width j.val =
           max (x - old kR * time) (burgersActionFace origin width j.val) := by
         simpa only [burgersClampedFoot, kR, hjN,
-          if_neg (show N + 1 ≠ 0 by omega), if_pos rfl, burgersActionFace_eq] using hR
+          ite_eq_right (show N + 1 ≠ 0 by omega), ite_eq_left rfl, burgersActionFace_eq] using! hR
       have h := le_max_left (x - old kR * time) (burgersActionFace origin width j.val)
       rw [← hR'] at h
       linarith
@@ -111,7 +111,7 @@ theorem burgersFiniteAction_minimizingFace_state_bounds {N : ℕ}
           max (burgersActionFace origin width j.val)
             (min (burgersActionFace origin width (j.val + 1)) (x - old kR * time)) := by
         simpa only [burgersClampedFoot, kR,
-          if_neg (show j.val + 1 ≠ 0 by omega), if_neg (show j.val + 1 ≠ N + 1 by omega),
+          ite_eq_right (show j.val + 1 ≠ 0 by omega), ite_eq_right (show j.val + 1 ≠ N + 1 by omega),
           Nat.add_sub_cancel, burgersActionFace_eq] using hR
       have hb := lower_of_clamp_eq_lower _ _ _
         (burgersActionFace_strictMono origin width hwidth (Nat.lt_succ_self j.val)) hR'

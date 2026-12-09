@@ -64,7 +64,7 @@ private theorem positive_time_bounds {N : ℕ}
   have hR := footThresholdRight_sub_le_of_timeCone F G label (K * s) (K * t) (K * |t - s|) hmF hF hG hFG
   have hR' := footThresholdRight_sub_le_of_timeCone G F label (K * t) (K * s) (K * |t - s|) hmG hG hF hGF
   simp only [burgersFiniteActionLabelLeft, burgersFiniteActionLabelRight,
-    if_neg (not_le_of_gt hs), if_neg (not_le_of_gt ht)]
+    ite_eq_right (not_le_of_gt hs), ite_eq_right (not_le_of_gt ht)]
   rw [abs_sub_comm s t]
   exact ⟨abs_le.mpr ⟨by linarith, hL'⟩, abs_le.mpr ⟨by linarith, hR'⟩⟩
 
@@ -89,7 +89,7 @@ private theorem ordered_time_bounds {N : ℕ}
         burgersPrimitiveBound old * |s - t| := by
   by_cases ht : t ≤ 0
   · simp only [burgersFiniteActionLabelLeft, burgersFiniteActionLabelRight,
-      if_pos ht, if_pos (hst.trans ht), sub_self, abs_zero]
+      ite_eq_left ht, ite_eq_left (hst.trans ht), sub_self, abs_zero]
     exact ⟨mul_nonneg (burgersPrimitiveBound_nonneg old) (abs_nonneg _),
       mul_nonneg (burgersPrimitiveBound_nonneg old) (abs_nonneg _)⟩
   · have htpos : 0 < t := lt_of_not_ge ht
@@ -100,7 +100,7 @@ private theorem ordered_time_bounds {N : ℕ}
       have hR := cross_zero_bound _ label (burgersPrimitiveBound old) s t
         (burgersPrimitiveBound_nonneg old) hs htpos hb.2
       simpa only [burgersFiniteActionLabelLeft, burgersFiniteActionLabelRight,
-        if_pos hs, if_neg ht] using And.intro hL hR
+        ite_eq_left hs, ite_eq_right ht] using And.intro hL hR
     · exact positive_time_bounds old origin width label s t hwidth (lt_of_not_ge hs) htpos
 
 theorem burgersFiniteActionLabelBoundaries_time_abs_sub_le {N : ℕ}
@@ -124,11 +124,11 @@ theorem burgersFiniteActionLabelBoundaries_time_lipschitz {N : ℕ}
   constructor
   · apply LipschitzWith.of_dist_le_mul
     intro s t
-    simpa only [Real.dist_eq, NNReal.coe_mk] using
+    simpa only [Real.dist_eq, NNReal.coe_mk] using!
       (burgersFiniteActionLabelBoundaries_time_abs_sub_le old origin width label s t hwidth).1
   · apply LipschitzWith.of_dist_le_mul
     intro s t
-    simpa only [Real.dist_eq, NNReal.coe_mk] using
+    simpa only [Real.dist_eq, NNReal.coe_mk] using!
       (burgersFiniteActionLabelBoundaries_time_abs_sub_le old origin width label s t hwidth).2
 
 end NumStability

@@ -65,7 +65,7 @@ theorem GMatrix_frobenius_le {n : ℕ}
     (opNorm2Le_to_rectOpNorm2Le hLinv)
     (by
       have hUt := opNorm2Le_transpose Uinv huinv2 hUinv
-      simpa [finiteTranspose, matTranspose] using opNorm2Le_to_rectOpNorm2Le hUt)
+      simpa [finiteTranspose, matTranspose] using! opNorm2Le_to_rectOpNorm2Le hUt)
 
 /-- operator-2 product bridge for
 `G = L⁻¹ ΔA U⁻¹`. -/
@@ -87,7 +87,7 @@ theorem GMatrix_opNorm2Le {n : ℕ}
       (mul_nonneg hlinv2 hdA2) hLD hUrect
   intro x
   simpa [gMatrix, opNorm2Le, rectOpNorm2Le, matMulVec,
-    rectMatMulVec, mul_assoc] using hG x
+    rectMatMulVec, mul_assoc] using! hG x
 
 /-- small-product bridge for the exact normalized
 matrix `G = L⁻¹ ΔA U⁻¹`: the source product condition implies
@@ -473,7 +473,7 @@ theorem rectMatMul_opNorm2Le {n : ℕ}
       rectOpNorm2Le (rectMatMul M N) (opNorm2 M * opNorm2 N) :=
     rectOpNorm2Le_rectMatMul M N (opNorm2_nonneg M) hM hN
   intro x
-  simpa [opNorm2Le, rectOpNorm2Le, matMulVec, rectMatMulVec] using hMN x
+  simpa [opNorm2Le, rectOpNorm2Le, matMulVec, rectMatMulVec] using! hMN x
 
 /-- operator-product certificates from the three source
 inverse product identities `A⁻¹ = U⁻¹L⁻¹`, `U⁻¹ = A⁻¹L`, and
@@ -1263,7 +1263,7 @@ theorem opNorm2Le_leadingSubmatrix {n : ℕ}
     intro i
     have h : (e i).val < k := by simp [he]
     simp only [hxhat]
-    rw [dif_pos h]
+    rw [dite_eq_left h]
     congr 1
   have hxhat_zero : ∀ p : Fin n,
       p ∉ (Finset.univ : Finset (Fin k)).map ⟨e, hinj⟩ → xhat p = 0 := by
@@ -1275,7 +1275,7 @@ theorem opNorm2Le_leadingSubmatrix {n : ℕ}
         ⟨⟨p.val, hlt⟩, Finset.mem_univ _, by
           apply Fin.ext; simp [he]⟩)
     simp only [hxhat]
-    rw [dif_neg (by omega)]
+    rw [dite_eq_right (by omega)]
   have hSq : vecNorm2Sq xhat = vecNorm2Sq x := by
     unfold vecNorm2Sq
     rw [← Finset.sum_subset
@@ -2069,7 +2069,7 @@ theorem pathLU_spec {n : ℕ}
     LUFactSpec n (fun i j => A i j + (t • ΔA) i j)
       (luFactorPathL A ΔA t) (luFactorPathU A ΔA t) := by
   unfold luFactorPathL luFactorPathU
-  rw [dif_pos h, dif_pos h]
+  rw [dite_eq_left h, dite_eq_left h]
   exact h.choose_spec.choose_spec
 
 /-- On the Barrlund homotopy path, the chosen factors are an exact LU
@@ -2560,7 +2560,7 @@ theorem normalized_G_split_frobNorm_step_bound {n : ℕ}
     frobNormRect_sub_le G (X * Y)
   have hmul :
       frobNormRect (X * Y) ≤ frobNormRect X * frobNormRect Y := by
-    simpa [rectMatMul, Matrix.mul_apply] using
+    simpa [rectMatMul, Matrix.mul_apply] using!
       (frobNormRect_rectMatMul_le X Y)
   have hstep :
       frobNormRect (G - X * Y) ≤
@@ -2580,7 +2580,7 @@ theorem normalized_G_residual_frobNormRect_le_add_product {n : ℕ}
     frobNormRect_sub_le G (X * Y)
   have hmul :
       frobNormRect (X * Y) ≤ frobNormRect X * frobNormRect Y := by
-    simpa [rectMatMul, Matrix.mul_apply] using
+    simpa [rectMatMul, Matrix.mul_apply] using!
       (frobNormRect_rectMatMul_le X Y)
   exact hres.trans (add_le_add le_rfl hmul)
 
@@ -2597,7 +2597,7 @@ theorem normalized_G_residual_frobNormSqRect_le_add_product_sq
     frobNormRect_sub_le G (X * Y)
   have hmul :
       frobNormRect (X * Y) ≤ frobNormRect X * frobNormRect Y := by
-    simpa [rectMatMul, Matrix.mul_apply] using
+    simpa [rectMatMul, Matrix.mul_apply] using!
       (frobNormRect_rectMatMul_le X Y)
   have hnorm :
       frobNormRect (G - X * Y) ≤
@@ -3060,7 +3060,7 @@ theorem pathS_continuousOn {n : ℕ}
     have hXab : ContinuousOn (fun t : ℝ =>
         ∑ k : Fin n, Linv a k * (luFactorPathL A ΔA t k b - L k b))
         (Set.Icc 0 1) := by
-      refine continuousOn_finset_sum _ (fun k _ => ?_)
+      refine continuousOn_finsetSum _ (fun k _ => ?_)
       exact (continuousOn_const.mul
         ((pathL_entry_continuousOn A L U ΔA Linv Uinv hLU
           hL_diag hL hU hLinv hUinv hpivnz hc hG k b).sub
@@ -3068,7 +3068,7 @@ theorem pathS_continuousOn {n : ℕ}
     have hYab : ContinuousOn (fun t : ℝ =>
         ∑ k : Fin n, (luFactorPathU A ΔA t a k - U a k) * Uinv k b)
         (Set.Icc 0 1) := by
-      refine continuousOn_finset_sum _ (fun k _ => ?_)
+      refine continuousOn_finsetSum _ (fun k _ => ?_)
       exact (((pathU_entry_continuousOn A L U ΔA Linv Uinv hLU
         hL_diag hL hU hLinv hUinv hpivnz hc hG a k).sub
           continuousOn_const).mul continuousOn_const)
@@ -3081,11 +3081,11 @@ theorem pathS_continuousOn {n : ℕ}
       intro t
       simp only [Matrix.add_apply, Matrix.mul_apply, Matrix.sub_apply,
         Matrix.of_apply]
-    simpa only [heq] using hXab.add hYab
+    simpa only [heq] using! hXab.add hYab
   unfold pathS frobNormRect frobNormSqRect
   refine Real.continuous_sqrt.comp_continuousOn ?_
-  refine continuousOn_finset_sum _ (fun a _ => ?_)
-  refine continuousOn_finset_sum _ (fun b _ => ?_)
+  refine continuousOn_finsetSum _ (fun a _ => ?_)
+  refine continuousOn_finsetSum _ (fun b _ => ?_)
   exact (hentry a b).pow 2
 
 /-- rigorous endpoint bound for the
@@ -4282,7 +4282,7 @@ theorem irreducible_nonneg_subeigen_spectralRadius_ge
           (show Matrix (Fin n) (Fin n) ℂ from realRectToCMatrix C)) := by
   have hC_nonneg : ∀ i j : Fin n, 0 ≤ C i j := by
     intro i j
-    simpa [Matrix.of] using hC_irred.1 i j
+    simpa [Matrix.of] using! hC_irred.1 i j
   obtain ⟨y, hy_pos, hy_sub⟩ :=
     exists_positive_subeigenvector_of_irreducible_nonzero_nonneg_subeigen
       C eta x hC_irred hx_nonneg hx_ne hsub
@@ -4442,7 +4442,7 @@ theorem normalized_Gtilde_split_frobNorm_step_bound {n : ℕ}
     frobNormRect_add_le Gtilde (X * Y)
   have hmul :
       frobNormRect (X * Y) ≤ frobNormRect X * frobNormRect Y := by
-    simpa [rectMatMul, Matrix.mul_apply] using
+    simpa [rectMatMul, Matrix.mul_apply] using!
       (frobNormRect_rectMatMul_le X Y)
   have hstep :
       frobNormRect (Gtilde + X * Y) ≤
@@ -4463,7 +4463,7 @@ theorem normalized_Gtilde_residual_frobNormRect_le_add_product
     frobNormRect_add_le Gtilde (X * Y)
   have hmul :
       frobNormRect (X * Y) ≤ frobNormRect X * frobNormRect Y := by
-    simpa [rectMatMul, Matrix.mul_apply] using
+    simpa [rectMatMul, Matrix.mul_apply] using!
       (frobNormRect_rectMatMul_le X Y)
   exact hres.trans (add_le_add le_rfl hmul)
 
@@ -4480,7 +4480,7 @@ theorem normalized_Gtilde_residual_frobNormSqRect_le_add_product_sq
     frobNormRect_add_le Gtilde (X * Y)
   have hmul :
       frobNormRect (X * Y) ≤ frobNormRect X * frobNormRect Y := by
-    simpa [rectMatMul, Matrix.mul_apply] using
+    simpa [rectMatMul, Matrix.mul_apply] using!
       (frobNormRect_rectMatMul_le X Y)
   have hnorm :
       frobNormRect (Gtilde + X * Y) ≤
@@ -4866,7 +4866,7 @@ theorem abs_entry_le_opNorm2 {n : ℕ}
   have hbasis : vecNorm2 (finiteBasisVec j : Fin n → ℝ) = 1 :=
     vecNorm2_finiteBasisVec j
   have hmatvec : matMulVec n M (finiteBasisVec j) = fun i => M i j := by
-    simpa [matMulVec, finiteMatVec] using finiteMatVec_finiteBasisVec M j
+    simpa [matMulVec, finiteMatVec] using! finiteMatVec_finiteBasisVec M j
   have hcolnorm : vecNorm2 (fun i => M i j) ≤ opNorm2 M := by
     simpa [hmatvec, hbasis] using hcol
   exact (abs_coord_le_vecNorm2 (fun i => M i j) i).trans hcolnorm
@@ -4917,7 +4917,7 @@ theorem opNorm2_init_le {n : ℕ}
       (fun a b : Fin n ⊕ Fin 1 => M (e a) (e b)) hMfin
   have hop : opNorm2Le (initBlock M) (opNorm2 M) := by
     apply opNorm2Le_of_finiteOpNorm2Le
-    simpa [initBlock, e, finSumFinEquiv] using hprin
+    simpa [initBlock, e, finSumFinEquiv] using! hprin
   exact opNorm2_le_of_opNorm2Le _ (opNorm2_nonneg M) hop
 
 /-- support**, strict contraction of the full normalized
@@ -4933,7 +4933,7 @@ no larger than the full matrix. -/
 theorem frobNormRect_initBlock_le {n : ℕ}
     (A : Matrix (Fin (n + 1)) (Fin (n + 1)) ℝ) :
     frobNormRect (initBlock A) ≤ frobNormRect A := by
-  simpa [initBlock] using frobNormRect_init_le A
+  simpa [initBlock] using! frobNormRect_init_le A
 
 /-- support**, a strict-lower matrix has a zero final column. -/
 theorem strictLower_lastColumn_zero {n : ℕ}
@@ -5054,7 +5054,7 @@ theorem upper_frobNormRect_le_init_lastColumn_diag {n : ℕ}
       frobNormRect (initBlock Y) +
         vecNorm2 (fun i : Fin n => Y i.castSucc (Fin.last n)) +
           |Y (Fin.last n) (Fin.last n)| := by
-  simpa [initBlock] using
+  simpa [initBlock] using!
     frobNormRect_block_lastRowInit_zero_le Y
       (upper_lastRow_init_zero Y hY)
 
@@ -7183,7 +7183,7 @@ theorem frobenius_relative_upper_of_right_factor_opNorm {n : ℕ}
   have hUt : opNorm2Le (matTranspose U) (opNorm2 U) :=
     opNorm2Le_transpose U (opNorm2_nonneg U) (opNorm2Le_opNorm2 U)
   have hUrect : rectOpNorm2Le (finiteTranspose U) (opNorm2 U) := by
-    simpa [finiteTranspose, matTranspose] using
+    simpa [finiteTranspose, matTranspose] using!
       opNorm2Le_to_rectOpNorm2Le hUt
   have hmul : frobNormRect ΔU ≤ frobNormRect Y * opNorm2 U := by
     rw [hΔU]
@@ -9005,11 +9005,11 @@ theorem matrix_right_inverse_of_matrix_left_inverse {n : ℕ}
   have hLeft : IsLeftInverse n A Ainv := by
     intro i j
     have h := congrFun (congrFun hleft i) j
-    simpa [Matrix.mul_apply, idMatrix] using h
+    simpa [Matrix.mul_apply, idMatrix] using! h
   have hRight : IsRightInverse n A Ainv :=
     isRightInverse_of_isLeftInverse hLeft
   ext i j
-  simpa [Matrix.mul_apply, idMatrix] using hRight i j
+  simpa [Matrix.mul_apply, idMatrix] using! hRight i j
 
 /-- finite-square inverse-side adapter:
 `A A⁻¹ = I` implies `A⁻¹ A = I` as a matrix equality. -/
@@ -9020,11 +9020,11 @@ theorem matrix_left_inverse_of_matrix_right_inverse {n : ℕ}
   have hRight : IsRightInverse n A Ainv := by
     intro i j
     have h := congrFun (congrFun hright i) j
-    simpa [Matrix.mul_apply, idMatrix] using h
+    simpa [Matrix.mul_apply, idMatrix] using! h
   have hLeft : IsLeftInverse n A Ainv :=
     linearSystemIsLeftInverse_of_isRightInverse hRight
   ext i j
-  simpa [Matrix.mul_apply, idMatrix] using hLeft i j
+  simpa [Matrix.mul_apply, idMatrix] using! hLeft i j
 
 /-- rectangular-function form of the finite-square inverse
 adapter: `A⁻¹ A = I` implies `A A⁻¹ = I`. -/
@@ -9036,7 +9036,7 @@ theorem rectMatMul_right_inverse_of_matrix_left_inverse {n : ℕ}
     matrix_right_inverse_of_matrix_left_inverse A Ainv hleft
   ext i j
   have h := congrFun (congrFun hright i) j
-  simpa [rectMatMul, idMatrix, Matrix.mul_apply] using h
+  simpa [rectMatMul, idMatrix, Matrix.mul_apply] using! h
 
 /-- rectangular-function form of the finite-square inverse
 adapter: `A A⁻¹ = I` implies `A⁻¹ A = I`. -/
@@ -9048,7 +9048,7 @@ theorem rectMatMul_left_inverse_of_matrix_right_inverse {n : ℕ}
     matrix_left_inverse_of_matrix_right_inverse A Ainv hright
   ext i j
   have h := congrFun (congrFun hleft i) j
-  simpa [rectMatMul, idMatrix, Matrix.mul_apply] using h
+  simpa [rectMatMul, idMatrix, Matrix.mul_apply] using! h
 
 /-- source-oriented inverse-identity form of the
 operator-denominator Frobenius assembly.  The source identities
@@ -10519,11 +10519,11 @@ theorem normwise_source_bound_of_normalized_linear_step_opNorm_of_source_inverse
   have hLright : rectMatMul L Linv = idMatrix n := by
     ext i j
     have h := congrFun (congrFun hLrightM i) j
-    simpa [rectMatMul, idMatrix, Matrix.mul_apply] using h
+    simpa [rectMatMul, idMatrix, Matrix.mul_apply] using! h
   have hUleft : rectMatMul Uinv U = idMatrix n := by
     ext i j
     have h := congrFun (congrFun hUleftM i) j
-    simpa [rectMatMul, idMatrix, Matrix.mul_apply] using h
+    simpa [rectMatMul, idMatrix, Matrix.mul_apply] using! h
   exact
     normwise_source_bound_of_normalized_linear_step_opNorm_of_inverse_identities
       L U Linv Uinv ΔA ΔL ΔU hLright hUleft hGlt hlinear
@@ -10625,11 +10625,11 @@ theorem normwise_source_bound_of_factorization_linear_step_opNorm_of_matrix_inve
   have hLrightRect : rectMatMul L Linv = idMatrix n := by
     ext i j
     have h := congrFun (congrFun hLright i) j
-    simpa [rectMatMul, idMatrix, Matrix.mul_apply] using h
+    simpa [rectMatMul, idMatrix, Matrix.mul_apply] using! h
   have hUleftRect : rectMatMul Uinv U = idMatrix n := by
     ext i j
     have h := congrFun (congrFun hUleft i) j
-    simpa [rectMatMul, idMatrix, Matrix.mul_apply] using h
+    simpa [rectMatMul, idMatrix, Matrix.mul_apply] using! h
   exact
     normwise_source_bound_of_normalized_linear_step_opNorm_of_inverse_identities
       L U Linv Uinv ΔA ΔL ΔU hLrightRect hUleftRect hGlt hlinear
@@ -10851,15 +10851,15 @@ theorem normwise_source_bound_of_factorization_min_factor_bound_opNorm_of_matrix
     have h :=
       normalized_G_factorization_matrix
         A L U ΔA ΔL ΔU Linv Uinv hLU hPert hLleft hUright
-    simpa [gMatrix, rectMatMul, Matrix.mul_apply] using h.symm
+    simpa [gMatrix, rectMatMul, Matrix.mul_apply] using! h.symm
   have hLrightRect : rectMatMul L Linv = idMatrix n := by
     ext i j
     have h := congrFun (congrFun hLright i) j
-    simpa [rectMatMul, idMatrix, Matrix.mul_apply] using h
+    simpa [rectMatMul, idMatrix, Matrix.mul_apply] using! h
   have hUleftRect : rectMatMul Uinv U = idMatrix n := by
     ext i j
     have h := congrFun (congrFun hUleft i) j
-    simpa [rectMatMul, idMatrix, Matrix.mul_apply] using h
+    simpa [rectMatMul, idMatrix, Matrix.mul_apply] using! h
   exact
     normwise_source_bound_of_G_split_min_factor_bound_opNorm_of_inverse_identities
       L U Linv Uinv ΔA ΔL ΔU hLrightRect hUleftRect hfact
@@ -11218,15 +11218,15 @@ theorem normwise_source_bound_of_factorization_init_min_factor_bound_opNorm_of_m
     have h :=
       normalized_G_factorization_matrix
         A L U ΔA ΔL ΔU Linv Uinv hLU hPert hLleft hUright
-    simpa [gMatrix, rectMatMul, Matrix.mul_apply] using h.symm
+    simpa [gMatrix, rectMatMul, Matrix.mul_apply] using! h.symm
   have hLrightRect : rectMatMul L Linv = idMatrix (n + 1) := by
     ext i j
     have h := congrFun (congrFun hLright i) j
-    simpa [rectMatMul, idMatrix, Matrix.mul_apply] using h
+    simpa [rectMatMul, idMatrix, Matrix.mul_apply] using! h
   have hUleftRect : rectMatMul Uinv U = idMatrix (n + 1) := by
     ext i j
     have h := congrFun (congrFun hUleft i) j
-    simpa [rectMatMul, idMatrix, Matrix.mul_apply] using h
+    simpa [rectMatMul, idMatrix, Matrix.mul_apply] using! h
   exact
     normwise_source_bound_of_G_split_init_min_factor_bound_opNorm_of_inverse_identities
       L U Linv Uinv ΔA ΔL ΔU hLrightRect hUleftRect hfact
@@ -11278,15 +11278,15 @@ theorem normwise_source_bound_of_factorization_init_linear_step_opNorm_of_matrix
     have h :=
       normalized_G_factorization_matrix
         A L U ΔA ΔL ΔU Linv Uinv hLU hPert hLleft hUright
-    simpa [gMatrix, rectMatMul, Matrix.mul_apply] using h.symm
+    simpa [gMatrix, rectMatMul, Matrix.mul_apply] using! h.symm
   have hLrightRect : rectMatMul L Linv = idMatrix (n + 1) := by
     ext i j
     have h := congrFun (congrFun hLright i) j
-    simpa [rectMatMul, idMatrix, Matrix.mul_apply] using h
+    simpa [rectMatMul, idMatrix, Matrix.mul_apply] using! h
   have hUleftRect : rectMatMul Uinv U = idMatrix (n + 1) := by
     ext i j
     have h := congrFun (congrFun hUleft i) j
-    simpa [rectMatMul, idMatrix, Matrix.mul_apply] using h
+    simpa [rectMatMul, idMatrix, Matrix.mul_apply] using! h
   exact
     normwise_source_bound_of_G_split_init_linear_step_opNorm_of_inverse_identities
       L U Linv Uinv ΔA ΔL ΔU hLrightRect hUleftRect hfact
@@ -11402,15 +11402,15 @@ theorem normwise_source_bound_of_factorization_init_min_factor_bound_opNorm_of_m
     have h :=
       normalized_G_factorization_matrix
         A L U ΔA ΔL ΔU Linv Uinv hLU hPert hLleft hUright
-    simpa [gMatrix, rectMatMul, Matrix.mul_apply] using h.symm
+    simpa [gMatrix, rectMatMul, Matrix.mul_apply] using! h.symm
   have hLrightRect : rectMatMul L Linv = idMatrix (n + 1) := by
     ext i j
     have h := congrFun (congrFun hLright i) j
-    simpa [rectMatMul, idMatrix, Matrix.mul_apply] using h
+    simpa [rectMatMul, idMatrix, Matrix.mul_apply] using! h
   have hUleftRect : rectMatMul Uinv U = idMatrix (n + 1) := by
     ext i j
     have h := congrFun (congrFun hUleft i) j
-    simpa [rectMatMul, idMatrix, Matrix.mul_apply] using h
+    simpa [rectMatMul, idMatrix, Matrix.mul_apply] using! h
   exact
     normwise_source_bound_of_G_split_init_min_factor_bound_opNorm_of_inverse_identities_product_lt
       L U Linv Uinv ΔA ΔL ΔU hLrightRect hUleftRect hfact
@@ -12051,7 +12051,7 @@ theorem normwise_source_bound_of_factorization_init_min_factor_bound_opNorm_of_m
     have h :=
       normalized_G_factorization_matrix
         A L U ΔA ΔL ΔU Linv Uinv hLU hPert hLleft hUright
-    simpa [gMatrix, rectMatMul, Matrix.mul_apply] using h.symm
+    simpa [gMatrix, rectMatMul, Matrix.mul_apply] using! h.symm
   exact
     normwise_source_bound_of_G_split_init_min_factor_bound_opNorm_of_source_inverse_identities_one_residual
       L U Linv Uinv ΔA ΔL ΔU hLleft hUright hfact hXtri hYtri hGlt hmin
@@ -12102,7 +12102,7 @@ theorem normwise_source_bound_of_factorization_init_linear_step_opNorm_of_matrix
     have h :=
       normalized_G_factorization_matrix
         A L U ΔA ΔL ΔU Linv Uinv hLU hPert hLleft hUright
-    simpa [gMatrix, rectMatMul, Matrix.mul_apply] using h.symm
+    simpa [gMatrix, rectMatMul, Matrix.mul_apply] using! h.symm
   exact
     normwise_source_bound_of_G_split_init_linear_step_opNorm_of_source_inverse_identities_one_residual
       L U Linv Uinv ΔA ΔL ΔU hLleft hUright hfact hXtri hYtri hGlt hlinear
@@ -12157,7 +12157,7 @@ theorem normwise_source_bound_of_factorization_init_linear_step_opNorm_of_matrix
     have h :=
       normalized_G_factorization_matrix
         A L U ΔA ΔL ΔU Linv Uinv hLU hPert hLleft hUright
-    simpa [gMatrix, rectMatMul, Matrix.mul_apply] using h.symm
+    simpa [gMatrix, rectMatMul, Matrix.mul_apply] using! h.symm
   exact
     normwise_source_bound_of_G_split_init_linear_step_opNorm_of_source_inverse_identities_product_lt_one_residual
       L U Linv Uinv ΔA ΔL ΔU hLleft hUright hfact hXtri hYtri hlinear
@@ -12210,7 +12210,7 @@ theorem normwise_source_bound_of_factorization_init_min_factor_bound_opNorm_of_m
     have h :=
       normalized_G_factorization_matrix
         A L U ΔA ΔL ΔU Linv Uinv hLU hPert hLleft hUright
-    simpa [gMatrix, rectMatMul, Matrix.mul_apply] using h.symm
+    simpa [gMatrix, rectMatMul, Matrix.mul_apply] using! h.symm
   exact
     normwise_source_bound_of_G_split_init_min_factor_bound_opNorm_of_source_inverse_identities_product_lt_one_residual
       L U Linv Uinv ΔA ΔL ΔU hLleft hUright hfact hXtri hYtri hmin
@@ -12851,15 +12851,15 @@ theorem normwise_source_bound_of_factorization_init_residual_zero_opNorm_of_matr
     have h :=
       normalized_G_factorization_matrix
         A L U ΔA ΔL ΔU Linv Uinv hLU hPert hLleft hUright
-    simpa [gMatrix, rectMatMul, Matrix.mul_apply] using h.symm
+    simpa [gMatrix, rectMatMul, Matrix.mul_apply] using! h.symm
   have hLrightRect : rectMatMul L Linv = idMatrix (n + 1) := by
     ext i j
     have h := congrFun (congrFun hLright i) j
-    simpa [rectMatMul, idMatrix, Matrix.mul_apply] using h
+    simpa [rectMatMul, idMatrix, Matrix.mul_apply] using! h
   have hUleftRect : rectMatMul Uinv U = idMatrix (n + 1) := by
     ext i j
     have h := congrFun (congrFun hUleft i) j
-    simpa [rectMatMul, idMatrix, Matrix.mul_apply] using h
+    simpa [rectMatMul, idMatrix, Matrix.mul_apply] using! h
   exact
     normwise_source_bound_of_G_split_init_residual_zero_opNorm_of_inverse_identities
       L U Linv Uinv ΔA ΔL ΔU hLrightRect hUleftRect hfact
@@ -12905,15 +12905,15 @@ theorem normwise_source_bound_of_factorization_init_residual_zero_opNorm_of_matr
     have h :=
       normalized_G_factorization_matrix
         A L U ΔA ΔL ΔU Linv Uinv hLU hPert hLleft hUright
-    simpa [gMatrix, rectMatMul, Matrix.mul_apply] using h.symm
+    simpa [gMatrix, rectMatMul, Matrix.mul_apply] using! h.symm
   have hLrightRect : rectMatMul L Linv = idMatrix (n + 1) := by
     ext i j
     have h := congrFun (congrFun hLright i) j
-    simpa [rectMatMul, idMatrix, Matrix.mul_apply] using h
+    simpa [rectMatMul, idMatrix, Matrix.mul_apply] using! h
   have hUleftRect : rectMatMul Uinv U = idMatrix (n + 1) := by
     ext i j
     have h := congrFun (congrFun hUleft i) j
-    simpa [rectMatMul, idMatrix, Matrix.mul_apply] using h
+    simpa [rectMatMul, idMatrix, Matrix.mul_apply] using! h
   exact
     normwise_source_bound_of_G_split_init_residual_zero_opNorm_of_inverse_identities_no_smallness
       L U Linv Uinv ΔA ΔL ΔU hLrightRect hUleftRect hfact hXtri hYtri hres
@@ -12962,15 +12962,15 @@ theorem normwise_source_bound_of_factorization_init_residual_zero_opNorm_of_matr
     have h :=
       normalized_G_factorization_matrix
         A L U ΔA ΔL ΔU Linv Uinv hLU hPert hLleft hUright
-    simpa [gMatrix, rectMatMul, Matrix.mul_apply] using h.symm
+    simpa [gMatrix, rectMatMul, Matrix.mul_apply] using! h.symm
   have hLrightRect : rectMatMul L Linv = idMatrix (n + 1) := by
     ext i j
     have h := congrFun (congrFun hLright i) j
-    simpa [rectMatMul, idMatrix, Matrix.mul_apply] using h
+    simpa [rectMatMul, idMatrix, Matrix.mul_apply] using! h
   have hUleftRect : rectMatMul Uinv U = idMatrix (n + 1) := by
     ext i j
     have h := congrFun (congrFun hUleft i) j
-    simpa [rectMatMul, idMatrix, Matrix.mul_apply] using h
+    simpa [rectMatMul, idMatrix, Matrix.mul_apply] using! h
   exact
     normwise_source_bound_of_G_split_init_residual_zero_opNorm_of_inverse_identities_product_lt
       L U Linv Uinv ΔA ΔL ΔU hLrightRect hUleftRect hfact hXtri hYtri hres
@@ -13722,11 +13722,11 @@ theorem normwise_source_bound_of_Gtilde_normalized_linear_step_opNorm_of_source_
   have hLright : rectMatMul Lhat LhatInv = idMatrix n := by
     ext i j
     have h := congrFun (congrFun hLrightM i) j
-    simpa [rectMatMul, idMatrix, Matrix.mul_apply] using h
+    simpa [rectMatMul, idMatrix, Matrix.mul_apply] using! h
   have hUleft : rectMatMul UhatInv Uhat = idMatrix n := by
     ext i j
     have h := congrFun (congrFun hUleftM i) j
-    simpa [rectMatMul, idMatrix, Matrix.mul_apply] using h
+    simpa [rectMatMul, idMatrix, Matrix.mul_apply] using! h
   exact
     normwise_source_bound_of_Gtilde_normalized_linear_step_opNorm_of_inverse_identities
       Lhat Uhat LhatInv UhatInv ΔA ΔL ΔU hLright hUleft hGlt hlinear
@@ -13820,11 +13820,11 @@ theorem normwise_source_bound_of_factorization_Gtilde_linear_step_opNorm_of_matr
   have hLrightRect : rectMatMul Lhat LhatInv = idMatrix n := by
     ext i j
     have h := congrFun (congrFun hLright i) j
-    simpa [rectMatMul, idMatrix, Matrix.mul_apply] using h
+    simpa [rectMatMul, idMatrix, Matrix.mul_apply] using! h
   have hUleftRect : rectMatMul UhatInv Uhat = idMatrix n := by
     ext i j
     have h := congrFun (congrFun hUleft i) j
-    simpa [rectMatMul, idMatrix, Matrix.mul_apply] using h
+    simpa [rectMatMul, idMatrix, Matrix.mul_apply] using! h
   exact
     normwise_source_bound_of_Gtilde_normalized_linear_step_opNorm_of_inverse_identities
       Lhat Uhat LhatInv UhatInv ΔA ΔL ΔU hLrightRect hUleftRect
@@ -16866,15 +16866,15 @@ theorem normwise_source_bound_of_factorization_Gtilde_min_factor_bound_opNorm_of
     have h :=
       normalized_Gtilde_factorization_matrix
         A Lhat Uhat ΔA ΔL ΔU LhatInv UhatInv hA hPert hLleft hUright
-    simpa [gMatrix, rectMatMul, Matrix.mul_apply] using h.symm
+    simpa [gMatrix, rectMatMul, Matrix.mul_apply] using! h.symm
   have hLrightRect : rectMatMul Lhat LhatInv = idMatrix n := by
     ext i j
     have h := congrFun (congrFun hLright i) j
-    simpa [rectMatMul, idMatrix, Matrix.mul_apply] using h
+    simpa [rectMatMul, idMatrix, Matrix.mul_apply] using! h
   have hUleftRect : rectMatMul UhatInv Uhat = idMatrix n := by
     ext i j
     have h := congrFun (congrFun hUleft i) j
-    simpa [rectMatMul, idMatrix, Matrix.mul_apply] using h
+    simpa [rectMatMul, idMatrix, Matrix.mul_apply] using! h
   exact
     normwise_source_bound_of_Gtilde_split_min_factor_bound_opNorm_of_inverse_identities
       Lhat Uhat LhatInv UhatInv ΔA ΔL ΔU hLrightRect hUleftRect hfact
@@ -17198,15 +17198,15 @@ theorem normwise_source_bound_of_factorization_Gtilde_init_min_factor_bound_opNo
     have h :=
       normalized_Gtilde_factorization_matrix
         A Lhat Uhat ΔA ΔL ΔU LhatInv UhatInv hA hPert hLleft hUright
-    simpa [gMatrix, rectMatMul, Matrix.mul_apply] using h.symm
+    simpa [gMatrix, rectMatMul, Matrix.mul_apply] using! h.symm
   have hLrightRect : rectMatMul Lhat LhatInv = idMatrix (n + 1) := by
     ext i j
     have h := congrFun (congrFun hLright i) j
-    simpa [rectMatMul, idMatrix, Matrix.mul_apply] using h
+    simpa [rectMatMul, idMatrix, Matrix.mul_apply] using! h
   have hUleftRect : rectMatMul UhatInv Uhat = idMatrix (n + 1) := by
     ext i j
     have h := congrFun (congrFun hUleft i) j
-    simpa [rectMatMul, idMatrix, Matrix.mul_apply] using h
+    simpa [rectMatMul, idMatrix, Matrix.mul_apply] using! h
   exact
     normwise_source_bound_of_Gtilde_split_init_min_factor_bound_opNorm_of_inverse_identities
       Lhat Uhat LhatInv UhatInv ΔA ΔL ΔU hLrightRect hUleftRect hfact
@@ -17259,15 +17259,15 @@ theorem normwise_source_bound_of_factorization_Gtilde_init_linear_step_opNorm_of
     have h :=
       normalized_Gtilde_factorization_matrix
         A Lhat Uhat ΔA ΔL ΔU LhatInv UhatInv hA hPert hLleft hUright
-    simpa [gMatrix, rectMatMul, Matrix.mul_apply] using h.symm
+    simpa [gMatrix, rectMatMul, Matrix.mul_apply] using! h.symm
   have hLrightRect : rectMatMul Lhat LhatInv = idMatrix (n + 1) := by
     ext i j
     have h := congrFun (congrFun hLright i) j
-    simpa [rectMatMul, idMatrix, Matrix.mul_apply] using h
+    simpa [rectMatMul, idMatrix, Matrix.mul_apply] using! h
   have hUleftRect : rectMatMul UhatInv Uhat = idMatrix (n + 1) := by
     ext i j
     have h := congrFun (congrFun hUleft i) j
-    simpa [rectMatMul, idMatrix, Matrix.mul_apply] using h
+    simpa [rectMatMul, idMatrix, Matrix.mul_apply] using! h
   exact
     normwise_source_bound_of_Gtilde_split_init_linear_step_opNorm_of_inverse_identities
       Lhat Uhat LhatInv UhatInv ΔA ΔL ΔU hLrightRect hUleftRect hfact
@@ -17385,15 +17385,15 @@ theorem normwise_source_bound_of_factorization_Gtilde_init_min_factor_bound_opNo
     have h :=
       normalized_Gtilde_factorization_matrix
         A Lhat Uhat ΔA ΔL ΔU LhatInv UhatInv hA hPert hLleft hUright
-    simpa [gMatrix, rectMatMul, Matrix.mul_apply] using h.symm
+    simpa [gMatrix, rectMatMul, Matrix.mul_apply] using! h.symm
   have hLrightRect : rectMatMul Lhat LhatInv = idMatrix (n + 1) := by
     ext i j
     have h := congrFun (congrFun hLright i) j
-    simpa [rectMatMul, idMatrix, Matrix.mul_apply] using h
+    simpa [rectMatMul, idMatrix, Matrix.mul_apply] using! h
   have hUleftRect : rectMatMul UhatInv Uhat = idMatrix (n + 1) := by
     ext i j
     have h := congrFun (congrFun hUleft i) j
-    simpa [rectMatMul, idMatrix, Matrix.mul_apply] using h
+    simpa [rectMatMul, idMatrix, Matrix.mul_apply] using! h
   exact
     normwise_source_bound_of_Gtilde_split_init_min_factor_bound_opNorm_of_inverse_identities_product_lt
       Lhat Uhat LhatInv UhatInv ΔA ΔL ΔU hLrightRect hUleftRect hfact
@@ -18009,7 +18009,7 @@ theorem normwise_source_bound_of_factorization_Gtilde_init_min_factor_bound_opNo
     have h :=
       normalized_Gtilde_factorization_matrix
         A Lhat Uhat ΔA ΔL ΔU LhatInv UhatInv hA hPert hLleft hUright
-    simpa [gMatrix, rectMatMul, Matrix.mul_apply] using h.symm
+    simpa [gMatrix, rectMatMul, Matrix.mul_apply] using! h.symm
   exact
     normwise_source_bound_of_Gtilde_split_init_min_factor_bound_opNorm_of_source_inverse_identities_one_residual
       Lhat Uhat LhatInv UhatInv ΔA ΔL ΔU hLleft hUright hfact
@@ -18062,7 +18062,7 @@ theorem normwise_source_bound_of_factorization_Gtilde_init_linear_step_opNorm_of
     have h :=
       normalized_Gtilde_factorization_matrix
         A Lhat Uhat ΔA ΔL ΔU LhatInv UhatInv hA hPert hLleft hUright
-    simpa [gMatrix, rectMatMul, Matrix.mul_apply] using h.symm
+    simpa [gMatrix, rectMatMul, Matrix.mul_apply] using! h.symm
   exact
     normwise_source_bound_of_Gtilde_split_init_linear_step_opNorm_of_source_inverse_identities_one_residual
       Lhat Uhat LhatInv UhatInv ΔA ΔL ΔU hLleft hUright hfact
@@ -18119,7 +18119,7 @@ theorem normwise_source_bound_of_factorization_Gtilde_init_linear_step_opNorm_of
     have h :=
       normalized_Gtilde_factorization_matrix
         A Lhat Uhat ΔA ΔL ΔU LhatInv UhatInv hA hPert hLleft hUright
-    simpa [gMatrix, rectMatMul, Matrix.mul_apply] using h.symm
+    simpa [gMatrix, rectMatMul, Matrix.mul_apply] using! h.symm
   exact
     normwise_source_bound_of_Gtilde_split_init_linear_step_opNorm_of_source_inverse_identities_product_lt_one_residual
       Lhat Uhat LhatInv UhatInv ΔA ΔL ΔU hLleft hUright hfact
@@ -18173,7 +18173,7 @@ theorem normwise_source_bound_of_factorization_Gtilde_init_min_factor_bound_opNo
     have h :=
       normalized_Gtilde_factorization_matrix
         A Lhat Uhat ΔA ΔL ΔU LhatInv UhatInv hA hPert hLleft hUright
-    simpa [gMatrix, rectMatMul, Matrix.mul_apply] using h.symm
+    simpa [gMatrix, rectMatMul, Matrix.mul_apply] using! h.symm
   exact
     normwise_source_bound_of_Gtilde_split_init_min_factor_bound_opNorm_of_source_inverse_identities_product_lt_one_residual
       Lhat Uhat LhatInv UhatInv ΔA ΔL ΔU hLleft hUright hfact
@@ -18789,15 +18789,15 @@ theorem normwise_source_bound_of_factorization_Gtilde_init_residual_zero_opNorm_
     have h :=
       normalized_Gtilde_factorization_matrix
         A Lhat Uhat ΔA ΔL ΔU LhatInv UhatInv hA hPert hLleft hUright
-    simpa [gMatrix, rectMatMul, Matrix.mul_apply] using h.symm
+    simpa [gMatrix, rectMatMul, Matrix.mul_apply] using! h.symm
   have hLrightRect : rectMatMul Lhat LhatInv = idMatrix (n + 1) := by
     ext i j
     have h := congrFun (congrFun hLright i) j
-    simpa [rectMatMul, idMatrix, Matrix.mul_apply] using h
+    simpa [rectMatMul, idMatrix, Matrix.mul_apply] using! h
   have hUleftRect : rectMatMul UhatInv Uhat = idMatrix (n + 1) := by
     ext i j
     have h := congrFun (congrFun hUleft i) j
-    simpa [rectMatMul, idMatrix, Matrix.mul_apply] using h
+    simpa [rectMatMul, idMatrix, Matrix.mul_apply] using! h
   exact
     normwise_source_bound_of_Gtilde_split_init_residual_zero_opNorm_of_inverse_identities
       Lhat Uhat LhatInv UhatInv ΔA ΔL ΔU hLrightRect hUleftRect hfact
@@ -18844,15 +18844,15 @@ theorem normwise_source_bound_of_factorization_Gtilde_init_residual_zero_opNorm_
     have h :=
       normalized_Gtilde_factorization_matrix
         A Lhat Uhat ΔA ΔL ΔU LhatInv UhatInv hA hPert hLleft hUright
-    simpa [gMatrix, rectMatMul, Matrix.mul_apply] using h.symm
+    simpa [gMatrix, rectMatMul, Matrix.mul_apply] using! h.symm
   have hLrightRect : rectMatMul Lhat LhatInv = idMatrix (n + 1) := by
     ext i j
     have h := congrFun (congrFun hLright i) j
-    simpa [rectMatMul, idMatrix, Matrix.mul_apply] using h
+    simpa [rectMatMul, idMatrix, Matrix.mul_apply] using! h
   have hUleftRect : rectMatMul UhatInv Uhat = idMatrix (n + 1) := by
     ext i j
     have h := congrFun (congrFun hUleft i) j
-    simpa [rectMatMul, idMatrix, Matrix.mul_apply] using h
+    simpa [rectMatMul, idMatrix, Matrix.mul_apply] using! h
   exact
     normwise_source_bound_of_Gtilde_split_init_residual_zero_opNorm_of_inverse_identities_no_smallness
       Lhat Uhat LhatInv UhatInv ΔA ΔL ΔU hLrightRect hUleftRect hfact
@@ -18903,15 +18903,15 @@ theorem normwise_source_bound_of_factorization_Gtilde_init_residual_zero_opNorm_
     have h :=
       normalized_Gtilde_factorization_matrix
         A Lhat Uhat ΔA ΔL ΔU LhatInv UhatInv hA hPert hLleft hUright
-    simpa [gMatrix, rectMatMul, Matrix.mul_apply] using h.symm
+    simpa [gMatrix, rectMatMul, Matrix.mul_apply] using! h.symm
   have hLrightRect : rectMatMul Lhat LhatInv = idMatrix (n + 1) := by
     ext i j
     have h := congrFun (congrFun hLright i) j
-    simpa [rectMatMul, idMatrix, Matrix.mul_apply] using h
+    simpa [rectMatMul, idMatrix, Matrix.mul_apply] using! h
   have hUleftRect : rectMatMul UhatInv Uhat = idMatrix (n + 1) := by
     ext i j
     have h := congrFun (congrFun hUleft i) j
-    simpa [rectMatMul, idMatrix, Matrix.mul_apply] using h
+    simpa [rectMatMul, idMatrix, Matrix.mul_apply] using! h
   exact
     normwise_source_bound_of_Gtilde_split_init_residual_zero_opNorm_of_inverse_identities_product_lt
       Lhat Uhat LhatInv UhatInv ΔA ΔL ΔU hLrightRect hUleftRect hfact
@@ -19697,15 +19697,15 @@ theorem source_perturbations_zero_of_factorization_G_residual_zero_of_matrix_inv
     have h :=
       normalized_G_factorization_matrix
         A L U ΔA ΔL ΔU Linv Uinv hLU hPert hLleft hUright
-    simpa [gMatrix, rectMatMul, Matrix.mul_apply] using h.symm
+    simpa [gMatrix, rectMatMul, Matrix.mul_apply] using! h.symm
   have hLrightRect : rectMatMul L Linv = idMatrix n := by
     ext i j
     have h := congrFun (congrFun hLright i) j
-    simpa [rectMatMul, idMatrix, Matrix.mul_apply] using h
+    simpa [rectMatMul, idMatrix, Matrix.mul_apply] using! h
   have hUleftRect : rectMatMul Uinv U = idMatrix n := by
     ext i j
     have h := congrFun (congrFun hUleft i) j
-    simpa [rectMatMul, idMatrix, Matrix.mul_apply] using h
+    simpa [rectMatMul, idMatrix, Matrix.mul_apply] using! h
   exact
     source_perturbations_zero_of_G_split_residual_zero_of_inverse_identities
       L U Linv Uinv ΔA ΔL ΔU hLrightRect hUleftRect hfact hXtri hYtri hres
@@ -19770,15 +19770,15 @@ theorem source_perturbations_zero_of_factorization_Gtilde_residual_zero_of_matri
     have h :=
       normalized_Gtilde_factorization_matrix
         A Lhat Uhat ΔA ΔL ΔU LhatInv UhatInv hA hPert hLleft hUright
-    simpa [gMatrix, rectMatMul, Matrix.mul_apply] using h.symm
+    simpa [gMatrix, rectMatMul, Matrix.mul_apply] using! h.symm
   have hLrightRect : rectMatMul Lhat LhatInv = idMatrix n := by
     ext i j
     have h := congrFun (congrFun hLright i) j
-    simpa [rectMatMul, idMatrix, Matrix.mul_apply] using h
+    simpa [rectMatMul, idMatrix, Matrix.mul_apply] using! h
   have hUleftRect : rectMatMul UhatInv Uhat = idMatrix n := by
     ext i j
     have h := congrFun (congrFun hUleft i) j
-    simpa [rectMatMul, idMatrix, Matrix.mul_apply] using h
+    simpa [rectMatMul, idMatrix, Matrix.mul_apply] using! h
   exact
     source_perturbations_zero_of_Gtilde_split_residual_zero_of_inverse_identities
       Lhat Uhat LhatInv UhatInv ΔA ΔL ΔU hLrightRect hUleftRect hfact
@@ -25145,7 +25145,7 @@ theorem componentwise_source_bound_of_factorization_G_resolvent_majorant
     have h :=
       normalized_G_factorization_matrix
         A L U ΔA ΔL ΔU Linv Uinv hLU hPert hLleft hUright
-    simpa [gMatrix, rectMatMul, Matrix.mul_apply] using h.symm
+    simpa [gMatrix, rectMatMul, Matrix.mul_apply] using! h.symm
   exact
     componentwise_source_bound_of_G_split_resolvent_majorant_of_source_inverse_identities
       L U Linv Uinv ΔA ΔL ΔU R hLleft hUright hfact hXtri hYtri hR hself
@@ -26335,15 +26335,15 @@ theorem componentwise_source_bound_of_factorization_G_majorant_of_matrix_inverse
     have h :=
       normalized_G_factorization_matrix
         A L U ΔA ΔL ΔU Linv Uinv hLU hPert hLleft hUright
-    simpa [gMatrix, rectMatMul, Matrix.mul_apply] using h.symm
+    simpa [gMatrix, rectMatMul, Matrix.mul_apply] using! h.symm
   have hLrightRect : rectMatMul L Linv = idMatrix n := by
     ext i j
     have h := congrFun (congrFun hLright i) j
-    simpa [rectMatMul, idMatrix, Matrix.mul_apply] using h
+    simpa [rectMatMul, idMatrix, Matrix.mul_apply] using! h
   have hUleftRect : rectMatMul Uinv U = idMatrix n := by
     ext i j
     have h := congrFun (congrFun hUleft i) j
-    simpa [rectMatMul, idMatrix, Matrix.mul_apply] using h
+    simpa [rectMatMul, idMatrix, Matrix.mul_apply] using! h
   exact
     componentwise_source_bound_of_G_split_majorant_of_inverse_identities
       L U Linv Uinv ΔA ΔL ΔU B hLrightRect hUleftRect hfact hXtri hYtri hB
@@ -26390,15 +26390,15 @@ theorem componentwise_source_bound_of_factorization_G_local_majorant_of_matrix_i
     have h :=
       normalized_G_factorization_matrix
         A L U ΔA ΔL ΔU Linv Uinv hLU hPert hLleft hUright
-    simpa [gMatrix, rectMatMul, Matrix.mul_apply] using h.symm
+    simpa [gMatrix, rectMatMul, Matrix.mul_apply] using! h.symm
   have hLrightRect : rectMatMul L Linv = idMatrix n := by
     ext i j
     have h := congrFun (congrFun hLright i) j
-    simpa [rectMatMul, idMatrix, Matrix.mul_apply] using h
+    simpa [rectMatMul, idMatrix, Matrix.mul_apply] using! h
   have hUleftRect : rectMatMul Uinv U = idMatrix n := by
     ext i j
     have h := congrFun (congrFun hUleft i) j
-    simpa [rectMatMul, idMatrix, Matrix.mul_apply] using h
+    simpa [rectMatMul, idMatrix, Matrix.mul_apply] using! h
   exact
     componentwise_source_bound_of_G_split_local_majorant_of_inverse_identities
       L U Linv Uinv ΔA ΔL ΔU hLrightRect hUleftRect hfact hXtri hYtri
@@ -26474,7 +26474,7 @@ theorem componentwise_source_bound_of_factorization_G_local_majorant
     have h :=
       normalized_G_factorization_matrix
         A L U ΔA ΔL ΔU Linv Uinv hLU hPert hLleft hUright
-    simpa [gMatrix, rectMatMul, Matrix.mul_apply] using h.symm
+    simpa [gMatrix, rectMatMul, Matrix.mul_apply] using! h.symm
   exact
     componentwise_source_bound_of_G_split_local_majorant_of_source_inverse_identities
       L U Linv Uinv ΔA ΔL ΔU hLleft hUright hfact hXtri hYtri
@@ -30467,7 +30467,7 @@ theorem componentwise_source_bound_of_factorization_Gtilde_resolvent_majorant
     have h :=
       normalized_Gtilde_factorization_matrix
         A Lhat Uhat ΔA ΔL ΔU LhatInv UhatInv hA hPert hLleft hUright
-    simpa [gMatrix, rectMatMul, Matrix.mul_apply] using h.symm
+    simpa [gMatrix, rectMatMul, Matrix.mul_apply] using! h.symm
   exact
     componentwise_source_bound_of_Gtilde_split_resolvent_majorant_of_source_inverse_identities
       Lhat Uhat LhatInv UhatInv ΔA ΔL ΔU R hLleft hUright hfact
@@ -31672,15 +31672,15 @@ theorem componentwise_source_bound_of_factorization_Gtilde_majorant_of_matrix_in
     have h :=
       normalized_Gtilde_factorization_matrix
         A Lhat Uhat ΔA ΔL ΔU LhatInv UhatInv hA hPert hLleft hUright
-    simpa [gMatrix, rectMatMul, Matrix.mul_apply] using h.symm
+    simpa [gMatrix, rectMatMul, Matrix.mul_apply] using! h.symm
   have hLrightRect : rectMatMul Lhat LhatInv = idMatrix n := by
     ext i j
     have h := congrFun (congrFun hLright i) j
-    simpa [rectMatMul, idMatrix, Matrix.mul_apply] using h
+    simpa [rectMatMul, idMatrix, Matrix.mul_apply] using! h
   have hUleftRect : rectMatMul UhatInv Uhat = idMatrix n := by
     ext i j
     have h := congrFun (congrFun hUleft i) j
-    simpa [rectMatMul, idMatrix, Matrix.mul_apply] using h
+    simpa [rectMatMul, idMatrix, Matrix.mul_apply] using! h
   exact
     componentwise_source_bound_of_Gtilde_split_majorant_of_inverse_identities
       Lhat Uhat LhatInv UhatInv ΔA ΔL ΔU B hLrightRect hUleftRect hfact
@@ -31728,15 +31728,15 @@ theorem componentwise_source_bound_of_factorization_Gtilde_local_majorant_of_mat
     have h :=
       normalized_Gtilde_factorization_matrix
         A Lhat Uhat ΔA ΔL ΔU LhatInv UhatInv hA hPert hLleft hUright
-    simpa [gMatrix, rectMatMul, Matrix.mul_apply] using h.symm
+    simpa [gMatrix, rectMatMul, Matrix.mul_apply] using! h.symm
   have hLrightRect : rectMatMul Lhat LhatInv = idMatrix n := by
     ext i j
     have h := congrFun (congrFun hLright i) j
-    simpa [rectMatMul, idMatrix, Matrix.mul_apply] using h
+    simpa [rectMatMul, idMatrix, Matrix.mul_apply] using! h
   have hUleftRect : rectMatMul UhatInv Uhat = idMatrix n := by
     ext i j
     have h := congrFun (congrFun hUleft i) j
-    simpa [rectMatMul, idMatrix, Matrix.mul_apply] using h
+    simpa [rectMatMul, idMatrix, Matrix.mul_apply] using! h
   exact
     componentwise_source_bound_of_Gtilde_split_local_majorant_of_inverse_identities
       Lhat Uhat LhatInv UhatInv ΔA ΔL ΔU hLrightRect hUleftRect hfact
@@ -31816,7 +31816,7 @@ theorem componentwise_source_bound_of_factorization_Gtilde_local_majorant
     have h :=
       normalized_Gtilde_factorization_matrix
         A Lhat Uhat ΔA ΔL ΔU LhatInv UhatInv hA hPert hLleft hUright
-    simpa [gMatrix, rectMatMul, Matrix.mul_apply] using h.symm
+    simpa [gMatrix, rectMatMul, Matrix.mul_apply] using! h.symm
   exact
     componentwise_source_bound_of_Gtilde_split_local_majorant_of_source_inverse_identities
       Lhat Uhat LhatInv UhatInv ΔA ΔL ΔU hLleft hUright hfact hXtri hYtri
@@ -31962,7 +31962,7 @@ theorem componentwise_source_firstOrder_of_G_split_local_majorant_of_inverse_ide
       calc
         |ΔL i j| ≤
             rectMatMul (absMatrix n L) (strilPart (Gabs + Q)) i j := by
-              simpa [Gabs, Q] using hlocal.1 i j
+              simpa [Gabs, Q] using! hlocal.1 i j
         _ = leading + rem := by
               dsimp [leading, rem]
               exact rectMatMul_strilPart_add_right
@@ -31982,7 +31982,7 @@ theorem componentwise_source_firstOrder_of_G_split_local_majorant_of_inverse_ide
       calc
         |ΔU i j| ≤
             rectMatMul (luFactorTriuPart (Gabs + Q)) (absMatrix n U) i j := by
-              simpa [Gabs, Q] using hlocal.2 i j
+              simpa [Gabs, Q] using! hlocal.2 i j
         _ = leading + rem := by
               dsimp [leading, rem]
               exact rectMatMul_triuPart_add_left
@@ -32065,7 +32065,7 @@ theorem componentwise_source_firstOrder_of_Gtilde_split_local_majorant_of_invers
         |ΔL i j| ≤
             rectMatMul (absMatrix n Lhat)
               (strilPart (Gabs + Q)) i j := by
-              simpa [Gabs, Q] using hlocal.1 i j
+              simpa [Gabs, Q] using! hlocal.1 i j
         _ = leading + rem := by
               dsimp [leading, rem]
               exact rectMatMul_strilPart_add_right
@@ -32086,7 +32086,7 @@ theorem componentwise_source_firstOrder_of_Gtilde_split_local_majorant_of_invers
         |ΔU i j| ≤
             rectMatMul (luFactorTriuPart (Gabs + Q))
               (absMatrix n Uhat) i j := by
-              simpa [Gabs, Q] using hlocal.2 i j
+              simpa [Gabs, Q] using! hlocal.2 i j
         _ = leading + rem := by
               dsimp [leading, rem]
               exact rectMatMul_triuPart_add_left
@@ -32659,7 +32659,7 @@ theorem componentwise_source_firstOrder_of_factorization_G_local_majorant
     have h :=
       normalized_G_factorization_matrix
         A L U ΔA ΔL ΔU Linv Uinv hLU hPert hLleft hUright
-    simpa [gMatrix, rectMatMul, Matrix.mul_apply] using h.symm
+    simpa [gMatrix, rectMatMul, Matrix.mul_apply] using! h.symm
   exact
     componentwise_source_firstOrder_of_G_split_local_majorant_of_source_inverse_identities
       u L U Linv Uinv ΔA ΔL ΔU hLleft hUright hfact hXtri hYtri
@@ -33441,7 +33441,7 @@ theorem componentwise_source_firstOrder_of_factorization_Gtilde_local_majorant
     have h :=
       normalized_Gtilde_factorization_matrix
         A Lhat Uhat ΔA ΔL ΔU LhatInv UhatInv hA hPert hLleft hUright
-    simpa [gMatrix, rectMatMul, Matrix.mul_apply] using h.symm
+    simpa [gMatrix, rectMatMul, Matrix.mul_apply] using! h.symm
   exact
     componentwise_source_firstOrder_of_Gtilde_split_local_majorant_of_source_inverse_identities
       u Lhat Uhat LhatInv UhatInv ΔA ΔL ΔU hLleft hUright hfact

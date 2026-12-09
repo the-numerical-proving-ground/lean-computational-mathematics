@@ -17,7 +17,7 @@ theorem blockLUAbs_entry_le_opNorm2 {r : ℕ}
   have hbasis : vecNorm2 (finiteBasisVec t : Fin r → ℝ) = 1 :=
     vecNorm2_finiteBasisVec t
   have hmatvec : matMulVec r B (finiteBasisVec t) = fun i => B i t := by
-    simpa [matMulVec, finiteMatVec] using finiteMatVec_finiteBasisVec B t
+    exact finiteMatVec_finiteBasisVec B t
   have hcolnorm : vecNorm2 (fun i => B i t) ≤ opNorm2 B := by
     simpa [hmatvec, hbasis] using hcol
   exact (abs_coord_le_vecNorm2 (fun i => B i t) s).trans hcolnorm

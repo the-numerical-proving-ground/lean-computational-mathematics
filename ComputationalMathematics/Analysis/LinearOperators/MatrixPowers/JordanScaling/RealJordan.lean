@@ -4,7 +4,7 @@ import Mathlib.Algebra.Order.BigOperators.Group.Finset
 import Mathlib.Analysis.Complex.ExponentialBounds
 import Mathlib.Analysis.SpecificLimits.Basic
 import Mathlib.Data.Fintype.BigOperators
-import Mathlib.Data.Real.Basic
+import Mathlib.Basic.Real.Basic
 import Mathlib.Tactic.FieldSimp
 import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.Ring
@@ -194,8 +194,8 @@ theorem diagMatrix_isRightInverse (n : ℕ) (p q : Fin n → ℝ)
   unfold diagMatrix
   by_cases hij : i = j
   · subst hij
-    rw [if_pos rfl, if_pos rfl, hpq i]
-  · rw [if_neg hij, if_neg hij, mul_zero]
+    rw [ite_eq_left rfl, ite_eq_left rfl, hpq i]
+  · rw [ite_eq_right hij, ite_eq_right hij, mul_zero]
 
 /-- Entrywise formula for the two-sided diagonal conjugation:
     `(diag(q) · J · diag(p))_{ij} = q_i · J_{ij} · p_j`. -/
@@ -344,7 +344,7 @@ noncomputable def jordanRunLength (n : ℕ) (J : Fin n → Fin n → ℝ) : ℕ 
 theorem jordanRunLength_succ (n : ℕ) (J : Fin n → Fin n → ℝ) (k : ℕ)
     (h : k + 1 < n) (hJ : J ⟨k, Nat.lt_of_succ_lt h⟩ ⟨k + 1, h⟩ ≠ 0) :
     jordanRunLength n J (k + 1) = jordanRunLength n J k + 1 := by
-  simp only [jordanRunLength, dif_pos h, if_pos hJ]
+  simp only [jordanRunLength, dite_eq_left h, ite_eq_left hJ]
 
 /-- **Existence of the δ-scaling vector** (
 proof, ):

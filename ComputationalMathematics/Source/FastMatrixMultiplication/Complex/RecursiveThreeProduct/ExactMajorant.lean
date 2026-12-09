@@ -148,16 +148,12 @@ theorem threeMStrassen_exactMajorant
   have hQ1raw := recursiveErrorLe_trans r depth _ _ _ hQ1prod hQ1round
   have hQ1 : RecursiveErrorLe r depth (Q - A.1 * B.1) Q1
       ((T + e + u * (N3 + N1)) * a * b) := by
-    convert hQ1raw using 1
-    dsimp [Q1]
-    ring
+    convert hQ1raw using 1 <;> first | rfl | ring
   have hQ1normRaw := recursiveFlSub_norm fp r depth P3 P1
     (N3 * a * b) (N1 * a * b) (by positivity) (by positivity) hP3norm hP1norm
   have hQ1norm : RecursiveMaxNormLe r depth Q1
       ((1 + u) * (N3 + N1) * a * b) := by
-    convert hQ1normRaw using 1
-    dsimp [Q1]
-    ring
+    convert hQ1normRaw using 1 <;> first | rfl | ring
   have hImagProd := recursiveErrorLe_sub r depth
     (Q - A.1 * B.1) Q1 (A.2 * B.2) P2 hQ1 hP2err
   have hImagRound := recursiveFlSub_error fp r depth Q1 P2

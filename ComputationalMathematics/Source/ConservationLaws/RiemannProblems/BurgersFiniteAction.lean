@@ -54,9 +54,12 @@ theorem burgersInitialPrimitive_continuous {N : ℕ}
     (old : Fin (N + 2) → ℝ) (origin width : ℝ) :
     Continuous (burgersInitialPrimitive old origin width) := by
   unfold burgersInitialPrimitive
+  have hterm (j : ℕ) : Continuous
+      (fun y : ℝ => (burgersActionState old (j + 1) - burgersActionState old j) *
+        max (y - burgersActionFace origin width j) 0) :=
+    continuous_const.mul ((continuous_id.sub continuous_const).max continuous_const)
   exact (continuous_const.mul (continuous_id.sub continuous_const)).add
-    (continuous_finset_sum _ fun _ _ =>
-      continuous_const.mul ((continuous_id.sub continuous_const).max continuous_const))
+    (continuous_finsetSum (Finset.range (N + 1)) fun j _ => hterm j)
 
 theorem burgersInitialPrimitive_origin {N : ℕ}
     (old : Fin (N + 2) → ℝ) (origin width : ℝ) (hwidth : 0 ≤ width) :

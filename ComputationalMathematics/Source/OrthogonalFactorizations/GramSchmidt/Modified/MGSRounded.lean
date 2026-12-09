@@ -725,7 +725,7 @@ theorem mgsRounded_id_sub_polarH_opNorm2Le {m n : Nat}
   have hDidentity :
       matMul n (rectRightGramPolarResolvent Qhat) D =
         fun i j => idMatrix n i j - rectRightGramPolarH Qhat i j := by
-    simpa [D, mgsRoundedGramDefect] using hidentity
+    simpa [D, mgsRoundedGramDefect] using! hidentity
   rw [hDidentity] at hprod
   simpa [D, mgsRoundedPolarSensitivityBudget, one_mul] using hprod
 
@@ -746,7 +746,7 @@ theorem mgsRoundedPolarCorrection_rectOpNorm2Le {m n : Nat}
     (mgsRoundedPolarRepairQ Qhat hnm)
     (fun i j => idMatrix n i j - rectRightGramPolarH Qhat i j)
     (by norm_num) hQ hH
-  simpa [rectMatMul, one_mul] using hprod
+  simpa [rectMatMul, one_mul] using! hprod
 
 /-- Columnwise polar-sensitivity action bound on the computed right factor. -/
 theorem mgsRoundedPolarCorrection_product_column_bound {m n : Nat}
@@ -1079,7 +1079,7 @@ theorem fl_modifiedGramSchmidt_roundedState {m n : Nat} (fp : FPModel)
     have hdot := fl_dotProduct_sub_gsDot_abs_le fp
       (flMGSNormalizedColumn fp (flMGSVectors fp A k.val) k)
       (flMGSVectors fp A k.val j) hmm
-    simpa [flMGSProjection, fl_modifiedGramSchmidtQ_col, gsColumn] using hdot
+    simpa [flMGSProjection, fl_modifiedGramSchmidtQ_col, gsColumn] using! hdot
   update := by
     intro k j hkj i
     rw [flMGSVectors_succ_later fp A hkj]

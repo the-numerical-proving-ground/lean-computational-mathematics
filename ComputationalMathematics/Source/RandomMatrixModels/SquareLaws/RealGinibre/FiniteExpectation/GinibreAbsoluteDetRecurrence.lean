@@ -180,7 +180,7 @@ theorem measurePreserving_ginibreGaussianVectorSplit (m n : ℕ) :
   have h := hsplit.comp hreindex
   simpa only [μ, e, standardGaussianVectorMeasure,
     ginibreGaussianVectorSplit, ginibreGaussianVectorSplitEquiv,
-    Function.comp_apply] using h
+    Function.comp_apply] using! h
 
 noncomputable def ginibreAbsDetScaleTwo : ℝ := Real.sqrt 2 / 2
 
@@ -583,7 +583,7 @@ theorem integral_abs_sub_sq_add_sq_gaussianPDFReal_prod
       (∫ p in Ioi (0 : ℝ) ×ˢ Ioo (-Real.pi) Real.pi, g p.1) =
         (∫ r in Ioi (0 : ℝ), g r) *
           ∫ theta in Ioo (-Real.pi) Real.pi, (1 : ℝ) := by
-    simpa only [mul_one] using
+    simpa only [mul_one] using!
       (setIntegral_prod_mul g (fun _ : ℝ => (1 : ℝ))
         (Ioi (0 : ℝ)) (Ioo (-Real.pi) Real.pi))
   rw [hprod]

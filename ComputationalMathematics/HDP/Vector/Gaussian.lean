@@ -75,7 +75,7 @@ theorem isStandardNormal_iff_iIndepFun_hasLaw
     exact (hCoord i).map_eq.symm
   · rintro ⟨hIndep, hCoord⟩
     have hMeas : ∀ i, AEMeasurable (X i) μ := fun i => (hCoord i).aemeasurable
-    refine ⟨aemeasurable_pi_lambda _ hMeas, ?_⟩
+    refine ⟨AEMeasurable.of_eval hMeas, ?_⟩
     rw [(iIndepFun_iff_map_fun_eq_pi_map hMeas).1 hIndep]
     unfold NumStability.standardGaussianVectorMeasure
     congr 1
@@ -95,7 +95,7 @@ theorem hasGaussianLaw_iff_inner_marginals
   · intro hGaussian θ
     exact hGaussian.map_fun (innerSL ℝ θ)
   · intro hMarginal
-    refine ⟨?_⟩
+    refine ⟨hX, ?_⟩
     apply isGaussian_of_isGaussian_map
     intro L
     obtain ⟨θ, rfl⟩ :=

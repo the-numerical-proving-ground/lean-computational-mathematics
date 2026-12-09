@@ -77,7 +77,7 @@ theorem gjePositiveDefinite_uniformInverseRegularity_of_finalizedGJE
         matMul n (R_inv t) (fun i j => R_inv t j i) := by
     intro t
     rw [hGram t]
-    simpa [rectMatMul, finiteTranspose, matMul] using
+    simpa [rectMatMul, finiteTranspose, matMul] using!
       (nonsingInv_rectMatMul_transpose_self_of_IsInverse (hRinv t))
   have hPerturbedInv : forall t,
       IsInverse n (gjePositiveDefiniteClosureAhat n A F.L_hat U t)
@@ -86,7 +86,7 @@ theorem gjePositiveDefinite_uniformInverseRegularity_of_finalizedGJE
     have hNonsingGram := hNonsing t
     rw [hGram t] at hNonsingGram
     rw [hGram t, hNonsingGram]
-    simpa [CholeskyInverseGram, matTranspose] using
+    simpa [CholeskyInverseGram, matTranspose] using!
       (cholesky_inverse_gram_isInverse
         (R t) (R_inv t) (hRinv t))
   have hPerturbation : forall i j,

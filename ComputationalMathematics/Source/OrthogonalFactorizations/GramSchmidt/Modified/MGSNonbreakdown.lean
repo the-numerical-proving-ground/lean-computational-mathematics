@@ -161,7 +161,6 @@ theorem MGSBreakdown_first_projection_eq_one :
     MGSBreakdown_first_q_eq_second_source_column]
   norm_num [flMGSVectors, gsColumn, fl_dotProduct, Fin.foldl_succ,
     MGSBreakdownFP, MGSBreakdownA]
-  rfl
 
 theorem MGSBreakdown_second_stage_column_eq_zero :
     flMGSVectors MGSBreakdownFP MGSBreakdownA 1

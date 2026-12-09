@@ -1,8 +1,8 @@
 import Mathlib.Algebra.BigOperators.Field
 import Mathlib.Algebra.BigOperators.Group.Finset.Basic
 import Mathlib.Algebra.Order.BigOperators.Group.Finset
-import Mathlib.Data.Real.Basic
-import Mathlib.Data.Real.Sqrt
+import Mathlib.Basic.Real.Basic
+import Mathlib.Analysis.Real.Sqrt
 import Mathlib.LinearAlgebra.Matrix.Block
 import Mathlib.LinearAlgebra.Matrix.NonsingularInverse
 import Mathlib.LinearAlgebra.Matrix.Rank
@@ -577,10 +577,10 @@ lemma schurStep_entrywise_perturbation {n : ℕ}
     positivity
   by_cases hij : i = p ∨ j = p
   · unfold schurStep
-    rw [if_pos hij, if_pos hij, sub_zero, abs_zero]
+    rw [ite_eq_left hij, ite_eq_left hij, sub_zero, abs_zero]
     exact hrhs0
   · unfold schurStep
-    rw [if_neg hij, if_neg hij]
+    rw [ite_eq_right hij, ite_eq_right hij]
     have hdA0 : (0:ℝ) < A p p := lt_of_lt_of_le hρ hdA
     have hdB0 : (0:ℝ) < B p p := lt_of_lt_of_le hρ hdB
     -- common-denominator form of the update difference
@@ -874,10 +874,10 @@ theorem fl_schurStep_close (fp : FPModel) {n : ℕ}
     positivity
   by_cases hij : i = p ∨ j = p
   · unfold fl_schurStep schurStep
-    rw [if_pos hij, if_pos hij, sub_zero, abs_zero]
+    rw [ite_eq_left hij, ite_eq_left hij, sub_zero, abs_zero]
     exact hrhs0
   · unfold fl_schurStep schurStep
-    rw [if_neg hij, if_neg hij]
+    rw [ite_eq_right hij, ite_eq_right hij]
     have hd0 : A p p ≠ 0 := (lt_of_lt_of_le hρ hfloor).ne'
     have hdpos : (0:ℝ) < A p p := lt_of_lt_of_le hρ hfloor
     obtain ⟨δ₁, hδ₁, hmul⟩ := fp.model_mul (A i p) (A p j)
@@ -1164,10 +1164,10 @@ theorem fl_schurStepFactor_close (fp : FPModel) {n : ℕ}
       (1 + fp.u) * gamma fp 5 * (c ^ 2 / ρ) := by positivity
   by_cases hij : i = p ∨ j = p
   · unfold fl_schurStepFactor schurStep
-    rw [if_pos hij, if_pos hij, sub_zero, abs_zero]
+    rw [ite_eq_left hij, ite_eq_left hij, sub_zero, abs_zero]
     exact hrhs0
   · unfold fl_schurStepFactor schurStep
-    rw [if_neg hij, if_neg hij]
+    rw [ite_eq_right hij, ite_eq_right hij]
     have hdpos : (0:ℝ) < A p p := lt_of_lt_of_le hρ hfloor
     have hsq : (0:ℝ) < Real.sqrt (A p p) := Real.sqrt_pos.mpr hdpos
     obtain ⟨δa, hδa, hsqrt⟩ := fp.model_sqrt (A p p) hdpos.le
@@ -1445,20 +1445,20 @@ lemma schurStep_decompose {n : ℕ} (A : Fin n → Fin n → ℝ)
   unfold schurStep schurRow
   by_cases hi : i = p
   · by_cases hj : j = p
-    · rw [hi, hj, if_pos (Or.inl rfl), if_pos rfl, hsq]
+    · rw [hi, hj, ite_eq_left (Or.inl rfl), ite_eq_left rfl, hsq]
       ring
-    · rw [hi, if_pos (Or.inl rfl), if_pos rfl, if_neg hj,
+    · rw [hi, ite_eq_left (Or.inl rfl), ite_eq_left rfl, ite_eq_right hj,
         show Real.sqrt (A p p) * (A p j / Real.sqrt (A p p)) =
           A p j * (Real.sqrt (A p p) / Real.sqrt (A p p)) by ring,
         div_self hsq0]
       ring
   · by_cases hj : j = p
-    · rw [hj, if_pos (Or.inr rfl), if_neg hi, if_pos rfl,
+    · rw [hj, ite_eq_left (Or.inr rfl), ite_eq_right hi, ite_eq_left rfl,
         show A p i / Real.sqrt (A p p) * Real.sqrt (A p p) =
           A p i * (Real.sqrt (A p p) / Real.sqrt (A p p)) by ring,
         div_self hsq0, hsym p i]
       ring
-    · rw [if_neg (by simp [hi, hj]), if_neg hi, if_neg hj,
+    · rw [ite_eq_right (by simp [hi, hj]), ite_eq_right hi, ite_eq_right hj,
         show A p i / Real.sqrt (A p p) *
           (A p j / Real.sqrt (A p p)) =
           A p i * A p j / (Real.sqrt (A p p) * Real.sqrt (A p p))
@@ -1809,7 +1809,7 @@ theorem fl_schurStepFactor_defect_bound (fp : FPModel) {n : ℕ}
     by_cases hj : j = p
     · -- diagonal: (1+δa)² absorbed at u ≤ 1/8
       unfold fl_schurStepFactor fl_cpRowOf
-      rw [hi, hj, if_pos (Or.inl rfl), if_pos rfl, hsqrt]
+      rw [hi, hj, ite_eq_left (Or.inl rfl), ite_eq_left rfl, hsqrt]
       have hkey : (0:ℝ) - (A p p - Real.sqrt (A p p) * (1 + δa) *
           (Real.sqrt (A p p) * (1 + δa))) =
           A p p * ((1 + δa) * (1 + δa) - 1) := by
@@ -1855,7 +1855,7 @@ theorem fl_schurStepFactor_defect_bound (fp : FPModel) {n : ℕ}
                |Real.sqrt (A p p) * (1 + δa)|) := by
             rw [hrow2]
     · unfold fl_schurStepFactor fl_cpRowOf
-      rw [hi, if_pos (Or.inl rfl), if_pos rfl, if_neg hj, hdiv, hsqrt]
+      rw [hi, ite_eq_left (Or.inl rfl), ite_eq_left rfl, ite_eq_right hj, hdiv, hsqrt]
       have hcancel : (0:ℝ) - (A p j - Real.sqrt (A p p) * (1 + δa) *
           (A p j / (Real.sqrt (A p p) * (1 + δa)) * (1 + δb))) =
           A p j * δb := by
@@ -1875,7 +1875,7 @@ theorem fl_schurStepFactor_defect_bound (fp : FPModel) {n : ℕ}
       obtain ⟨δb, hδb, hdiv⟩ := fp.model_div (A p i)
         (fp.fl_sqrt (A p p)) hfs0
       unfold fl_schurStepFactor fl_cpRowOf
-      rw [hj, if_pos (Or.inr rfl), if_neg hi, if_pos rfl, hdiv, hsqrt]
+      rw [hj, ite_eq_left (Or.inr rfl), ite_eq_right hi, ite_eq_left rfl, hdiv, hsqrt]
       have hcancel : (0:ℝ) - (A i p -
           A p i / (Real.sqrt (A p p) * (1 + δa)) * (1 + δb) *
             (Real.sqrt (A p p) * (1 + δa))) =
@@ -1904,7 +1904,7 @@ theorem fl_schurStepFactor_defect_bound (fp : FPModel) {n : ℕ}
         (fp.fl_mul (fp.fl_div (A i p) (fp.fl_sqrt (A p p)))
           (fp.fl_div (A p j) (fp.fl_sqrt (A p p))))
       unfold fl_schurStepFactor fl_cpRowOf
-      rw [if_neg (by simp [hi, hj]), if_neg hi, if_neg hj,
+      rw [ite_eq_right (by simp [hi, hj]), ite_eq_right hi, ite_eq_right hj,
         hsub, hmul, hdivb, hdivc]
       have hrow_i : fp.fl_div (A p i) (fp.fl_sqrt (A p p)) =
           A i p / fp.fl_sqrt (A p p) * (1 + δb) := by
@@ -1980,7 +1980,7 @@ lemma fl_schurStepFactor_symm (fp : FPModel)
   · by_cases hj : j = p <;> simp [hi, hj]
   · by_cases hj : j = p
     · simp [hi, hj]
-    · rw [if_neg (by simp [hi, hj]), if_neg (by simp [hi, hj])]
+    · rw [ite_eq_right (by simp [hi, hj]), ite_eq_right (by simp [hi, hj])]
       rw [hsym i j, hsym i p, hsym p j]
       rw [hmul (fp.fl_div (A p i) (fp.fl_sqrt (A p p)))
         (fp.fl_div (A j p) (fp.fl_sqrt (A p p)))]

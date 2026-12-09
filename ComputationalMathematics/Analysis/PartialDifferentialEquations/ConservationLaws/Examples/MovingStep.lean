@@ -29,7 +29,8 @@ def movingStep (valueAtJump x t : ℝ) : ℝ :=
 
 theorem movingStep_rectangle (v : ℝ) :
     IsRectangleConservationLawSolution (movingStep v) id := by
-  simpa [movingStep] using
+  unfold movingStep
+  simpa only [one_smul] using!
     travelingWave_isRectangleConservationLawSolution (riemannData (0 : ℝ) v 1)
       (riemannData_intervalIntegrable 0 v 1) 1
 

@@ -3,6 +3,7 @@ import ComputationalMathematics.HDP.Vector.Isotropy
 import Mathlib.Probability.HasLaw
 import Mathlib.Probability.ProbabilityMassFunction.Integrals
 import Mathlib.Probability.UniformOn
+import ComputationalMathematics.Analysis.Probability.MathlibCompatibility
 
 /-!
 # Tight frames and isotropic finite laws
@@ -112,7 +113,7 @@ finite sum is one. -/
 def finiteWeightedPMF {N : ℕ} (p : Fin N → ℝ≥0)
     (hp : ∑ i, p i = 1) : PMF (Fin N) :=
   PMF.ofFintype (fun i ↦ (p i : ℝ≥0∞)) (by
-    simpa only [← ENNReal.coe_finset_sum] using
+    simpa only [← ENNReal.ofNNReal_finsetSum, ENNReal.coe_one] using
       congrArg (fun q : ℝ≥0 ↦ (q : ℝ≥0∞)) hp)
 
 /-- The finite vector law with indexed atoms `x i` and indexed weights `p i`.

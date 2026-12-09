@@ -1,6 +1,6 @@
 import Mathlib.Algebra.BigOperators.Group.Finset.Basic
 import Mathlib.Algebra.Order.BigOperators.Group.Finset
-import Mathlib.Data.Real.Basic
+import Mathlib.Basic.Real.Basic
 import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.Ring
 import ComputationalMathematics.Algorithms.LinearSystems.Cholesky.Factorization.Spec
@@ -328,7 +328,7 @@ theorem sne_direction_frobNorm_le_q_uniform
     have hrect : rectRowNorm2 A i <= frobNormRect A := by
       unfold rectRowNorm2 vecNorm2 frobNormRect
       apply Real.sqrt_le_sqrt
-      simpa [frobNormSqRect, vecNorm2Sq] using
+      simpa [frobNormSqRect, vecNorm2Sq] using!
         (vecNorm2Sq_row_le_frobNormSq A i)
     simpa [frobNormRect_eq_frobNormFn] using hrect
   have hentry : forall i j, |D i j| <= frobNorm A := by
@@ -488,7 +488,7 @@ theorem sne_inverseDifferenceCoefficient_le_q_uniform
         rw [show frobNorm (absMatrix m H) = frobNorm H by
           rw [<- frobNormRect_eq_frobNormFn,
             <- frobNormRect_eq_frobNormFn]
-          simpa [absMatrix] using frobNormRect_abs H]
+          simpa [absMatrix] using! frobNormRect_abs H]
         rw [show frobNorm (fun i j => tau * absMatrix m K i j) =
             tau * frobNorm K by
           rw [<- frobNormRect_eq_frobNormFn, frobNormRect_smul,
@@ -496,7 +496,7 @@ theorem sne_inverseDifferenceCoefficient_le_q_uniform
           congr 1
           rw [<- frobNormRect_eq_frobNormFn,
             <- frobNormRect_eq_frobNormFn]
-          simpa [absMatrix] using frobNormRect_abs K]
+          simpa [absMatrix] using! frobNormRect_abs K]
       _ <= uniformGramLinearFrobBound A +
           tau * uniformGramQuadraticFrobBound A :=
         add_le_add hH (mul_le_mul_of_nonneg_left hK htau)
@@ -511,7 +511,7 @@ theorem sne_inverseDifferenceCoefficient_le_q_uniform
         congr 1
         rw [<- frobNormRect_eq_frobNormFn,
           <- frobNormRect_eq_frobNormFn]
-        simpa [absMatrix] using frobNormRect_abs G
+        simpa [absMatrix] using! frobNormRect_abs G
       _ <= frobNorm G * uniformGramAbsFrobBound A tau :=
         mul_le_mul_of_nonneg_left hEbar (frobNorm_nonneg G)
       _ = uniformFirstProductFrobBound A tau := rfl

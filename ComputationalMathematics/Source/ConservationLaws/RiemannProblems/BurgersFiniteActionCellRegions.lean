@@ -94,7 +94,7 @@ theorem burgersFiniteActionEvolution_eq_state_of_foot_in_cell {N : ℕ}
   have hc := burgersFiniteActionMinimizingFeet_eq_clampedFoot_of_segment old origin width x time y k
     hwidth htime (burgersFiniteActionFoot_mem_minimizingFeet old origin width x time)
     (open_cell_mem_segment origin width y k hwidth hk0 hylo hyhi)
-  simp only [burgersClampedFoot, if_neg (Nat.ne_of_gt hk0), if_neg (Nat.ne_of_lt hkN)] at hc
+  simp only [burgersClampedFoot, ite_eq_right (Nat.ne_of_gt hk0), ite_eq_right (Nat.ne_of_lt hkN)] at hc
   have hfree := clamp_eq_free_of_interior _ _ _ y hylo hyhi hc
   rw [burgersFiniteActionEvolution_positive old origin width x time htime]
   change (x - y) / time = old k

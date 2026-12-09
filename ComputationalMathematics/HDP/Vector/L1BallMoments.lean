@@ -56,7 +56,7 @@ theorem measurableSet_splitBall {n : ℕ} (r : ℝ) :
 theorem splitBall_subset_boundingBox {n : ℕ} {r : ℝ} :
     splitBall n r ⊆ boundingBox n r := by
   rintro ⟨t, y⟩ hty
-  simp only [splitBall, Set.mem_setOf_eq] at hty
+  simp only [splitBall, Set.mem_ofPred_eq] at hty
   have hsum_nonneg : 0 ≤ ∑ j, |y j| :=
     Finset.sum_nonneg fun j _ ↦ abs_nonneg (y j)
   have ht_abs : |t| ≤ r :=
@@ -407,16 +407,15 @@ theorem coordinateSignFlip_volume_preserving {n : ℕ} (i : Fin n) :
     by_cases hji : j = i
     · subst j
       dsimp [es]
-      rw [if_pos rfl]
+      rw [ite_eq_left rfl]
       change MeasurePreserving (fun x : ℝ ↦ -x) volume volume
       exact Measure.measurePreserving_neg (volume : Measure ℝ)
     · dsimp [es]
-      rw [if_neg hji]
+      rw [ite_eq_right hji]
       change MeasurePreserving (fun x : ℝ ↦ x) volume volume
       exact MeasurePreserving.id (volume : Measure ℝ)
-  have h := MeasureTheory.volume_preserving_pi hes
-  simpa [coordinateSignFlipEquiv, es, MeasurableEquiv.piCongrRight,
-    Equiv.piCongrRight_apply] using h
+  change MeasurePreserving (fun (a : Fin n → ℝ) (j : Fin n) ↦ es j (a j)) volume volume
+  exact MeasureTheory.volume_preserving_pi hes
 
 theorem coordinateSignFlip_preimage_ball {n : ℕ} (i : Fin n) (r : ℝ) :
     coordinateSignFlipEquiv i ⁻¹' ball n r = ball n r := by
@@ -475,7 +474,7 @@ theorem uniformMeasure_isIsotropic {d : ℕ} (hd : 0 < d) :
   · subst j
     simp only [ite_true]
     simpa [pow_two] using isotropicRadius_coordinate_square_uniformMeasure hd i
-  · rw [if_neg hij, coordinate_mul_uniformMeasure_eq_zero i j hij]
+  · rw [ite_eq_right hij, coordinate_mul_uniformMeasure_eq_zero i j hij]
 
 
 end NumStability.HDP.Vector.L1Ball

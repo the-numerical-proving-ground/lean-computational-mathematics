@@ -242,7 +242,7 @@ theorem complexMatrixRank_eq_card_nonzero_gramEigenvalues {m n : ℕ}
               (complexMatrixGramLin_isSymmetric A).eigenvalues hn i = (0 : ℂ)} =
             Module.finrank ℂ
               (Module.End.eigenspace (complexMatrixGramLin A) (0 : ℂ)) :=
-        (complexMatrixGramLin_isSymmetric A).card_filter_eigenvalues_eq hn h0
+        (complexMatrixGramLin_isSymmetric A).card_filter_eigenvalues_eq hn 0
       rw [Module.End.eigenspace_zero] at hfilter
       simpa [T, complexMatrixGramEigenvalues, Fintype.card_subtype] using hfilter
     · have hker_bot : LinearMap.ker T = ⊥ := by
@@ -1475,7 +1475,7 @@ theorem complexMatrixSVDCoordinateMatrix_mulVec_repr {m n : ℕ}
         ((complexMatrixGramEigenvectorBasis A).repr x) =
       b.repr (complexMatrixEuclideanLin A x) := by
   ext k
-  simpa [Matrix.mulVec] using
+  simpa [Matrix.mulVec] using!
     (complexMatrixSVDCoordinateMatrix_repr_apply A b x k).symm
 
 /-- The coordinate matrix has diagonal entry `sigma_i` in the row corresponding
@@ -1536,20 +1536,20 @@ theorem complexMatrixSVDCoordinateMatrix_apply_eq_ite {m n : ℕ}
         then (complexMatrixSingularValue A i : ℂ)
         else 0 := by
   by_cases hσ : complexMatrixSingularValue A i = 0
-  · rw [if_pos hσ]
+  · rw [ite_eq_left hσ]
     exact complexMatrixSVDCoordinateMatrix_apply_eq_zero_of_singularValue_eq_zero
       A b i k hσ
-  · rw [if_neg hσ]
+  · rw [ite_eq_right hσ]
     by_cases hk : (k : EuclideanSpace ℂ (Fin m)) =
         complexMatrixLeftSingularVector A i
-    · rw [if_pos hk]
+    · rw [ite_eq_left hk]
       have hk_sub :
           k = ⟨complexMatrixLeftSingularVector A i,
               hsub ⟨⟨i, hσ⟩, rfl⟩⟩ := Subtype.ext hk
       rw [hk_sub]
       exact complexMatrixSVDCoordinateMatrix_apply_leftSingular
         A hsub hb ⟨i, hσ⟩
-    · rw [if_neg hk]
+    · rw [ite_eq_right hk]
       exact complexMatrixSVDCoordinateMatrix_apply_zero_of_ne
         A hsub hb i k hk
 
@@ -1653,7 +1653,7 @@ theorem complexMatrixSVDTargetCoordinateMatrix_mulVec_repr {m n : ℕ}
         ((complexMatrixGramEigenvectorBasis A).repr x) =
       b.repr (complexMatrixEuclideanLin A x) := by
   ext k
-  simpa [Matrix.mulVec] using
+  simpa [Matrix.mulVec] using!
     (complexMatrixSVDTargetCoordinateMatrix_repr_apply A b x k).symm
 
 /-- Explicit finite-index diagonal-or-zero matrix for a target basis that
@@ -1697,11 +1697,11 @@ theorem complexMatrixSVDTargetCoordinateMatrix_apply_eq_ite {m n : ℕ}
         then (complexMatrixSingularValue A i : ℂ)
         else 0 := by
   by_cases hσ : complexMatrixSingularValue A i = 0
-  · rw [if_pos hσ]
+  · rw [ite_eq_left hσ]
     simp [complexMatrixSVDTargetCoordinateMatrix, hσ]
-  · rw [if_neg hσ]
+  · rw [ite_eq_right hσ]
     by_cases hk : b k = complexMatrixLeftSingularVector A i
-    · rw [if_pos hk]
+    · rw [ite_eq_left hk]
       rw [complexMatrixSVDTargetCoordinateMatrix,
         ← complexMatrixEuclideanLin_gramEigenvectorBasis_eq_singularValue_smul_left_all]
       rw [OrthonormalBasis.repr_apply_apply]
@@ -1714,7 +1714,7 @@ theorem complexMatrixSVDTargetCoordinateMatrix_apply_eq_ite {m n : ℕ}
         rw [inner_self_eq_norm_sq_to_K, hnorm]
         simp
       rw [hinner, mul_one]
-    · rw [if_neg hk]
+    · rw [ite_eq_right hk]
       obtain ⟨j, hj⟩ := hcontains i hσ
       have hkj : k ≠ j := by
         intro h
@@ -1875,7 +1875,7 @@ theorem complexMatrixLeftSingularVectorBasisPerm_apply_nonzero {n : ℕ}
   classical
   simpa [complexMatrixLeftSingularVectorBasisPerm,
     Function.Embedding.toEquivRange,
-    complexMatrixLeftSingularVectorBasisEmbedding] using
+    complexMatrixLeftSingularVectorBasisEmbedding] using!
     (Equiv.extendSubtype_apply_of_mem
       ((complexMatrixLeftSingularVectorBasisEmbedding A b hcontains).toEquivRange)
       i.1 i.2)
@@ -1904,7 +1904,7 @@ theorem complexMatrixSVDLeftUnitary_mulVec_repr {m : ℕ}
   ext i
   have h := congrArg (fun z : EuclideanSpace ℂ (Fin m) => z i) (b.sum_repr y)
   simpa [Matrix.mulVec, complexMatrixSVDLeftUnitary, Pi.smul_apply,
-    smul_eq_mul, mul_comm] using h
+    smul_eq_mul, mul_comm] using! h
 
 /-- Right unitary change-of-basis matrix whose columns are the sorted right
     Gram eigenvectors. -/
@@ -1931,7 +1931,7 @@ theorem complexMatrixSVDRightUnitary_mulVec_repr {m n : ℕ}
   have h := congrArg (fun z : EuclideanSpace ℂ (Fin n) => z i)
     ((complexMatrixGramEigenvectorBasis A).sum_repr x)
   simpa [Matrix.mulVec, complexMatrixSVDRightUnitary, Pi.smul_apply,
-    smul_eq_mul, mul_comm] using h
+    smul_eq_mul, mul_comm] using! h
 
 /-- The conjugate transpose of the right unitary extracts coordinates in the
     sorted right Gram eigenvector basis. -/
@@ -2008,7 +2008,7 @@ theorem complexMatrixSVDUnitary_diagonal_eq {m n : ℕ}
   have h := complexMatrixSVDUnitary_diagonal_mulVec A b hcontains
     (EuclideanSpace.single j (1 : ℂ))
   rw [complexMatrixEuclideanLin, Matrix.ofLp_toLpLin] at h
-  rw [EuclideanSpace.ofLp_single] at h
+  rw [EuclideanSpace.single, PiLp.ofLp_single] at h
   exact h
 
 /-- Existence form of the rectangular SVD unitary-coordinate matrix equality. -/
@@ -2152,7 +2152,7 @@ theorem complexMatrixGramLin_norm_eq_top_eigenvalue {m n : ℕ}
         |G.rayleighQuotient x| = G.rayleighQuotient x := by
           exact abs_of_nonneg (hrq_nonneg x)
         _ ≤ s := by
-          simpa [s, G, ContinuousLinearMap.rayleighQuotient] using
+          simpa [s, G, ContinuousLinearMap.rayleighQuotient] using!
             (le_ciSup hs_bdd ⟨x, hx⟩)
         _ ≤ complexMatrixGramEigenvalues A ⟨0, hn⟩ := hs_le_top
   · haveI : NeZero n := ⟨Nat.ne_of_gt hn⟩
@@ -2202,7 +2202,7 @@ theorem continuous_complexMatrixOp2 {m n : ℕ} :
   have hL : Continuous fun A : CMatrix m n => L A :=
     LinearMap.continuous_of_finiteDimensional L
   have hnorm : Continuous fun A : CMatrix m n => ‖L A‖ := hL.norm
-  simpa [L, complexMatrixOp2_eq_norm_euclideanLin, complexMatrixEuclideanLin] using hnorm
+  simpa [L, complexMatrixOp2_eq_norm_euclideanLin, complexMatrixEuclideanLin] using! hnorm
 
 theorem complexMatrixOp2_smul {m n : ℕ} (a : ℂ) (A : CMatrix m n) :
     complexMatrixOp2 ((a • A : Matrix (Fin m) (Fin n) ℂ) : CMatrix m n) =
@@ -2252,7 +2252,7 @@ theorem complexMatrixOp2_adjoint_eq {m n : ℕ} (A : CMatrix m n) :
   rw [← Matrix.l2_opNorm_def (complexCMatrixAsMatrix (complexMatrixAdjoint A))]
   rw [← Matrix.l2_opNorm_def (complexCMatrixAsMatrix A)]
   simpa [complexCMatrixAsMatrix, complexMatrixAdjoint, complexMatrixTranspose, complexConjMatrix]
-    using (Matrix.l2_opNorm_conjTranspose (A := complexCMatrixAsMatrix A))
+    using! (Matrix.l2_opNorm_conjTranspose (A := complexCMatrixAsMatrix A))
 
 /-- The concrete Euclidean linear map of `A†A` is the Gram operator associated
     with `A`. -/

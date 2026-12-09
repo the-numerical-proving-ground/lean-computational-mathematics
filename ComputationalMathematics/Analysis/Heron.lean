@@ -3,7 +3,7 @@
 -- Exact algebra and first finite-format bridges for,
 -- Kahan's parenthesized Heron formula.
 
-import Mathlib.Data.Real.Sqrt
+import Mathlib.Analysis.Real.Sqrt
 import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.NormNum
 import Mathlib.Tactic.Ring
@@ -746,26 +746,27 @@ theorem kahanHeronRadicandLocalErrors_abs_le_unitRoundoff
       hδp12, _hp12_eq, hδp123, _hp123_eq, hδr, _hr_eq,
       _hδsqrt, _hsqrt_eq, _hδarea, _harea_eq⟩
   intro i
+  change |_| ≤ fmt.unitRoundoff
   fin_cases i
-  · simpa [kahanHeronRadicandLocalErrors, finiteFormatUnitRoundoffModel] using
+  · simpa [kahanHeronRadicandLocalErrors] using
       kahanHeronScaled_b_add_c_delta_abs_le_unitRoundoff
         (fmt := fmt) hside hδbpc
-  · simpa [kahanHeronRadicandLocalErrors, finiteFormatUnitRoundoffModel] using
+  · simpa [kahanHeronRadicandLocalErrors] using
       le_of_lt hδf1
-  · simpa [kahanHeronRadicandLocalErrors, finiteFormatUnitRoundoffModel] using
+  · simpa [kahanHeronRadicandLocalErrors] using
       le_of_lt hδf2
-  · simpa [kahanHeronRadicandLocalErrors, finiteFormatUnitRoundoffModel] using
+  · simpa [kahanHeronRadicandLocalErrors] using
       le_of_lt hδp12
-  · simpa [kahanHeronRadicandLocalErrors, finiteFormatUnitRoundoffModel] using
+  · simpa [kahanHeronRadicandLocalErrors] using
       le_of_lt hδf3
-  · simpa [kahanHeronRadicandLocalErrors, finiteFormatUnitRoundoffModel] using
+  · simpa [kahanHeronRadicandLocalErrors] using
       le_of_lt hδp123
-  · simpa [kahanHeronRadicandLocalErrors, finiteFormatUnitRoundoffModel] using
+  · simpa [kahanHeronRadicandLocalErrors] using
       kahanHeronScaled_b_sub_c_delta_abs_le_unitRoundoff
         (fmt := fmt) hside hδbc
-  · simpa [kahanHeronRadicandLocalErrors, finiteFormatUnitRoundoffModel] using
+  · simpa [kahanHeronRadicandLocalErrors] using
       le_of_lt hδf4
-  · simpa [kahanHeronRadicandLocalErrors, finiteFormatUnitRoundoffModel] using
+  · simpa [kahanHeronRadicandLocalErrors] using
       le_of_lt hδr
 
 /-- The expanded rounded radicand is the exact Kahan product times nine local

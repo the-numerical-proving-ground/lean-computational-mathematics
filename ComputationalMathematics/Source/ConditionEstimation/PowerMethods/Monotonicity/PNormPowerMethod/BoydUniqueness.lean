@@ -9,7 +9,7 @@ import Mathlib.Analysis.InnerProductSpace.NormPow
 import Mathlib.Analysis.MeanInequalitiesPow
 import Mathlib.Analysis.SpecialFunctions.Sqrt
 import Mathlib.Data.Fintype.BigOperators
-import Mathlib.Data.Real.Basic
+import Mathlib.Basic.Real.Basic
 import Mathlib.LinearAlgebra.Matrix.Irreducible.Defs
 import Mathlib.Order.Fin.Basic
 import Mathlib.Tactic.FieldSimp
@@ -163,7 +163,7 @@ theorem boydRawAdjoint_coord_eq_objective_mul_rpow_of_fixed
     rw [realVecLpNorm_eq_sum_rpow hpq.pos]
     congr 1
     symm
-    simpa [P, y, S, RectPNormPair.general, RectPNormPair.yof] using
+    simpa [P, y, S, RectPNormPair.general, RectPNormPair.yof] using!
       boydRawPowerObjective_eq_realLpPowerSum (p := p) hA hx.1
   have hscaleS : S ^ (p⁻¹ - 1) * S = realVecLpNorm p y := by
     rw [hnorm, ← Real.rpow_add_one hSpos.ne']

@@ -66,14 +66,9 @@ lemma spectralRadius_ne_top
   letI : Nonempty (Fin n) := Fin.pos_iff_nonempty.mp hn
   let C : Matrix (Fin n) (Fin n) ℂ := realRectToCMatrix M
   letI : CompleteSpace (Matrix (Fin n) (Fin n) ℂ) :=
-    FiniteDimensional.complete ℂ _
-  have hcomplete : CompleteSpace (Matrix (Fin n) (Fin n) ℂ) := inferInstance
-  have hbound :=
-    @spectrum.spectralRadius_le_nnnorm ℂ
-      (Matrix (Fin n) (Fin n) ℂ) inferInstance inferInstance inferInstance
-      hcomplete inferInstance C
+    FiniteDimensional.completeSpace ℂ _
   change spectralRadius ℂ C ≠ ⊤
-  exact ne_top_of_le_ne_top ENNReal.coe_ne_top hbound
+  exact ne_top_of_le_ne_top ENNReal.coe_ne_top (spectralRadius_le_nnNorm (𝕜 := ℂ) C)
 
 /-- Every actual singular perturbation obeys the reciprocal-spectral-radius
 lower bound in the bound. -/
@@ -100,7 +95,7 @@ theorem feasibleRadius_ge_reciprocal_spectralRadius
     rw [hadd] at hi
     simpa using eq_neg_of_add_eq_zero_left hi
   have hleft : matMulVec n Ainv (matMulVec n A x) = x := by
-    simpa [matMulVec, rectMatMulVec] using
+    simpa [matMulVec, rectMatMulVec] using!
       rectMatMulVec_left_inverse_of_IsLeftInverse hInv.1 x
   have hxrepr : ∀ i : Fin n,
       x i = -matMulVec n Ainv (matMulVec n ΔA x) i := by
@@ -266,7 +261,7 @@ theorem feasibleRadius_of_rumpEigenpairCertificate
   · have hright : ∀ y : Fin n → ℝ,
         matMulVec n A (matMulVec n Ainv y) = y := by
       intro y
-      simpa [matMulVec, rectMatMulVec] using
+      simpa [matMulVec, rectMatMulVec] using!
         rectMatMulVec_left_inverse_of_IsLeftInverse
           (show IsLeftInverse n Ainv A from hInv.2) y
     have hFx : ∀ i : Fin n,

@@ -33,13 +33,13 @@ theorem iidSampleMean_failure_le
   let M : Ω → ℝ := fun ω => (N : ℝ)⁻¹ * ∑ i, X i ω
   have hM : MemLp M 2 μ := by
     dsimp [M]
-    exact (memLp_finset_sum Finset.univ (fun i _ => hX i)).const_mul (N : ℝ)⁻¹
+    exact (memLp_finsetSum Finset.univ (fun i _ => hX i)).const_mul (N : ℝ)⁻¹
   have hMMeas : Measurable M := by
     dsimp [M]
     exact (Finset.measurable_sum Finset.univ (fun i _ => hMeas i)).const_mul _
   have hMean : (∫ ω, M ω ∂μ) = ∫ ω, X ⟨0, hN⟩ ω ∂μ := by
     dsimp [M]
-    rw [integral_const_mul, integral_finset_sum]
+    rw [integral_const_mul, integral_finsetSum]
     · simp_rw [fun i => (hIdent i).integral_eq]
       rw [Finset.sum_const, Finset.card_fin]
       field_simp

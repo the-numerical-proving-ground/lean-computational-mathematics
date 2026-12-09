@@ -2,9 +2,9 @@ import Mathlib.Algebra.BigOperators.Field
 import Mathlib.Algebra.BigOperators.Group.Finset.Basic
 import Mathlib.Algebra.Order.BigOperators.Group.Finset
 import Mathlib.Analysis.SpecialFunctions.Pow.Real
-import Mathlib.Data.Complex.Basic
-import Mathlib.Data.Real.Basic
-import Mathlib.Data.Real.Sqrt
+import Mathlib.Basic.Complex.Basic
+import Mathlib.Basic.Real.Basic
+import Mathlib.Analysis.Real.Sqrt
 import Mathlib.LinearAlgebra.Matrix.Block
 import Mathlib.LinearAlgebra.Matrix.NonsingularInverse
 import Mathlib.LinearAlgebra.Matrix.Rank
@@ -264,13 +264,13 @@ theorem mathias_opNorm2_le_opNorm2_f {n : ℕ} (hn : 0 < n)
     have hgram : finiteQuadraticForm F x = finiteQuadraticForm Hinv z := by
       have hg := quadForm_gram_conj Hinv A x
       rw [mathias_gram_eq_f A Hinv hRight hLeft] at hg
-      simpa [F, z, finiteQuadraticForm, finiteMatVec] using hg
+      simpa [F, z, finiteQuadraticForm, finiteMatVec] using! hg
     have hqF : finiteQuadraticForm F x ≤ opNorm2 F * vecNorm2Sq x := by
       have habs := abs_vecInnerProduct_matMulVec_le_of_opNorm2Le
         F (opNorm2Le_opNorm2 F) x
       have hq0 : 0 ≤ finiteQuadraticForm F x := hFpsd x
       have hsum0 : 0 ≤ ∑ i : Fin n, x i * matMulVec n F x i := by
-        simpa [finiteQuadraticForm, finiteMatVec] using hq0
+        simpa [finiteQuadraticForm, finiteMatVec] using! hq0
       change (∑ i : Fin n, x i * matMulVec n F x i) ≤
         opNorm2 F * vecNorm2Sq x
       simpa [abs_of_nonneg hsum0] using habs
@@ -925,7 +925,7 @@ theorem mathias_perturbedSymPart_relative_lower {n : ℕ} (hn : 0 < n)
     simpa [F, ε] using mathias_symmetricPart_opNorm2Le E
   have hFabs : |finiteQuadraticForm F x| ≤ ε * vecNorm2Sq x := by
     have habs := abs_vecInnerProduct_matMulVec_le_of_opNorm2Le F hFcert x
-    simpa [finiteQuadraticForm, finiteMatVec] using habs
+    simpa [finiteQuadraticForm, finiteMatVec] using! habs
   have hFneg : -(ε * vecNorm2Sq x) ≤ finiteQuadraticForm F x := by
     calc
       -(ε * vecNorm2Sq x) ≤ -|finiteQuadraticForm F x| := neg_le_neg hFabs
@@ -1145,13 +1145,13 @@ theorem mathias_perturbed_f_opNorm2_le_seven
     have hgramA : finiteQuadraticForm F x = qz := by
       have hg := quadForm_gram_conj Hinv A x
       rw [mathias_gram_eq_f A Hinv hRight hLeft] at hg
-      simpa [F, qz, z, finiteQuadraticForm, finiteMatVec] using hg
+      simpa [F, qz, z, finiteQuadraticForm, finiteMatVec] using! hg
     have hgramB : finiteQuadraticForm Fbar x =
         finiteQuadraticForm Hbarinv (finiteMatVec B x) := by
       have hg := quadForm_gram_conj Hbarinv B x
       rw [mathias_gram_eq_f B Hbarinv
         (by simpa [B] using hHbarRight) (by simpa [B] using hHbarLeft)] at hg
-      simpa [Fbar, finiteQuadraticForm, finiteMatVec] using hg
+      simpa [Fbar, finiteQuadraticForm, finiteMatVec] using! hg
     have hBx : finiteMatVec B x = fun i => z i + w i := by
       funext i
       unfold B z w finiteMatVec
@@ -1167,7 +1167,7 @@ theorem mathias_perturbed_f_opNorm2_le_seven
       simpa [f, r] using hu
     have hqz : qz ≤ f * r := by simpa [hgramA] using hqF
     have hwNorm : vecNorm2 w ≤ ε * vecNorm2 x := by
-      simpa [w, ε, finiteMatVec, matMulVec] using opNorm2Le_opNorm2 E x
+      simpa [w, ε, finiteMatVec, matMulVec] using! opNorm2Le_opNorm2 E x
     have hwSq : vecNorm2Sq w ≤ ε ^ 2 * r := by
       have habs : |vecNorm2 w| ≤ |ε * vecNorm2 x| := by
         simpa [abs_of_nonneg (vecNorm2_nonneg w),

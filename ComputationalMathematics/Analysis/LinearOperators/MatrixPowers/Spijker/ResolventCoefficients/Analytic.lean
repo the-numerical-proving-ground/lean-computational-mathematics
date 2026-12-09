@@ -232,10 +232,11 @@ lemma spijkerResolventCoefficientCurve_hasDerivAt
     have hcomp := (cstarMatrixEuclideanCoefficientCLM u v).hasFDerivAt.comp
       (circleMap 0 R θ) (resolvent_hasDerivAt A hzmem).hasFDerivAt
     convert hcomp.hasDerivAt using 1
-    rw [ContinuousLinearMap.comp_apply]
-    exact congrArg (cstarMatrixEuclideanCoefficientCLM u v)
-      (ContinuousLinearMap.toSpanSingleton_apply_one ℂ
-        (-resolvent A (circleMap 0 R θ) ^ 2)).symm
+    · rfl
+    · rw [ContinuousLinearMap.comp_apply]
+      exact congrArg (cstarMatrixEuclideanCoefficientCLM u v)
+        (ContinuousLinearMap.toSpanSingleton_apply_one ℂ
+          (-resolvent A (circleMap 0 R θ) ^ 2)).symm
   exact hresCoeff.comp θ (hasDerivAt_circleMap 0 R θ)
 
 /-- On every exterior circle controlled by a Kreiss resolvent bound, the

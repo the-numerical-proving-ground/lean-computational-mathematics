@@ -9,10 +9,10 @@ import Mathlib.Analysis.Calculus.LocalExtr.Basic
 import Mathlib.Analysis.InnerProductSpace.NormPow
 import Mathlib.Analysis.InnerProductSpace.Rayleigh
 import Mathlib.Analysis.Normed.Algebra.GelfandFormula
-import Mathlib.Analysis.Seminorm
+import Mathlib.Analysis.Normed.Module.Seminorm.Basic
 import Mathlib.Analysis.SpecialFunctions.Sqrt
 import Mathlib.Data.Fintype.BigOperators
-import Mathlib.Data.Real.Basic
+import Mathlib.Basic.Real.Basic
 import Mathlib.LinearAlgebra.Matrix.Irreducible.Defs
 import Mathlib.Order.Fin.Basic
 import Mathlib.Tactic.Linarith
@@ -125,6 +125,7 @@ private theorem boyd_weight_exponents_cancel {p a : ℝ} (ha : a ≠ 0) :
   convert Real.rpow_zero |a| using 1
   ring
 
+set_option maxHeartbeats 800000 in
 private theorem hasDerivAt_abs_rpow_affine {p a b : ℝ} (hp : 1 < p) :
     HasDerivAt (fun t : ℝ => |a + t * b| ^ p)
       (p * |a| ^ (p - 2) * a * b) 0 := by
@@ -139,7 +140,7 @@ private theorem hasDerivAt_abs_rpow_affine {p a b : ℝ} (hp : 1 < p) :
   have hbase : HasDerivAt (fun u : ℝ => |u| ^ p)
       (p * |a| ^ (p - 2) * a) (a + 0 * b) := by
     simpa using hasDerivAt_abs_rpow a hp
-  convert hbase.comp 0 hline using 1
+  convert hbase.comp 0 hline using 1 <;> rfl
 
 /-- The displayed first formula is the actual derivative of the constrained
 Lagrangian line. -/
@@ -164,7 +165,7 @@ theorem boydConstrainedLagrangianLine_hasDerivAt
     exact hasDerivAt_abs_rpow_affine hp
   have htot := hN.sub (hD.const_mul
     (realLpPowerSum p (boydRectActionCLM A x)))
-  convert htot using 1
+  convert htot using 1 <;> try rfl
   unfold boydConstrainedLagrangianFirst
   simp only [zero_mul, add_zero]
   apply congrArg₂ (· - ·)
@@ -176,6 +177,7 @@ theorem boydConstrainedLagrangianLine_hasDerivAt
     intro j _
     ring
 
+set_option maxHeartbeats 800000 in
 private theorem hasDerivAt_gradientFactor_affine {p a b : ℝ}
     (ha : a ≠ 0) :
     HasDerivAt
@@ -231,7 +233,7 @@ theorem boydConstrainedLagrangianFirst_hasDerivAt
     convert hj using 1 <;> ring_nf
   have htot := hN.sub (hD.const_mul
     (realLpPowerSum p (boydRectActionCLM A x)))
-  convert htot using 1
+  convert htot using 1 <;> try rfl
   unfold boydConstrainedSecondVariation boydWeightedPair
   have hout : (∑ i : Fin m, p * (p - 1) *
       |boydRectActionCLM A x i| ^ (p - 2) *

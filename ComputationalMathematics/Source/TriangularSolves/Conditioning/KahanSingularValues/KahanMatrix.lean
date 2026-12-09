@@ -1,6 +1,6 @@
 import Mathlib.Data.Finset.Max
 import Mathlib.Data.Matrix.Basis
-import Mathlib.Data.Sign.Basic
+import Mathlib.Basic.Sign.Basic
 import Mathlib.LinearAlgebra.Matrix.ToLinearEquiv
 import Mathlib.Order.Interval.Finset.Fin
 import ComputationalMathematics.Algorithms.LU.GrowthFactor
@@ -1262,7 +1262,7 @@ theorem lastSingularValue_mul_vecNorm_le_matMulVec_norm
       (n := n) hn (A := realRectToCMatrix A) (z := realVecToEuclidean z)
   rw [realVecToEuclidean_norm] at h
   rw [realRectToCMatrix_euclideanLin_realVecToEuclidean_norm] at h
-  simpa [matMulVec, rectMatMulVec] using h
+  simpa [matMulVec, rectMatMulVec] using! h
 
 /-- support: the unscaled last column of the stress inverse is
 sent by Kahan's matrix to `s^(n-1)` times the last coordinate vector. -/

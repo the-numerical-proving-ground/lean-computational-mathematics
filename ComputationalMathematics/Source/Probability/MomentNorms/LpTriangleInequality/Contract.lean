@@ -1,4 +1,4 @@
-import ComputationalMathematics.HDP.Scalar.Preliminaries
+import ComputationalMathematics.HDP.Scalar.Preliminaries.Basic
 
 /-! contract for the equation, the `L^p` triangle inequality. -/
 
@@ -18,6 +18,6 @@ theorem lp_triangle_inequality_spec
     {X Y : Ω → ℝ} {p : ENNReal}
     (hp : 1 ≤ p) (hX : MemLp X p μ) (hY : MemLp Y p μ) :
     eLpNorm (X + Y) p μ ≤ eLpNorm X p μ + eLpNorm Y p μ :=
-  NumStability.HDP.Scalar.Preliminaries.minkowskiEpnorm hX.1 hY.1 hp
+  NumStability.HDP.Scalar.Preliminaries.minkowskiEpnorm hX.aestronglyMeasurable hY.aestronglyMeasurable hp
 
 end NumStability.HDP.Contract

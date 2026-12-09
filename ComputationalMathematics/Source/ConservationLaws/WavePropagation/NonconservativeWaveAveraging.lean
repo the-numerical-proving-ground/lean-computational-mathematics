@@ -34,7 +34,7 @@ import Mathlib.Analysis.ODE.Gronwall
 import Mathlib.Analysis.SpecialFunctions.ExpDeriv
 import Mathlib.Analysis.SpecialFunctions.Log.Deriv
 import Mathlib.Data.Matrix.Mul
-import Mathlib.Data.Real.Basic
+import Mathlib.Basic.Real.Basic
 import Mathlib.MeasureTheory.Function.JacobianOneDim
 import Mathlib.MeasureTheory.Integral.IntervalIntegral.AbsolutelyContinuousFun
 import Mathlib.MeasureTheory.Measure.Lebesgue.EqHaar
@@ -142,8 +142,8 @@ theorem nonconservativeLocalWaveField_average
   rw [intervalIntegral.integral_add (hc.add hli) hri,
     intervalIntegral.integral_add hc hli,
     intervalIntegral.integral_const,
-    intervalIntegral.integral_finset_sum (fun p _ => (hl p).1),
-    intervalIntegral.integral_finset_sum (fun p _ => (hr p).1)]
+    intervalIntegral.integral_finsetSum (fun p _ => (hl p).1),
+    intervalIntegral.integral_finsetSum (fun p _ => (hr p).1)]
   simp_rw [(hl _).2,(hr _).2]
   simp only [sub_zero,smul_zero,add_zero,zero_add,sub_add_cancel_left]
   have hsum (s : Fin m → ℝ) (w : Fin m → Fin m → ℝ) :

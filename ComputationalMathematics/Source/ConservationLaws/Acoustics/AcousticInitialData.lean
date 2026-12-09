@@ -103,7 +103,10 @@ theorem acousticInitialDataSolution_initial
       ![initialPressure x, initialVelocity x]) = _
     rw [← hfull.2, Matrix.mulVec_mulVec, Matrix.mul_nonsing_inv R hunit,
       Matrix.one_mulVec]
-  simpa [acousticInitialDataSolution, R] using hrec
+  have heta (v : Fin 2 → ℝ) : ![v 0, v 1] = v := by
+    funext i
+    fin_cases i <;> rfl
+  simpa [acousticInitialDataSolution, R, heta] using hrec
 
 /-- Every jointly differentiable acoustic solution has the translated
 strengths in the relation. This characterization complements the arbitrary-data
@@ -148,12 +151,12 @@ theorem acousticCharacteristicProfiles
   have hLdiff : Differentiable ℝ (Function.uncurry wL) := by
     rw [hLformula]
     simpa only [div_eq_mul_inv, Function.uncurry_apply_pair,
-      Pi.add_apply, Pi.neg_apply, Pi.mul_apply] using
+      Pi.add_apply, Pi.neg_apply, Pi.mul_apply] using!
       (hdiffp.neg.add (hdiffu.const_mul Z)).mul_const (2 * Z)⁻¹
   have hRdiff : Differentiable ℝ (Function.uncurry wR) := by
     rw [hRformula]
     simpa only [div_eq_mul_inv, Function.uncurry_apply_pair,
-      Pi.add_apply, Pi.mul_apply] using
+      Pi.add_apply, Pi.mul_apply] using!
       (hdiffp.add (hdiffu.const_mul Z)).mul_const (2 * Z)⁻¹
   have hLadv : ∀ x t, IsLinearAdvectionSolutionAt wL (-soundSpeed) x t := by
     intro x t

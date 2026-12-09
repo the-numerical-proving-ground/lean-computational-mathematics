@@ -3,7 +3,7 @@ SPDX-License-Identifier: MIT
 -/
 
 import Mathlib.Data.Matrix.Basic
-import Mathlib.Data.Real.Basic
+import Mathlib.Basic.Real.Basic
 import Mathlib.LinearAlgebra.FiniteDimensional.Lemmas
 
 /-!

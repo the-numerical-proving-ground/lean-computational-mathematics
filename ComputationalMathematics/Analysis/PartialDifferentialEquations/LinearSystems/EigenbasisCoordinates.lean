@@ -47,7 +47,7 @@ theorem constantCoefficientSystem_iff_eigenbasisAdvection {m : ℕ}
     · exact hasDerivAt_pi.mp hx' i
     · have h := congrArg (fun v => b.equivFun v i) hzero
       simpa only [map_add, eigenbasis_coordinates_mulVec A b speeds heigen,
-        Pi.add_apply, map_zero, Pi.zero_apply, smul_eq_mul] using h
+        Pi.add_apply, map_zero, Pi.zero_apply, smul_eq_mul] using! h
   · intro h
     choose wt wx ht hx hzero using h
     have ht' : HasDerivAt (fun τ => coordinates (q x τ)) wt t := hasDerivAt_pi.mpr ht

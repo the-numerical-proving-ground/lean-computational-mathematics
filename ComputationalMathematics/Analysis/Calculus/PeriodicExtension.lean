@@ -32,14 +32,14 @@ theorem hasFDerivAt_if_of_eq
     apply hf.hasFDerivWithinAt.congr
     · intro y hy
       simp only [Set.mem_setOf_eq] at hy
-      simp only [if_pos hy]
+      simp only [ite_eq_left hy]
     · split_ifs <;> simp [heq]
   have h₂ : HasFDerivWithinAt (fun y => if pred y then f y else g y)
       L {y | pred y}ᶜ x := by
     apply hg.hasFDerivWithinAt.congr
     · intro y hy
       simp only [Set.mem_compl_iff, Set.mem_setOf_eq] at hy
-      simp only [if_neg hy]
+      simp only [ite_eq_right hy]
     · split_ifs <;> simp [heq]
   exact hasFDerivWithinAt_univ.mp (by
     simpa only [Set.union_compl_self] using h₁.union h₂)
@@ -56,14 +56,14 @@ theorem continuousAt_if_of_eq
     apply hf.continuousWithinAt.congr
     · intro y hy
       simp only [Set.mem_setOf_eq] at hy
-      simp only [if_pos hy]
+      simp only [ite_eq_left hy]
     · split_ifs <;> simp [heq]
   have h₂ : ContinuousWithinAt (fun y => if pred y then f y else g y)
       {y | pred y}ᶜ x := by
     apply hg.continuousWithinAt.congr
     · intro y hy
       simp only [Set.mem_compl_iff, Set.mem_setOf_eq] at hy
-      simp only [if_neg hy]
+      simp only [ite_eq_right hy]
     · split_ifs <;> simp [heq]
   simpa only [Set.union_compl_self, continuousWithinAt_univ] using h₁.union h₂
 
@@ -77,11 +77,11 @@ theorem toIcoMod_eventuallyEq_piecewise
   · filter_upwards [eventuallyEq_toIcoDiv_nhdsLT hp a x,
       self_mem_nhdsWithin] with y hy hyx
     have hylt : y < x := hyx
-    simp [toIcoMod, hy, if_pos hylt]
+    simp [toIcoMod, hy, ite_eq_left hylt]
   · filter_upwards [eventuallyEq_toIcoDiv_nhdsGE hp a x,
       self_mem_nhdsWithin] with y hy hyx
     have hyle : x ≤ y := hyx
-    simp [toIcoMod, hy, if_neg (not_lt.mpr hyle)]
+    simp [toIcoMod, hy, ite_eq_right (not_lt.mpr hyle)]
 
 theorem continuousAt_comp_toIcoMod_prod
     {E : Type*} [TopologicalSpace E]
@@ -152,9 +152,9 @@ theorem continuousAt_comp_toIcoMod_prod
       filter_upwards [hmod] with z hz
       simp only [Function.comp_def] at hz
       by_cases hzlt : z.1 < x
-      · simp only [if_pos hzlt, hz]
+      · simp only [ite_eq_left hzlt, hz]
         exact congrArg F (hpair z j).symm
-      · simp only [if_neg hzlt, hz]
+      · simp only [ite_eq_right hzlt, hz]
         exact congrArg F (hpair z k).symm
     exact hglue.congr_of_eventuallyEq heventual
   · have hcell := toIcoMod_mem_Ico hp a x
@@ -233,9 +233,9 @@ theorem hasFDerivAt_comp_toIcoMod_seam
     filter_upwards [hmod] with z hz
     simp only [Function.comp_def] at hz
     by_cases hzlt : z.1 < x
-    · simp only [if_pos hzlt, hz]
+    · simp only [ite_eq_left hzlt, hz]
       exact congrArg F (hpair z j).symm
-    · simp only [if_neg hzlt, hz]
+    · simp only [ite_eq_right hzlt, hz]
       exact congrArg F (hpair z k).symm
   exact hglue.congr_of_eventuallyEq heventual
 
@@ -427,11 +427,11 @@ theorem hasDerivAt_comp_toIcoMod_seam
     · filter_upwards [eventuallyEq_toIcoDiv_nhdsLT hp a x,
         self_mem_nhdsWithin] with y hy hyx
       have hylt : y < x := hyx
-      simp [toIcoMod, j, hy, if_pos hylt]
+      simp [toIcoMod, j, hy, ite_eq_left hylt]
     · filter_upwards [eventuallyEq_toIcoDiv_nhdsGE hp a x,
         self_mem_nhdsWithin] with y hy hyx
       have hyle : x ≤ y := hyx
-      simp [toIcoMod, k, hy, if_neg (not_lt.mpr hyle)]
+      simp [toIcoMod, k, hy, ite_eq_right (not_lt.mpr hyle)]
   exact hglue.congr_of_eventuallyEq heventual
 
 /-- Matching values and first derivatives at the ends of one cell give a

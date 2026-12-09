@@ -66,7 +66,7 @@ theorem psiTwoNorm_le_iff_unit_marginals
     constructor
     · intro hz
       have hsq := NumStability.vecNorm2_sq z
-      simpa only [hz, one_pow] using hsq.symm
+      simpa only [hz, one_pow] using! hsq.symm
     · intro hz
       have hsq : NumStability.vecNorm2 z ^ 2 = 1 :=
         (NumStability.vecNorm2_sq z).trans hz
@@ -107,7 +107,7 @@ theorem isSubGaussian_of_psiTwoNorm_lt_top
       (NumStability.vecNorm2_nonneg u) (Ne.symm hrzero)
     let v : Fin n → ℝ := r⁻¹ • u
     have hv : NumStability.vecNorm2 v = 1 := by
-      simpa [v, r] using
+      simpa [v, r] using!
         (NumStability.vecNorm2_inv_smul_self_of_pos u hr)
     have hvle : NumStability.HDP.Scalar.SubGaussian.PsiTwoNorm μ
           (NumStability.HDP.Vector.linearMarginal X v) ≤

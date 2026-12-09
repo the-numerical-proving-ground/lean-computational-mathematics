@@ -103,7 +103,7 @@ theorem symmetricTwoByTwo_opNorm2Le_of_row_bounds
   have hrect := rectOpNorm2Le_sqrt_of_vecNorm2Sq_le
     (twoByTwoPivotBlock a b d) (sq_nonneg C) hSq
   simpa [rectOpNorm2Le, rectMatMulVec, opNorm2Le, matMulVec,
-    Real.sqrt_sq hC] using hrect
+    Real.sqrt_sq hC] using! hrect
 
 /-- The exact algebraic inverse of the symmetric rook pivot block
 `[[e11,e21],[e21,e22]]`. -/
@@ -465,14 +465,14 @@ theorem sum_le_two_mul_of_two_index_support {n : ℕ}
       apply Finset.sum_le_sum
       intro k _hk
       by_cases hka : k = a
-      · rw [if_pos (Or.inl hka), if_pos hka]
+      · rw [ite_eq_left (Or.inl hka), ite_eq_left hka]
         have hright : 0 ≤ if k = b then C else 0 := by
           split_ifs <;> linarith
         linarith
       · by_cases hkb : k = b
-        · rw [if_pos (Or.inr hkb), if_neg hka, if_pos hkb]
+        · rw [ite_eq_left (Or.inr hkb), ite_eq_right hka, ite_eq_left hkb]
           linarith
-        · rw [if_neg (by simp [hka, hkb]), if_neg hka, if_neg hkb]
+        · rw [ite_eq_right (by simp [hka, hkb]), ite_eq_right hka, ite_eq_right hkb]
           norm_num
     _ = 2 * C := by
       rw [Finset.sum_add_distrib, Fintype.sum_ite_eq', Fintype.sum_ite_eq']

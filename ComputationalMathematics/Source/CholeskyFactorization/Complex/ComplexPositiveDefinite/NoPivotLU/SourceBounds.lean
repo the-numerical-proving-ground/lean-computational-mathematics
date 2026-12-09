@@ -1,10 +1,10 @@
 import Mathlib.Algebra.BigOperators.Field
 import Mathlib.Algebra.BigOperators.Group.Finset.Basic
 import Mathlib.Algebra.Order.BigOperators.Group.Finset
-import Mathlib.Data.Complex.Basic
-import Mathlib.Data.Complex.BigOperators
-import Mathlib.Data.Real.Basic
-import Mathlib.Data.Real.Sqrt
+import Mathlib.Basic.Complex.Basic
+import Mathlib.Basic.Complex.BigOperators
+import Mathlib.Basic.Real.Basic
+import Mathlib.Analysis.Real.Sqrt
 import Mathlib.LinearAlgebra.Matrix.Block
 import Mathlib.LinearAlgebra.Matrix.NonsingularInverse
 import Mathlib.LinearAlgebra.Matrix.Rank
@@ -302,7 +302,7 @@ theorem leadingComplexBlock_det_ne_zero {n : ℕ}
     intro i j
     exact hC _ _
   simpa [Bk, Ck, leadingRealBlock,
-    complexPositiveDefiniteForm] using
+    complexPositiveDefiniteForm] using!
       det_ne_zero_of_real_spd Bk Ck hBk hCk
 
 /-- The matrices in the relation have an exact no-pivot LU factorization.  The
@@ -711,7 +711,7 @@ private theorem bordered_inverse_energy_lt
     (by
       intro i
       have hi := congrFun hright i
-      simpa [Matrix.mulVec] using hi)
+      simpa [Matrix.mulVec] using! hi)
     (by simp)
   simpa using hpos
 
@@ -1207,7 +1207,7 @@ private theorem complex_U_entry_eq_leading_schur
     (Matrix.of A : Matrix (Fin n) (Fin n) ℂ).submatrix
       (Fin.castLE hk1) (borderedCols hk1 j)
   have hPdet' : Matrix.det P ≠ 0 := by
-    simpa [P, e, Matrix.submatrix_apply, Matrix.of_apply] using hPdet
+    simpa [P, e, Matrix.submatrix_apply, Matrix.of_apply] using! hPdet
   letI : Invertible (Matrix.det P) := invertibleOfNonzero hPdet'
   letI : Invertible P := Matrix.invertibleOfDetInvertible P
   have hMblock :
@@ -1279,7 +1279,7 @@ private theorem complex_U_entry_eq_leading_schur
     have hPprod : Matrix.det P =
         ∏ i : Fin k, U (Fin.castLE (Nat.le_of_succ_le hk1) i)
           (Fin.castLE (Nat.le_of_succ_le hk1) i) := by
-      simpa [P, e, Matrix.submatrix_apply, Matrix.of_apply] using hlead
+      simpa [P, e, Matrix.submatrix_apply, Matrix.of_apply] using! hlead
     calc
       Matrix.det P * U pivot j = M.det := by
         rw [hPprod, hpivotEq]
@@ -1637,16 +1637,16 @@ private theorem complexBlockSchur_re_im_posDef
   let E : Matrix (Fin m) (Fin m) ℝ := fun i j => (S i j).re
   let F : Matrix (Fin m) (Fin m) ℝ := fun i j => (S i j).im
   have hB11 : Matrix.PosDef B11 := by
-    simpa [BF] using matrix_posDef_submatrix_of_injective hBfull Sum.inl
+    simpa [BF] using! matrix_posDef_submatrix_of_injective hBfull Sum.inl
       (fun _ _ h => Sum.inl.inj h)
   have hC11 : Matrix.PosDef C11 := by
-    simpa [CF] using matrix_posDef_submatrix_of_injective hCfull Sum.inl
+    simpa [CF] using! matrix_posDef_submatrix_of_injective hCfull Sum.inl
       (fun _ _ h => Sum.inl.inj h)
   have hB22 : Matrix.PosDef B22 := by
-    simpa [BF] using matrix_posDef_submatrix_of_injective hBfull Sum.inr
+    simpa [BF] using! matrix_posDef_submatrix_of_injective hBfull Sum.inr
       (fun _ _ h => Sum.inr.inj h)
   have hC22 : Matrix.PosDef C22 := by
-    simpa [CF] using matrix_posDef_submatrix_of_injective hCfull Sum.inr
+    simpa [CF] using! matrix_posDef_submatrix_of_injective hCfull Sum.inr
       (fun _ _ h => Sum.inr.inj h)
   have hPdet : Matrix.det P ≠ 0 := by
     exact det_ne_zero_of_real_spd B11 C11
@@ -1958,7 +1958,7 @@ private theorem sourceUpperEntryRep_of_exactLU
       B₀ C₀ hB₀ hC₀ hk i (by simp [k])
     rw [hU]
     simpa [A, P, B11, C11, e,
-      complexPositiveDefiniteForm] using hdiag
+      complexPositiveDefiniteForm] using! hdiag
   · have hijlt : i < j := lt_of_le_of_ne hij hijeq
     let t : Fin 2 → Fin n := fun a => if a = 0 then i else j
     have ht0 : t (0 : Fin 2) = i := by simp [t]
@@ -1972,13 +1972,13 @@ private theorem sourceUpperEntryRep_of_exactLU
       have h := twoTrailingPrincipal_posDef
         (isSymPosDef_to_matrix_posDef B₀ hB₀) hk i j
           (by simp [k]) (by simpa [k] using hij) hijeq
-      simpa [B11, B12, B22, e, t, Matrix.transpose_apply, hB₀.1] using h
+      simpa [B11, B12, B22, e, t, Matrix.transpose_apply, hB₀.1] using! h
     have hCfull : Matrix.PosDef
         (Matrix.fromBlocks C11 C12 C12.transpose C22) := by
       have h := twoTrailingPrincipal_posDef
         (isSymPosDef_to_matrix_posDef C₀ hC₀) hk i j
           (by simp [k]) (by simpa [k] using hij) hijeq
-      simpa [C11, C12, C22, e, t, Matrix.transpose_apply, hC₀.1] using h
+      simpa [C11, C12, C22, e, t, Matrix.transpose_apply, hC₀.1] using! h
     let Q : Matrix (Fin k) (Fin 2) ℂ :=
       fun p a => (B12 p a : ℂ) + Complex.I * (C12 p a : ℂ)
     let D : Matrix (Fin 2) (Fin 2) ℂ :=
@@ -2054,12 +2054,12 @@ private theorem sourceUpperEntryRep_of_exactLU
         (S (0 : Fin 2) (0 : Fin 2)) := by
       rw [hSentry]
       simpa [ht0, A, P, B11, C11, e,
-        complexPositiveDefiniteForm] using hdiag0
+        complexPositiveDefiniteForm] using! hdiag0
     have hdiag1S : SourceSchurDiagonalRep B₀ C₀
         (S (1 : Fin 2) (1 : Fin 2)) := by
       rw [hSentry]
       simpa [ht1, A, P, B11, C11, e,
-        complexPositiveDefiniteForm] using hdiag1
+        complexPositiveDefiniteForm] using! hdiag1
     right
     refine ⟨2, E, F, (0 : Fin 2), (1 : Fin 2), hEF.1, hEF.2,
       hcomplexEntry, ?_, ?_⟩

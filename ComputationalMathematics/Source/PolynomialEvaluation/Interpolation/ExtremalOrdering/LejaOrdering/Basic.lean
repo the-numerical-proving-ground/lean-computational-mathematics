@@ -1,6 +1,6 @@
 import Mathlib.Data.List.GetD
 import Mathlib.Data.List.MinMax
-import Mathlib.Data.Real.Basic
+import Mathlib.Basic.Real.Basic
 import Mathlib.Tactic
 import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.Ring
@@ -272,7 +272,7 @@ theorem LejaGreedyVectorNodes_isTrace {n : ℕ}
     have hi' : i < output.length := by omega
     have hscore := htrace.score_getD_le
       (j := 0) (i := i) hzero (Nat.zero_le i) hi'
-    simpa [LejaListScore, LejaGreedyVectorNodes, output] using hscore
+    simpa [LejaListScore, LejaGreedyVectorNodes, LejaNodesOfList, output] using hscore
   · intro j hjpos hjn i hji hi
     have hj' : j < output.length := by omega
     have hi' : i < output.length := by omega

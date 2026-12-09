@@ -6,7 +6,7 @@ import Mathlib.Analysis.Calculus.LocalExtr.Basic
 import Mathlib.Analysis.InnerProductSpace.NormPow
 import Mathlib.Analysis.SpecialFunctions.Sqrt
 import Mathlib.Data.Fintype.BigOperators
-import Mathlib.Data.Real.Basic
+import Mathlib.Basic.Real.Basic
 import Mathlib.Tactic.FieldSimp
 import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.Ring
@@ -80,7 +80,7 @@ theorem rectangularPowerMethod_dual_norm_chain (x : Fin n → ℝ)
       simp only [xnext]
       exact P.dqIn_punit _
     rw [hunit, mul_one] at h
-    simpa [yof] using h
+    simpa [yof] using! h
   exact ⟨hfirst, hmiddle, hlast⟩
 
 /-- Package of both parts of at rectangular strength. -/

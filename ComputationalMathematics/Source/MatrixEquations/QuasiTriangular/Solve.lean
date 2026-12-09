@@ -1329,7 +1329,7 @@ theorem flQuasiBlockBackSub_row_block (fp : FPModel) (N : Nat)
       simp only []
       by_cases hcK : c = K
       · subst hcK
-        rw [if_pos rfl]
+        rw [ite_eq_left rfl]
         calc |(T c c + Δa) * (1 + βt) - T c c|
             ≤ gamma fp (9 + (N - K1.val - 1)) * |T c c| :=
               abs_perturb_scale_sub_le fp 9 (N - K1.val - 1)
@@ -1342,10 +1342,10 @@ theorem flQuasiBlockBackSub_row_block (fp : FPModel) (N : Nat)
               mul_le_mul_of_nonneg_left
                 (le_add_of_nonneg_right (quasiGrowthTerm_nonneg N dbl T c c))
                 hγnn
-      · rw [if_neg hcK]
+      · rw [ite_eq_right hcK]
         by_cases hcK1 : c = K1
         · subst hcK1
-          rw [if_pos rfl]
+          rw [ite_eq_left rfl]
           calc |(T K c + Δb) * (1 + βt) - T K c|
               ≤ gamma fp (9 + (N - c.val - 1)) * |T K c| :=
                 abs_perturb_scale_sub_le fp 9 (N - c.val - 1)
@@ -1358,9 +1358,9 @@ theorem flQuasiBlockBackSub_row_block (fp : FPModel) (N : Nat)
                 mul_le_mul_of_nonneg_left
                   (le_add_of_nonneg_right
                     (quasiGrowthTerm_nonneg N dbl T K c)) hγnn
-        · rw [if_neg hcK1]
+        · rw [ite_eq_right hcK1]
           by_cases hc2 : K1.val < c.val
-          · rw [if_pos hc2, abs_mul]
+          · rw [ite_eq_left hc2, abs_mul]
             calc |T K c| * |φt c|
                 ≤ |T K c| * gamma fp (c.val - K1.val) :=
                   mul_le_mul_of_nonneg_left (hφt c hc2) (abs_nonneg _)
@@ -1373,7 +1373,7 @@ theorem flQuasiBlockBackSub_row_block (fp : FPModel) (N : Nat)
                   exact mul_le_mul_of_nonneg_left
                     (le_add_of_nonneg_right
                       (quasiGrowthTerm_nonneg N dbl T K c)) hγnn
-          · rw [if_neg hc2, abs_zero]
+          · rw [ite_eq_right hc2, abs_zero]
             exact mul_nonneg hγnn
               (add_nonneg (abs_nonneg _) (quasiGrowthTerm_nonneg N dbl T K c))
     · simp only []
@@ -1402,8 +1402,8 @@ theorem flQuasiBlockBackSub_row_block (fp : FPModel) (N : Nat)
         have hne2 : ¬(c = K1) := fun h => by
           rw [h] at hlt
           omega
-        rw [hTz, if_neg hne1, if_neg hne2,
-          if_neg (by omega : ¬(K1.val < c.val))]
+        rw [hTz, ite_eq_right hne1, ite_eq_right hne2,
+          ite_eq_right (by omega : ¬(K1.val < c.val))]
         ring
       rw [sum_split_block _ K K1 hK1v hbelow]
       have hdK' : (T K K + (if K = K then (T K K + Δa) * (1 + βt) - T K K
@@ -1411,7 +1411,7 @@ theorem flQuasiBlockBackSub_row_block (fp : FPModel) (N : Nat)
           else if K1.val < K.val then T K K * φt K else 0)) *
           flQuasiBlockBackSub fp N dbl T bb K =
           ((T K K + Δa) * (1 + βt)) * flQuasiBlockBackSub fp N dbl T bb K := by
-        rw [if_pos rfl]
+        rw [ite_eq_left rfl]
         ring
       have hdK1' : (T K K1 + (if K1 = K then (T K K + Δa) * (1 + βt) - T K K
           else if K1 = K1 then (T K K1 + Δb) * (1 + βt) - T K K1
@@ -1419,7 +1419,7 @@ theorem flQuasiBlockBackSub_row_block (fp : FPModel) (N : Nat)
           flQuasiBlockBackSub fp N dbl T bb K1 =
           ((T K K1 + Δb) * (1 + βt)) *
             flQuasiBlockBackSub fp N dbl T bb K1 := by
-        rw [if_neg hKne, if_pos rfl]
+        rw [ite_eq_right hKne, ite_eq_left rfl]
         ring
       rw [hdK', hdK1']
       have hoffsum : (∑ c ∈ Finset.filter (fun c : Fin N => K1.val < c.val)
@@ -1439,7 +1439,7 @@ theorem flQuasiBlockBackSub_row_block (fp : FPModel) (N : Nat)
         have hne2 : ¬(c = K1) := fun h => by
           rw [h] at hc
           exact lt_irrefl _ hc
-        rw [if_neg hne1, if_neg hne2, if_pos hc]
+        rw [ite_eq_right hne1, ite_eq_right hne2, ite_eq_left hc]
         ring
       rw [hoffsum]
       linear_combination hkeyt
@@ -1452,7 +1452,7 @@ theorem flQuasiBlockBackSub_row_block (fp : FPModel) (N : Nat)
       simp only []
       by_cases hcK : c = K
       · subst hcK
-        rw [if_pos rfl]
+        rw [ite_eq_left rfl]
         calc |(T K1 c + Δc) * (1 + βb) - T K1 c|
             ≤ gamma fp (9 + (N - K1.val - 1)) * |T K1 c| :=
               abs_perturb_scale_sub_le fp 9 (N - K1.val - 1)
@@ -1465,10 +1465,10 @@ theorem flQuasiBlockBackSub_row_block (fp : FPModel) (N : Nat)
               mul_le_mul_of_nonneg_left
                 (le_add_of_nonneg_right (quasiGrowthTerm_nonneg N dbl T K1 c))
                 hγnn
-      · rw [if_neg hcK]
+      · rw [ite_eq_right hcK]
         by_cases hcK1 : c = K1
         · subst hcK1
-          rw [if_pos rfl]
+          rw [ite_eq_left rfl]
           have hfill_nn : 0 ≤ |T c K| * |T K c| / |T K K| :=
             div_nonneg (mul_nonneg (abs_nonneg _) (abs_nonneg _))
               (abs_nonneg _)
@@ -1485,9 +1485,9 @@ theorem flQuasiBlockBackSub_row_block (fp : FPModel) (N : Nat)
                   (add_nonneg (abs_nonneg _) hfill_nn)
             _ = gamma fp (N + 9) * (|T c c| + quasiGrowthTerm N dbl T c c) := by
                 rw [quasiGrowthTerm_block N dbl T K c hK1v hdK]
-        · rw [if_neg hcK1]
+        · rw [ite_eq_right hcK1]
           by_cases hc2 : K1.val < c.val
-          · rw [if_pos hc2, abs_mul]
+          · rw [ite_eq_left hc2, abs_mul]
             calc |T K1 c| * |φb c|
                 ≤ |T K1 c| * gamma fp (c.val - K1.val) :=
                   mul_le_mul_of_nonneg_left (hφb c hc2) (abs_nonneg _)
@@ -1500,7 +1500,7 @@ theorem flQuasiBlockBackSub_row_block (fp : FPModel) (N : Nat)
                   exact mul_le_mul_of_nonneg_left
                     (le_add_of_nonneg_right
                       (quasiGrowthTerm_nonneg N dbl T K1 c)) hγnn
-          · rw [if_neg hc2, abs_zero]
+          · rw [ite_eq_right hc2, abs_zero]
             exact mul_nonneg hγnn
               (add_nonneg (abs_nonneg _)
                 (quasiGrowthTerm_nonneg N dbl T K1 c))
@@ -1518,8 +1518,8 @@ theorem flQuasiBlockBackSub_row_block (fp : FPModel) (N : Nat)
         have hne2 : ¬(c = K1) := fun h => by
           rw [h] at hlt
           omega
-        rw [hTz, if_neg hne1, if_neg hne2,
-          if_neg (by omega : ¬(K1.val < c.val))]
+        rw [hTz, ite_eq_right hne1, ite_eq_right hne2,
+          ite_eq_right (by omega : ¬(K1.val < c.val))]
         ring
       rw [sum_split_block _ K K1 hK1v hbelow]
       have hdK' : (T K1 K + (if K = K then (T K1 K + Δc) * (1 + βb) - T K1 K
@@ -1528,7 +1528,7 @@ theorem flQuasiBlockBackSub_row_block (fp : FPModel) (N : Nat)
           flQuasiBlockBackSub fp N dbl T bb K =
           ((T K1 K + Δc) * (1 + βb)) *
             flQuasiBlockBackSub fp N dbl T bb K := by
-        rw [if_pos rfl]
+        rw [ite_eq_left rfl]
         ring
       have hdK1' : (T K1 K1 + (if K1 = K then (T K1 K + Δc) * (1 + βb) - T K1 K
           else if K1 = K1 then (T K1 K1 + Δd) * (1 + βb) - T K1 K1
@@ -1536,7 +1536,7 @@ theorem flQuasiBlockBackSub_row_block (fp : FPModel) (N : Nat)
           flQuasiBlockBackSub fp N dbl T bb K1 =
           ((T K1 K1 + Δd) * (1 + βb)) *
             flQuasiBlockBackSub fp N dbl T bb K1 := by
-        rw [if_neg hKne, if_pos rfl]
+        rw [ite_eq_right hKne, ite_eq_left rfl]
         ring
       rw [hdK', hdK1']
       have hoffsum : (∑ c ∈ Finset.filter (fun c : Fin N => K1.val < c.val)
@@ -1556,7 +1556,7 @@ theorem flQuasiBlockBackSub_row_block (fp : FPModel) (N : Nat)
         have hne2 : ¬(c = K1) := fun h => by
           rw [h] at hc
           exact lt_irrefl _ hc
-        rw [if_neg hne1, if_neg hne2, if_pos hc]
+        rw [ite_eq_right hne1, ite_eq_right hne2, ite_eq_left hc]
         ring
       rw [hoffsum]
       linear_combination hkeyb

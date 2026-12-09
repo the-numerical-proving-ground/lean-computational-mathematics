@@ -19,7 +19,7 @@ import Mathlib.Analysis.SpecificLimits.Basic
 import Mathlib.Analysis.SpecificLimits.Normed
 import Mathlib.Data.Fintype.BigOperators
 import Mathlib.Data.Matrix.Block
-import Mathlib.Data.Real.Basic
+import Mathlib.Basic.Real.Basic
 import Mathlib.LinearAlgebra.Matrix.Charpoly.Basic
 import Mathlib.MeasureTheory.Integral.CircleIntegral
 import Mathlib.MeasureTheory.Integral.IntervalIntegral.DerivIntegrable
@@ -155,10 +155,10 @@ private lemma spijkerActiveIncrements_card_le_of_crossing_bound
     if hi : i ∈ active then Classical.choose (hroot_exists i hi) else u i
   have hroot_mem : ∀ i ∈ active, root i ∈ Set.Ioo (u i) (u (i + 1)) := by
     intro i hi
-    simpa only [root, dif_pos hi] using (Classical.choose_spec (hroot_exists i hi)).1
+    simpa only [root, dite_eq_left hi] using (Classical.choose_spec (hroot_exists i hi)).1
   have hroot_eq : ∀ i ∈ active, F (root i) = x := by
     intro i hi
-    simpa only [root, dif_pos hi] using (Classical.choose_spec (hroot_exists i hi)).2
+    simpa only [root, dite_eq_left hi] using (Classical.choose_spec (hroot_exists i hi)).2
   have hroot_inj : Set.InjOn root (↑active : Set Nat) := by
     intro i hi j hj hij
     by_contra heq
@@ -269,7 +269,7 @@ private lemma lintegral_spijkerPartitionLevelMultiplicity
           ∫⁻ x : Real,
             (spijkerLevelInterval F u i).indicator (fun _ => (1 : ENNReal)) x := by
       unfold spijkerPartitionLevelMultiplicity
-      rw [lintegral_finset_sum]
+      rw [lintegral_finsetSum]
       intro i _hi
       exact measurable_const.indicator measurableSet_uIoc
     _ = ∑ i ∈ Finset.range n, edist (F (u (i + 1))) (F (u i)) := by
@@ -348,7 +348,7 @@ private lemma integral_abs_deriv_le_eVariationOn
   have hvmono : MonotoneOn v s := by
     simpa only [v] using variationOnFromTo.monotoneOn hloc hzero
   have hqmono : MonotoneOn q s := by
-    simpa only [q, v] using variationOnFromTo.sub_self_monotoneOn hloc hzero
+    simpa only [q, v] using! variationOnFromTo.sub_self_monotoneOn hloc hzero
   have hpmono : MonotoneOn p s := by
     intro x hx y hy hxy
     have hdist : F x - F y ≤ v y - v x := by

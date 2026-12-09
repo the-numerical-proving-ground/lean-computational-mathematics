@@ -82,7 +82,7 @@ theorem central_limit
     μ X m σ hσ hX hIndep hIdent hMean hVariance
   apply ProbabilityMeasure.tendsto_measure_of_null_frontier_of_tendsto hweak
   simp only [frontier_Iic]
-  letI : NoAtoms (gaussianReal 0 1) := noAtoms_gaussianReal one_ne_zero
+  let _ : NullSingletonClass (gaussianReal 0 1) := nullSingletonClass_gaussianReal one_ne_zero
   simp [standard_normal_probability,
     real_standard_gaussian_measure,
     NumStability.HDP.Scalar.LimitTheorems.standardNormalLaw]
@@ -111,7 +111,7 @@ theorem central_limit_tail
   have ht := ProbabilityMeasure.tendsto_measure_of_null_frontier_of_tendsto
     hweak (E := Set.Ici t) (by
       simp only [frontier_Ici]
-      letI : NoAtoms (gaussianReal 0 1) := noAtoms_gaussianReal one_ne_zero
+      let _ : NullSingletonClass (gaussianReal 0 1) := nullSingletonClass_gaussianReal one_ne_zero
       simp [standard_normal_probability,
         real_standard_gaussian_measure,
         NumStability.HDP.Scalar.LimitTheorems.standardNormalLaw])

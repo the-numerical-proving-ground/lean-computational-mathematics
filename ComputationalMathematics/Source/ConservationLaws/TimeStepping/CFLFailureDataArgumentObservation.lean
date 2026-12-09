@@ -96,7 +96,7 @@ theorem cflFailureDataArgumentObservation :
   have hc : Continuous (cutoff : ℝ → ℝ) :=
     (cutoff.contDiff : ContDiff ℝ 1 (cutoff : ℝ → ℝ)).continuous
   have hcont0 : Continuous (fun x (_ : Fin 1) => travelingWave zero speed x T) := by
-    simpa only [travelingWave, zero] using
+    simpa only [travelingWave, zero] using!
       (continuous_const : Continuous (fun _ : ℝ => (0 : Fin 1 → ℝ)))
   have hcont1 : Continuous (fun x (_ : Fin 1) =>
       travelingWave (cutoff : ℝ → ℝ) speed x T) := by

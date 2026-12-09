@@ -47,8 +47,8 @@ theorem shockState_flux_time_intervalIntegrable (x a b : ℝ) :
         else huberFlux (outerState x t) := by
     funext t
     by_cases ht : t < 1 - |x|
-    · simp only [shockState, if_pos ht, max_eq_left (show |x| ≤ 1 - t by linarith)]
-    · simp only [shockState, if_neg ht]
+    · simp only [shockState, ite_eq_left ht, max_eq_left (show |x| ≤ 1 - t by linarith)]
+    · simp only [shockState, ite_eq_right ht]
   rw [hrepr]
   apply intervalIntegrable_piecewise measurableSet_Iio
   · exact (huberFlux_contDiff_one.continuous.comp (clippedCentralState_continuous x)).intervalIntegrable a b

@@ -119,7 +119,7 @@ theorem gjeRowDominantFinalized_printedX_difference_isBigO
     (by simpa only [absMatrix] using hInvabs)
     (matrixFamily_abs_isBigOOne F.gje.U_inv_isBigO_one)
   simpa only [gjeRowDominantFinalizedPrintedX,
-    gjeRowDominantWeakExactX, absMatrix] using h
+    gjeRowDominantWeakExactX, absMatrix] using! h
 
 /-- The residual leading object formed with the computed factors and inverse
 is `O(u)` close to the exact row-dominant leading object. -/
@@ -199,7 +199,7 @@ theorem gjeRowDominantFinalized_printedResidualLeading_difference_isBigO
       (matMulVec n (absMatrix n F.U)
         (fun i => |gjeFinalizedFamilyOutput F.gje t i|)))
     (by simpa only [absMatrix] using hLabsDiff) hPXactionDiff hPXactionOne
-  simpa only [gjeResidualS2, absMatrix, absVec] using hfinal
+  simpa only [gjeResidualS2, absMatrix, absVec] using! hfinal
 
 theorem gjeRowDominantFinalizedResidualLeadingCorrection_family_isBigO_u
     {I : Type*} {l : Filter I} {n : Nat}
@@ -365,7 +365,7 @@ theorem gjeRowDominantFinalized_forwardT1_difference_isBigO
       (by simpa only [absMatrix] using hLabsDiff) hUactionDiff hUactionOne
   have hfinal := fixedMatrix_vectorDifference_isBigO
     (absMatrix n A_inv) hLactionDiff
-  simpa only [gjeForwardT1, absMatrix, absVec] using hfinal
+  simpa only [gjeForwardT1, absMatrix, absVec] using! hfinal
 
 theorem gjeRowDominantFinalized_forwardT2_difference_isBigO
     {I : Type*} {l : Filter I} {n : Nat}
@@ -406,7 +406,7 @@ theorem gjeRowDominantFinalized_forwardT2_difference_isBigO
     (y := fun t => matMulVec n (absMatrix n F.U)
       (fun i => |gjeFinalizedFamilyOutput F.gje t i|))
     (by simpa only [absMatrix] using hInvAbsDiff) hUactionDiff hUactionOne
-  simpa only [gjeForwardT2, absMatrix, absVec] using hfinal
+  simpa only [gjeForwardT2, absMatrix, absVec] using! hfinal
 
 theorem gjeRowDominantFinalized_forwardCore_difference_isBigO
     {I : Type*} {l : Filter I} {n : Nat}

@@ -113,8 +113,6 @@ theorem remainder_periodIntegral :
     simp [pistonWaveWaveRemainder, hstep z hzI hne]
   rw [heq]
   norm_num [integral_sub, integral_id]
-  show (2 : ℝ) - 2 / 2 = 1
-  norm_num
 
 theorem remainder_periodIntegral_any (a : ℝ) :
     ∫ z in a..a + 2, pistonWaveWaveRemainder z = 1 := by
@@ -301,7 +299,7 @@ theorem pistonWaveWaveWaveSolution_weak
           density soundSpeed initialPressure epsilon · · hepsilon)
         _ _ (linearAcousticsMatrix_mulVec_rightEigenvector
           bulkModulus density soundSpeed hdensity hmaterial)
-  simpa [pistonWaveWaveWaveSolution, q, Fin.sum_univ_succ] using
+  simpa [pistonWaveWaveWaveSolution, q, Fin.sum_univ_succ] using!
     finite_sum_isRectangleSolution (linearAcousticsMatrix bulkModulus density) q hq
 
 theorem pistonWaveWaveWaveSolution_eq

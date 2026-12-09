@@ -53,10 +53,10 @@ noncomputable def kahanFF_model (fmt : FloatingPointFormat) : FPModel where
             (op := BasicOp.add) (x := x) (y := y)
             (by simpa [BasicOp.exact] using hr)
         refine ⟨δ, le_of_lt hδ, ?_⟩
-        simp only [if_neg hx, if_pos hr]
+        simp only [ite_eq_right hx, ite_eq_left hr]
         rw [hval]; simp [BasicOp.exact]
       · exact ⟨0, by simpa using fmt.unitRoundoff_nonneg, by
-          simp only [if_neg hx, if_neg hr]; ring⟩
+          simp only [ite_eq_right hx, ite_eq_right hr]; ring⟩
   model_sub := by
     intro x y
     by_cases hr : fmt.finiteNormalRange (x - y)
@@ -65,10 +65,10 @@ noncomputable def kahanFF_model (fmt : FloatingPointFormat) : FPModel where
           (op := BasicOp.sub) (x := x) (y := y)
           (by simpa [BasicOp.exact] using hr)
       refine ⟨δ, le_of_lt hδ, ?_⟩
-      simp only [if_pos hr]
+      simp only [ite_eq_left hr]
       rw [hval]; simp [BasicOp.exact]
     · exact ⟨0, by simpa using fmt.unitRoundoff_nonneg, by
-        simp only [if_neg hr]; ring⟩
+        simp only [ite_eq_right hr]; ring⟩
   model_mul := by
     intro x y
     exact ⟨0, by simpa using fmt.unitRoundoff_nonneg, by simp⟩

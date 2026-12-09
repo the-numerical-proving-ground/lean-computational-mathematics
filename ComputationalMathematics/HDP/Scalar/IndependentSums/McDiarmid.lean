@@ -227,7 +227,7 @@ lemma ae_abs_le_of_cond_exists_mem_Icc_length_of_cond_integral_eq_zero
   have hmeasSet : @MeasurableSet Ω mΩ {ω | |X ω| ≤ c} := by
     change @MeasurableSet Ω mΩ ((fun ω => |X ω|) ⁻¹' Set.Iic c)
     have habs : @Measurable Ω ℝ mΩ (borel ℝ) (fun ω => |X ω|) :=
-      @Measurable.comp Ω ℝ ℝ mΩ (borel ℝ) (borel ℝ) abs X measurable_abs hXm
+      @Measurable.comp Ω ℝ ℝ mΩ (borel ℝ) (borel ℝ) abs X continuous_abs.measurable hXm
     exact habs measurableSet_Iic
   have hcomp : ∀ᵐ ω ∂(K ∘ₘ μ.trim hm), |X ω| ≤ c := by
     exact @Measure.ae_comp_of_ae_ae Ω Ω m mΩ (μ.trim hm) K (fun ω => |X ω| ≤ c)

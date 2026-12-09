@@ -1,7 +1,7 @@
 import Mathlib.Algebra.BigOperators.Group.Finset.Basic
 import Mathlib.Algebra.Order.BigOperators.Group.Finset
 import Mathlib.Analysis.Matrix.Spectrum
-import Mathlib.Data.Real.Basic
+import Mathlib.Basic.Real.Basic
 import Mathlib.LinearAlgebra.Matrix.Rank
 import Mathlib.Tactic.FieldSimp
 import Mathlib.Tactic.Linarith
@@ -13216,25 +13216,16 @@ theorem LSQRSolveBackwardError.of_stored_trailing_householder_sequence_topBlock_
       (fl_backSub fp n
         (fun i j => A_hat n ⟨i.val, lt_of_lt_of_le i.isLt hmn⟩ j)
         (fun i => b_hat n ⟨i.val, lt_of_lt_of_le i.isLt hmn⟩))
-      c_G c_g := by
-  refine
-    LSQRSolveBackwardError.of_stored_trailing_householder_sequence_topBlock_fl_backSub_gamma_bound_normBudget_of_span_nonbreakdown_leadingBlock_leftInverse_infNorm_budget
-      fp hmn A b A_hat b_hat alpha C K cStep hcStep c_G c_g hm hγ
-      hInitA hInitb hStepA hStepb halpha ?_ hprefixSpan hK ?_
-      hsign hA_budget hb_budget hbudgetDual hG hg
-  · intro k hk
-    exact (hC k hk).1
-  · intro k hk
-    exact
-      triInv_infNorm_sq_budget_of_diagDominantUpper (k + 1)
-        (qrLeadingBlock (A_hat k)
-          (Nat.succ_le_iff.mpr (lt_of_lt_of_le hk hmn)) hk)
-        (C k hk)
-        ⟨k, Nat.lt_succ_self k⟩
-        (K k)
-        (hDD k hk)
-        (hC k hk)
-        (by simpa using hKbound k hk)
+      c_G c_g :=
+  LSQRSolveBackwardError.of_stored_trailing_householder_sequence_topBlock_fl_backSub_gamma_bound_normBudget_of_span_nonbreakdown_leadingBlock_leftInverse_infNorm_budget
+    fp hmn A b A_hat b_hat alpha C K cStep hcStep c_G c_g hm hγ
+    hInitA hInitb hStepA hStepb halpha
+    (fun k hk => (hC k hk).1) hprefixSpan hK
+    (fun k hk => triInv_infNorm_sq_budget_of_diagDominantUpper (k + 1)
+      (qrLeadingBlock (A_hat k) (Nat.succ_le_iff.mpr (lt_of_lt_of_le hk hmn)) hk)
+      (C k hk) ⟨k, Nat.lt_succ_self k⟩ (K k) (hDD k hk) (hC k hk)
+      (by simpa using! hKbound k hk))
+    hsign hA_budget hb_budget hbudgetDual hG hg
 /-- Stored trailing Householder QR solve certificate from diagonally dominant
     local leading blocks with nonzero determinant.
 

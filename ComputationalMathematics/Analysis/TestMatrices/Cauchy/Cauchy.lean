@@ -60,9 +60,9 @@ import Mathlib.Data.Nat.Choose.Cast
 import Mathlib.Data.Nat.Choose.Sum
 import Mathlib.Data.Nat.Choose.Vandermonde
 import Mathlib.Data.Nat.Digits.Lemmas
-import Mathlib.Data.Real.Basic
-import Mathlib.Data.Real.Sqrt
-import Mathlib.Data.Sign.Basic
+import Mathlib.Basic.Real.Basic
+import Mathlib.Analysis.Real.Sqrt
+import Mathlib.Basic.Sign.Basic
 import Mathlib.LinearAlgebra.Basis.Flag
 import Mathlib.LinearAlgebra.Basis.VectorSpace
 import Mathlib.LinearAlgebra.Charpoly.ToMatrix
@@ -302,10 +302,10 @@ theorem cauchyMatrix_det_succ
     (fun i j => tail i j * colScale j)
   have hrow' : Matrix.det (fun i j => rowScale i * tail i j * colScale j) =
       (∏ i, rowScale i) * Matrix.det (fun i j => tail i j * colScale j) := by
-    simpa only [mul_assoc] using hrow
+    simpa only [mul_assoc] using! hrow
   have hcol : Matrix.det (fun i j => tail i j * colScale j) =
       (∏ j, colScale j) * Matrix.det tail := by
-    simpa [mul_comm] using Matrix.det_mul_row colScale tail
+    simpa [mul_comm] using! Matrix.det_mul_row colScale tail
   rw [hrow', hcol]
   simp only [cauchyMatrix_apply]
   dsimp [rowScale, colScale, tail]
@@ -395,7 +395,7 @@ theorem cauchyInverseInterpolationPoly_eval
   by_cases hij : i = j
   · subst i
     simp [cauchyInverseInterpolationPoly, h.sum_ne_zero j k]
-  · rw [cauchyInverseInterpolationPoly, if_neg hij,
+  · rw [cauchyInverseInterpolationPoly, ite_eq_right hij,
       lagrange_basis_univ_factor x i j hij]
     simp only [Polynomial.eval_mul, Polynomial.eval_C, Polynomial.eval_sub,
       Polynomial.eval_X, Lagrange.basisDivisor]
@@ -409,7 +409,7 @@ theorem cauchyInverseInterpolationPoly_degree_lt
     (cauchyInverseInterpolationPoly x i j).degree < (n : WithBot ℕ) := by
   by_cases hij : i = j
   · subst i
-    rw [cauchyInverseInterpolationPoly, if_pos rfl,
+    rw [cauchyInverseInterpolationPoly, ite_eq_left rfl,
       Lagrange.degree_basis h.x_injective.injOn (Finset.mem_univ j)]
     simp only [Finset.card_univ, Fintype.card_fin]
     exact_mod_cast Nat.pred_lt (Fin.pos j).ne'
@@ -424,7 +424,7 @@ theorem cauchyInverseInterpolationPoly_degree_lt
       rw [show (Polynomial.C (x j) - Polynomial.X : Polynomial ℝ) =
           -(Polynomial.X - Polynomial.C (x j)) by ring,
         Polynomial.degree_neg, Polynomial.degree_X_sub_C]
-    rw [cauchyInverseInterpolationPoly, if_neg hij,
+    rw [cauchyInverseInterpolationPoly, ite_eq_right hij,
       Polynomial.degree_mul, Polynomial.degree_mul,
       Polynomial.degree_C (neg_ne_zero.mpr (inv_ne_zero hxji)),
       hlinear,
@@ -527,7 +527,7 @@ theorem lagrange_sum_eval_basis
     (s := (Finset.univ : Finset (Fin n))) hv.injOn (by simpa using hp)
   have heval := congrArg (Polynomial.eval z) hinterp
   rw [Lagrange.interpolate_apply] at heval
-  simp only [Polynomial.eval_finset_sum, Polynomial.eval_mul, Polynomial.eval_C] at heval
+  simp only [Polynomial.eval_finsetSum, Polynomial.eval_mul, Polynomial.eval_C] at heval
   simpa using heval.symm
 
 theorem cauchyInverseInterpolationPoly_eval_at_node
@@ -537,9 +537,9 @@ theorem cauchyInverseInterpolationPoly_eval_at_node
       if i = j then 1 else 0 := by
   by_cases hij : i = j
   · subst i
-    rw [if_pos rfl, cauchyInverseInterpolationPoly, if_pos rfl]
+    rw [ite_eq_left rfl, cauchyInverseInterpolationPoly, ite_eq_left rfl]
     exact Lagrange.eval_basis_self h.x_injective.injOn (Finset.mem_univ j)
-  · rw [if_neg hij, cauchyInverseInterpolationPoly, if_neg hij]
+  · rw [ite_eq_right hij, cauchyInverseInterpolationPoly, ite_eq_right hij]
     simp
 
 theorem cauchyMatrix_mul_cauchyInverseFormula

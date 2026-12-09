@@ -299,8 +299,8 @@ theorem opNorm_schurpow_le_binomial {D N : Matrix (Fin n) (Fin n) ℂ}
       ≤ ∑ i ∈ Finset.range (k + 1), (if i < n then f i else 0) := by
     refine Finset.sum_le_sum fun i _ => ?_
     by_cases hi : i < n
-    · rw [if_pos hi]; exact norm_Ppiece_le D N k i
-    · rw [if_neg hi, Ppiece_eq_zero_of_ge hD hN k i (Nat.not_lt.mp hi), norm_zero]
+    · rw [ite_eq_left hi]; exact norm_Ppiece_le D N k i
+    · rw [ite_eq_right hi, Ppiece_eq_zero_of_ge hD hN k i (Nat.not_lt.mp hi), norm_zero]
   -- Step 3: the indicator sum over range (k+1) equals Σ_{i ∈ range n} f i.
   -- Both equal Σ over range (k+1) ∩ range n, since f i = 0 for i > k (C(k,i) = 0).
   have hfzero : ∀ i, k < i → f i = 0 := by
@@ -350,9 +350,9 @@ theorem exists_schur_powerBounds [Nonempty (Fin n)] (A : Matrix (Fin n) (Fin n) 
     schur_triangulation_diag_add_strictUpper A
   have hTeq : Uᴴ * A * U = D + N := by rw [hUeq, hTDN]
   have hD : ∀ a b : Fin n, a ≠ b → D a b = 0 := by
-    intro a b hab; rw [hDdef, Matrix.diagonal_apply, if_neg hab]
+    intro a b hab; rw [hDdef, Matrix.diagonal_apply, ite_eq_right hab]
   have hN : ∀ a b : Fin n, (b : ℕ) ≤ (a : ℕ) → N a b = 0 := by
-    intro a b hba; rw [hNdef a b]; exact if_neg (by omega)
+    intro a b hba; rw [hNdef a b]; exact ite_eq_right (by omega)
   have hAeq : A = U * (D + N) * Uᴴ := by
     rw [← hTDN]; exact eq_unitary_conj_of_schur hUu hUeq
   refine ⟨U, D, N, hUu, ⟨fun i => T i i, hDdef⟩, hN, hAeq, ?_, ?_, ?_⟩

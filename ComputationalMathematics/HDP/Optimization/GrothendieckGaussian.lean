@@ -35,14 +35,12 @@ theorem integral_standardGaussian_bilinear_sum
         ∑ k, u i k * v j k := by
     exact
       NumStability.HDP.Vector.Gaussian.integral_linearMarginal_mul_linearMarginal_of_isStandardNormal
-        (by simpa using
-          (ProbabilityTheory.HasLaw.id
-            (μ := NumStability.standardGaussianVectorMeasure d)))
+        (ProbabilityTheory.HasLaw.id (μ := NumStability.standardGaussianVectorMeasure d))
         (u i) (v j)
-  rw [integral_finset_sum]
+  rw [integral_finsetSum]
   · apply Finset.sum_congr rfl
     intro i _
-    rw [integral_finset_sum]
+    rw [integral_finsetSum]
     · apply Finset.sum_congr rfl
       intro j _
       rw [show (fun g : Fin d → ℝ =>
@@ -58,35 +56,35 @@ theorem integral_standardGaussian_bilinear_sum
           (NumStability.HDP.Vector.linearMarginal (fun k (x : Fin d → ℝ) ↦ x k) (u i)) 2
           (NumStability.standardGaussianVectorMeasure d) := by
         unfold NumStability.HDP.Vector.linearMarginal
-        apply memLp_finset_sum
+        apply memLp_finsetSum
         intro k _
         exact (NumStability.standardGaussianVectorCoordinate_memLp_two d k).mul_const _
       have hv : MemLp
           (NumStability.HDP.Vector.linearMarginal (fun k (x : Fin d → ℝ) ↦ x k) (v j)) 2
           (NumStability.standardGaussianVectorMeasure d) := by
         unfold NumStability.HDP.Vector.linearMarginal
-        apply memLp_finset_sum
+        apply memLp_finsetSum
         intro k _
         exact (NumStability.standardGaussianVectorCoordinate_memLp_two d k).mul_const _
-      simpa only [mul_assoc] using (hu.integrable_mul hv).const_mul (A i j)
+      simpa only [mul_assoc] using! (hu.integrable_mul hv).const_mul (A i j)
   · intro i _
-    apply integrable_finset_sum
+    apply integrable_finsetSum
     intro j _
     have hu : MemLp
         (NumStability.HDP.Vector.linearMarginal (fun k (x : Fin d → ℝ) ↦ x k) (u i)) 2
         (NumStability.standardGaussianVectorMeasure d) := by
       unfold NumStability.HDP.Vector.linearMarginal
-      apply memLp_finset_sum
+      apply memLp_finsetSum
       intro k _
       exact (NumStability.standardGaussianVectorCoordinate_memLp_two d k).mul_const _
     have hv : MemLp
         (NumStability.HDP.Vector.linearMarginal (fun k (x : Fin d → ℝ) ↦ x k) (v j)) 2
         (NumStability.standardGaussianVectorMeasure d) := by
       unfold NumStability.HDP.Vector.linearMarginal
-      apply memLp_finset_sum
+      apply memLp_finsetSum
       intro k _
       exact (NumStability.standardGaussianVectorCoordinate_memLp_two d k).mul_const _
-    simpa only [mul_assoc] using (hu.integrable_mul hv).const_mul (A i j)
+    simpa only [mul_assoc] using! (hu.integrable_mul hv).const_mul (A i j)
 
 
 end NumStability.HDP.Optimization

@@ -48,7 +48,7 @@ theorem iid_expectationReal_eval (P : FiniteProbability Ω) {s : ℕ}
       (by simp)
     have h₂ := Finset.prod_eq_mul_prod_diff_singleton
       (s := (Finset.univ : Finset (Fin s))) t (fun k => P.prob (ω k)) (by simp)
-    simp only [if_pos] at h₁ h₂
+    simp only [ite_eq_left] at h₁ h₂
     rw [h₁, h₂]
     have herase : (∏ k ∈ Finset.univ \ {t},
         (if k = t then P.prob (ω k) * f (ω k) else P.prob (ω k))) =

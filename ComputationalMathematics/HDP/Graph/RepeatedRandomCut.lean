@@ -56,7 +56,7 @@ theorem uniformSuccessProbability_lower_bound_of_expectation
     by_cases hω : ω ∈ S
     · simpa [hω] using hXupper ω
     · simp only [S, Finset.mem_filter, Finset.mem_univ, true_and] at hω
-      rw [if_neg]
+      rw [ite_eq_right]
       · exact le_of_not_ge hω
       · simpa [S] using hω
   have hsum : (∑ ω : Ω, X ω) ≤ S.card * M + (Fintype.card Ω - S.card) * t := by
@@ -76,7 +76,7 @@ theorem uniformSuccessProbability_lower_bound_of_expectation
           omega
         rw [hcomp]
         have hScard : S.card ≤ Fintype.card Ω := by
-          simpa [S] using Finset.card_le_card (Finset.filter_subset _ _)
+          exact Finset.card_le_card (Finset.filter_subset _ _)
         rw [Nat.cast_sub hScard]
   have hmean' : N * (M / 2) ≤ ∑ ω : Ω, X ω := by
     rw [← Fintype.card_mul_expect]

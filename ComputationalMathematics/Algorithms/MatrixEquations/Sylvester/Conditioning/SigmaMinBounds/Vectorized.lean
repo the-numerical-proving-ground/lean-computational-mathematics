@@ -323,7 +323,7 @@ theorem finiteVecNorm2_le_mul_mulVec_of_left_inverse_finiteOpNorm2Le
     ext i j
     have hentry :=
       congrArg (fun Q : Matrix ι ι Real => Q i j) hLeft
-    simpa [finiteMatMul, finiteIdMatrix, Matrix.mul_apply] using hentry
+    simpa [finiteMatMul, finiteIdMatrix, Matrix.mul_apply, Matrix.one_apply] using hentry
   intro x
   have hPx : Matrix.mulVec P x = finiteMatVec P x := by
     ext i

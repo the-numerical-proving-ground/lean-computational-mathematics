@@ -28,7 +28,7 @@ import Mathlib.Analysis.ODE.Gronwall
 import Mathlib.Analysis.SpecialFunctions.ExpDeriv
 import Mathlib.Analysis.SpecialFunctions.Log.Deriv
 import Mathlib.Data.Matrix.Mul
-import Mathlib.Data.Real.Basic
+import Mathlib.Basic.Real.Basic
 import Mathlib.MeasureTheory.Function.JacobianOneDim
 import Mathlib.MeasureTheory.Integral.IntervalIntegral.AbsolutelyContinuousFun
 import Mathlib.MeasureTheory.Measure.Lebesgue.EqHaar
@@ -78,7 +78,6 @@ theorem firstOrderEquation_varying_coordinates_residual
       Lx qx x hLx hqx,?_⟩
   have hpde := (equation.residual_eq_zero_iff x t (q x t) qt qx).mp hres
   have hactual := congrArg (fun v => (L x t).mulVec v) hpde
-  dsimp only at hactual
   rw [Matrix.mulVec_add,Matrix.mulVec_mulVec,hdiagonal,
     ← Matrix.mulVec_mulVec] at hactual
   rw [Matrix.mulVec_add,Matrix.add_mulVec,← Matrix.mulVec_mulVec]

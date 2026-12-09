@@ -115,7 +115,7 @@ theorem hasDerivAt_deriv_gaussianHeatKernel_space (diffusion time displacement :
   rw [hderiv]
   have hlinear : HasDerivAt (fun z : ℝ => -(z / (2 * diffusion * time)))
       (-(1 / (2 * diffusion * time))) displacement := by
-    simpa using ((hasDerivAt_id displacement).div_const (2 * diffusion * time)).neg
+    simpa using! ((hasDerivAt_id displacement).div_const (2 * diffusion * time)).neg
   apply (hlinear.mul
     (hasDerivAt_gaussianHeatKernel_space diffusion time displacement hdiffusion htime)).congr_deriv
   field_simp [ne_of_gt hdiffusion, ne_of_gt htime]

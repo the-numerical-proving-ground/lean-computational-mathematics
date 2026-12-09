@@ -1,7 +1,7 @@
 import Mathlib.Algebra.BigOperators.Group.Finset.Basic
 import Mathlib.Algebra.Order.BigOperators.Group.Finset
 import Mathlib.Analysis.Matrix.Spectrum
-import Mathlib.Data.Real.Basic
+import Mathlib.Basic.Real.Basic
 import Mathlib.LinearAlgebra.Matrix.Rank
 import Mathlib.Tactic.FieldSimp
 import Mathlib.Tactic.Linarith
@@ -149,7 +149,7 @@ theorem exists_rightGram_leftNull_branch_data_of_rectMatMulVec_injective
   let U : Fin m → Fin n → ℝ :=
     fun r a => rectRightGramLeftSingularFromEigenbasis A r a
   let Utail₀ : Fin m → Fin (m - n) → ℝ := fun _ _ => 0
-  let s : Set (Fin n ⊕ Fin (m - n)) := fun bc =>
+  let s : Set (Fin n ⊕ Fin (m - n)) := setOf fun bc =>
     match bc with
     | Sum.inl _ => True
     | Sum.inr _ => False

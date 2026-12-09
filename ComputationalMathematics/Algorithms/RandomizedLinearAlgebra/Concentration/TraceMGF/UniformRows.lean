@@ -102,7 +102,7 @@ theorem uniformRowOuterGramSample_centered_expectationCStarMatrix_eq_zero
   have hmean :
       ∑ i : Fin m, uniformRowProb i * uniformRowOuterGramSample U i j k =
         finiteIdMatrix j k := by
-    simpa [uniformRowProb] using
+    simpa [uniformRowProb] using!
       uniform_rowOuterGramSample_mean_eq_id U hU hm j k
   have hprob :
       ∑ i : Fin m, uniformRowProb i = 1 :=
@@ -621,11 +621,9 @@ theorem uniformRowOuterGramSample_centered_log_cgf_le_scalar_of_variance_proxy
             (1 : CStarMatrix (Fin n) (Fin n) ℂ)) =
           (((beta * W : ℝ) : ℂ) •
             (1 : CStarMatrix (Fin n) (Fin n) ℂ)) := by
-      ext i j
-      by_cases hij : i = j
-      · subst j
-        simp
-      · simp [hij]
+      change (beta : ℂ) • ((W : ℂ) • (1 : CStarMatrix (Fin n) (Fin n) ℂ)) =
+        ((beta * W : ℝ) : ℂ) • (1 : CStarMatrix (Fin n) (Fin n) ℂ)
+      rw [smul_smul, Complex.ofReal_mul]
     exact h1.trans (le_of_eq hEq)
   exact hbase.trans (by simpa [beta] using hscaled)
 
@@ -789,11 +787,9 @@ theorem uniformRowOuterGramSample_neg_centered_log_cgf_le_scalar_of_forall_rowNo
             (1 : CStarMatrix (Fin n) (Fin n) ℂ)) =
           (((beta * (L ^ 2 + 1) : ℝ) : ℂ) •
             (1 : CStarMatrix (Fin n) (Fin n) ℂ)) := by
-      ext i j
-      by_cases hij : i = j
-      · subst j
-        simp
-      · simp [hij]
+      change (beta : ℂ) • (((L ^ 2 + 1 : ℝ) : ℂ) • (1 : CStarMatrix (Fin n) (Fin n) ℂ)) =
+        ((beta * (L ^ 2 + 1) : ℝ) : ℂ) • (1 : CStarMatrix (Fin n) (Fin n) ℂ)
+      rw [smul_smul, Complex.ofReal_mul]
     exact h1.trans (le_of_eq hEq)
   exact hbase.trans (by simpa [beta] using hscaled)
 
@@ -1603,7 +1599,7 @@ theorem uniformRowTraceProbability_eventProb_uniformRowSampleGram_finiteLoewnerL
     have hTdiv : T / (theta * (s : ℝ)) = ε := by
       dsimp [T]
       field_simp [(ne_of_gt htheta_s)]
-    have hGood : GoodLoewner samples := by
+    have hGood : samples ∈ GoodLoewner := by
       simpa [GoodLoewner, E, hTdiv] using hunscaled
     exact hGood
   exact hEigProb.trans (FiniteProbability.eventProb_mono P hsubset)
@@ -1769,7 +1765,7 @@ theorem uniformRowTraceProbability_eventProb_uniformRowSampleGram_finiteLoewnerL
     have hTdiv : T / (theta * (s : ℝ)) = ε := by
       dsimp [T]
       field_simp [(ne_of_gt htheta_s)]
-    have hGood : GoodLoewner samples := by
+    have hGood : samples ∈ GoodLoewner := by
       simpa [GoodLoewner, Eneg, hTdiv] using hunscaled
     exact hGood
   exact hEigProb.trans (FiniteProbability.eventProb_mono P hsubset)
@@ -1835,7 +1831,7 @@ theorem uniformRowTraceProbability_eventProb_uniformRowSampleGram_two_sided_fini
     FiniteProbability.eventProb_inter_ge_one_sub_add P EU EL
       tailUpper tailLower hEU hEL
   exact le_trans (by rfl) (by
-    simpa [P, EU, EL, tailUpper, tailLower] using hinter)
+    simpa [P, EU, EL, tailUpper, tailLower] using! hinter)
 
 /-- Delta-budget corollary for the two-sided uniform row sample-average Gram
 concentration theorem. -/

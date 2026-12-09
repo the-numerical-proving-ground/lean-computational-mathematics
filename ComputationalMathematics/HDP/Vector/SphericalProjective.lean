@@ -64,7 +64,7 @@ theorem gaussianProjectiveRatio_hasLaw_sphericalMarginal
       NumStability.standardGaussianVectorMeasure_singleton_zero d
   filter_upwards [hne] with x hx
   symm
-  simpa [L, gaussianProjectiveRatio] using
+  simpa [L, gaussianProjectiveRatio] using!
     (linearMarginal_gaussianDirectionVector_of_ne_zero d u x hx)
 
 /-- For unit `u`, the numerator in the Gaussian-ratio representation has the

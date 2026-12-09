@@ -100,6 +100,7 @@ theorem isentropicSoundSpeed : isentropicSoundSpeedTarget := by
           (nhdsWithin (0 : ℝ) (Set.Ioi 0)) (nhds 0) := by
         simpa only [mul_assoc, mul_zero] using
           hrpow.const_mul (coefficient * exponent)
-      simpa using (Real.continuous_sqrt.tendsto 0).comp hscaled
+      simpa only [Function.comp_def, Real.sqrt_zero] using
+        (Real.continuous_sqrt.tendsto 0).comp hscaled
 
 end NumStability.ConservationLaws

@@ -17,7 +17,7 @@ the represented self-adjoint operator. -/
 theorem hermitianOrderedEigenvalue_mem_spectrum {n : ℕ}
     {A : Matrix (Fin n) (Fin n) ℝ} (hA : A.IsHermitian) (i : Fin n) :
     hermitianOrderedEigenvalue hA i ∈ spectrum ℝ A.toEuclideanLin := by
-  exact ((Matrix.isHermitian_iff_isSymmetric.mp hA).hasEigenvalue_eigenvalues
+  exact ((Matrix.isSymmetric_toEuclideanLin_iff.mpr hA).hasEigenvalue_eigenvalues
     finrank_euclideanSpace_fin i).mem_spectrum
 
 /-- The ordered sequence exhausts the complete spectrum. -/
@@ -30,7 +30,7 @@ theorem spectrum_eq_range_hermitianOrderedEigenvalue {n : ℕ}
     have heig : Module.End.HasEigenvalue A.toEuclideanLin μ :=
       Module.End.HasEigenvalue.of_mem_spectrum hμ
     obtain ⟨i, hi⟩ :=
-      (Matrix.isHermitian_iff_isSymmetric.mp hA).exists_eigenvalues_eq
+      (Matrix.isSymmetric_toEuclideanLin_iff.mpr hA).exists_eigenvalues_eq
         finrank_euclideanSpace_fin heig
     exact ⟨i, hi⟩
   · rintro ⟨i, rfl⟩
@@ -42,8 +42,8 @@ theorem card_hermitianOrderedEigenvalue_eq {n : ℕ}
     (hμ : Module.End.HasEigenvalue A.toEuclideanLin μ) :
     Finset.card {i | hermitianOrderedEigenvalue hA i = μ} =
       Module.finrank ℝ (Module.End.eigenspace A.toEuclideanLin μ) := by
-  exact (Matrix.isHermitian_iff_isSymmetric.mp hA).card_filter_eigenvalues_eq
-    finrank_euclideanSpace_fin hμ
+  exact (Matrix.isSymmetric_toEuclideanLin_iff.mpr hA).card_filter_eigenvalues_eq
+    finrank_euclideanSpace_fin μ
 
 end
 

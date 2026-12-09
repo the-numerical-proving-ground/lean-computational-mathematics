@@ -170,7 +170,7 @@ theorem target_covered (n : ℕ) (x : Point) (hx : x ∈ target) :
     intro d; exact Finset.mem_Ico.mp (hpos d))
   refine ⟨⟨pos, ha⟩, ?_⟩
   change x ∈ CartesianGrid.cellBox (axes n) pos
-  simpa only [CartesianGrid.cellBox, mem_univ_pi] using hmem
+  simpa only [CartesianGrid.cellBox, mem_univ_pi] using! hmem
 
 theorem box_bounded (n : ℕ) (pos : Position) :
     Bornology.IsBounded (CartesianGrid.cellBox (axes n) pos) := by

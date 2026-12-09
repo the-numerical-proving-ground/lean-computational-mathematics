@@ -28,7 +28,7 @@ import Mathlib.Analysis.ODE.Gronwall
 import Mathlib.Analysis.SpecialFunctions.ExpDeriv
 import Mathlib.Analysis.SpecialFunctions.Log.Deriv
 import Mathlib.Data.Matrix.Mul
-import Mathlib.Data.Real.Basic
+import Mathlib.Basic.Real.Basic
 import Mathlib.MeasureTheory.Function.JacobianOneDim
 import Mathlib.MeasureTheory.Integral.IntervalIntegral.AbsolutelyContinuousFun
 import Mathlib.MeasureTheory.Measure.Lebesgue.EqHaar
@@ -102,10 +102,10 @@ theorem actualIntegral_local_affine_contracting_derivative
   have hd (τ y : ℝ) (hτ : τ ∈ Icc (t-ε) (t+ε)) (hy : y ∈ Icc (0:ℝ) 1) : HasDerivAt (fun s => F s y) (Ft τ y) τ := by
     have hw : HasDerivAt width (-2*C) τ := by
       dsimp [width]
-      convert (hasDerivAt_const τ (b-a)).sub ((hasDerivAt_id τ).const_mul (2*C)) using 1; ring
+      convert! (hasDerivAt_const τ (b-a)).sub ((hasDerivAt_id τ).const_mul (2*C)) using 1 <;> ring
     have hp : HasDerivAt (fun s => position s y) (C-2*C*y) τ := by
       dsimp [position]
-      convert (((hasDerivAt_id τ).const_mul C).const_add a).add (hw.mul_const y) using 1; ring
+      convert! (((hasDerivAt_id τ).const_mul C).const_add a).add (hw.mul_const y) using 1 <;> ring
     have he := materialDerivative_hasDerivWithinAt
       (q := E) (velocity := fun _ => C-2*C*y) (curve := fun s => position s y) (t := τ)
       (spaceDomain := Set.univ) (timeDomain := Set.univ) (characteristicTimes := Set.univ)
@@ -115,7 +115,7 @@ theorem actualIntegral_local_affine_contracting_derivative
       (htime (position τ y) τ (hposition τ hτ y hy) hτ).hasDerivWithinAt (hspace (position τ y) τ (hposition τ hτ y hy) hτ).hasDerivWithinAt
       hp.hasDerivWithinAt
     have he' := hasDerivWithinAt_univ.mp he
-    simpa only [F,Ft,smul_eq_mul] using hw.mul he'
+    simpa only [F,Ft,smul_eq_mul] using! hw.mul he'
   have hi : HasDerivAt (fun τ => ∫ y in (0:ℝ)..1, F τ y) (∫ y in (0:ℝ)..1, Ft t y) t := by
     apply LocalLinearAdvection.local_integral_hasDerivAt F Ft (by norm_num)
       (c := t-ε) (d := t+ε) (by constructor <;> linarith) hc hc'
@@ -157,13 +157,15 @@ theorem actualIntegral_local_contracting_endpoint_derivative
   let G : ℝ → ℝ := fun y => v y * E (pos y) t
   let Gx : ℝ → ℝ := fun y => -2*C*E (pos y) t + v y*w*Ex (pos y) t
   have hp (y : ℝ) : HasDerivAt pos w y := by
-    simpa only [pos,zero_add,mul_one] using (hasDerivAt_const y l).add ((hasDerivAt_id y).const_mul w)
+    simpa only [pos,zero_add,mul_one] using! (hasDerivAt_const y l).add ((hasDerivAt_id y).const_mul w)
   have hv (y : ℝ) : HasDerivAt v (-2*C) y := by
     dsimp [v]
-    convert (hasDerivAt_const y C).sub ((hasDerivAt_id y).const_mul (2*C)) using 1; ring
+    convert! (hasDerivAt_const y C).sub ((hasDerivAt_id y).const_mul (2*C)) using 1 <;> ring
   have ht : t ∈ Icc (t-ε) (t+ε) := by constructor <;> linarith
   have hG (y : ℝ) (hy : y ∈ Icc (0:ℝ) 1) : HasDerivAt G (Gx y) y := by
-    convert (hv y).mul ((hspace (pos y) t (hposition t ht y hy) ht).comp y (hp y)) using 1; dsimp [G,Gx]; ring
+    convert! (hv y).mul ((hspace (pos y) t (hposition t ht y hy) ht).comp y (hp y)) using 1
+    simp only [Gx, Function.comp_apply]
+    ring
   have hcpos : Continuous pos := by dsimp [pos]; fun_prop
   have hmaps : Set.MapsTo (fun y => (t,pos y)) (Icc (0:ℝ) 1)
       (Icc (t-ε) (t+ε) ×ˢ Icc lo hi) := by
@@ -321,7 +323,7 @@ theorem actualEnergy_local_contracting_cone_zero
       (a+C*τ) (b-C*τ) C K ho.le (hiint E hE τ ht) (hiint Et hEt τ ht) (hiint Fx hFx τ ht)
       (fun x hx => hflux x τ (hconebox τ x ht (by simpa only [uIcc_of_le ho.le] using hx)) (htimebox τ ht))
       (hlocal τ ht) (hbound τ ht _ ⟨le_rfl,ho.le⟩) (hbound τ ht _ ⟨ho.le,le_rfl⟩)
-    simpa only [derivative,energy,neg_mul] using h
+    simpa only [derivative,energy,neg_mul,sub_eq_add_neg] using h
   have hn (τ : ℝ) (hτ : τ ∈ Icc 0 T) : 0 ≤ energy τ := intervalIntegral.integral_nonneg (horder τ hτ).le (hnonneg τ hτ)
   have hz : energy 0 = 0 := by
     dsimp [energy];simp only [mul_zero,add_zero,sub_zero]

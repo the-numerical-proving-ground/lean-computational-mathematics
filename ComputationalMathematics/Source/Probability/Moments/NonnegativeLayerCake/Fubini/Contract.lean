@@ -25,5 +25,7 @@ theorem nonnegative_layer_cake_hfubini_spec
       ({p : Ω × ℝ | p.2 < X p.1}.indicator (fun _ => (1 : ENNReal))) :=
     measurable_const.indicator hs
   convert hm.aemeasurable using 1
+  funext ⟨ω, t⟩
+  by_cases h : t < X ω <;> simp [Function.uncurry, Set.indicator, h]
 
 end NumStability.HDP.Contract

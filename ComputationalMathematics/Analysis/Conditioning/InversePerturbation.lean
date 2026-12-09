@@ -2085,7 +2085,7 @@ theorem mixedInverseRelativeAmplificationRadius_sup_tendsto_condition_of_constru
     have hchoose : P i (Classical.choose hi) := Classical.choose_spec hi
     have hBmap : Bmap i = Classical.choose hi := by
       dsimp [Bmap]
-      rw [dif_pos hi]
+      rw [dite_eq_left hi]
     simpa [hBmap] using hchoose
   have hB_right :
       Filter.Eventually

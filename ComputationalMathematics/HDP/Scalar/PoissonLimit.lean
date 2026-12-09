@@ -1,6 +1,7 @@
 import ComputationalMathematics.HDP.Scalar.CentralLimit
 import ComputationalMathematics.HDP.Scalar.Preliminaries
 import Mathlib.Analysis.SpecialFunctions.Complex.LogBounds
+import ComputationalMathematics.Analysis.Probability.MathlibCompatibility
 
 /-!
 # Poisson-limit foundations
@@ -28,15 +29,6 @@ theorem bernoulliRealPMF_charFun
   rw [MeasureTheory.integral_map (measurable_of_countable _).aemeasurable (by fun_prop)]
   rw [PMF.integral_eq_sum]
   simp [PMF.bernoulli_apply, NNReal.coe_sub hp]
-  have hmod :
-      (instInnerProductSpaceRealComplex.toNormedSpace.toModule : Module ℝ ℂ) =
-        Module.complexToReal ℂ := by
-    apply Module.ext
-    funext r z
-    apply Complex.ext <;> rfl
-  rw [hmod]
-  rw [← Complex.coe_smul, ← Complex.coe_smul]
-  simp [smul_eq_mul]
   ring
 
 /-- The Poisson law, transported from the natural numbers to the real line. -/
@@ -61,7 +53,7 @@ theorem poissonRealLaw_charFun (rate : ℝ≥0) (t : ℝ) :
       Complex.exp ((rate : ℂ) * (Complex.exp ((t : ℂ) * Complex.I) - 1)) := by
   rw [MeasureTheory.charFun_apply_real, poissonRealLaw,
     MeasureTheory.integral_map (measurable_of_countable _).aemeasurable (by fun_prop)]
-  rw [poissonLaw, ProbabilityTheory.poissonMeasure]
+  rw [poissonLaw, ProbabilityTheory.poissonMeasure_eq_toMeasure]
   have hInt :
       MeasureTheory.Integrable
         (fun k : ℕ => Complex.exp ((t : ℂ) * (k : ℝ) * Complex.I))
@@ -86,7 +78,7 @@ theorem poissonRealLaw_charFun (rate : ℝ≥0) (t : ℝ) :
   have hpmf (a : ℕ) :
       ((ProbabilityTheory.poissonPMF rate) a).toReal =
         ProbabilityTheory.poissonPMFReal rate a := by
-    rw [ProbabilityTheory.poissonPMF]
+    rw [ProbabilityTheory.poissonPMF_apply]
     exact ENNReal.toReal_ofReal ProbabilityTheory.poissonPMFReal_nonneg
   simp_rw [hpmf]
   have hterm (a : ℕ) :
@@ -222,14 +214,14 @@ theorem poissonBernoulliRow_coordinate_mean
       (∏ j, q j (f j)) * (if f i then 1 else 0) =
         ∏ j, r j (f j) := by
     by_cases hfi : f i
-    · rw [if_pos hfi, mul_one]
+    · rw [ite_eq_left hfi, mul_one]
       apply Finset.prod_congr rfl
       intro j hj
       by_cases hji : j = i
       · subst j
         simp [r, hfi]
       · simp [r, hji]
-    · rw [if_neg hfi, mul_zero]
+    · rw [ite_eq_right hfi, mul_zero]
       symm
       apply Finset.prod_eq_zero (Finset.mem_univ i)
       simp [r, hfi]
@@ -282,8 +274,8 @@ theorem poissonBernoulliRowPMF_charFun
     have hw : (poissonBernoulliRowWeight p N f).toReal =
         ∏ i : Fin (N + 1),
           ((if f i then (p N i : ENNReal)
-            else ((1 : ENNReal) - (p N i : ENNReal))).toReal) :=
-      ENNReal.toReal_prod
+            else ((1 : ENNReal) - (p N i : ENNReal))).toReal) := by
+      rw [poissonBernoulliRowWeight, ENNReal.toReal_prod]
     rw [hw]
     have hexp :
         Complex.exp ((t : ℂ) * (poissonBernoulliRowCount N f : ℂ) *
@@ -485,7 +477,7 @@ theorem poissonBernoulliRowPMF_mean
     continuous_id.aestronglyMeasurable
   rw [hiMap]
   unfold poissonBernoulliRowCount poissonRowSum
-  rw [MeasureTheory.integral_finset_sum Finset.univ]
+  rw [MeasureTheory.integral_finsetSum Finset.univ]
   · exact Finset.sum_congr rfl fun i _ =>
       poissonBernoulliRow_coordinate_mean p hp N i
   · intro i hi

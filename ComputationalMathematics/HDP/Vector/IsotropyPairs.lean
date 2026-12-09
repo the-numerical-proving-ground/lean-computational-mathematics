@@ -59,13 +59,13 @@ theorem integral_inner_sq_eq_card
           intro j _
           ring
     _ = ∑ i, ∫ ω, ∑ j, (X i ω * X j ω) * (Y i ω * Y j ω) ∂μ := by
-          rw [integral_finset_sum]
+          rw [integral_finsetSum]
           intro i _
-          exact integrable_finset_sum _ (fun j _ => hTerm i j)
+          exact integrable_finsetSum _ (fun j _ => hTerm i j)
     _ = ∑ i, ∑ j, ∫ ω, (X i ω * X j ω) * (Y i ω * Y j ω) ∂μ := by
           apply Finset.sum_congr rfl
           intro i _
-          rw [integral_finset_sum]
+          rw [integral_finsetSum]
           intro j _
           exact hTerm i j
     _ = ∑ i, ∑ j,

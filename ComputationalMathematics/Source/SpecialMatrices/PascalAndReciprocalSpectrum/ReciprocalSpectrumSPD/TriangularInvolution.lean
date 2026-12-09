@@ -45,7 +45,7 @@ theorem ReciprocalInvolution_lower_and_diag {n : ℕ}
     Matrix.blockTriangular_inv_of_blockTriangular hZtri
   have hDtri :
       D.BlockTriangular (OrderDual.toDual : Fin n → (Fin n)ᵒᵈ) := by
-    simpa [D] using
+    simpa [D] using!
       (Matrix.blockTriangular_diagonal (b :=
         (OrderDual.toDual : Fin n → (Fin n)ᵒᵈ)) d)
   have hZinvLower : ∀ i j : Fin n, i < j → Z⁻¹ i j = 0 := by

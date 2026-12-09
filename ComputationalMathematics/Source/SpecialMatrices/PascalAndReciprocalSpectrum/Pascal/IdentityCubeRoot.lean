@@ -96,12 +96,12 @@ private theorem pascalAlternatingChooseSum
   simp only [smul_eq_mul] at hcoeff
   rw [hcoeff]
   by_cases hmi : m ≤ i
-  · rw [if_pos hmi]
+  · rw [ite_eq_left hmi]
     have hsub : i - m ≤ j := by omega
     rw [← Nat.choose_symm hsub]
     have hind : j - (i - m) = m + j - i := by omega
     rw [hind]
-  · rw [if_neg hmi]
+  · rw [ite_eq_right hmi]
     have hjlt : j < m + j - i := by omega
     simp [Nat.choose_eq_zero_of_lt hjlt]
 

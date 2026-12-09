@@ -535,10 +535,10 @@ theorem givens_stored_replay_two_perturbed_systems
                   (Fin.castAdd k i) j)) b)
             (0 : Fin k -> Real)) := by
     simpa [GivensStoredRoundedOutput,
-      GivensRoundedY1, GivensRoundedRTop] using
+      GivensRoundedY1, GivensRoundedRTop] using!
       happ.replay_eq
   simpa [GivensRoundedRTop,
-    GivensRoundedRowwiseCoefficient] using
+    GivensRoundedRowwiseCoefficient] using!
     (q_method_fixed_accumulation_two_perturbed_systems
       fp A
       (GivensQMethodQ fp m k A hvalidGivens)

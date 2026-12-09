@@ -132,16 +132,16 @@ theorem population_eigenvalue_cases {k : ℕ} (hk : 0 < k)
     allOnes, communitySign, Function.comp_apply, Equiv.symm_apply_apply,
     NumStability.HDP.Graph.StochasticBlock.allOnes, Function.const_apply,
     NumStability.HDP.Graph.StochasticBlock.communitySign,
-    Fin.isValue, if_pos, Finset.sum_const, Finset.card_univ, Fintype.card_fin,
+    Fin.isValue, ite_eq_left, Finset.sum_const, Finset.card_univ, Fintype.card_fin,
     nsmul_eq_mul] at hsum0 hsum1
   norm_num at hsum1
   have hkR : (k : ℝ) ≠ 0 := by exact_mod_cast (ne_of_gt hk)
   have he0 :
       (a * l1 + b * l2) * (k : ℝ) = μ * (a + b) * (k : ℝ) := by
-    convert hsum0 using 1 <;> dsimp [l1, l2] <;> ring
+    convert hsum0 using 1 <;> (try dsimp [l1, l2]) <;> ring
   have he1 :
       (a * l1 - b * l2) * (k : ℝ) = μ * (a - b) * (k : ℝ) := by
-    convert hsum1 using 1 <;> dsimp [l1, l2] <;> ring
+    convert hsum1 using 1 <;> (try dsimp [l1, l2]) <;> ring
   have he0' : a * l1 + b * l2 = μ * (a + b) :=
     mul_right_cancel₀ hkR he0
   have he1' : a * l1 - b * l2 = μ * (a - b) :=
@@ -213,7 +213,7 @@ theorem population_second_eigenvector_eq_smul {k : ℕ} (hk : 0 < k)
     allOnes, communitySign, Function.comp_apply, Equiv.symm_apply_apply,
     NumStability.HDP.Graph.StochasticBlock.allOnes, Function.const_apply,
     NumStability.HDP.Graph.StochasticBlock.communitySign,
-    Fin.isValue, if_pos, Finset.sum_const, Finset.card_univ, Fintype.card_fin,
+    Fin.isValue, ite_eq_left, Finset.sum_const, Finset.card_univ, Fintype.card_fin,
     nsmul_eq_mul] at hsum0 hsum1
   norm_num at hsum1
   have hkR : (k : ℝ) ≠ 0 := by exact_mod_cast (ne_of_gt hk)
@@ -281,7 +281,7 @@ theorem population_top_eigenvector_eq_smul {k : ℕ} (hk : 0 < k)
     allOnes, communitySign, Function.comp_apply, Equiv.symm_apply_apply,
     NumStability.HDP.Graph.StochasticBlock.allOnes, Function.const_apply,
     NumStability.HDP.Graph.StochasticBlock.communitySign,
-    Fin.isValue, if_pos, Finset.sum_const, Finset.card_univ, Fintype.card_fin,
+    Fin.isValue, ite_eq_left, Finset.sum_const, Finset.card_univ, Fintype.card_fin,
     nsmul_eq_mul] at hsum0 hsum1
   norm_num at hsum1
   have hkR : (k : ℝ) ≠ 0 := by exact_mod_cast (ne_of_gt hk)
@@ -355,7 +355,7 @@ theorem exists_orderedEigenvalue_eq_top {k : ℕ} (hk : 0 < k)
   have huEig : D.toEuclideanLin u =
       ((k : ℝ) * ((θ.p : ℝ) + θ.q) - θ.p) • u := by
     apply (EuclideanSpace.equiv (Fin (2 * k)) ℝ).injective
-    simpa [D, u] using population_mulVec_allOnes hk θ hpq
+    simpa [D, u] using! population_mulVec_allOnes hk θ hpq
   have hval : Module.End.HasEigenvalue D.toEuclideanLin
       ((k : ℝ) * ((θ.p : ℝ) + θ.q) - θ.p) := by
     apply Module.End.hasEigenvalue_of_hasEigenvector
@@ -382,7 +382,7 @@ theorem exists_orderedEigenvalue_eq_second {k : ℕ} (hk : 0 < k)
   have huEig : D.toEuclideanLin u =
       ((k : ℝ) * ((θ.p : ℝ) - θ.q) - θ.p) • u := by
     apply (EuclideanSpace.equiv (Fin (2 * k)) ℝ).injective
-    simpa [D, u] using population_mulVec_communitySign hk θ hpq
+    simpa [D, u] using! population_mulVec_communitySign hk θ hpq
   have hval : Module.End.HasEigenvalue D.toEuclideanLin
       ((k : ℝ) * ((θ.p : ℝ) - θ.q) - θ.p) := by
     apply Module.End.hasEigenvalue_of_hasEigenvector
@@ -415,7 +415,7 @@ theorem orderedEigenvalue_zero_eq_top {k : ℕ} (hk : 0 < k)
         NumStability.hermitianOrderedEigenvalue hD e0 •
           NumStability.hermitianOrderedEigenbasis hD e0 := by
     have h := NumStability.hermitianOrderedEigenbasis_apply hD e0
-    simpa using congrArg (EuclideanSpace.equiv (Fin (2 * k)) ℝ) h
+    simpa using! congrArg (EuclideanSpace.equiv (Fin (2 * k)) ℝ) h
   have hcases := population_eigenvalue_cases hk θ hpq hb0raw heig0
   have htop_le_zero :
       (k : ℝ) * ((θ.p : ℝ) + θ.q) - θ.p ≤
@@ -459,7 +459,7 @@ theorem orderedEigenvalue_one_eq_second {k : ℕ} (hk : 0 < k)
         NumStability.hermitianOrderedEigenvalue hD e1 •
           NumStability.hermitianOrderedEigenbasis hD e1 := by
     have h := NumStability.hermitianOrderedEigenbasis_apply hD e1
-    simpa using congrArg (EuclideanSpace.equiv (Fin (2 * k)) ℝ) h
+    simpa using! congrArg (EuclideanSpace.equiv (Fin (2 * k)) ℝ) h
   have hcases := population_eigenvalue_cases hk θ hpq hb1raw heig1
   have hnotTop : NumStability.hermitianOrderedEigenvalue hD e1 ≠
       (k : ℝ) * ((θ.p : ℝ) + θ.q) - θ.p := by
@@ -469,7 +469,7 @@ theorem orderedEigenvalue_one_eq_second {k : ℕ} (hk : 0 < k)
           ((k : ℝ) * ((θ.p : ℝ) + θ.q) - θ.p) •
             NumStability.hermitianOrderedEigenbasis hD e0 := by
       have h := NumStability.hermitianOrderedEigenbasis_apply hD e0
-      simpa [hD, e0, hzero] using
+      simpa [hD, e0, hzero] using!
         congrArg (EuclideanSpace.equiv (Fin (2 * k)) ℝ) h
     have heig1Top : (population k θ.p θ.q).mulVec
         (NumStability.hermitianOrderedEigenbasis hD e1) =
@@ -482,10 +482,10 @@ theorem orderedEigenvalue_one_eq_second {k : ℕ} (hk : 0 < k)
       (EuclideanSpace.equiv (Fin (2 * k)) ℝ).symm (allOnes k)
     have ha0E : NumStability.hermitianOrderedEigenbasis hD e0 = a0 • u := by
       apply (EuclideanSpace.equiv (Fin (2 * k)) ℝ).injective
-      simpa [u] using ha0
+      simpa [u] using! ha0
     have ha1E : NumStability.hermitianOrderedEigenbasis hD e1 = a1 • u := by
       apply (EuclideanSpace.equiv (Fin (2 * k)) ℝ).injective
-      simpa [u] using ha1
+      simpa [u] using! ha1
     have ha0nz : a0 ≠ 0 := by
       intro ha0z
       apply (NumStability.hermitianOrderedEigenbasis hD).orthonormal.ne_zero e0
@@ -547,14 +547,14 @@ theorem orderedEigenvalue_eq_second_iff {k : ℕ} (hk : 0 < k)
           ((k : ℝ) * ((θ.p : ℝ) - θ.q) - θ.p) •
             NumStability.hermitianOrderedEigenbasis hD j := by
       have h := NumStability.hermitianOrderedEigenbasis_apply hD j
-      simpa [hjEig] using
+      simpa [hjEig] using!
         congrArg (EuclideanSpace.equiv (Fin (2 * k)) ℝ) h
     have heig1 : (population k θ.p θ.q).mulVec
         (NumStability.hermitianOrderedEigenbasis hD e1) =
           ((k : ℝ) * ((θ.p : ℝ) - θ.q) - θ.p) •
             NumStability.hermitianOrderedEigenbasis hD e1 := by
       have h := NumStability.hermitianOrderedEigenbasis_apply hD e1
-      simpa [hD, e1, orderedEigenvalue_one_eq_second hk θ hq hpq] using
+      simpa [hD, e1, orderedEigenvalue_one_eq_second hk θ hq hpq] using!
         congrArg (EuclideanSpace.equiv (Fin (2 * k)) ℝ) h
     obtain ⟨bj, hbj⟩ := population_second_eigenvector_eq_smul hk θ hq hpq heigj
     obtain ⟨b1, hb1⟩ := population_second_eigenvector_eq_smul hk θ hq hpq heig1
@@ -562,10 +562,10 @@ theorem orderedEigenvalue_eq_second_iff {k : ℕ} (hk : 0 < k)
       (EuclideanSpace.equiv (Fin (2 * k)) ℝ).symm (communitySign k)
     have hbjE : NumStability.hermitianOrderedEigenbasis hD j = bj • u := by
       apply (EuclideanSpace.equiv (Fin (2 * k)) ℝ).injective
-      simpa [u] using hbj
+      simpa [u] using! hbj
     have hb1E : NumStability.hermitianOrderedEigenbasis hD e1 = b1 • u := by
       apply (EuclideanSpace.equiv (Fin (2 * k)) ℝ).injective
-      simpa [u] using hb1
+      simpa [u] using! hb1
     have hbjnz : bj ≠ 0 := by
       intro hbj0
       apply (NumStability.hermitianOrderedEigenbasis hD).orthonormal.ne_zero j
@@ -611,7 +611,7 @@ theorem population_second_eigengap {k : ℕ} (hk : 0 < k)
         NumStability.hermitianOrderedEigenvalue hD j •
           NumStability.hermitianOrderedEigenbasis hD j := by
     have h := NumStability.hermitianOrderedEigenbasis_apply hD j
-    simpa using congrArg (EuclideanSpace.equiv (Fin (2 * k)) ℝ) h
+    simpa using! congrArg (EuclideanSpace.equiv (Fin (2 * k)) ℝ) h
   have hcases := population_eigenvalue_cases hk θ hpq hbjraw heigj
   have hone := orderedEigenvalue_one_eq_second hk θ hq hpq
   have hn0 : (0 : ℝ) ≤ ((2 * k : ℕ) : ℝ) := by positivity
@@ -652,7 +652,7 @@ theorem population_second_eigenbasis_scaled_abs {k : ℕ} (hk : 0 < k)
         ((k : ℝ) * ((θ.p : ℝ) - θ.q) - θ.p) •
           NumStability.hermitianOrderedEigenbasis hD e1 := by
     have h := NumStability.hermitianOrderedEigenbasis_apply hD e1
-    simpa [hD, e1, orderedEigenvalue_one_eq_second hk θ hq hpq] using
+    simpa [hD, e1, orderedEigenvalue_one_eq_second hk θ hq hpq] using!
       congrArg (EuclideanSpace.equiv (Fin (2 * k)) ℝ) h
   obtain ⟨b, hb⟩ :=
     population_second_eigenvector_eq_smul hk θ hq hpq heig1
@@ -660,7 +660,7 @@ theorem population_second_eigenbasis_scaled_abs {k : ℕ} (hk : 0 < k)
     (EuclideanSpace.equiv (Fin (2 * k)) ℝ).symm (communitySign k)
   have hbE : NumStability.hermitianOrderedEigenbasis hD e1 = b • u := by
     apply (EuclideanSpace.equiv (Fin (2 * k)) ℝ).injective
-    simpa [u] using hb
+    simpa [u] using! hb
   have huNormSq : ‖u‖ ^ 2 = ((2 * k : ℕ) : ℝ) := by
     rw [EuclideanSpace.norm_sq_eq]
     calc
@@ -714,7 +714,7 @@ theorem exists_population_second_eigenbasis_sign {k : ℕ} (hk : 0 < k)
         ((k : ℝ) * ((θ.p : ℝ) - θ.q) - θ.p) •
           NumStability.hermitianOrderedEigenbasis hD e1 := by
     have h := NumStability.hermitianOrderedEigenbasis_apply hD e1
-    simpa [hD, e1, orderedEigenvalue_one_eq_second hk θ hq hpq] using
+    simpa [hD, e1, orderedEigenvalue_one_eq_second hk θ hq hpq] using!
       congrArg (EuclideanSpace.equiv (Fin (2 * k)) ℝ) h
   obtain ⟨b, hb⟩ :=
     population_second_eigenvector_eq_smul hk θ hq hpq heig1

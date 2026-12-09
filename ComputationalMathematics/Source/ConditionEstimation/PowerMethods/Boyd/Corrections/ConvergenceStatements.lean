@@ -6,7 +6,7 @@ import Mathlib.Analysis.Calculus.LocalExtr.Basic
 import Mathlib.Analysis.InnerProductSpace.NormPow
 import Mathlib.Analysis.SpecialFunctions.Sqrt
 import Mathlib.Data.Fintype.BigOperators
-import Mathlib.Data.Real.Basic
+import Mathlib.Basic.Real.Basic
 import Mathlib.Order.Fin.Basic
 import Mathlib.Tactic.FieldSimp
 import Mathlib.Tactic.Linarith
@@ -131,7 +131,7 @@ theorem rankOne_two_converges_second_step_of_pairing_ne_zero {n : ℕ}
   have hop : opNorm2 A = vecNorm2 u * vecNorm2 v :=
     opNorm2_rankOne_eq hn u v
   have hunit : P.pN (P.xseq x0 1) = 1 := by
-    simpa [P] using P.dq_punit (P.zof x0)
+    simpa [P] using! P.dq_punit (P.zof x0)
   have hchain := P.squarePowerMethod_dual_norm_chain (P.xseq x0 1) hunit
   have htest : P.qN (P.zof (P.xseq x0 1)) ≤
       P.pN (P.yof (P.xseq x0 1)) := by
@@ -237,7 +237,7 @@ theorem rankOne_second_step_whatever_x0_unit_opNorm_counterexample :
         opNorm2 rankOneZeroStartMatrix =
           vecNorm2 rankOneZeroStartFactor *
             vecNorm2 rankOneZeroStartFactor := by
-      simpa [rankOneZeroStartMatrix] using
+      simpa [rankOneZeroStartMatrix] using!
         (opNorm2_rankOne_eq (by omega : 0 < 2)
           rankOneZeroStartFactor rankOneZeroStartFactor)
     rw [hop]

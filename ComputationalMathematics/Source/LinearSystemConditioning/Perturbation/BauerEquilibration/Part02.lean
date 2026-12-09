@@ -18188,7 +18188,7 @@ lemma matrix_pow_opNorm_ge_pow_nonzero_nonneg_subeigen {n : ℕ} (hn : 0 < n)
     simp [xc, Complex.norm_real, abs_of_nonneg (hx_nonneg i0)]
   have hA_nonneg : ∀ i j : Fin n, 0 ≤ A i j := by
     intro i j
-    simpa [A, Matrix.of] using hM_nonneg i j
+    simpa [A, Matrix.of] using! hM_nonneg i j
   have hsub_matrix : ∀ i : Fin n, lam * x i ≤ Matrix.mulVec A x i := by
     intro i
     simpa [A, matrix_mulVec_eq_matMulVec M x] using hsub i
@@ -18371,11 +18371,11 @@ theorem complex_det_one_sub_ne_zero_of_spectralRadius_lt_one {n : ℕ}
     have hone_spec : (1 : ℂ) ∈ spectrum ℂ C :=
       (spectrum_zero_mem_one_sub_iff C).mp hzero
     have hone_le : (1 : ENNReal) ≤ spectralRadius ℂ C := by
-      unfold spectralRadius
+      simp only [spectralRadius_eq_of_unital]
       have h :=
         @le_iSup₂ ENNReal ℂ (fun k : ℂ => k ∈ spectrum ℂ C) _
-          (fun k _ => (nnnorm k : ENNReal)) (1 : ℂ) hone_spec
-      simpa using h
+          (fun k _ => (‖k‖₊ : ENNReal)) (1 : ℂ) hone_spec
+      simpa only [nnNorm_one, ENNReal.coe_one] using! h
     exact (not_lt_of_ge hone_le) hrho
   have hunit : IsUnit ((1 : Matrix (Fin n) (Fin n) ℂ) - C) :=
     spectrum.isUnit_of_zero_notMem ℂ hzero_not
@@ -18404,7 +18404,7 @@ lemma realRectToCMatrix_det {n : ℕ}
   have h :=
     RingHom.map_det Complex.ofRealHom
       (Matrix.of M : Matrix (Fin n) (Fin n) ℝ)
-  simpa [realRectToCMatrix, RingHom.mapMatrix_apply] using h.symm
+  simpa [realRectToCMatrix, RingHom.mapMatrix_apply] using! h.symm
 
 /-- Real-matrix form of the spectral resolvent nonsingularity bridge:
 `rho(M) < 1`, represented through the complexified `toLin'` spectral radius,
@@ -18449,7 +18449,7 @@ theorem matSub_id_nonsingInv_isInverse_of_toLin_spectralRadius_lt_one
     IsInverse n (matSub_id n M) (nonsingInv n (matSub_id n M)) := by
   exact isInverse_nonsingInv_of_det_ne_zero n (matSub_id n M)
     (by
-      simpa using
+      simpa using!
         matSub_id_det_ne_zero_of_toLin_spectralRadius_lt_one M hrho)
 
 

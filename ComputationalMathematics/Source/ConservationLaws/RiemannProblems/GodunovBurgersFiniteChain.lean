@@ -30,8 +30,8 @@ theorem burgersSelectedField_right_of_closed_cone
     simp [riemannData, show ¬ x < 0 by simpa using not_lt.mpr hx]
   have htpos : 0 < t := lt_of_le_of_ne ht (Ne.symm ht0)
   by_cases horder : left ≤ right
-  · simp only [burgersSelectedField, if_pos horder,
-      burgersRarefactionGlobalCandidate, if_neg (not_le_of_gt htpos)]
+  · simp only [burgersSelectedField, ite_eq_left horder,
+      burgersRarefactionGlobalCandidate, ite_eq_right (not_le_of_gt htpos)]
     exact burgersRarefactionForward_rightRegion left right x t horder htpos
       ((mul_le_mul_of_nonneg_right hr.2 ht).trans hx)
   · have hspeed : (left + right) / 2 ≤ bound := by linarith [hl.2, hr.2]
@@ -119,7 +119,7 @@ theorem burgersFiniteChain_initialTrace
     intro p
     exact burgersSelectedField_initialTrace (states j) (states (j + 1))
       (x - (j : ℝ) * width) (sub_ne_zero.mpr (hx j (Finset.mem_range.mp hj)))
-  have hsum := tendsto_finset_sum (Finset.range count) hterm
+  have hsum := tendsto_finsetSum (Finset.range count) hterm
   simpa only [burgersFiniteChain, finiteRiemannChainAssembly,
     burgersSelectedField_initial] using tendsto_const_nhds.add hsum
 

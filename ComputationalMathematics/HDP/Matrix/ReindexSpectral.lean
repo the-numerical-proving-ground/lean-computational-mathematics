@@ -70,7 +70,7 @@ theorem finrank_eigenspace_reindex {α β : Type*} [Fintype α] [Fintype β]
       have hi := congrFun h (e i)
       simpa [E, Function.comp_def] using hi
     · intro h
-      simpa [E, Function.comp_def] using congrArg (fun y => y ∘ e.symm) h
+      simpa [E, Function.comp_def] using! congrArg (fun y => y ∘ e.symm) h
   rw [hspace, Submodule.comap_equiv_eq_map_symm, LinearEquiv.finrank_map_eq]
 
 /-- Coordinate permutations preserve the complete decreasing Hermitian eigenvalue list. -/

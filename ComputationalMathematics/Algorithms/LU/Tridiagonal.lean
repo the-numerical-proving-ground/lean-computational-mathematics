@@ -9,7 +9,7 @@
 --   - Banded: γ(bandwidth) instead of γ(n)
 --   - Tridiag + diag dominant: |L̂||Û| ≤ 3|A|, giving |ΔA| ≤ 3ε|A|
 
-import Mathlib.Data.Real.Basic
+import Mathlib.Basic.Real.Basic
 import Mathlib.Algebra.BigOperators.Group.Finset.Basic
 import Mathlib.Algebra.Order.BigOperators.Group.Finset
 import Mathlib.Tactic.Linarith

@@ -41,7 +41,7 @@ theorem richtmyer_vectorPhysicalFluxTimeAverage_hasDerivAt
     (a := 0) (b := timeStep) (c := left) (d := right) (t := face)
     htime.le hface hfluxCont hslopeCont hspatial
   have hscaled := h.const_smul timeStep⁻¹
-  simpa only [oneDimensionalCellAverage, sub_zero] using hscaled
+  simpa only [oneDimensionalCellAverage, sub_zero] using! hscaled
 
 theorem richtmyer_vectorPhysicalFluxTimeAverage_hasDerivAt_global
     {m : ℕ} (q : ℝ → ℝ → Fin m → ℝ)

@@ -35,7 +35,7 @@ theorem blockJ_top (n r : ℕ) (Γ : Fin n → Fin n → ℝ) :
     ∀ i j : Fin n, (i : ℕ) < r → blockJ n r Γ i j = if i = j then 1 else 0 := by
   intro i j hi
   unfold blockJ
-  rw [if_pos hi]
+  rw [ite_eq_left hi]
 
 /-- The bottom-left block of `blockJ` vanishes: this is the consuming
     module's `hJcross`. -/
@@ -43,7 +43,7 @@ theorem blockJ_cross (n r : ℕ) (Γ : Fin n → Fin n → ℝ) :
     ∀ i j : Fin n, ¬(i : ℕ) < r → (j : ℕ) < r → blockJ n r Γ i j = 0 := by
   intro i j hi hj
   unfold blockJ
-  rw [if_neg hi, if_pos hj]
+  rw [ite_eq_right hi, ite_eq_left hj]
 
 /-- On the bottom-right block, `blockJ` is exactly `Γ`. -/
 theorem blockJ_bottom (n r : ℕ) (Γ : Fin n → Fin n → ℝ) :
@@ -51,7 +51,7 @@ theorem blockJ_bottom (n r : ℕ) (Γ : Fin n → Fin n → ℝ) :
       blockJ n r Γ i j = Γ i j := by
   intro i j hi hj
   unfold blockJ
-  rw [if_neg hi, if_neg hj]
+  rw [ite_eq_right hi, ite_eq_right hj]
 
 /-- The bottom-row absolute sums of `blockJ` agree with those of `Γ`
     restricted to its bottom block, hence a row-sum contraction certificate
@@ -126,7 +126,7 @@ theorem matMul_G_X_eq_X_blockJ (n r : ℕ)
             by_cases hm : (m : ℕ) < r
             · rw [blockJ_top n r Γ m k hm]
             · rw [blockJ_cross n r Γ m k hm hk]
-              rw [if_neg (fun h : m = k => hm (h ▸ hk))]
+              rw [ite_eq_right (fun h : m = k => hm (h ▸ hk))]
         _ = X i k := by simp
     rw [hJcol]
   · -- complement column: `G · xₖ = ∑ Γ_{lk} xₗ`, matched by `(X · J) eₖ`
@@ -149,7 +149,7 @@ theorem matMul_G_X_eq_X_blockJ (n r : ℕ)
               rw [Finset.mem_filter] at hm
               have hmr : (m : ℕ) < r := not_not.mp hm.2
               rw [blockJ_top n r Γ m k hmr,
-                if_neg (fun h : m = k => hk (h ▸ hmr)), mul_zero]
+                ite_eq_right (fun h : m = k => hk (h ▸ hmr)), mul_zero]
             rw [add_comm, hzero, zero_add]
         _ = ∑ l ∈ Finset.univ.filter (fun l : Fin n => ¬(l : ℕ) < r),
               X i l * Γ l k := by

@@ -103,7 +103,7 @@ theorem recursiveMaxNormLe_add (r : ℕ) :
       rcases hA with ⟨hA11, hA12, hA21, hA22⟩
       rcases hB with ⟨hB11, hB12, hB21, hB22⟩
       simpa only [Block2_add_c11, Block2_add_c12,
-        Block2_add_c21, Block2_add_c22] using
+        Block2_add_c21, Block2_add_c22] using!
         (show RecursiveMaxNormLe r depth (A.c11 + B.c11) (a + b) ∧
             RecursiveMaxNormLe r depth (A.c12 + B.c12) (a + b) ∧
             RecursiveMaxNormLe r depth (A.c21 + B.c21) (a + b) ∧
@@ -126,7 +126,7 @@ theorem recursiveMaxNormLe_sub (r : ℕ) :
       rcases hA with ⟨hA11, hA12, hA21, hA22⟩
       rcases hB with ⟨hB11, hB12, hB21, hB22⟩
       simpa only [Block2_sub_c11, Block2_sub_c12,
-        Block2_sub_c21, Block2_sub_c22] using
+        Block2_sub_c21, Block2_sub_c22] using!
         (show RecursiveMaxNormLe r depth (A.c11 - B.c11) (a + b) ∧
             RecursiveMaxNormLe r depth (A.c12 - B.c12) (a + b) ∧
             RecursiveMaxNormLe r depth (A.c21 - B.c21) (a + b) ∧
@@ -199,7 +199,7 @@ theorem recursiveErrorLe_add (r : ℕ) :
       rcases hA with ⟨hA11, hA12, hA21, hA22⟩
       rcases hB with ⟨hB11, hB12, hB21, hB22⟩
       simpa only [Block2_add_c11, Block2_add_c12,
-        Block2_add_c21, Block2_add_c22] using
+        Block2_add_c21, Block2_add_c22] using!
         (show RecursiveErrorLe r depth (A.c11 + B.c11)
               (A'.c11 + B'.c11) (e + f) ∧
             RecursiveErrorLe r depth (A.c12 + B.c12)
@@ -232,7 +232,7 @@ theorem recursiveErrorLe_sub (r : ℕ) :
       rcases hA with ⟨hA11, hA12, hA21, hA22⟩
       rcases hB with ⟨hB11, hB12, hB21, hB22⟩
       simpa only [Block2_sub_c11, Block2_sub_c12,
-        Block2_sub_c21, Block2_sub_c22] using
+        Block2_sub_c21, Block2_sub_c22] using!
         (show RecursiveErrorLe r depth (A.c11 - B.c11)
               (A'.c11 - B'.c11) (e + f) ∧
             RecursiveErrorLe r depth (A.c12 - B.c12)
@@ -322,7 +322,7 @@ theorem recursiveMaxNormLe_mul (r : ℕ) :
         ring
       rw [hpow]
       simpa only [Block2_mul_c11, Block2_mul_c12,
-        Block2_mul_c21, Block2_mul_c22] using
+        Block2_mul_c21, Block2_mul_c22] using!
         (show RecursiveMaxNormLe r depth
               (A.c11 * B.c11 + A.c12 * B.c21) _ ∧
             RecursiveMaxNormLe r depth
@@ -337,7 +337,7 @@ theorem recursiveMaxNormLe_sub_of_error (r : ℕ) :
     ∀ depth (A B : RecursiveMatrixProductType r depth) {e : ℝ},
       RecursiveErrorLe r depth A B e →
       RecursiveMaxNormLe r depth (A - B) e
-  | 0, A, B, e, h => by simpa [RecursiveMaxNormLe] using h
+  | 0, A, B, e, h => by simpa [RecursiveMaxNormLe] using! h
   | depth + 1, A, B, e, h => by
       rcases h with ⟨h11, h12, h21, h22⟩
       exact ⟨recursiveMaxNormLe_sub_of_error r depth _ _ h11,
@@ -349,7 +349,7 @@ theorem recursiveErrorLe_of_maxNorm_sub (r : ℕ) :
     ∀ depth (A B : RecursiveMatrixProductType r depth) {e : ℝ},
       RecursiveMaxNormLe r depth (A - B) e →
       RecursiveErrorLe r depth A B e
-  | 0, A, B, e, h => by simpa [RecursiveMaxNormLe] using h
+  | 0, A, B, e, h => by simpa [RecursiveMaxNormLe] using! h
   | depth + 1, A, B, e, h => by
       rcases h with ⟨h11, h12, h21, h22⟩
       exact ⟨recursiveErrorLe_of_maxNorm_sub r depth _ _ h11,

@@ -87,7 +87,6 @@ theorem middleCoeffOneCounter_exact_h20 :
     fin_cases i <;> fin_cases j <;>
       norm_num [middleCoeffOneCounterT, middleCoeffOneCounterL,
         middleCoeffOneCounterU, Fin.sum_univ_two]
-    rfl
   · intro i j
     norm_num
 
@@ -145,7 +144,6 @@ theorem middleCoeffOneCounter_flAasen_pivots :
     aTdiag, aHdiag, aHsub, aUpperH, aHcol, aLcol,
     middleCoeffOneCounterFP, middleCoeffOneCounterT,
     FPModel.exactWithUnitRoundoff, fl_dotProduct, Fin.foldl_succ]
-  exact (one_ne_zero : (1 : ℝ) ≠ 0)
 
 theorem middleCoeffOneCounter_flAasen_Lhat_cap :
     ∀ i j : Fin 2,
@@ -424,11 +422,6 @@ theorem middleAccumCounter_exact_permuted_lu :
       norm_num [middleAccumCounterT, middleAccumCounterL,
         middleAccumCounterU, middleAccumCounterSigma, Fin.sum_univ_three,
         zero_add, add_zero]
-    case refine_5.«0».«1» => rfl
-    case refine_5.«2».«1» =>
-      change (0 : ℝ) + 1 = 1
-      norm_num
-    case refine_5.«2».«2» => rfl
 
 theorem middleAccumCounterL_infNorm :
     infNorm middleAccumCounterL = 309 / 110 := by
@@ -476,8 +469,8 @@ theorem middleAccumCounter_GEPP_trace :
         firstPivotRowSwap, middleAccumCounterT,
         middleAccumCounterS1]
     all_goals
-      simp only [if_neg (by decide : (2 : Fin 3) ≠ 0),
-        if_neg (by decide : (2 : Fin 3) ≠ 1)] <;>
+      simp only [ite_eq_right (by decide : (2 : Fin 3) ≠ 0),
+        ite_eq_right (by decide : (2 : Fin 3) ≠ 1)] <;>
       norm_num
   have hchoice1 :
       partialPivotChoice middleAccumCounterS1 0 (1 : Fin 2) := by

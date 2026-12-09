@@ -6,7 +6,7 @@ import Mathlib.Analysis.Calculus.LocalExtr.Basic
 import Mathlib.Analysis.InnerProductSpace.NormPow
 import Mathlib.Analysis.SpecialFunctions.Sqrt
 import Mathlib.Data.Fintype.BigOperators
-import Mathlib.Data.Real.Basic
+import Mathlib.Basic.Real.Basic
 import Mathlib.Tactic.FieldSimp
 import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.Ring
@@ -69,7 +69,7 @@ theorem directional_general_of_full_rank {n : ℕ} (hn : 0 < n)
   simpa [S, SmoothPNormPair.general, pNormPair_general,
     SmoothPNormPair.oneNormPowerIterationF, SmoothPNormPair.oneNormPowerIterationGradient,
     PNormPair.yof, PNormPair.zof, realLpQuotient,
-    realLpQuotientGradient] using
+    realLpQuotientGradient] using!
     S.directional_of_full_rank x hfull hx
 
 noncomputable def realRectLpQuotient {m n : ℕ} (p : ℝ)
@@ -112,7 +112,8 @@ theorem directional_general_rect_of_full_rank {m n : ℕ}
     (fun t : ℝ => realRectLpQuotient p A (fun i => x i + t * h i))
     (∑ i : Fin n, realRectLpQuotientGradient hpq A x i * h i) 0
   convert hquot using 1
-  simp only [zero_mul, add_zero]
+  try rfl
+  try simp only [zero_mul, add_zero]
   unfold realRectLpQuotientGradient
   simp_rw [sub_mul]
   rw [Finset.sum_sub_distrib]

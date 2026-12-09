@@ -106,7 +106,7 @@ lemma aasenH_row_bound
           ≤ (if j.val < r then (2 : ℝ) ^ j.val * M else 0) := by
       intro j hj
       by_cases hjr : j.val < r
-      · rw [if_pos hjr, abs_mul]
+      · rw [ite_eq_left hjr, abs_mul]
         have hL : |L i j| ≤ 1 := hmult i j
         have hH : |aasenH n T L j c| ≤ 2 ^ j.val * M :=
           ih j.val hjr j.isLt c
@@ -114,7 +114,7 @@ lemma aasenH_row_bound
             ≤ 1 * (2 ^ j.val * M) :=
               mul_le_mul hL hH (abs_nonneg _) (by norm_num)
           _ = 2 ^ j.val * M := by ring
-      · rw [if_neg hjr]
+      · rw [ite_eq_right hjr]
         have hji : j ≠ i := Finset.ne_of_mem_erase hj
         have hjine : j.val ≠ i.val := fun h => hji (Fin.ext h)
         have hlt : i.val < j.val := by omega

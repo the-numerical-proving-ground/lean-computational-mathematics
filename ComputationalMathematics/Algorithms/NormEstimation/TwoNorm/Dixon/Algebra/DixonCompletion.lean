@@ -4,7 +4,7 @@ import Mathlib.Algebra.BigOperators.Ring.Finset
 import Mathlib.Algebra.Order.BigOperators.Group.Finset
 import Mathlib.Analysis.Matrix.Order
 import Mathlib.Analysis.Real.Pi.Bounds
-import Mathlib.Data.Real.Basic
+import Mathlib.Basic.Real.Basic
 import Mathlib.LinearAlgebra.Matrix.Block
 import Mathlib.LinearAlgebra.Matrix.NonsingularInverse
 import Mathlib.MeasureTheory.Integral.MeanInequalities
@@ -77,13 +77,15 @@ theorem Closure_gram_pow_finitePSD {n : ℕ} (B : Fin n → Fin n → ℝ) (k : 
   have hGM : GM = (G : Matrix (Fin n) (Fin n) ℝ) := rfl
   have hGMpos : Matrix.PosSemidef GM := by simpa [hGM] using hGpos
   have hpow_pos : Matrix.PosSemidef (GM ^ k) := by
-    induction k with
+    induction k using Nat.twoStepInduction with
     | zero => simpa using (Matrix.PosSemidef.one :
         Matrix.PosSemidef (1 : Matrix (Fin n) (Fin n) ℝ))
-    | succ k ih =>
-        rw [pow_succ']
-        exact (Matrix.PosSemidef.commute_iff hGMpos ih).mp
-          (Commute.self_pow GM k)
+    | one => simpa only [pow_one] using hGMpos
+    | more k hk _ =>
+        have h := hk.conjTranspose_mul_mul_same GM
+        rw [hGMpos.isHermitian.eq] at h
+        rw [pow_succ, pow_succ' GM k]
+        exact h
   apply Matrix_posSemidef.to_finitePSD
   rw [Closure_matPow_matrix_eq_pow]
   simpa [GM, G] using hpow_pos
@@ -140,11 +142,11 @@ theorem Closure_exists_gram_opNorm2_sq_unit_eigenvector (d : ℕ)
   have hveig_lam : matMulVec n G v = fun i => lam * v i := by
     have h := finiteMatVec_finiteHermitianEigenvector_eq G hGsym a
     rw [ha] at h
-    simpa [finiteMatVec, matMulVec, lam, v] using h
+    simpa [finiteMatVec, matMulVec, lam, v] using! h
   have hcert : opNorm2Le B (Real.sqrt lam) := by
     have h := opNorm2Le_sqrt_maxEigenvalue_gram n hn B
-      (by simpa [G, matMul, matTranspose] using hGsym)
-    simpa [lam, G, matMul, matTranspose] using h
+      (by simpa [G, matMul, matTranspose] using! hGsym)
+    simpa [lam, G, matMul, matTranspose] using! h
   have hlam_nonneg : 0 ≤ lam := by
     have hpsd : finitePSD G := by
       have hp := Closure_gram_pow_finitePSD B 1
@@ -158,9 +160,9 @@ theorem Closure_exists_gram_opNorm2_sq_unit_eigenvector (d : ℕ)
       Real.sqrt_nonneg lam]
   have hlam_le : lam ≤ opNorm2 B ^ 2 := by
     have h := maxEigenvalue_gram_le_sq_of_opNorm2Le n hn B
-      (by simpa [G, matMul, matTranspose] using hGsym)
+      (by simpa [G, matMul, matTranspose] using! hGsym)
       (opNorm2 B) (opNorm2Le_opNorm2 B)
-    simpa [lam, G, matMul, matTranspose] using h
+    simpa [lam, G, matMul, matTranspose] using! h
   have hlam : lam = opNorm2 B ^ 2 := le_antisymm hlam_le hop_sq_le
   refine ⟨v, ?_, ?_⟩
   · simpa [n] using hvnorm

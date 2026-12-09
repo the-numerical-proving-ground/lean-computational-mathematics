@@ -41,6 +41,7 @@ open Filter Function Set
 
 open scoped BigOperators Topology
 
+set_option maxHeartbeats 800000 in
 private theorem hasDerivAt_gradientFactor_affine_of_two_le
     {p a b : ℝ} (hp2 : 2 ≤ p) :
     HasDerivAt
@@ -61,6 +62,7 @@ private theorem hasDerivAt_gradientFactor_affine_of_two_le
   simpa [Function.comp_def, mul_comm, mul_left_comm, mul_assoc] using
     hbase.const_mul b
 
+set_option maxHeartbeats 800000 in
 private theorem hasDerivAt_gradientFactor_affine_of_ne
     {p a b : ℝ} (ha : a ≠ 0) :
     HasDerivAt
@@ -129,7 +131,7 @@ theorem boydConstrainedLagrangianFirst_hasDerivAt_rowwise_source_domain
     convert hj using 1 <;> ring_nf
   have htot := hN.sub (hD.const_mul
     (realLpPowerSum p (boydRectActionCLM A x)))
-  convert htot using 1
+  convert htot using 1 <;> try rfl
   unfold boydConstrainedSecondVariation boydWeightedPair
   have hout : (∑ i : Fin m, p * (p - 1) *
       |boydRectActionCLM A x i| ^ (p - 2) *

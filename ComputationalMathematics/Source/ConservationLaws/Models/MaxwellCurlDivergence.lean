@@ -2,6 +2,8 @@
 SPDX-License-Identifier: MIT
 -/
 
+import Mathlib.Analysis.Calculus.Deriv.Add
+import Mathlib.Analysis.Calculus.Deriv.Mul
 import ComputationalMathematics.Source.ConservationLaws.Elasticity.MaxwellConstraintPropagationModel
 import Mathlib.Tactic
 
@@ -24,21 +26,21 @@ theorem maxwellScaledCurl_divergence_zero
       (maxwellSpatialPartial field 2 1 (Function.update position 0 s) time -
         maxwellSpatialPartial field 1 2 (Function.update position 0 s) time))
       (position 0) = scale * (a - b)
-    exact ((h21.sub h12).const_mul scale).deriv
+    exact (HasDerivAt.const_mul scale (HasDerivAt.sub h21 h12)).deriv
   have h1 : maxwellSpatialPartial (maxwellScaledCurlField scale field)
       1 1 position time = scale * (c - a) := by
     change deriv (fun s => scale *
       (maxwellSpatialPartial field 0 2 (Function.update position 1 s) time -
         maxwellSpatialPartial field 2 0 (Function.update position 1 s) time))
       (position 1) = scale * (c - a)
-    exact ((h02.sub h20).const_mul scale).deriv
+    exact (HasDerivAt.const_mul scale (HasDerivAt.sub h02 h20)).deriv
   have h2 : maxwellSpatialPartial (maxwellScaledCurlField scale field)
       2 2 position time = scale * (b - c) := by
     change deriv (fun s => scale *
       (maxwellSpatialPartial field 1 0 (Function.update position 2 s) time -
         maxwellSpatialPartial field 0 1 (Function.update position 2 s) time))
       (position 2) = scale * (b - c)
-    exact ((h10.sub h01).const_mul scale).deriv
+    exact (HasDerivAt.const_mul scale (HasDerivAt.sub h10 h01)).deriv
   unfold maxwellDivergence
   rw [h0, h1, h2]
   ring

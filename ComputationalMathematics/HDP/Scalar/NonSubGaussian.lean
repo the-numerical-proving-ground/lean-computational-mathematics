@@ -1,6 +1,8 @@
 import ComputationalMathematics.HDP.Scalar.SubExponential
 import ComputationalMathematics.HDP.Scalar.SubGaussian
 import ComputationalMathematics.HDP.Scalar.IndependentSums.PoissonChernoff
+import ComputationalMathematics.Analysis.Probability.MathlibCompatibility
+import Mathlib.Probability.Distributions.Cauchy
 
 /-!
 # Obstructions to sub-Gaussianity
@@ -173,10 +175,10 @@ theorem exponentialPsiTwoGauge_eq_top :
 law. -/
 theorem not_integrable_exp_cauchyOne :
     ¬ Integrable (fun x : ℝ => Real.exp x)
-      (Probability.cauchyMeasure 0 1) := by
+      (ProbabilityTheory.cauchyMeasure 0 1) := by
   intro hExp
   have hPos : Integrable (fun x : ℝ => max x 0)
-      (Probability.cauchyMeasure 0 1) := by
+      (ProbabilityTheory.cauchyMeasure 0 1) := by
     refine hExp.mono' (by fun_prop) ?_
     filter_upwards [] with x
     rw [Real.norm_of_nonneg (le_max_right x 0)]
@@ -191,21 +193,21 @@ theorem not_integrable_exp_cauchyOne :
 /-- The standard Cauchy distribution is not sub-Gaussian: its `ψ₂` gauge is
 infinite. -/
 theorem cauchyPsiTwoGauge_eq_top :
-    PsiTwoGauge (Probability.cauchyMeasure 0 1) id = ∞ := by
+    PsiTwoGauge (ProbabilityTheory.cauchyMeasure 0 1) id = ∞ := by
   by_contra hnot
-  have hFinite : PsiTwoGauge (Probability.cauchyMeasure 0 1) id < ∞ :=
+  have hFinite : PsiTwoGauge (ProbabilityTheory.cauchyMeasure 0 1) id < ∞ :=
     (lt_top_iff_ne_top).2 hnot
   have hExp : Integrable (fun x : ℝ => Real.exp x)
-      (Probability.cauchyMeasure 0 1) := by
+      (ProbabilityTheory.cauchyMeasure 0 1) := by
     simpa using psiTwoGauge_integrable_exp_mul
-      (μ := Probability.cauchyMeasure 0 1) (X := id)
+      (μ := ProbabilityTheory.cauchyMeasure 0 1) (X := id)
       measurable_id hFinite 1
   exact not_integrable_exp_cauchyOne hExp
 
 /-- A Cauchy location-scale law, realized as the affine image of the standard
 Cauchy law. -/
 noncomputable def cauchyLocationScaleMeasure (loc : ℝ) (scale : ℝ≥0) : Measure ℝ :=
-  (Probability.cauchyMeasure 0 1).map
+  (ProbabilityTheory.cauchyMeasure 0 1).map
     (fun x : ℝ => loc + (scale : ℝ) * x)
 
 /-- Every affine Cauchy law with positive scale is not sub-Gaussian. -/
@@ -226,13 +228,13 @@ theorem cauchyLocationScalePsiTwoGauge_eq_top
       measurable_id hFinite lam
   have hComp : Integrable (fun x : ℝ =>
       Real.exp (lam * (loc + (scale : ℝ) * x)))
-      (Probability.cauchyMeasure 0 1) := by
+      (ProbabilityTheory.cauchyMeasure 0 1) := by
     simpa [cauchyLocationScaleMeasure, Function.comp_def] using
       hMapped.comp_measurable
         (measurable_const.add (measurable_const.mul measurable_id))
   have hScaled := hComp.const_mul (Real.exp (-(lam * loc)))
   have hExp : Integrable (fun x : ℝ => Real.exp x)
-      (Probability.cauchyMeasure 0 1) := by
+      (ProbabilityTheory.cauchyMeasure 0 1) := by
     refine hScaled.congr ?_
     filter_upwards [] with x
     rw [← Real.exp_add]

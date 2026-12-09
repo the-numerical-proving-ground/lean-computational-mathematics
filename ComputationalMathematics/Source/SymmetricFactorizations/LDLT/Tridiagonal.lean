@@ -1894,7 +1894,7 @@ perturbation on embedded trailing-subproblem entries. -/
     exact (tridiagonalOneByOneTrailingSubproblemIndex_injective n)
       (Classical.choose_spec hj)
   rw [tridiagonalOneByOneLiftTrailingPerturbation,
-    dif_pos hi, dif_pos hj, hci, hcj]
+    dite_eq_left hi, dite_eq_left hj, hci, hcj]
 
 /-- Componentwise bounds lift from the recursive trailing subproblem to the
 ambient perturbation after a leading `1 × 1` tridiagonal pivot. -/
@@ -1911,12 +1911,12 @@ theorem tridiagonalOneByOneLiftTrailingPerturbation_bound
   · by_cases hj : ∃ b : Fin (n + 1),
         tridiagonalOneByOneTrailingSubproblemIndex n b = j
     · rw [tridiagonalOneByOneLiftTrailingPerturbation,
-        dif_pos hi, dif_pos hj]
+        dite_eq_left hi, dite_eq_left hj]
       exact hEbound (Classical.choose hi) (Classical.choose hj)
     · rw [tridiagonalOneByOneLiftTrailingPerturbation,
-        dif_pos hi, dif_neg hj]
+        dite_eq_left hi, dite_eq_right hj]
       simpa using hβ
-  · rw [tridiagonalOneByOneLiftTrailingPerturbation, dif_neg hi]
+  · rw [tridiagonalOneByOneLiftTrailingPerturbation, dite_eq_right hi]
     simpa using hβ
 
 /-- Lifting a recursive trailing-subproblem perturbation through a leading
@@ -1934,7 +1934,7 @@ theorem tridiagonalOneByOneLiftTrailingPerturbation_leadingBlockSupport
   · by_cases hj : ∃ b : Fin (n + 1),
         tridiagonalOneByOneTrailingSubproblemIndex n b = j
     · rw [tridiagonalOneByOneLiftTrailingPerturbation,
-        dif_pos hi, dif_pos hj]
+        dite_eq_left hi, dite_eq_left hj]
       apply hEsupp
       rcases hlead with hilt | hjlt
       · left
@@ -1952,8 +1952,8 @@ theorem tridiagonalOneByOneLiftTrailingPerturbation_leadingBlockSupport
           rwa [hval]
         exact (Nat.add_lt_add_iff_right (k := 1)).1 hsum
     · rw [tridiagonalOneByOneLiftTrailingPerturbation,
-        dif_pos hi, dif_neg hj]
-  · rw [tridiagonalOneByOneLiftTrailingPerturbation, dif_neg hi]
+        dite_eq_left hi, dite_eq_right hj]
+  · rw [tridiagonalOneByOneLiftTrailingPerturbation, dite_eq_right hi]
 
 /-- one-by-one recursive support-shift package**, lifting a
 recursive trailing perturbation while preserving its componentwise bound,
@@ -4009,11 +4009,11 @@ theorem tridiagonalBranchLocalResidual_of_localAssumptions
                 n fp A c_bound c_rec u tail_fl tail_exact
                 (by
                   simpa [tridiagonalBranchLeadingIndex,
-                    tridiagonalBranchFirstTrailingIndex] using
+                    tridiagonalBranchFirstTrailingIndex] using!
                     hchoice)
                 (by
                   simpa [tridiagonalBranchLeadingIndex,
-                    tridiagonalBranchFirstTrailingIndex] using ha21)
+                    tridiagonalBranchFirstTrailingIndex] using! ha21)
                 hbudget hval hrec hc_bound hc_rec hu)
   | two =>
       rcases hlocal with
@@ -4031,11 +4031,11 @@ theorem tridiagonalBranchLocalResidual_of_localAssumptions
                 n fp A c_bound c_rec u tail_fl tail_exact
                 (by
                   simpa [tridiagonalBranchLeadingIndex,
-                    tridiagonalTwoByTwoSecondPivotIndex] using
+                    tridiagonalTwoByTwoSecondPivotIndex] using!
                     hchoice)
                 (by
                   simpa [tridiagonalBranchLeadingIndex,
-                    tridiagonalTwoByTwoSecondPivotIndex] using
+                    tridiagonalTwoByTwoSecondPivotIndex] using!
                     hbudget)
                 hval hrec hc_bound hc_rec hu)
 
@@ -4760,7 +4760,7 @@ theorem tridiagonalBranchPathLocalAssumptions_of_init_localAssumptions_last_term
     have hqt : Fin.castSucc q = t := by
       ext
       simp [q]
-    simpa [hqt] using hinit q
+    simpa [hqt] using! hinit q
 
 /-- path residuals from initial local branches and a terminal
 last branch**.  This is the residual-package version of
@@ -5285,8 +5285,8 @@ indices. -/
     apply Fin.ext
     have hval := Classical.choose_spec hj_ex
     simpa using Nat.add_left_cancel hval
-  rw [tridiagonalLiftLocalBlockPerturbation, dif_pos hi_ex,
-    dif_pos hj_ex, hci, hcj]
+  rw [tridiagonalLiftLocalBlockPerturbation, dite_eq_left hi_ex,
+    dite_eq_left hj_ex, hci, hcj]
 
 /-- Reindexing an embedded row dot product of a lifted local perturbation gives
 the corresponding local row dot product. -/
@@ -5397,7 +5397,7 @@ block start. -/
     tridiagonalLiftLocalBlockPerturbation n start m E i j = 0 := by
   classical
   rw [tridiagonalLiftLocalBlockPerturbation]
-  apply dif_neg
+  apply dite_eq_right
   intro hrow
   rcases hrow with ⟨a, ha⟩
   omega
@@ -5410,12 +5410,12 @@ block start. -/
     tridiagonalLiftLocalBlockPerturbation n start m E i j = 0 := by
   classical
   by_cases hi : ∃ a : Fin m, start + a.val = i.val
-  · rw [tridiagonalLiftLocalBlockPerturbation, dif_pos hi]
-    apply dif_neg
+  · rw [tridiagonalLiftLocalBlockPerturbation, dite_eq_left hi]
+    apply dite_eq_right
     intro hcol
     rcases hcol with ⟨b, hb⟩
     omega
-  · rw [tridiagonalLiftLocalBlockPerturbation, dif_neg hi]
+  · rw [tridiagonalLiftLocalBlockPerturbation, dite_eq_right hi]
 
 /-- A lifted local perturbation is zero on rows at or after the embedded block
 end `start + m`. -/
@@ -5425,7 +5425,7 @@ end `start + m`. -/
     tridiagonalLiftLocalBlockPerturbation n start m E i j = 0 := by
   classical
   rw [tridiagonalLiftLocalBlockPerturbation]
-  apply dif_neg
+  apply dite_eq_right
   intro hrow
   rcases hrow with ⟨a, ha⟩
   have ha_lt := a.isLt
@@ -5439,13 +5439,13 @@ end `start + m`. -/
     tridiagonalLiftLocalBlockPerturbation n start m E i j = 0 := by
   classical
   by_cases hi : ∃ a : Fin m, start + a.val = i.val
-  · rw [tridiagonalLiftLocalBlockPerturbation, dif_pos hi]
-    apply dif_neg
+  · rw [tridiagonalLiftLocalBlockPerturbation, dite_eq_left hi]
+    apply dite_eq_right
     intro hcol
     rcases hcol with ⟨b, hb⟩
     have hb_lt := b.isLt
     omega
-  · rw [tridiagonalLiftLocalBlockPerturbation, dif_neg hi]
+  · rw [tridiagonalLiftLocalBlockPerturbation, dite_eq_right hi]
 
 /-- Full-ambient first-trailing index for a concrete path branch accepted as
 `1 × 1`. -/
@@ -6956,7 +6956,7 @@ theorem tridiagonalLiftLocalBlockPerturbation_pathLocalBlockIndex_rows_dot_eq_lo
       ∑ j : Fin (tridiagonalBranchAmbientDim
           (tridiagonalPathTailDim k step t) (step t)),
         E i j * x_hat (tridiagonalPathLocalBlockIndex k step t j) := by
-  simpa [tridiagonalPathLocalBlockIndex] using
+  simpa [tridiagonalPathLocalBlockIndex] using!
     tridiagonalLiftLocalBlockPerturbation_embedded_row_dot_eq_local
       (n := tridiagonalPathPivotSpan k step + 1)
       (start := tridiagonalPathPrefixSpan k step t)
@@ -7401,13 +7401,13 @@ theorem tridiagonalLiftLocalBlockPerturbation_bound
   intro i j
   by_cases hi : ∃ a : Fin m, start + a.val = i.val
   · by_cases hj : ∃ b : Fin m, start + b.val = j.val
-    · rw [tridiagonalLiftLocalBlockPerturbation, dif_pos hi,
-        dif_pos hj]
+    · rw [tridiagonalLiftLocalBlockPerturbation, dite_eq_left hi,
+        dite_eq_left hj]
       exact hEbound (Classical.choose hi) (Classical.choose hj)
-    · rw [tridiagonalLiftLocalBlockPerturbation, dif_pos hi,
-        dif_neg hj]
+    · rw [tridiagonalLiftLocalBlockPerturbation, dite_eq_left hi,
+        dite_eq_right hj]
       simpa using hβ
-  · rw [tridiagonalLiftLocalBlockPerturbation, dif_neg hi]
+  · rw [tridiagonalLiftLocalBlockPerturbation, dite_eq_right hi]
     simpa using hβ
 
 /-- Zero-prefix support is shifted by `start` when a local branch perturbation
@@ -7421,8 +7421,8 @@ theorem tridiagonalLiftLocalBlockPerturbation_leadingBlockSupport
   intro i j hlead
   by_cases hi : ∃ a : Fin m, start + a.val = i.val
   · by_cases hj : ∃ b : Fin m, start + b.val = j.val
-    · rw [tridiagonalLiftLocalBlockPerturbation, dif_pos hi,
-        dif_pos hj]
+    · rw [tridiagonalLiftLocalBlockPerturbation, dite_eq_left hi,
+        dite_eq_left hj]
       apply hEsupp
       rcases hlead with hilt | hjlt
       · left
@@ -7431,9 +7431,9 @@ theorem tridiagonalLiftLocalBlockPerturbation_leadingBlockSupport
       · right
         have hval := Classical.choose_spec hj
         omega
-    · rw [tridiagonalLiftLocalBlockPerturbation, dif_pos hi,
-        dif_neg hj]
-  · rw [tridiagonalLiftLocalBlockPerturbation, dif_neg hi]
+    · rw [tridiagonalLiftLocalBlockPerturbation, dite_eq_left hi,
+        dite_eq_right hj]
+  · rw [tridiagonalLiftLocalBlockPerturbation, dite_eq_right hi]
 
 /-- A lifted perturbation with local zero-prefix support is zero on rows inside
 the shifted leading block. -/
@@ -10439,13 +10439,13 @@ theorem ConcretePathSecondPivotBranchMatrixBaseLocalBlockSolveRows_of_full_base_
             rcases hj_path with ⟨a, ha⟩
             apply hj
             refine ⟨a, ?_⟩
-            simpa [m, tridiagonalPathLocalBlockIndex] using ha
+            simpa [m, tridiagonalPathLocalBlockIndex] using! ha
           have hj_prefix :
               j.val < tridiagonalPathPrefixSpan k step t :=
             (tridiagonalPathLocalBlockIndex_not_exists_iff_lt_prefixSpan
               k step t j).1 hj_path
-          simpa [row] using hzero t hstep j hj_prefix)
-    simpa [N, m, row, hrow_eq, tridiagonalPathLocalBlockIndex] using
+          simpa [row] using! hzero t hstep j hj_prefix)
+    simpa [N, m, row, hrow_eq, tridiagonalPathLocalBlockIndex] using!
       hdot'
   calc
     (∑ j : Fin m,
@@ -14285,11 +14285,11 @@ theorem ConcretePathSecondPivotCombinedSolveRows_of_localBlock_rows_of_zero_outs
             rcases hj_path with ⟨a, ha⟩
             apply hj
             refine ⟨a, ?_⟩
-            simpa [m, tridiagonalPathLocalBlockIndex] using ha
+            simpa [m, tridiagonalPathLocalBlockIndex] using! ha
           have hz := hzero t hstep j (by
             simpa [m] using hj_path)
-          simpa [B, earlier, row, hrow_eq, N] using hz)
-    simpa [N, m, row, hrow_eq, tridiagonalPathLocalBlockIndex] using
+          simpa [B, earlier, row, hrow_eq, N] using! hz)
+    simpa [N, m, row, hrow_eq, tridiagonalPathLocalBlockIndex] using!
       hdot'
   calc
     (∑ j : Fin (tridiagonalPathPivotSpan k step + 1),
@@ -14384,11 +14384,11 @@ theorem ConcretePathSecondPivotCombinedLocalBlockSolveRows_of_combined_rows_of_z
             rcases hj_path with ⟨a, ha⟩
             apply hj
             refine ⟨a, ?_⟩
-            simpa [m, tridiagonalPathLocalBlockIndex] using ha
+            simpa [m, tridiagonalPathLocalBlockIndex] using! ha
           have hz := hzero t hstep j (by
             simpa [m] using hj_path)
-          simpa [B, earlier, row, hrow_eq, N] using hz)
-    simpa [N, m, row, hrow_eq, tridiagonalPathLocalBlockIndex] using
+          simpa [B, earlier, row, hrow_eq, N] using! hz)
+    simpa [N, m, row, hrow_eq, tridiagonalPathLocalBlockIndex] using!
       hdot'
   calc
     (∑ j : Fin m,

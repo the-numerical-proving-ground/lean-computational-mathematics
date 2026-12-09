@@ -237,7 +237,7 @@ theorem canonicalPoint_satisfiesPsiTwoL2Bound {m n : ℕ}
       (hL.comp (measurable_canonicalPoint mean i)) hL hSourceLaw hCanonicalLaw
   have hNorm : eLpNorm (fun ω ↦ L (canonicalPoint mean ω i)) 2
       (latentNoiseSampleMeasure m n) = eLpNorm L 2 (gaussianMixtureMeasure mean) := by
-    simpa only [Function.comp_def] using
+    simpa only [Function.comp_def] using!
       ((hPoint.identDistrib (HasLaw.id (μ := gaussianMixtureMeasure mean))).comp hL).eLpNorm_eq 2
   change NumStability.HDP.Scalar.SubGaussian.PsiTwoNorm
       (latentNoiseSampleMeasure m n) (fun ω ↦ L (canonicalPoint mean ω i)) ≤

@@ -51,7 +51,6 @@ theorem IsRectangleConservationLawSolution.hasDerivAt_cellAverage_of_continuous_
     HasDerivAt
       (fun τ => oneDimensionalCellAverage (fun x => q x τ) a b)
       ((b - a)⁻¹ • (flux (q a t) - flux (q b t))) t := by
-  convert (hq.hasDerivAt_mass_of_continuous_flux a b t hcont).const_smul
-    (b - a)⁻¹ using 1
+  exact (hq.hasDerivAt_mass_of_continuous_flux a b t hcont).const_smul (b - a)⁻¹
 
 end NumStability

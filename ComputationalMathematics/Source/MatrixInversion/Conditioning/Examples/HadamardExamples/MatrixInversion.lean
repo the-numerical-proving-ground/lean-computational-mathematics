@@ -1,7 +1,7 @@
 import Mathlib.Algebra.BigOperators.Group.Finset.Basic
 import Mathlib.Algebra.BigOperators.Ring.Finset
 import Mathlib.Algebra.Order.BigOperators.Group.Finset
-import Mathlib.Data.Real.Basic
+import Mathlib.Basic.Real.Basic
 import Mathlib.LinearAlgebra.Matrix.Orthogonal
 import Mathlib.Tactic.FieldSimp
 import Mathlib.Tactic.Linarith
@@ -53,7 +53,7 @@ lemma matrixInverseAbs_det_eq_one_of_isOrthogonal {n : ℕ}
       Matrix.transpose QM * QM = 1 := by
     ext i j
     simpa [QM, Matrix.mul_apply, Matrix.transpose_apply, matTranspose, idMatrix]
-      using hQ.left_inv i j
+      using! hQ.left_inv i j
   have hsquare : Matrix.det QM ^ 2 = 1 := by
     have hdet := congrArg Matrix.det hmat
     simpa [Matrix.det_mul, Matrix.det_transpose, pow_two] using hdet

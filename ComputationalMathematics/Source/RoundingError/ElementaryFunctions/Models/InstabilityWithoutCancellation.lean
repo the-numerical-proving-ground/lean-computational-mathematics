@@ -1,4 +1,4 @@
-import Mathlib.Data.Real.Sqrt
+import Mathlib.Analysis.Real.Sqrt
 import Mathlib.Tactic.FieldSimp
 import Mathlib.Tactic.FinCases
 import Mathlib.Tactic.Linarith
@@ -793,7 +793,6 @@ theorem noPivotIeeeSingle_add_one_epsilon_rounds_to_one_of_nonneg_le_small
     norm_num [a, m, fmt, FloatingPointFormat.ieeeSingleFormat,
       FloatingPointFormat.normalizedValue, FloatingPointFormat.signValue,
       FloatingPointFormat.betaR, zpow_neg]
-    rfl
   have hm : fmt.normalizedMantissa m := by
     norm_num [fmt, FloatingPointFormat.ieeeSingleFormat,
       FloatingPointFormat.normalizedMantissa,
@@ -838,7 +837,6 @@ theorem noPivotIeeeSingle_add_one_epsilon_rounds_to_one_of_nonneg_le_small
             norm_num [fmt, FloatingPointFormat.maxFiniteMagnitude,
               FloatingPointFormat.ieeeSingleFormat,
               FloatingPointFormat.betaR, zpow_neg]
-            rfl
       exact le_trans hx_le hcap
   have hpolicy :
       fmt.sourceRoundToEvenEvidence x (fmt.finiteRoundToEven x) :=
@@ -1354,7 +1352,6 @@ theorem inverseSquareSinglePlateau_add_4096_term_rounds_to_self :
             FloatingPointFormat.ieeeSingleFormat,
             FloatingPointFormat.betaR,
             zpow_neg]
-          rfl
   have hpolicy :
       fmt.sourceRoundToEvenEvidence x (fmt.finiteRoundToEven x) :=
     fmt.finiteRoundToEven_sourceRoundToEvenEvidence_of_finiteNormalRange hxrange
@@ -1447,7 +1444,6 @@ theorem inverseSquareSinglePrePlateau_add_4096_term_rounds_to_plateau :
             FloatingPointFormat.ieeeSingleFormat,
             FloatingPointFormat.betaR,
             zpow_neg]
-          rfl
   have hpolicy :
       fmt.sourceRoundToEvenEvidence x (fmt.finiteRoundToEven x) :=
     fmt.finiteRoundToEven_sourceRoundToEvenEvidence_of_finiteNormalRange hxrange
@@ -2285,7 +2281,7 @@ theorem inverseSquareSingleReverseAccumulatorFrom_scaledBandPrefix_of_le
           inverseSquareSingleForwardStep
             (FloatingPointFormat.ieeeSingleFormat.normalizedValue false m
               ((25 : ℤ) - (q : ℤ))) k := by
-            simp [inverseSquareSingleReverseAccumulatorFrom, ih hnle, m, k]
+            simp [ih hnle, m, k]
         _ =
           FloatingPointFormat.ieeeSingleFormat.normalizedValue false (m + d)
             ((25 : ℤ) - (q : ℤ)) := hstep
@@ -2624,6 +2620,10 @@ theorem inverseSquareExactReverseAccumulatorFrom_le_telescope
                 1 / (((kTop - n : ℕ) : ℝ))) := by
             exact add_le_add (ih hn') hstep'
         _ = 1 / (((kTop - (n + 1) : ℕ) : ℝ)) - 1 / (kTop : ℝ) := by ring
+-- Preserve symbolic accumulator expressions when elaborating large concrete prefixes.
+attribute [local irreducible] inverseSquareExactReverseAccumulatorFrom
+  inverseSquareSingleReverseAccumulatorFrom
+
 /-- The exact real mass of the source's reverse-order high-index prefix
 `10^9, 10^9-1, ..., 4097` is at most `1/4096`.  This is the chunk-level
 foundation for the remaining reverse-order floating-point trace, avoiding any
@@ -3069,7 +3069,7 @@ theorem FloatingPointFormat.finiteSystem_lt_right_adjacent_le_left
     have hmin_le_pred : fmt.minNormalMagnitude ≤ pred := by
       have hpred_abs :=
         fmt.normalizedSystem_abs_lower_bound hpredSystem
-      simpa [abs_of_pos hpred_pos] using hpred_abs
+      simpa [abs_of_pos hpred_pos] using! hpred_abs
     exact le_trans hsub_le_min hmin_le_pred
 /-- If `target` and `succ` are adjacent positive normalized values, no finite
 value strictly above `target` can lie below `succ`. -/
@@ -3096,7 +3096,7 @@ theorem FloatingPointFormat.right_adjacent_le_finiteSystem_of_left_lt
     have hmin_le_target : fmt.minNormalMagnitude ≤ target := by
       have htarget_abs :=
         fmt.normalizedSystem_abs_lower_bound htargetSystem
-      simpa [abs_of_pos htarget_pos] using htarget_abs
+      simpa [abs_of_pos htarget_pos] using! htarget_abs
     linarith
 /-- Nearest finite rounding cannot leave an interval whose endpoints are
 finite representable values and which contains the exact input. -/
@@ -4106,6 +4106,7 @@ theorem inverseSquareSingleReverseTenPowNineHighPrefixState_le_inv_2048 :
       hstate
     _ ≤ 2 * (1 / (4096 : ℝ)) := hmul
     _ = 1 / (2048 : ℝ) := by norm_num
+set_option maxRecDepth 1024 in
 /-- Every exact input to a high-prefix rounded addition in the source's
 `10^9` reverse-order run lies in binary32's finite normal range.  This is a
 single quantified adapter over the whole high-index prefix, not an expansion
@@ -4130,9 +4131,11 @@ theorem inverseSquareSingleReverseTenPowNineHighPrefixStep_exactInput_finiteNorm
         inverseSquareTerm ((10 ^ 9 : ℕ) - j) := by
     exact inverseSquareTerm_ge_ieeeSingle_minNormal_of_pos_le_ten_pow_nine
       hkpos hkle
-  have ht_nonneg : 0 ≤ inverseSquareTerm ((10 ^ 9 : ℕ) - j) :=
-    le_trans (le_of_lt FloatingPointFormat.ieeeSingleFormat.minNormalMagnitude_pos)
-      hmin_le_t
+  have ht_nonneg : 0 ≤ inverseSquareTerm ((10 ^ 9 : ℕ) - j) := by
+    calc
+      0 ≤ FloatingPointFormat.ieeeSingleFormat.minNormalMagnitude :=
+        FloatingPointFormat.ieeeSingleFormat.minNormalMagnitude_pos.le
+      _ ≤ _ := hmin_le_t
   have hx_nonneg :
       0 ≤ inverseSquareSingleReverseAccumulatorFrom 0 (10 ^ 9) j +
         inverseSquareTerm ((10 ^ 9 : ℕ) - j) :=
@@ -4169,9 +4172,6 @@ theorem inverseSquareSingleReverseTenPowNineHighPrefixStep_exactInput_finiteNorm
     norm_num [FloatingPointFormat.maxFiniteMagnitude,
       FloatingPointFormat.ieeeSingleFormat, FloatingPointFormat.betaR,
       zpow_neg]
-    change (1 : ℝ) ≤
-      (340282346638528859811704183484516925440 : ℝ)
-    norm_num
   have hsmall_le_max :
       1 / (2048 : ℝ) + 1 / (2 : ℝ) ^ 24 ≤
         FloatingPointFormat.ieeeSingleFormat.maxFiniteMagnitude :=
@@ -4208,6 +4208,7 @@ theorem inverseSquareSingleReverseTenPowNineHighPrefixStep_standardModel_lt
     ⟨δ, hδ, hmodel⟩
   refine ⟨δ, hδ, ?_⟩
   simpa [inverseSquareSingleForwardStep, BasicOp.exact] using hmodel
+set_option maxRecDepth 1024 in
 /-- Absolute-error form of the standard model for every high-prefix rounded
 addition.  This is the source-shaped local recurrence error used by later
 whole-prefix interval bounds. -/
@@ -4246,9 +4247,11 @@ theorem inverseSquareSingleReverseTenPowNineHighPrefixStep_abs_error_lt_unitRoun
   have hx_nonneg : 0 ≤ x := by
     dsimp [x]
     exact add_nonneg hs_nonneg ht_nonneg
-  have hx_abs_pos : 0 < |x| :=
-    lt_of_lt_of_le FloatingPointFormat.ieeeSingleFormat.minNormalMagnitude_pos
-      hxrange.1
+  have hx_abs_pos : 0 < |x| := by
+    calc
+      0 < FloatingPointFormat.ieeeSingleFormat.minNormalMagnitude :=
+        FloatingPointFormat.ieeeSingleFormat.minNormalMagnitude_pos
+      _ ≤ _ := hxrange.1
   have hx_ne : x ≠ 0 := abs_pos.mp hx_abs_pos
   have hx_pos : 0 < x := lt_of_le_of_ne hx_nonneg (Ne.symm hx_ne)
   have hdiff : x * (1 + δ) - x = x * δ := by ring
@@ -4350,9 +4353,7 @@ theorem inverseSquareSingleReverseTenPowNineHighPrefix_abs_error_le_stdErrorEnve
       inverseSquareSingleReverseTenPowNineHighPrefixStdErrorEnvelope n := by
   induction n with
   | zero =>
-      simp [inverseSquareSingleReverseAccumulatorFrom,
-        inverseSquareExactReverseAccumulatorFrom,
-        inverseSquareSingleReverseTenPowNineHighPrefixStdErrorEnvelope]
+      simp [inverseSquareSingleReverseTenPowNineHighPrefixStdErrorEnvelope]
   | succ n ih =>
       have hnle : n ≤ 10 ^ 9 - 4096 := by omega
       have hnlt : n < 10 ^ 9 - 4096 := by omega
@@ -4402,6 +4403,8 @@ theorem inverseSquareSingleReverseTenPowNineHighPrefix_abs_error_le_stdErrorEnve
             inverseSquareSingleReverseTenPowNineHighPrefixStdErrorEnvelope (n + 1) := by
               simp [inverseSquareSingleReverseTenPowNineHighPrefixStdErrorEnvelope,
                 add_comm]
+attribute [local irreducible] inverseSquareSingleReverseTenPowNineHighPrefixStdErrorEnvelope
+
 /-- Final high-prefix specialization of the accumulated standard-model error
 envelope.  This is an archived optional D1 bridge: if the repository-model
 replay is explicitly reopened, comparing this envelope with the candidate-window
@@ -4790,7 +4793,7 @@ theorem inverseSquareSingleReverseAfter4095Accumulator_4094_bandPrefix_of_le
           inverseSquareSingleForwardStep
             (FloatingPointFormat.ieeeSingleFormat.normalizedValue false m
               ((25 : ℤ) - (36 : ℤ))) k := by
-            simp [inverseSquareSingleReverseAccumulatorFrom, ih hnle, m, k]
+            simp [ih hnle, m, k]
         _ =
           FloatingPointFormat.ieeeSingleFormat.normalizedValue false (m + d)
             ((25 : ℤ) - (36 : ℤ)) := hstep
@@ -4883,7 +4886,6 @@ theorem inverseSquareSingleReverseBefore2048_add_2048_term_rounds_to_after2048 :
           norm_num [fmt, FloatingPointFormat.maxFiniteMagnitude,
             FloatingPointFormat.ieeeSingleFormat, FloatingPointFormat.betaR,
             zpow_neg]
-          rfl
   have hpolicy : fmt.sourceRoundToEvenEvidence x (fmt.finiteRoundToEven x) :=
     fmt.finiteRoundToEven_sourceRoundToEvenEvidence_of_finiteNormalRange hxrange
   have hleft : a = fmt.normalizedValue false 8390567 (-10 : ℤ) := rfl
@@ -5191,7 +5193,6 @@ theorem inverseSquareSingleReverseBefore512_add_512_term_rounds_to_after512 :
           norm_num [fmt, FloatingPointFormat.maxFiniteMagnitude,
             FloatingPointFormat.ieeeSingleFormat, FloatingPointFormat.betaR,
             zpow_neg]
-          rfl
   have hpolicy : fmt.sourceRoundToEvenEvidence x (fmt.finiteRoundToEven x) :=
     fmt.finiteRoundToEven_sourceRoundToEvenEvidence_of_finiteNormalRange hxrange
   have hleft : a = fmt.normalizedValue false 8396789 (-8 : ℤ) := rfl
@@ -5363,7 +5364,6 @@ theorem inverseSquareSingleReverseBefore256_add_256_term_rounds_to_after256 :
           norm_num [fmt, FloatingPointFormat.maxFiniteMagnitude,
             FloatingPointFormat.ieeeSingleFormat, FloatingPointFormat.betaR,
             zpow_neg]
-          rfl
   have hpolicy : fmt.sourceRoundToEvenEvidence x (fmt.finiteRoundToEven x) :=
     fmt.finiteRoundToEven_sourceRoundToEvenEvidence_of_finiteNormalRange hxrange
   have hleft : a = fmt.normalizedValue false 8405007 (-7 : ℤ) := rfl
@@ -5535,7 +5535,6 @@ theorem inverseSquareSingleReverseBefore128_add_128_term_rounds_to_after128 :
           norm_num [fmt, FloatingPointFormat.maxFiniteMagnitude,
             FloatingPointFormat.ieeeSingleFormat, FloatingPointFormat.betaR,
             zpow_neg]
-          rfl
   have hpolicy : fmt.sourceRoundToEvenEvidence x (fmt.finiteRoundToEven x) :=
     fmt.finiteRoundToEven_sourceRoundToEvenEvidence_of_finiteNormalRange hxrange
   have hleft : a = fmt.normalizedValue false 8421457 (-6 : ℤ) := rfl
@@ -5707,7 +5706,6 @@ theorem inverseSquareSingleReverseBefore64_add_64_term_rounds_to_after64 :
           norm_num [fmt, FloatingPointFormat.maxFiniteMagnitude,
             FloatingPointFormat.ieeeSingleFormat, FloatingPointFormat.betaR,
             zpow_neg]
-          rfl
   have hpolicy : fmt.sourceRoundToEvenEvidence x (fmt.finiteRoundToEven x) :=
     fmt.finiteRoundToEven_sourceRoundToEvenEvidence_of_finiteNormalRange hxrange
   have hleft : a = fmt.normalizedValue false 8454481 (-5 : ℤ) := rfl
@@ -6011,7 +6009,6 @@ theorem inverseSquareSingleReverseBefore16_add_16_term_rounds_to_after16 :
           norm_num [fmt, FloatingPointFormat.maxFiniteMagnitude,
             FloatingPointFormat.ieeeSingleFormat, FloatingPointFormat.betaR,
             zpow_neg]
-          rfl
   have hpolicy : fmt.sourceRoundToEvenEvidence x (fmt.finiteRoundToEven x) :=
     fmt.finiteRoundToEven_sourceRoundToEvenEvidence_of_finiteNormalRange hxrange
   have hleft : a = fmt.normalizedValue false 8656207 (-3 : ℤ) := rfl
@@ -6398,9 +6395,6 @@ theorem inverseSquareSingleReverseAfter2_add_1_term_rounds_to_printed :
         FloatingPointFormat.signValue,
         FloatingPointFormat.betaR,
         zpow_neg]
-      exact (by
-        norm_num :
-          (5410099 : ℝ) / 8388608 + 1 = (13798707 : ℝ) / 8388608)
   calc
     inverseSquareSingleForwardStep
         inverseSquareSingleReverseAfter2Candidate 1 =
@@ -6420,9 +6414,6 @@ theorem inverseSquareSingleReverseAfter2_add_1_term_rounds_to_printed :
         FloatingPointFormat.signValue,
         FloatingPointFormat.betaR,
         zpow_neg]
-      exact (by
-        norm_num :
-          (5410099 : ℝ) / 8388608 + 1 = (13798707 : ℝ) / 8388608)
 /-- Archived optional certificate for the repository-model reverse route: the
 rounded high-index prefix state lies in the suffix-start window. -/
 def inverseSquareSingleReverseTenPowNineHighPrefixInPrintedSuffixWindow : Prop :=
@@ -6601,11 +6592,8 @@ theorem inverseSquareSingleReverseCandidateSuffixMapsToPrinted_of_after4096
       inverseSquareSingleReverseAccumulatorFrom
           inverseSquareSingleReverseTenPowNineHighPrefixCandidate 4096 1 =
         inverseSquareSingleReverseAfter4096Candidate := by
-    change
-      inverseSquareSingleForwardStep
-          inverseSquareSingleReverseTenPowNineHighPrefixCandidate (4096 - 0) =
-        inverseSquareSingleReverseAfter4096Candidate
-    simpa using
+    simpa only [inverseSquareSingleReverseAccumulatorFrom_succ,
+      inverseSquareSingleReverseAccumulatorFrom_zero, Nat.sub_zero] using
       inverseSquareSingleReverseCandidate_add_4096_term_rounds_to_after4096
   rw [hfirst]
   rw [show 4096 - 1 = 4095 by norm_num]
@@ -6625,11 +6613,8 @@ theorem inverseSquareSingleReverseAfter4096SuffixMapsToPrinted_of_after4095
       inverseSquareSingleReverseAccumulatorFrom
           inverseSquareSingleReverseAfter4096Candidate 4095 1 =
         inverseSquareSingleReverseAfter4095Candidate := by
-    change
-      inverseSquareSingleForwardStep
-          inverseSquareSingleReverseAfter4096Candidate (4095 - 0) =
-        inverseSquareSingleReverseAfter4095Candidate
-    simpa using
+    simpa only [inverseSquareSingleReverseAccumulatorFrom_succ,
+      inverseSquareSingleReverseAccumulatorFrom_zero, Nat.sub_zero] using
       inverseSquareSingleReverseAfter4096_add_4095_term_rounds_to_after4095
   rw [hfirst]
   rw [show 4095 - 1 = 4094 by norm_num]
@@ -6665,11 +6650,8 @@ theorem inverseSquareSingleReverseBefore2048SuffixMapsToPrinted_of_before1024
       inverseSquareSingleReverseAccumulatorFrom
           inverseSquareSingleReverseBefore2048Candidate 2048 1 =
         inverseSquareSingleReverseAfter2048Candidate := by
-    change
-      inverseSquareSingleForwardStep
-          inverseSquareSingleReverseBefore2048Candidate (2048 - 0) =
-        inverseSquareSingleReverseAfter2048Candidate
-    simpa using
+    simpa only [inverseSquareSingleReverseAccumulatorFrom_succ,
+      inverseSquareSingleReverseAccumulatorFrom_zero, Nat.sub_zero] using
       inverseSquareSingleReverseBefore2048_add_2048_term_rounds_to_after2048
   rw [hfirst]
   rw [show 2048 - 1 = 2047 by norm_num]
@@ -6695,11 +6677,8 @@ theorem inverseSquareSingleReverseBefore1024SuffixMapsToPrinted_of_before512
       inverseSquareSingleReverseAccumulatorFrom
           inverseSquareSingleReverseBefore1024Candidate 1024 1 =
         inverseSquareSingleReverseAfter1024Candidate := by
-    change
-      inverseSquareSingleForwardStep
-          inverseSquareSingleReverseBefore1024Candidate (1024 - 0) =
-        inverseSquareSingleReverseAfter1024Candidate
-    simpa using
+    simpa only [inverseSquareSingleReverseAccumulatorFrom_succ,
+      inverseSquareSingleReverseAccumulatorFrom_zero, Nat.sub_zero] using
       inverseSquareSingleReverseBefore1024_add_1024_term_rounds_to_after1024
   rw [hfirst]
   rw [show 1024 - 1 = 1023 by norm_num]
@@ -6726,11 +6705,8 @@ theorem inverseSquareSingleReverseBefore512SuffixMapsToPrinted_of_before256
       inverseSquareSingleReverseAccumulatorFrom
           inverseSquareSingleReverseBefore512Candidate 512 1 =
         inverseSquareSingleReverseAfter512Candidate := by
-    change
-      inverseSquareSingleForwardStep
-          inverseSquareSingleReverseBefore512Candidate (512 - 0) =
-        inverseSquareSingleReverseAfter512Candidate
-    simpa using
+    simpa only [inverseSquareSingleReverseAccumulatorFrom_succ,
+      inverseSquareSingleReverseAccumulatorFrom_zero, Nat.sub_zero] using
       inverseSquareSingleReverseBefore512_add_512_term_rounds_to_after512
   rw [hfirst]
   rw [show 512 - 1 = 511 by norm_num]
@@ -6757,11 +6733,8 @@ theorem inverseSquareSingleReverseBefore256SuffixMapsToPrinted_of_before128
       inverseSquareSingleReverseAccumulatorFrom
           inverseSquareSingleReverseBefore256Candidate 256 1 =
         inverseSquareSingleReverseAfter256Candidate := by
-    change
-      inverseSquareSingleForwardStep
-          inverseSquareSingleReverseBefore256Candidate (256 - 0) =
-        inverseSquareSingleReverseAfter256Candidate
-    simpa using
+    simpa only [inverseSquareSingleReverseAccumulatorFrom_succ,
+      inverseSquareSingleReverseAccumulatorFrom_zero, Nat.sub_zero] using
       inverseSquareSingleReverseBefore256_add_256_term_rounds_to_after256
   rw [hfirst]
   rw [show 256 - 1 = 255 by norm_num]
@@ -6788,11 +6761,8 @@ theorem inverseSquareSingleReverseBefore128SuffixMapsToPrinted_of_before64
       inverseSquareSingleReverseAccumulatorFrom
           inverseSquareSingleReverseBefore128Candidate 128 1 =
         inverseSquareSingleReverseAfter128Candidate := by
-    change
-      inverseSquareSingleForwardStep
-          inverseSquareSingleReverseBefore128Candidate (128 - 0) =
-        inverseSquareSingleReverseAfter128Candidate
-    simpa using
+    simpa only [inverseSquareSingleReverseAccumulatorFrom_succ,
+      inverseSquareSingleReverseAccumulatorFrom_zero, Nat.sub_zero] using
       inverseSquareSingleReverseBefore128_add_128_term_rounds_to_after128
   rw [hfirst]
   rw [show 128 - 1 = 127 by norm_num]
@@ -6819,11 +6789,8 @@ theorem inverseSquareSingleReverseBefore64SuffixMapsToPrinted_of_before32
       inverseSquareSingleReverseAccumulatorFrom
           inverseSquareSingleReverseBefore64Candidate 64 1 =
         inverseSquareSingleReverseAfter64Candidate := by
-    change
-      inverseSquareSingleForwardStep
-          inverseSquareSingleReverseBefore64Candidate (64 - 0) =
-        inverseSquareSingleReverseAfter64Candidate
-    simpa using
+    simpa only [inverseSquareSingleReverseAccumulatorFrom_succ,
+      inverseSquareSingleReverseAccumulatorFrom_zero, Nat.sub_zero] using
       inverseSquareSingleReverseBefore64_add_64_term_rounds_to_after64
   rw [hfirst]
   rw [show 64 - 1 = 63 by norm_num]
@@ -6849,11 +6816,8 @@ theorem inverseSquareSingleReverseBefore32SuffixMapsToPrinted_of_before16
       inverseSquareSingleReverseAccumulatorFrom
           inverseSquareSingleReverseBefore32Candidate 32 1 =
         inverseSquareSingleReverseAfter32Candidate := by
-    change
-      inverseSquareSingleForwardStep
-          inverseSquareSingleReverseBefore32Candidate (32 - 0) =
-        inverseSquareSingleReverseAfter32Candidate
-    simpa using
+    simpa only [inverseSquareSingleReverseAccumulatorFrom_succ,
+      inverseSquareSingleReverseAccumulatorFrom_zero, Nat.sub_zero] using
       inverseSquareSingleReverseBefore32_add_32_term_rounds_to_after32
   rw [hfirst]
   rw [show 32 - 1 = 31 by norm_num]
@@ -6880,11 +6844,8 @@ theorem inverseSquareSingleReverseBefore16SuffixMapsToPrinted_of_before8
       inverseSquareSingleReverseAccumulatorFrom
           inverseSquareSingleReverseBefore16Candidate 16 1 =
         inverseSquareSingleReverseAfter16Candidate := by
-    change
-      inverseSquareSingleForwardStep
-          inverseSquareSingleReverseBefore16Candidate (16 - 0) =
-        inverseSquareSingleReverseAfter16Candidate
-    simpa using
+    simpa only [inverseSquareSingleReverseAccumulatorFrom_succ,
+      inverseSquareSingleReverseAccumulatorFrom_zero, Nat.sub_zero] using
       inverseSquareSingleReverseBefore16_add_16_term_rounds_to_after16
   rw [hfirst]
   rw [show 16 - 1 = 15 by norm_num]
@@ -6910,11 +6871,8 @@ theorem inverseSquareSingleReverseBefore8SuffixMapsToPrinted_of_before4
       inverseSquareSingleReverseAccumulatorFrom
           inverseSquareSingleReverseBefore8Candidate 8 1 =
         inverseSquareSingleReverseAfter8Candidate := by
-    change
-      inverseSquareSingleForwardStep
-          inverseSquareSingleReverseBefore8Candidate (8 - 0) =
-        inverseSquareSingleReverseAfter8Candidate
-    simpa using
+    simpa only [inverseSquareSingleReverseAccumulatorFrom_succ,
+      inverseSquareSingleReverseAccumulatorFrom_zero, Nat.sub_zero] using
       inverseSquareSingleReverseBefore8_add_8_term_rounds_to_after8
   rw [hfirst]
   rw [show 8 - 1 = 7 by norm_num]
@@ -6938,11 +6896,8 @@ theorem inverseSquareSingleReverseBefore4SuffixMapsToPrinted_closed :
       inverseSquareSingleReverseAccumulatorFrom
           inverseSquareSingleReverseBefore4Candidate 4 1 =
         inverseSquareSingleReverseAfter4Candidate := by
-    change
-      inverseSquareSingleForwardStep
-          inverseSquareSingleReverseBefore4Candidate (4 - 0) =
-        inverseSquareSingleReverseAfter4Candidate
-    simpa using
+    simpa only [inverseSquareSingleReverseAccumulatorFrom_succ,
+      inverseSquareSingleReverseAccumulatorFrom_zero, Nat.sub_zero] using
       inverseSquareSingleReverseBefore4_add_4_term_rounds_to_after4
   rw [h4]
   rw [show 4 - 1 = 3 by norm_num]
@@ -6952,11 +6907,8 @@ theorem inverseSquareSingleReverseBefore4SuffixMapsToPrinted_closed :
       inverseSquareSingleReverseAccumulatorFrom
           inverseSquareSingleReverseAfter4Candidate 3 1 =
         inverseSquareSingleReverseAfter3Candidate := by
-    change
-      inverseSquareSingleForwardStep
-          inverseSquareSingleReverseAfter4Candidate (3 - 0) =
-        inverseSquareSingleReverseAfter3Candidate
-    simpa using
+    simpa only [inverseSquareSingleReverseAccumulatorFrom_succ,
+      inverseSquareSingleReverseAccumulatorFrom_zero, Nat.sub_zero] using
       inverseSquareSingleReverseAfter4_add_3_term_rounds_to_after3
   rw [h3]
   rw [show 3 - 1 = 2 by norm_num]
@@ -6966,11 +6918,8 @@ theorem inverseSquareSingleReverseBefore4SuffixMapsToPrinted_closed :
       inverseSquareSingleReverseAccumulatorFrom
           inverseSquareSingleReverseAfter3Candidate 2 1 =
         inverseSquareSingleReverseAfter2Candidate := by
-    change
-      inverseSquareSingleForwardStep
-          inverseSquareSingleReverseAfter3Candidate (2 - 0) =
-        inverseSquareSingleReverseAfter2Candidate
-    simpa using
+    simpa only [inverseSquareSingleReverseAccumulatorFrom_succ,
+      inverseSquareSingleReverseAccumulatorFrom_zero, Nat.sub_zero] using
       inverseSquareSingleReverseAfter3_add_2_term_rounds_to_after2
   rw [h2]
   rw [show 2 - 1 = 1 by norm_num]
@@ -6978,11 +6927,8 @@ theorem inverseSquareSingleReverseBefore4SuffixMapsToPrinted_closed :
     inverseSquareSingleReverseAccumulatorFrom
         inverseSquareSingleReverseAfter2Candidate 1 1 =
       inverseSquareSingleReversePrintedAccumulator
-  change
-    inverseSquareSingleForwardStep
-        inverseSquareSingleReverseAfter2Candidate (1 - 0) =
-      inverseSquareSingleReversePrintedAccumulator
-  simpa using inverseSquareSingleReverseAfter2_add_1_term_rounds_to_printed
+  simpa only [inverseSquareSingleReverseAccumulatorFrom_succ,
+    inverseSquareSingleReverseAccumulatorFrom_zero, Nat.sub_zero] using inverseSquareSingleReverseAfter2_add_1_term_rounds_to_printed
 /-- The concrete suffix certificate is closed from the before-`32` frontier. -/
 theorem inverseSquareSingleReverseBefore32SuffixMapsToPrinted_closed :
     inverseSquareSingleReverseBefore32SuffixMapsToPrinted :=
@@ -15291,11 +15237,8 @@ theorem inverseSquareSingleReverseBefore4WindowMapsToPrinted_closed :
     inverseSquareSingleReverseAccumulatorFrom
         inverseSquareSingleReverseAfter2Candidate 1 1 =
       inverseSquareSingleReversePrintedAccumulator
-  change
-    inverseSquareSingleForwardStep
-        inverseSquareSingleReverseAfter2Candidate (1 - 0) =
-      inverseSquareSingleReversePrintedAccumulator
-  simpa using inverseSquareSingleReverseAfter2_add_1_term_rounds_to_printed
+  simpa only [inverseSquareSingleReverseAccumulatorFrom_succ,
+    inverseSquareSingleReverseAccumulatorFrom_zero, Nat.sub_zero] using inverseSquareSingleReverseAfter2_add_1_term_rounds_to_printed
 /-- A whole-window certificate for the `7^{-2}, 6^{-2}, 5^{-2}` band plus a
 before-`4` suffix certificate imply the post-`8` suffix certificate. -/
 theorem inverseSquareSingleReverseAfter8WindowMapsToPrinted_of_band7_to_before4Window
@@ -16310,7 +16253,6 @@ theorem inverseSquareSingleForwardAccumulator_one_eq_one :
     · norm_num [fmt, FloatingPointFormat.ieeeSingleFormat,
         FloatingPointFormat.normalizedValue, FloatingPointFormat.signValue,
         FloatingPointFormat.betaR, zpow_neg]
-      rfl
   calc
     inverseSquareSingleForwardAccumulator 1 =
         FloatingPointFormat.ieeeSingleFormat.finiteRoundToEvenOp
@@ -16324,7 +16266,6 @@ theorem inverseSquareSingleForwardAccumulator_one_eq_one :
       norm_num [FloatingPointFormat.ieeeSingleFormat,
         FloatingPointFormat.normalizedValue, FloatingPointFormat.signValue,
         FloatingPointFormat.betaR, zpow_neg]
-      rfl
 /-- Uniform local rounding rule that remains to close the early prefix:
 starting from the exponent-`1` binary32 accumulator whose mantissa is the base
 mantissa plus the certified prefix sum through `n`, adding term `n+2` advances
@@ -16797,9 +16738,6 @@ theorem inverseSquareSingleSixBeforePlateau_add_4091_term_rounds_to_fiveBeforePl
       FloatingPointFormat.maxFiniteMagnitude,
       FloatingPointFormat.betaR,
       zpow_neg]
-    change (13796951 : ℝ) / 8388608 ≤
-      340282346638528859811704183484516925440
-    norm_num
   · norm_num [inverseSquareTerm]
   · norm_num [inverseSquareTerm]
   · norm_num [inverseSquareTerm]
@@ -16890,7 +16828,6 @@ theorem inverseSquareSingleFiveBeforePlateau_add_4092_term_rounds_to_fourBeforeP
               FloatingPointFormat.ieeeSingleFormat,
               FloatingPointFormat.betaR,
               zpow_neg]
-            rfl
       exact le_trans (le_of_lt hx_lt) hb_le_max
   have hpolicy :
       fmt.sourceRoundToEvenEvidence x (fmt.finiteRoundToEven x) :=
@@ -17010,7 +16947,6 @@ theorem inverseSquareSingleFourBeforePlateau_add_4093_term_rounds_to_threeBefore
               FloatingPointFormat.ieeeSingleFormat,
               FloatingPointFormat.betaR,
               zpow_neg]
-            rfl
       exact le_trans (le_of_lt hx_lt) hb_le_max
   have hpolicy :
       fmt.sourceRoundToEvenEvidence x (fmt.finiteRoundToEven x) :=
@@ -17130,7 +17066,6 @@ theorem inverseSquareSingleThreeBeforePlateau_add_4094_term_rounds_to_twoBeforeP
               FloatingPointFormat.ieeeSingleFormat,
               FloatingPointFormat.betaR,
               zpow_neg]
-            rfl
       exact le_trans (le_of_lt hx_lt) hb_le_max
   have hpolicy :
       fmt.sourceRoundToEvenEvidence x (fmt.finiteRoundToEven x) :=
@@ -17250,7 +17185,6 @@ theorem inverseSquareSingleTwoBeforePlateau_add_4095_term_rounds_to_prePlateau :
               FloatingPointFormat.ieeeSingleFormat,
               FloatingPointFormat.betaR,
               zpow_neg]
-            rfl
       exact le_trans (le_of_lt hx_lt) hb_le_max
   have hpolicy :
       fmt.sourceRoundToEvenEvidence x (fmt.finiteRoundToEven x) :=
@@ -17371,7 +17305,6 @@ theorem inverseSquareSinglePlateau_add_positive_term_le_two_pow_neg_24_rounds_to
                 FloatingPointFormat.ieeeSingleFormat,
                 FloatingPointFormat.betaR,
                 zpow_neg]
-              rfl
         exact le_trans (le_of_lt hx_lt) hb_le_max
     have hpolicy :
         fmt.sourceRoundToEvenEvidence x (fmt.finiteRoundToEven x) :=

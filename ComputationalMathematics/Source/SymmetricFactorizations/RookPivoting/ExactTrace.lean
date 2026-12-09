@@ -113,7 +113,7 @@ theorem exactRookTwo_next_ne {n : ℕ}
   intro h
   have hpos := exactRookTwo_omega_pos A hA hsize
   unfold rookColumnMax at hpos
-  rw [if_pos h] at hpos
+  rw [ite_eq_left h] at hpos
   simp at hpos
 
 @[simp] theorem exactRookOnePerm_zero {n : ℕ}
@@ -264,7 +264,7 @@ theorem exactRookPivotSize_finOne
       _ = i := hi.symm
   have hcol : rookColumnMax A i = 0 := by
     unfold rookColumnMax
-    rw [if_pos harg]
+    rw [ite_eq_left harg]
     simp
   change rookPivotSize symmetricFactorBunchParlettAlpha A i =
     PivotSize.one
@@ -277,7 +277,7 @@ theorem nonempty_exactRookTrace :
       IsSymmetricFiniteMatrix A → Nonempty (ExactRookTrace A) := by
   intro n
   induction n using Nat.strong_induction_on with
-  | h n ih =>
+  | ind n ih =>
       intro A hA
       cases n with
       | zero =>
@@ -535,7 +535,7 @@ theorem ExactRookTrace.multiplierOrigin
             (RookMultiplierOrigin.one
               (α := symmetricFactorBunchParlettAlpha))
         · rcases Fin.eq_zero_or_eq_succ j with rfl | ⟨j, rfl⟩
-          · simpa [ExactRookTrace.L] using
+          · simpa [ExactRookTrace.L] using!
               (RookMultiplierOrigin.zero
                 (α := symmetricFactorBunchParlettAlpha))
           · simpa [ExactRookTrace.L] using
@@ -543,14 +543,14 @@ theorem ExactRookTrace.multiplierOrigin
                 (α := symmetricFactorBunchParlettAlpha))
       · rcases Fin.eq_zero_or_eq_succ i with rfl | ⟨i, rfl⟩
         · rcases Fin.eq_zero_or_eq_succ j with rfl | ⟨j, rfl⟩
-          · simpa [ExactRookTrace.L] using
+          · simpa [ExactRookTrace.L] using!
               (RookMultiplierOrigin.zero
                 (α := symmetricFactorBunchParlettAlpha))
           · rcases Fin.eq_zero_or_eq_succ j with rfl | ⟨j, rfl⟩
-            · simpa [ExactRookTrace.L] using
+            · simpa [ExactRookTrace.L] using!
                 (RookMultiplierOrigin.one
                   (α := symmetricFactorBunchParlettAlpha))
-            · simpa [ExactRookTrace.L] using
+            · simpa [ExactRookTrace.L] using!
                 (RookMultiplierOrigin.zero
                   (α := symmetricFactorBunchParlettAlpha))
         · rcases Fin.eq_zero_or_eq_succ j with rfl | ⟨j, rfl⟩
@@ -872,15 +872,15 @@ theorem ExactRookTrace.D_entry_bound
         · simpa [ExactRookTrace.D, B] using
             (hB (0 : Fin (n + 2)) (0 : Fin (n + 2))).trans hmu_le
         · rcases Fin.eq_zero_or_eq_succ j with rfl | ⟨j, rfl⟩
-          · simpa [ExactRookTrace.D, B] using
+          · simpa [ExactRookTrace.D, B] using!
               (hB (0 : Fin (n + 2)) (Fin.succ 0)).trans hmu_le
           · simpa [ExactRookTrace.D] using htarget_nonneg
       · rcases Fin.eq_zero_or_eq_succ i with rfl | ⟨i, rfl⟩
         · rcases Fin.eq_zero_or_eq_succ j with rfl | ⟨j, rfl⟩
-          · simpa [ExactRookTrace.D, B] using
+          · simpa [ExactRookTrace.D, B] using!
               (hB (Fin.succ 0) (0 : Fin (n + 2))).trans hmu_le
           · rcases Fin.eq_zero_or_eq_succ j with rfl | ⟨j, rfl⟩
-            · simpa [ExactRookTrace.D, B] using
+            · simpa [ExactRookTrace.D, B] using!
                 (hB (Fin.succ 0) (Fin.succ 0)).trans hmu_le
             · change |0| ≤
                 (1 + symmetricFactorBunchParlettAlpha⁻¹) ^ (n + 1) * mu

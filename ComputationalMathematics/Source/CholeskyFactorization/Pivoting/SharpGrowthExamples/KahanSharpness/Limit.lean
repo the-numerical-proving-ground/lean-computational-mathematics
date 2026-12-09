@@ -2,9 +2,9 @@ import Mathlib.Algebra.BigOperators.Field
 import Mathlib.Algebra.BigOperators.Group.Finset.Basic
 import Mathlib.Algebra.Order.BigOperators.Group.Finset
 import Mathlib.Analysis.SpecialFunctions.Pow.Real
-import Mathlib.Data.Complex.Basic
-import Mathlib.Data.Real.Basic
-import Mathlib.Data.Real.Sqrt
+import Mathlib.Basic.Complex.Basic
+import Mathlib.Basic.Real.Basic
+import Mathlib.Analysis.Real.Sqrt
 import Mathlib.LinearAlgebra.Matrix.Block
 import Mathlib.LinearAlgebra.Matrix.NonsingularInverse
 import Mathlib.LinearAlgebra.Matrix.Rank
@@ -60,13 +60,13 @@ theorem kahanR_above {r n : ℕ} (c s : ℝ)
     {i : Fin r} {j : Fin n} (hij : i.val < j.val) :
     kahanR r n c s i j = -c * s ^ i.val := by
   unfold kahanR
-  rw [if_neg (by omega), if_pos hij]
+  rw [ite_eq_right (by omega), ite_eq_left hij]
 
 theorem kahanR_below {r n : ℕ} (c s : ℝ)
     {i : Fin r} {j : Fin n} (hji : j.val < i.val) :
     kahanR r n c s i j = 0 := by
   unfold kahanR
-  rw [if_neg (by omega), if_neg (by omega)]
+  rw [ite_eq_right (by omega), ite_eq_right (by omega)]
 
 @[simp] theorem KahanW_last (r m : ℕ) (c : ℝ)
     (j : Fin m) :

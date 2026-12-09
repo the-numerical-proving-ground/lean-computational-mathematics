@@ -1,6 +1,6 @@
 import Mathlib.Algebra.BigOperators.Group.Finset.Basic
 import Mathlib.Algebra.Order.BigOperators.Group.Finset
-import Mathlib.Data.Real.Basic
+import Mathlib.Basic.Real.Basic
 import Mathlib.Tactic.FieldSimp
 import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.Ring
@@ -132,7 +132,7 @@ theorem hasOrthonormalColumns_vecNorm2Sq_rectMatMulVec_eq
     {m n : ℕ} (U : Fin m → Fin n → ℝ)
     (hU : HasOrthonormalColumns U) (q : Fin n → ℝ) :
     vecNorm2Sq (rectMatMulVec U q) = vecNorm2Sq q := by
-  simpa [rectMatMulVec] using
+  simpa [rectMatMulVec] using!
     hasOrthonormalColumns_vecNorm2Sq_mul_vec_eq U hU q
 
 /-- The transpose action of a matrix with orthonormal columns is a contraction

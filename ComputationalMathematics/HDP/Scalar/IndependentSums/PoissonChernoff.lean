@@ -1,5 +1,6 @@
 import ComputationalMathematics.HDP.Scalar.IndependentSums.Chernoff
 import Mathlib.MeasureTheory.Integral.Bochner.Set
+import ComputationalMathematics.Analysis.Probability.MathlibCompatibility
 
 /-! Chernoff foundations for the Poisson law. -/
 
@@ -13,9 +14,9 @@ namespace NumStability.HDP.Scalar.IndependentSums.PoissonChernoff
 lemma poissonMeasureReal_singleton (rate : ℝ≥0) (n : ℕ) :
     (ProbabilityTheory.poissonMeasure rate).real {n} =
       ProbabilityTheory.poissonPMFReal rate n := by
-  rw [Measure.real_def, ProbabilityTheory.poissonMeasure,
+  rw [Measure.real_def, ProbabilityTheory.poissonMeasure_eq_toMeasure,
     PMF.toMeasure_apply_singleton _ n (measurableSet_singleton n)]
-  rw [ProbabilityTheory.poissonPMF]
+  rw [ProbabilityTheory.poissonPMF_apply]
   exact ENNReal.toReal_ofReal ProbabilityTheory.poissonPMFReal_nonneg
 
 theorem integrable_exp_nat_poisson (rate : ℝ≥0) (s : ℝ) :
@@ -54,13 +55,17 @@ theorem poissonMgfExact (rate : ℝ≥0) (s : ℝ) :
     (∫ n : ℕ, Real.exp (s * (n : ℝ)) ∂
         (ProbabilityTheory.poissonMeasure rate)) =
       Real.exp ((rate : ℝ) * (Real.exp s - 1)) := by
-  rw [ProbabilityTheory.poissonMeasure]
-  rw [PMF.integral_eq_tsum _ _ (integrable_exp_nat_poisson rate s)]
+  have hIntegrable : Integrable (fun n : ℕ => Real.exp (s * (n : ℝ)))
+      (ProbabilityTheory.poissonPMF rate).toMeasure := by
+    rw [← ProbabilityTheory.poissonMeasure_eq_toMeasure]
+    exact integrable_exp_nat_poisson rate s
+  rw [ProbabilityTheory.poissonMeasure_eq_toMeasure,
+    PMF.integral_eq_tsum (ProbabilityTheory.poissonPMF rate) _ hIntegrable]
   simp_rw [smul_eq_mul]
   have hpmf (n : ℕ) :
       ((ProbabilityTheory.poissonPMF rate) n).toReal =
         ProbabilityTheory.poissonPMFReal rate n := by
-    rw [ProbabilityTheory.poissonPMF]
+    rw [ProbabilityTheory.poissonPMF_apply]
     exact ENNReal.toReal_ofReal ProbabilityTheory.poissonPMFReal_nonneg
   simp_rw [hpmf]
   have hterm (n : ℕ) :
@@ -342,7 +347,7 @@ theorem poissonPointMass_isEquivalent_stirling_all (rate : ℝ≥0) :
         Real.exp (-(rate : ℝ)) *
           (Real.exp 1 * (rate : ℝ) / (k : ℝ)) ^ k /
             Real.sqrt (2 * (k : ℝ) * Real.pi)) := by
-  rcases eq_or_lt_of_le (zero_le rate) with hrate | hrate
+  rcases eq_or_lt_of_le (zero_le : 0 ≤ rate) with hrate | hrate
   · subst rate
     have hleft : (fun _ : ℕ => (0 : ℝ)) =ᶠ[Filter.atTop]
         (fun k : ℕ => ProbabilityTheory.poissonPMFReal (0 : ℝ≥0) k) := by

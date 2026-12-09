@@ -47,20 +47,20 @@ private theorem acousticSuperposition_fromPDE
       (differentiable_pi.mp hslice) (1 : Fin 2)
   have hp : Differentiable ℝ (Function.uncurry p) := by
     simpa only [linearAcousticsState, Function.uncurry_apply_pair,
-      Matrix.cons_val_zero] using
+      Matrix.cons_val_zero] using!
       (differentiable_pi.mp hq) (0 : Fin 2)
   have hu : Differentiable ℝ (Function.uncurry u) := by
     simpa only [linearAcousticsState, Function.uncurry_apply_pair,
-      Matrix.cons_val_one, Matrix.cons_val_zero] using
+      Matrix.cons_val_one, Matrix.cons_val_zero] using!
       (differentiable_pi.mp hq) (1 : Fin 2)
   have hLdiff : Differentiable ℝ
       (Function.uncurry (linearAcousticsLeftInvariant p u ρ c)) := by
     simpa only [linearAcousticsLeftInvariant, Function.uncurry_apply_pair,
-      Z] using hp.sub (hu.const_mul Z)
+      Z] using! hp.sub (hu.const_mul Z)
   have hRdiff : Differentiable ℝ
       (Function.uncurry (linearAcousticsRightInvariant p u ρ c)) := by
     simpa only [linearAcousticsRightInvariant, Function.uncurry_apply_pair,
-      Z] using hp.add (hu.const_mul Z)
+      Z] using! hp.add (hu.const_mul Z)
   have hLadv : IsLinearAdvectionSolution
       (linearAcousticsLeftInvariant p u ρ c) (-c) := by
     intro x t

@@ -37,7 +37,7 @@ theorem coveringNumber_le_two_pow_of_isMetricCode
   have hcenter_code (x : K) : encode (center (encode x)) = encode x := by
     have hfound : ∃ y : K, encode y = encode x := ⟨x, rfl⟩
     dsimp [center]
-    rw [dif_pos hfound]
+    rw [dite_eq_left hfound]
     exact Classical.choose_spec hfound
   have hcover : Metric.IsCover ε K C := by
     intro x hx
@@ -62,14 +62,14 @@ theorem isMetricCode_of_coveringNumber_half_le_two_pow
     ne_top_of_le_ne_top (by simp) hcovering
   let C : Set T := Metric.minimalCover (ε / 2) K
   have hCfin : C.Finite := Metric.finite_minimalCover
-  letI : Fintype C := hCfin.fintype
+  let : Fintype C := hCfin.fintype
   have hCcard : Fintype.card C ≤ 2 ^ N := by
     have hencard : C.encard ≤ (2 ^ N : ℕ∞) := by
       rw [Metric.encard_minimalCover hfinite]
       exact hcovering
     rw [hCfin.encard_eq_coe_toFinset_card] at hencard
-    have hnat : hCfin.toFinset.card ≤ 2 ^ N := ENat.coe_le_coe.mp hencard
-    simpa [← Nat.card_coe_set_eq, Nat.card_eq_fintype_card] using hnat
+    have hnat : hCfin.toFinset.card ≤ 2 ^ N := ENat.natCast_le_natCast.mp hencard
+    simpa only [hCfin.card_toFinset] using hnat
   let embed : C → Fin (2 ^ N) := fun c ↦
     Fin.castLE hCcard (Fintype.equivFin C c)
   have hembed : Function.Injective embed :=

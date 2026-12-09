@@ -65,7 +65,7 @@ theorem fl_sourceConstructedPivotedStoredQRMatrixSeq_succ_pivotRow_abs_le
   have hexact :
       |matMulVec m P (fun r => As r j) row| ≤
         vecNorm2 (householderTrailingPart m row (fun r => As r j)) := by
-    simpa [P, v, beta] using
+    simpa [P, v, beta] using!
       abs_matMulVec_householder_pivot_le_trailing_vecNorm2_of_zero_prefix_orthogonal
         m row v beta (fun r => As r j) hvprefix
           (by simpa [P, v, beta,
@@ -82,7 +82,7 @@ theorem fl_sourceConstructedPivotedStoredQRMatrixSeq_succ_pivotRow_abs_le
   have htail :
       vecNorm2 (householderTrailingPart m row (fun r => As r j)) ≤ sigma := by
     rw [htailEq]
-    simpa [sigma] using
+    simpa [sigma] using!
       sourceConstructedPivotedStoredQRActiveInput_pivot_max
         fp hn hmn A k hk j hj
   have hEcoord : |E row j| ≤ D * sigma := by
@@ -687,7 +687,7 @@ theorem sourceConstructedPivotedStoredQR_QdR_entrywise_le
     rw [sourceConstructedPivotedStoredQRQ,
       sourceConstructedPivotedStoredQRQaccTotal_eq_actual
         fp hn hmn A n le_rfl]
-    simpa [P, v, beta, f] using
+    simpa [P, v, beta, f] using!
       qacc_matMulRect_eq_applyProd
         (sourceConstructedPivotedStoredQRPseq fp hn hmn A)
         (fun k => householder_symmetric m (v k) (beta k)) n

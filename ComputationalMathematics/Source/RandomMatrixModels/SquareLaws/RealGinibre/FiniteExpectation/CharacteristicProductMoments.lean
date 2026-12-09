@@ -171,7 +171,7 @@ theorem integral_realGinibre_det_sq (n : ℕ) :
             ginibreDeterminantPermutationTerm σ A *
               ginibreDeterminantPermutationTerm τ A)
         (realGinibreMeasure n) :=
-    integrable_finset_sum _ (fun τ _ => hterm σ τ)
+    integrable_finsetSum _ (fun τ _ => hterm σ τ)
   calc
     (∫ A : RSqMat n, A.det ^ 2 ∂realGinibreMeasure n) =
         ∫ A : RSqMat n,
@@ -191,7 +191,7 @@ theorem integral_realGinibre_det_sq (n : ℕ) :
               ginibreDeterminantPermutationTerm σ A *
                 ginibreDeterminantPermutationTerm τ A
             ∂realGinibreMeasure n := by
-      exact integral_finset_sum _ (fun σ _ => hinner σ)
+      exact integral_finsetSum _ (fun σ _ => hinner σ)
     _ = ∑ σ : Equiv.Perm (Fin n),
           ∑ τ : Equiv.Perm (Fin n),
             ∫ A : RSqMat n,
@@ -200,7 +200,7 @@ theorem integral_realGinibre_det_sq (n : ℕ) :
               ∂realGinibreMeasure n := by
       apply Finset.sum_congr rfl
       intro σ hσ
-      exact integral_finset_sum _ (fun τ _ => hterm σ τ)
+      exact integral_finsetSum _ (fun τ _ => hterm σ τ)
     _ = ∑ σ : Equiv.Perm (Fin n),
           ∑ τ : Equiv.Perm (Fin n),
             ginibrePermutationSignReal σ * ginibrePermutationSignReal τ *
@@ -362,7 +362,7 @@ theorem integral_realGinibre_characteristicProduct_eq_sum_fixedPoints
             ginibreShiftedDeterminantPermutationTerm z σ A *
               ginibreShiftedDeterminantPermutationTerm w τ A)
         (realGinibreMeasure n) :=
-    integrable_finset_sum _ (fun τ _ => hterm σ τ)
+    integrable_finsetSum _ (fun τ _ => hterm σ τ)
   calc
     (∫ A : RSqMat n,
         (z • (1 : RSqMat n) - A).det *
@@ -386,7 +386,7 @@ theorem integral_realGinibre_characteristicProduct_eq_sum_fixedPoints
               ginibreShiftedDeterminantPermutationTerm z σ A *
                 ginibreShiftedDeterminantPermutationTerm w τ A
             ∂realGinibreMeasure n := by
-      exact integral_finset_sum _ (fun σ _ => hinner σ)
+      exact integral_finsetSum _ (fun σ _ => hinner σ)
     _ = ∑ σ : Equiv.Perm (Fin n),
           ∑ τ : Equiv.Perm (Fin n),
             ∫ A : RSqMat n,
@@ -395,7 +395,7 @@ theorem integral_realGinibre_characteristicProduct_eq_sum_fixedPoints
               ∂realGinibreMeasure n := by
       apply Finset.sum_congr rfl
       intro σ hσ
-      exact integral_finset_sum _ (fun τ _ => hterm σ τ)
+      exact integral_finsetSum _ (fun τ _ => hterm σ τ)
     _ = ∑ σ : Equiv.Perm (Fin n),
           ∑ τ : Equiv.Perm (Fin n),
             ginibrePermutationSignReal σ * ginibrePermutationSignReal τ *
@@ -459,7 +459,7 @@ theorem integrable_realGinibre_characteristicProduct
             ginibreShiftedDeterminantPermutationTerm z σ A *
               ginibreShiftedDeterminantPermutationTerm w τ A)
         (realGinibreMeasure n) :=
-    integrable_finset_sum _ (fun τ _ => hterm σ τ)
+    integrable_finsetSum _ (fun τ _ => hterm σ τ)
   have hsum : Integrable
       (fun A : RSqMat n =>
         ∑ σ : Equiv.Perm (Fin n),
@@ -467,7 +467,7 @@ theorem integrable_realGinibre_characteristicProduct
             ginibreShiftedDeterminantPermutationTerm z σ A *
               ginibreShiftedDeterminantPermutationTerm w τ A)
       (realGinibreMeasure n) :=
-    integrable_finset_sum _ (fun σ _ => hinner σ)
+    integrable_finsetSum _ (fun σ _ => hinner σ)
   apply hsum.congr
   filter_upwards with A
   rw [ginibre_shiftedDet_eq_sum_permutationTerms,
@@ -707,7 +707,7 @@ theorem integral_realGinibre_characteristicProduct_complex_eq_sum_fixedPoints
             ginibreComplexShiftedDeterminantPermutationTerm z σ A *
               ginibreComplexShiftedDeterminantPermutationTerm w τ A)
         (realGinibreMeasure n) :=
-    integrable_finset_sum _ (fun τ _ => hterm σ τ)
+    integrable_finsetSum _ (fun τ _ => hterm σ τ)
   calc
     (∫ A : RSqMat n,
         (Matrix.scalar (Fin n) z - A.map Complex.ofReal).det *
@@ -731,7 +731,7 @@ theorem integral_realGinibre_characteristicProduct_complex_eq_sum_fixedPoints
               ginibreComplexShiftedDeterminantPermutationTerm z σ A *
                 ginibreComplexShiftedDeterminantPermutationTerm w τ A
             ∂realGinibreMeasure n := by
-      exact integral_finset_sum _ (fun σ _ => hinner σ)
+      exact integral_finsetSum _ (fun σ _ => hinner σ)
     _ = ∑ σ : Equiv.Perm (Fin n),
           ∑ τ : Equiv.Perm (Fin n),
             ∫ A : RSqMat n,
@@ -740,7 +740,7 @@ theorem integral_realGinibre_characteristicProduct_complex_eq_sum_fixedPoints
               ∂realGinibreMeasure n := by
       apply Finset.sum_congr rfl
       intro σ hσ
-      exact integral_finset_sum _ (fun τ _ => hterm σ τ)
+      exact integral_finsetSum _ (fun τ _ => hterm σ τ)
     _ = ∑ σ : Equiv.Perm (Fin n),
           ∑ τ : Equiv.Perm (Fin n),
             ginibrePermutationSignComplex σ *

@@ -62,12 +62,12 @@ theorem travelingRiemann_affineFlux_zeroRay
       if speed < 0 then speed • right + offset else speed • left + offset := by
   rcases lt_trichotomy speed 0 with hs | hs | hs
   · have harg : 0 < 0 - speed * time := by nlinarith
-    simp only [travelingWave, riemannData, if_neg (not_lt_of_ge harg.le),
-      if_pos harg, if_pos hs]
+    simp only [travelingWave, riemannData, ite_eq_right (not_lt_of_ge harg.le),
+      ite_eq_left harg, ite_eq_left hs]
   · subst speed
     simp
   · have harg : 0 - speed * time < 0 := by nlinarith
-    simp only [travelingWave, riemannData, if_pos harg, if_neg (not_lt_of_ge hs.le)]
+    simp only [travelingWave, riemannData, ite_eq_left harg, ite_eq_right (not_lt_of_ge hs.le)]
 
 /-- The actual physical flux is continuous through a stationary state jump. -/
 theorem travelingRiemann_affineFlux_continuousAt_zero
@@ -82,7 +82,8 @@ theorem travelingRiemann_affineFlux_continuousAt_zero
     have hc := (riemannData_continuousAt_of_ne_zero left atOrigin right harg).comp (x := 0)
       (show ContinuousAt (fun x : ℝ => x - speed * time) 0 from
         continuousAt_id.sub continuousAt_const)
-    simpa only [travelingWave] using (hc.const_smul speed).add_const offset
+    simpa only [travelingWave, Pi.smul_apply, Function.comp_apply] using
+      (hc.const_smul speed).add_const offset
 
 /-- The true normalized physical time average includes the affine offset. -/
 theorem travelingRiemann_affineFlux_timeAverage [CompleteSpace E]
@@ -169,8 +170,8 @@ theorem linearRiemannSolution_affineFlux_origin_independent
   · have harg : (0 : ℝ) - speeds p * time ≠ 0 := by
       simpa only [zero_sub, neg_ne_zero] using mul_ne_zero hs htime.ne'
     rcases lt_or_gt_of_ne harg with hneg | hpos
-    · simp only [riemannData, if_pos hneg]
-    · simp only [riemannData, if_neg (not_lt_of_ge hpos.le), if_pos hpos]
+    · simp only [riemannData, ite_eq_left hneg]
+    · simp only [riemannData, ite_eq_right (not_lt_of_ge hpos.le), ite_eq_left hpos]
 
 /-- Every positive-time physical zero-ray value equals the constructed common
 interface flux, without a CFL or nonstationary-mode hypothesis. -/
@@ -230,12 +231,13 @@ theorem linearRiemannSolution_affineFlux_continuousAt_zero
         (basis.equivFun left p) (basis.equivFun atOrigin p) (basis.equivFun right p) harg).comp
           (x := 0) (show ContinuousAt (fun x : ℝ => x - speeds p * time) 0 from
             continuousAt_id.sub continuousAt_const)
-      simpa only [eigenmodeTravelingWave, travelingWave, Matrix.mulVec_smul] using
+      simpa only [eigenmodeTravelingWave, travelingWave, Matrix.mulVec_smul,
+        Function.comp_apply] using!
         hc.smul_const (A.mulVec (basis p))
   have hsum : ContinuousAt (fun x => ∑ p, A.mulVec (eigenmodeTravelingWave
       (riemannData (basis.equivFun left p) (basis.equivFun atOrigin p)
         (basis.equivFun right p)) (speeds p) (basis p) x time)) 0 :=
-    tendsto_finset_sum Finset.univ (fun p _ => hmode p)
+    tendsto_finsetSum Finset.univ (fun p _ => hmode p)
   simpa only [affineMatrixFlux, linearRiemannSolution, Matrix.mulVec_sum] using
     hsum.add_const offset
 

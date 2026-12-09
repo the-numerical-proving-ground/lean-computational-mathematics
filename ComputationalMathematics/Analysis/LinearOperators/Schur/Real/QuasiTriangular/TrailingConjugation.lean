@@ -781,7 +781,8 @@ lemma embedBlock_conj_apply_inl_inl {d m : ℕ}
     (U : Matrix (Fin m) (Fin m) ℝ) (a b : Fin d) :
     ((embedBlock (d := d) U)ᵀ * M * embedBlock (d := d) U) (Sum.inl a) (Sum.inl b) =
       M (Sum.inl a) (Sum.inl b) := by
-  simp [embedBlock, Matrix.fromBlocks, Matrix.mul_apply, Matrix.one_apply]
+  rw [embedBlock, Matrix.fromBlocks_transpose]
+  simp [Matrix.mul_apply, Matrix.one_apply]
 
 /-- Re-embedding a trailing orthogonal factor turns the trailing block into the
     conjugated trailing block. -/
@@ -790,7 +791,8 @@ lemma embedBlock_conj_apply_inr_inr {d m : ℕ}
     (U : Matrix (Fin m) (Fin m) ℝ) (a b : Fin m) :
     ((embedBlock (d := d) U)ᵀ * M * embedBlock (d := d) U) (Sum.inr a) (Sum.inr b) =
       (Uᵀ * M.toBlocks₂₂ * U) a b := by
-  simp [embedBlock, Matrix.fromBlocks, Matrix.toBlocks₂₂, Matrix.mul_apply]
+  rw [embedBlock, Matrix.fromBlocks_transpose]
+  simp [Matrix.toBlocks₂₂, Matrix.mul_apply]
 
 /-- Trailing recursive conjugation leaves entries in the leading `d = 2` block
     unchanged after transporting back from the split index. -/

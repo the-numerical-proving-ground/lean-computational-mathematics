@@ -28,7 +28,7 @@ theorem exists_hamming_midpoint_of_dist_le_two_mul
     by_cases hi : i ∈ T
     · have hiS := hTS hi
       simp only [S, Finset.mem_filter, Finset.mem_univ, true_and] at hiS
-      simp only [Finset.mem_filter, Finset.mem_univ, true_and, y, hi, if_true]
+      simp only [Finset.mem_filter, Finset.mem_univ, true_and, y, hi, ite_true]
       constructor
       · intro _
         trivial
@@ -100,11 +100,11 @@ theorem ErrorCorrectingCode.card_messages_le_packingNumber
   have hEinj : Function.Injective E := by
     intro x z h
     apply C.encode_injective
-    simpa using congrArg Hamming.ofHamming h
+    exact Hamming.toHamming.injective h
   have hsep : Metric.IsSeparated (((2 * r : ℕ) : ℝ≥0) : ℝ≥0∞) (Set.range E) := by
     simpa [E] using C.codebook_isSeparated
   calc
-    ENat.card (BinaryWord k) ≤ (Set.range E).encard := hEinj.encard_range
+    ENat.card (BinaryWord k) ≤ (Set.range E).encard := hEinj.encard_range.ge
     _ ≤ Metric.packingNumber ((2 * r : ℕ) : ℝ≥0)
         (Set.univ : Set (BinaryHammingSpace n)) :=
       hsep.encard_le_packingNumber (Set.subset_univ _)
@@ -129,8 +129,8 @@ theorem ErrorCorrectingCode.messageBits_le_logb_packingNumber
     rw [ENat.card_eq_coe_fintype_card, Fintype.card_fun, Fintype.card_fin,
       Fintype.card_fin] at hcard
     change (↑(2 ^ k) : ℕ∞) ≤ P at hcard
-    rw [← ENat.coe_toNat hPtop] at hcard
-    exact ENat.coe_le_coe.mp hcard
+    rw [← ENat.natCast_toNat hPtop] at hcard
+    exact ENat.natCast_le_natCast.mp hcard
   apply (Real.le_logb_iff_rpow_le (by norm_num) (by exact_mod_cast hPnat_pos)).2
   rw [Real.rpow_natCast]
   exact_mod_cast hnat

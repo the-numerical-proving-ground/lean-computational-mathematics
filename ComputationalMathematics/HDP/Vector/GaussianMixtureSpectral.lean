@@ -380,7 +380,7 @@ theorem sum_populationSecondMoment_diagonal {n : ℕ}
     (mean : Fin n → ℝ) :
     ∑ j, populationSecondMoment mean j j =
       (n : ℝ) + NumStability.vecNorm2 mean ^ 2 := by
-  simp_rw [populationSecondMoment_apply, if_pos]
+  simp_rw [populationSecondMoment_apply, ite_eq_left]
   rw [Finset.sum_add_distrib]
   have hnorm : (∑ j, mean j * mean j) =
       NumStability.vecNorm2 mean ^ 2 := by

@@ -7,7 +7,7 @@ namespace NumStability.HDP.Contract
 theorem graph_cut_object : graph_cut_object_contract_type := by
   intro V _ _ G _
   obtain ⟨S, hS⟩ := NumStability.HDP.Graph.exists_cutSize_eq_maxCut G
-  exact ⟨fun _ _ h ↦ G.symm h, fun v ↦ G.irrefl,
+  exact ⟨fun _ _ h ↦ G.adj_symm h, fun v ↦ G.irrefl,
     fun u v ↦ by rw [SimpleGraph.mem_edgeFinset, SimpleGraph.mem_edgeSet], S, hS,
     NumStability.HDP.Graph.cutSize_le_maxCut G⟩
 

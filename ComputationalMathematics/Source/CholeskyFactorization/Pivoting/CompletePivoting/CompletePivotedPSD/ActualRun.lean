@@ -2,9 +2,9 @@ import Mathlib.Algebra.BigOperators.Field
 import Mathlib.Algebra.BigOperators.Group.Finset.Basic
 import Mathlib.Algebra.Order.BigOperators.Group.Finset
 import Mathlib.Analysis.SpecialFunctions.Pow.Real
-import Mathlib.Data.Complex.Basic
-import Mathlib.Data.Real.Basic
-import Mathlib.Data.Real.Sqrt
+import Mathlib.Basic.Complex.Basic
+import Mathlib.Basic.Real.Basic
+import Mathlib.Analysis.Real.Sqrt
 import Mathlib.LinearAlgebra.Matrix.Block
 import Mathlib.LinearAlgebra.Matrix.NonsingularInverse
 import Mathlib.LinearAlgebra.Matrix.Rank
@@ -372,7 +372,7 @@ theorem cpFirstStop?_eq_some (fp : FPModel) {n : ℕ} (hn : 0 < n)
       ∀ s : ℕ, s < r → ¬ cpStopsAt fp hn A tol s := by
   classical
   by_cases hex : ∃ t : ℕ, t ≤ n ∧ cpStopsAt fp hn A tol t
-  · rw [cpFirstStop?, dif_pos hex] at hfirst
+  · rw [cpFirstStop?, dite_eq_left hex] at hfirst
     injection hfirst with hr
     subst r
     have hspec := Nat.find_spec hex
@@ -380,7 +380,7 @@ theorem cpFirstStop?_eq_some (fp : FPModel) {n : ℕ} (hn : 0 < n)
     intro s hs hsst
     exact Nat.find_min hex hs
       ⟨le_trans (Nat.le_of_lt hs) hspec.1, hsst⟩
-  · rw [cpFirstStop?, dif_neg hex] at hfirst
+  · rw [cpFirstStop?, dite_eq_right hex] at hfirst
     simp at hfirst
 
 /-- actual numerical-rank decision.** If the bounded

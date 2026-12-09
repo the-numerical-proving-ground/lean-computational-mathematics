@@ -67,6 +67,7 @@ theorem secondDifferenceInverse_scaled_sine_eigenpair {n : ℕ} (k : Fin n) :
   field_simp [hlambda]
   simpa [mul_comm] using hi
 
+set_option maxHeartbeats 800000 in
 theorem opNorm2_secondDifferenceInverse_eq {n : ℕ} (hn : 0 < n) :
     opNorm2 (secondDifferenceInverse n) =
       (2 - 2 * Real.cos (Real.pi / ((n + 1 : ℕ) : ℝ)))⁻¹ := by
@@ -77,7 +78,7 @@ theorem opNorm2_secondDifferenceInverse_eq {n : ℕ} (hn : 0 < n) :
       Matrix.mulVec (secondDifferenceInverse n) (fun i => Q i k) =
         (secondDifferenceEigenvalue n k)⁻¹ • (fun i => Q i k) := by
     intro k
-    simpa [Q] using secondDifferenceInverse_scaled_sine_eigenpair k
+    exact secondDifferenceInverse_scaled_sine_eigenpair k
   have hfirstPos : 0 < secondDifferenceEigenvalue n k0 :=
     secondDifferenceEigenvalue_pos k0
   have hbound : ∀ k : Fin n,
@@ -92,8 +93,7 @@ theorem opNorm2_secondDifferenceInverse_eq {n : ℕ} (hn : 0 < n) :
     (fun k => (secondDifferenceEigenvalue n k)⁻¹) hQ heig
     (secondDifferenceEigenvalue n k0)⁻¹ (le_of_lt (inv_pos.mpr hfirstPos))
     hbound k0 (abs_of_pos (inv_pos.mpr hfirstPos))
-  rw [hop]
-  congr 1
+  refine hop.trans (congrArg (fun v : ℝ => v⁻¹) ?_)
   simp [secondDifferenceEigenvalue, secondDifferenceAngle, k0]
 
 theorem secondDifferenceConditionTwo_eq_closedForm {n : ℕ} (hn : 0 < n) :

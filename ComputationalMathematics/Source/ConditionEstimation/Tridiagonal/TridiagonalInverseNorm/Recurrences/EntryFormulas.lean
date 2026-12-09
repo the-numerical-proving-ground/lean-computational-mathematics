@@ -145,7 +145,7 @@ theorem tridiag_mulVec_entry {n : ℕ} (T : TridiagData n)
         omega
       simp only [tridiag_to_matrix]
       simp_rw [hdiag, hsub]
-      simp_rw [if_neg (hsuper _)]
+      simp_rw [ite_eq_right (hsuper _)]
       simp_rw [ite_mul, zero_mul]
       rw [sum_nested_ite_two i p (Ne.symm hpi)]
       simp [hprev, hnext, p]
@@ -168,7 +168,7 @@ theorem tridiag_mulVec_entry {n : ℕ} (T : TridiagData n)
           rfl
       simp only [tridiag_to_matrix]
       simp_rw [hdiag, hsuper]
-      simp_rw [if_neg (hsub _)]
+      simp_rw [ite_eq_right (hsub _)]
       simp_rw [ite_mul, zero_mul]
       rw [sum_nested_ite_two i q (Ne.symm hqi)]
       simp [hprev, hnext, q]
@@ -221,7 +221,7 @@ private theorem upper_corner_ne {n : ℕ} (hn : 0 < n)
     have hbyVal : ∀ t : ℕ, ∀ ht : t < n, A_inv ⟨t, ht⟩ last = 0 := by
       intro t
       induction t using Nat.strong_induction_on with
-      | h t ih =>
+      | ind t ih =>
           intro ht
           by_cases ht0 : t = 0
           · subst t

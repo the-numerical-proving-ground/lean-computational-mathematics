@@ -1,6 +1,6 @@
 import Mathlib.Algebra.Order.BigOperators.Ring.Finset
-import Mathlib.Data.Complex.BigOperators
-import Mathlib.Data.Real.Sqrt
+import Mathlib.Basic.Complex.BigOperators
+import Mathlib.Analysis.Real.Sqrt
 import ComputationalMathematics.Analysis.LinearOperators.MatrixPowers.Henrici.DepartureFromNormality
 
 /-!
@@ -387,14 +387,14 @@ lemma frobSq_strictUpper_le_sum_blockMass (T N : Matrix (Fin n) (Fin n) ℂ)
   refine Finset.sum_le_sum fun j _ => ?_
   rw [hN i j]
   by_cases hij : j > i
-  · rw [if_pos hij]
+  · rw [ite_eq_left hij]
     have hw : (1 : ℝ) ≤ (cutWeight n i j : ℝ) := by
       have := one_le_cutWeight_of_lt i j (Fin.lt_def.mp hij)
       exact_mod_cast this
     calc Complex.normSq (T i j) = 1 * Complex.normSq (T i j) := (one_mul _).symm
       _ ≤ (cutWeight n i j : ℝ) * Complex.normSq (T i j) :=
             mul_le_mul_of_nonneg_right hw (Complex.normSq_nonneg _)
-  · rw [if_neg hij, Complex.normSq_zero]
+  · rw [ite_eq_right hij, Complex.normSq_zero]
     exact mul_nonneg (Nat.cast_nonneg _) (Complex.normSq_nonneg _)
 
 /-! ### The Henrici inequality with an explicit constant -/
@@ -446,23 +446,18 @@ lemma frobNormC_selfComm_unitary_conj (A U : Matrix (Fin n) (Fin n) ℂ)
   have hUUh : U * Uᴴ = 1 := by
     have := (Matrix.mem_unitaryGroup_iff (A := U)).mp hU
     rwa [Matrix.star_eq_conjTranspose] at this
-  have hUhU : Uᴴ * U = 1 := by
-    have := (Matrix.mem_unitaryGroup_iff' (A := U)).mp hU
-    rwa [Matrix.star_eq_conjTranspose] at this
-  -- selfComm (Uᴴ A U) = Uᴴ (selfComm A) U.
+  have hmul (B C : Matrix (Fin n) (Fin n) ℂ) :
+      (Uᴴ * B * U) * (Uᴴ * C * U) = Uᴴ * (B * C) * U := by
+    simp only [Matrix.mul_assoc]
+    rw [← Matrix.mul_assoc U Uᴴ (C * U), hUUh, Matrix.one_mul]
+  have hstar : (Uᴴ * A * U)ᴴ = Uᴴ * Aᴴ * U := by
+    rw [Matrix.conjTranspose_mul, Matrix.conjTranspose_mul,
+      Matrix.conjTranspose_conjTranspose, Matrix.mul_assoc]
   have hconj : selfComm (Uᴴ * A * U) = Uᴴ * (selfComm A) * U := by
     unfold selfComm
-    rw [Matrix.conjTranspose_mul, Matrix.conjTranspose_mul,
-        Matrix.conjTranspose_conjTranspose, Matrix.mul_sub, Matrix.sub_mul]
-    congr 1
-    · -- (Uᴴ Aᴴ U)(Uᴴ A U) = Uᴴ (Aᴴ A) U
-      simp only [Matrix.mul_assoc]
-      rw [← Matrix.mul_assoc U Uᴴ (A * U), hUUh, Matrix.one_mul]
-    · -- (Uᴴ A U)(Uᴴ Aᴴ U) = Uᴴ (A Aᴴ) U
-      simp only [Matrix.mul_assoc]
-      rw [← Matrix.mul_assoc U Uᴴ (Aᴴ * U), hUUh, Matrix.one_mul]
-  unfold frobNormC
-  rw [hconj, frobSq_unitary_conj (selfComm A) U hU]
+    rw [hstar, hmul Aᴴ A, hmul A Aᴴ, Matrix.mul_sub, Matrix.sub_mul]
+  rw [hconj]
+  exact congrArg Real.sqrt (frobSq_unitary_conj (selfComm A) U hU)
 
 /-- **Henrici's inequality transported to `A` via its Schur form.**  If
 `Uᴴ A U = T = D + N` is a Schur form of `A`, then the (squared) departure from

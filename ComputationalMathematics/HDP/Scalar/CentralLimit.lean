@@ -1,6 +1,6 @@
 import ComputationalMathematics.HDP.Scalar.LimitTheorems
 import Mathlib.Analysis.Calculus.Taylor
-import Mathlib.MeasureTheory.Measure.CharacteristicFunction
+import Mathlib.MeasureTheory.Measure.CharacteristicFunction.Basic
 import Mathlib.MeasureTheory.Measure.Prokhorov
 import Mathlib.MeasureTheory.Measure.TightNormed
 import Mathlib.Probability.Independence.CharacteristicFunction
@@ -142,10 +142,7 @@ theorem taylorWithinEval_cexp_mul_I_order_two (x u : ℝ) :
       1 + (u : ℂ) * c + ((u : ℂ) ^ 2 / 2) * (c * c) := by
     rw [taylor_within_apply]
     simp [Finset.sum_range_succ, h0', h1', h2']
-    change 1 + algebraMap ℝ ℂ u * c +
-      algebraMap ℝ ℂ (2⁻¹ * u ^ 2) * (c * c) = _
-    rw [Complex.coe_algebraMap]
-    push_cast
+    left
     ring
   have hfun :
       (fun v : ℝ => Complex.exp (((v * x : ℝ) : ℂ) * Complex.I)) = f := by
@@ -181,7 +178,7 @@ theorem tendsto_cexp_scaled_remainder_div_sq (x : ℝ) :
     have hg : ContDiff ℝ 2
         (fun u : ℝ => Complex.ofRealCLM (u * x) * Complex.I) := by
       fun_prop
-    simpa only [f, Function.comp_apply, Complex.ofRealCLM_apply] using
+    simpa only [f, Function.comp_apply, Complex.ofRealCLM_apply] using!
       (Complex.contDiff_exp (𝕜 := ℝ)).comp hg
   have ht := taylor_tendsto (f := f) (n := 2) (s := Set.univ)
     (x₀ := 0) convex_univ (Set.mem_univ 0) hf.contDiffOn
@@ -536,7 +533,7 @@ theorem normalizedCenteredIidSum_memLp
     (X : ℕ → Ω → ℝ) (hX : ∀ i, MemLp (X i) 2 μ) (N : ℕ) :
     MemLp (normalizedCenteredIidSum X N) 2 μ := by
   have hs : MemLp (fun ω => ∑ i : Fin (N + 1), X i.1 ω) 2 μ :=
-    memLp_finset_sum Finset.univ (fun i _ => hX i.1)
+    memLp_finsetSum Finset.univ (fun i _ => hX i.1)
   exact hs.const_mul (Real.sqrt (N + 1 : ℝ))⁻¹
 
 theorem normalizedIidSum_memLp
@@ -547,7 +544,7 @@ theorem normalizedIidSum_memLp
     MemLp (normalizedIidSum X m σ N) 2 μ := by
   have hs : MemLp
       (fun ω => ∑ i : Fin (N + 1), (X i.1 ω - m)) 2 μ :=
-    memLp_finset_sum Finset.univ
+    memLp_finsetSum Finset.univ
       (fun i _ => (hX i.1).sub (memLp_const m))
   exact hs.const_mul (σ * Real.sqrt (N + 1 : ℝ))⁻¹
 
@@ -559,7 +556,7 @@ theorem integral_normalizedCenteredIidSum_eq_zero
     (hMean : ∫ ω, X 0 ω ∂μ = 0) (N : ℕ) :
     ∫ ω, normalizedCenteredIidSum X N ω ∂μ = 0 := by
   unfold normalizedCenteredIidSum
-  rw [integral_const_mul, integral_finset_sum]
+  rw [integral_const_mul, integral_finsetSum]
   · simp_rw [fun i : Fin (N + 1) => (hIdent i.1).integral_eq, hMean]
     simp
   · intro i _

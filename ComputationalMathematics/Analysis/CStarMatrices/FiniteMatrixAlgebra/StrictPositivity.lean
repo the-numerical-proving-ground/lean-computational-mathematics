@@ -26,20 +26,13 @@ theorem cstarMatrix_pos_real_smul_one_isStrictlyPositive
     {ι : Type*} [Fintype ι] [DecidableEq ι] {eps : ℝ} (heps : 0 < eps) :
     IsStrictlyPositive ((eps : ℂ) • (1 : CStarMatrix ι ι ℂ)) := by
   have hunit : IsUnit ((eps : ℂ) • (1 : CStarMatrix ι ι ℂ)) := by
-    refine isUnit_iff_exists.mpr
-      ⟨((eps : ℂ)⁻¹) • (1 : CStarMatrix ι ι ℂ), ?_⟩
-    constructor
-    · simp [Algebra.mul_smul_comm, smul_smul, heps.ne']
-    · simp [Algebra.mul_smul_comm, smul_smul, heps.ne']
+    rw [← Algebra.algebraMap_eq_smul_one]
+    exact (isUnit_iff_ne_zero.mpr (Complex.ofReal_ne_zero.mpr heps.ne')).map
+      (algebraMap ℂ (CStarMatrix ι ι ℂ))
   have hnonneg : 0 ≤ ((eps : ℂ) • (1 : CStarMatrix ι ι ℂ)) := by
-    rw [StarOrderedRing.nonneg_iff]
-    refine AddSubmonoid.subset_closure
-      ⟨((Real.sqrt eps : ℂ) • (1 : CStarMatrix ι ι ℂ)), ?_⟩
-    have hsqrt :
-        ((Real.sqrt eps : ℂ) * (Real.sqrt eps : ℂ)) = (eps : ℂ) := by
-      rw [← sq]
-      exact_mod_cast Real.sq_sqrt (le_of_lt heps)
-    simp [Algebra.mul_smul_comm, smul_smul, hsqrt]
+    have h := smul_nonneg heps.le (zero_le_one : (0 : CStarMatrix ι ι ℂ) ≤ 1)
+    rw [RCLike.real_smul_eq_coe_smul (K := ℂ)] at h
+    exact h
   exact hunit.isStrictlyPositive hnonneg
 
 /-- Adding a strictly positive scalar identity regularization to an embedded

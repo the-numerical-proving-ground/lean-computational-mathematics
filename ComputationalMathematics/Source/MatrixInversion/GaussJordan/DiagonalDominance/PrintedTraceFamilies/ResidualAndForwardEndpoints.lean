@@ -60,7 +60,7 @@ theorem gjeFinalDivision_residual_family_endpoint
       (gjeRowDominantSourceXabs F) (fun t => (F.initial t).matrix)
       (fun t => (F.initial t).rhs) F.x_hat F.unit_tendsto_zero
       F.L_hat_isBigO_one (by simpa [gjeRowDominantSourceXabs,
-        gjeRowDominantSourceQ, gjeRowDominantSourceV] using F.X_abs_isBigO_one)
+        gjeRowDominantSourceQ, gjeRowDominantSourceV] using! F.X_abs_isBigO_one)
       F.U_hat_isBigO_one F.y_isBigO_one F.x_hat_isBigO_one i
 
 theorem gjeFinalDivision_forward_family_endpoint
@@ -96,7 +96,7 @@ theorem gjeFinalDivision_forward_family_endpoint
       (fun t => (F.initial t).rhs) F.x_hat F.unit_tendsto_zero
       (fixedMatrix_family_isBigOOne l A_inv) F.L_hat_isBigO_one
       F.U_hat_isBigO_one (by simpa [gjeRowDominantSourcePabs,
-        gjeRowDominantSourceV] using F.P_abs_isBigO_one)
+        gjeRowDominantSourceV] using! F.P_abs_isBigO_one)
       F.U_hat_inv_isBigO_one F.z_isBigO_one F.y_isBigO_one
       F.x_hat_isBigO_one i
 
@@ -120,7 +120,7 @@ theorem luBackward_productResidual_isBigO
     ∑ k : Fin n, |L_hat t i k| * |U_hat t k j|
   have hW : W =O[l] (fun _ : ι => (1 : Real)) := by
     dsimp [W]
-    simpa only [one_mul, Real.norm_eq_abs] using
+    simpa only [one_mul, Real.norm_eq_abs, Finset.sum_fn] using!
       (Asymptotics.IsBigO.sum (s := Finset.univ) (fun k _ =>
         (hLone i k).norm_left.mul (hUone k j).norm_left))
   have hdom :
@@ -296,7 +296,7 @@ theorem gjeFinalDivision_printedX_difference_isBigO
     (by simpa only [absMatrix] using hInvabs)
     (matrixFamily_abs_isBigOOne F.U_hat_inv_isBigO_one)
   simpa only [gjeRowDominantSourcePrintedX, gjeRowDominantWeakExactX,
-    absMatrix] using h
+    absMatrix] using! h
 
 /-- The residual object formed with the computed printed inverse product is
 `O(u)` close to the exact row-dominant object. -/
@@ -373,7 +373,7 @@ theorem gjeFinalDivision_printedResidualLeading_difference_isBigO
       (absMatrix n (gjeRowDominantWeakExactX n U U_inv))
       (matMulVec n (absMatrix n U) (fun i => |F.x_hat t i|)))
     (by simpa only [absMatrix] using hLabsDiff) hPXactionDiff hPXactionOne
-  simpa only [gjeResidualS2, absMatrix, absVec] using hfinal
+  simpa only [gjeResidualS2, absMatrix, absVec] using! hfinal
 
 theorem gjeRowDominantSourceResidualLeadingCorrection_isBigO
     {ι : Type*} {l : Filter ι} {n : Nat}
@@ -420,7 +420,7 @@ theorem gjeRowDominantSourceResidualRemainder_isBigO
     F.L_hat (gjeRowDominantSourceXabs F) (fun t => (F.initial t).matrix)
     (fun t => (F.initial t).rhs) F.x_hat F.unit_tendsto_zero
     F.L_hat_isBigO_one (by simpa [gjeRowDominantSourceXabs,
-      gjeRowDominantSourceQ, gjeRowDominantSourceV] using F.X_abs_isBigO_one)
+      gjeRowDominantSourceQ, gjeRowDominantSourceV] using! F.X_abs_isBigO_one)
     F.U_hat_isBigO_one F.y_isBigO_one F.x_hat_isBigO_one i
   simpa only [gjeRowDominantSourceResidualRemainder, unit] using
     hscaled.add hhigher
@@ -500,7 +500,7 @@ theorem gjeFinalDivision_forwardT1_difference_isBigO
       (by simpa only [absMatrix] using hLabsDiff) hUactionDiff hUactionOne
   have hfinal := fixedMatrix_vectorDifference_isBigO
     (absMatrix n A_inv) hLactionDiff
-  simpa only [gjeForwardT1, absMatrix, absVec] using hfinal
+  simpa only [gjeForwardT1, absMatrix, absVec] using! hfinal
 
 theorem gjeFinalDivision_forwardT2_difference_isBigO
     {ι : Type*} {l : Filter ι} {n : Nat}
@@ -542,7 +542,7 @@ theorem gjeFinalDivision_forwardT2_difference_isBigO
       (fun i => |F.x_hat t i|))
     (y := fun t => matMulVec n (absMatrix n U) (fun i => |F.x_hat t i|))
     (by simpa only [absMatrix] using hInvAbsDiff) hUactionDiff hUactionOne
-  simpa only [gjeForwardT2, absMatrix, absVec] using hfinal
+  simpa only [gjeForwardT2, absMatrix, absVec] using! hfinal
 
 theorem gjeFinalDivision_forwardCore_difference_isBigO
     {ι : Type*} {l : Filter ι} {n : Nat}
@@ -610,7 +610,7 @@ theorem gjeRowDominantSourceForwardVectorRemainder_isBigO
     (fun t => (F.initial t).rhs) F.x_hat F.unit_tendsto_zero
     (fixedMatrix_family_isBigOOne l A_inv) F.L_hat_isBigO_one
     F.U_hat_isBigO_one (by simpa [gjeRowDominantSourcePabs,
-      gjeRowDominantSourceV] using F.P_abs_isBigO_one)
+      gjeRowDominantSourceV] using! F.P_abs_isBigO_one)
     F.U_hat_inv_isBigO_one F.z_isBigO_one F.y_isBigO_one
     F.x_hat_isBigO_one i
   simpa only [gjeRowDominantSourceForwardVectorRemainder, unit] using

@@ -39,7 +39,7 @@ theorem twoShearPolarizations : twoShearPolarizationsTarget := by
         p (fun ξ τ => Sum.elim (sy ξ τ) (sz ξ τ))
         A (Matrix.fromBlocks B 0 0 B) x t
     simpa [elasticPlaneWave3DState, elasticPlaneWave3DCoefficientMatrix,
-      p, sy, sz, A, B, hinner] using houter
+      p, sy, sz, A, B, hinner] using! houter
   · intro transverse
     funext i
     fin_cases i <;> simp [Pi.add_apply]

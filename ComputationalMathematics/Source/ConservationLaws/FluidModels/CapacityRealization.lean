@@ -2,6 +2,8 @@
 SPDX-License-Identifier: MIT
 -/
 
+import Mathlib.Analysis.Calculus.Deriv.Add
+import Mathlib.Analysis.Calculus.Deriv.Pow
 import ComputationalMathematics.Source.ConservationLaws.FluidModels.CapacityRealizationTarget
 import ComputationalMathematics.Source.ConservationLaws.Conservation.CapacityBalance
 import Mathlib.Tactic
@@ -20,24 +22,25 @@ private def f (s : ℝ) : ℝ := s
 
 private theorem q_time (x t : ℝ) :
     HasDerivAt (fun τ => q x τ) 1 t := by
-  unfold q
-  convert (hasDerivAt_id t).const_add (5 - x - x ^ 2 / 2) using 1
-  funext τ
-  dsimp [id]
-  ring
+  have hfun : (fun τ => q x τ) = fun τ => 5 - x - x ^ 2 / 2 + τ := by
+    funext τ
+    unfold q
+    ring
+  rw [hfun]
+  exact HasDerivAt.const_add _ (hasDerivAt_id' t)
 
 private theorem q_space (x t : ℝ) :
     HasDerivAt (fun ξ => q ξ t) (-(1 + x)) x := by
   have hpow : HasDerivAt (fun ξ : ℝ => ξ ^ 2) (2 * x) x := by
-    simpa [id, mul_comm] using (hasDerivAt_id x).pow 2
+    simpa [mul_comm] using! (hasDerivAt_id' x).fun_pow 2
   have hlin : HasDerivAt (fun ξ : ℝ => 5 + t - ξ) (-1) x := by
-    simpa [id] using (hasDerivAt_id x).const_sub (5 + t)
-  unfold q
-  convert hlin.sub (hpow.const_mul (1 / 2 : ℝ)) using 1
-  funext ξ
-  dsimp
-  ring
-  ring
+    exact HasDerivAt.const_sub _ (hasDerivAt_id' x)
+  have hfun : (fun ξ => q ξ t) = fun ξ => (5 + t - ξ) - (1 / 2) * ξ ^ 2 := by
+    funext ξ
+    unfold q
+    ring
+  rw [hfun]
+  exact (HasDerivAt.fun_sub hlin (hpow.const_mul (1 / 2 : ℝ))).congr_deriv (by ring)
 
 theorem capacityRealization : capacityRealizationTarget := by
   refine ⟨?_, capacityBalance, c, q, f, ?_, ?_⟩

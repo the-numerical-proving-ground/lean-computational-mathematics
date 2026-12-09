@@ -181,7 +181,9 @@ theorem canonicalNoise_projection_halfSignal_tail {m n : ℕ}
         (latentNoiseSampleMeasure m n).real {ω | r ^ 2 / 2 ≤ -X ω} :=
       measureReal_union_le _ _
     _ ≤ 2 * (2 * Real.exp (-(r ^ 2 / 2) ^ 2 /
-          (4 * (2 * r) ^ 2))) := by linarith
+          (4 * (2 * r) ^ 2))) := by
+      rw [two_mul]
+      exact add_le_add hUpper hLower
     _ = 4 * Real.exp (-(NumStability.vecNorm2 mean ^ 2) / 64) := by
       have hexponent :
           -(r ^ 2 / 2) ^ 2 / (4 * (2 * r) ^ 2) = -(r ^ 2) / 64 := by
@@ -434,7 +436,7 @@ theorem canonicalIdealMarginErrorIndicators_iIndep {m n : ℕ}
   have h := (canonicalRows_iIndep m n).comp
     (fun _i z ↦ idealMarginErrorIndicator mean z)
     (fun _i ↦ measurable_idealMarginErrorIndicator mean)
-  simpa [canonicalIdealMarginErrorIndicator, Function.comp_def] using h
+  simpa [canonicalIdealMarginErrorIndicator, Function.comp_def] using! h
 
 /-- The sum of the canonical row indicators is exactly the number of rows in
 the population-direction half-signal error margin. -/

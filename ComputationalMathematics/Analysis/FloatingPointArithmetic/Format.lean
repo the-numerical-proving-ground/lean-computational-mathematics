@@ -1,5 +1,5 @@
 import Mathlib.Data.Nat.Digits.Lemmas
-import Mathlib.Data.Real.Basic
+import Mathlib.Basic.Real.Basic
 import Mathlib.Tactic.FieldSimp
 import Mathlib.Tactic.Ring
 import ComputationalMathematics.Analysis.FloatingPointArithmetic.IeeeValue
@@ -683,7 +683,7 @@ theorem normalizedMantissa_succ_of_ne_maxNormalMantissa
     fmt.normalizedMantissa (m + 1) := by
   have hm_le_max : m ≤ fmt.maxNormalMantissa := by
     have hm_bound : m < fmt.maxNormalMantissa + 1 := by
-      simpa [fmt.maxNormalMantissa_add_one] using hm.2
+      simpa [fmt.maxNormalMantissa_add_one] using! hm.2
     exact Nat.le_of_lt_succ hm_bound
   have hm_lt_max : m < fmt.maxNormalMantissa :=
     lt_of_le_of_ne hm_le_max hne

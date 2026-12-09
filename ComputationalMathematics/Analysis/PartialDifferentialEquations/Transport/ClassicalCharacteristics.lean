@@ -27,7 +27,7 @@ theorem linearAdvection_hasDerivAt_characteristic
   have hF : HasFDerivAt (Function.uncurry q) F (x + speed * t, t) := hq.hasFDerivAt
   rcases hpde with ⟨qt, qx, ht, hx, hzero⟩
   have hx' : HasDerivAt (fun ξ => q ξ t) (F (1, 0)) (x + speed * t) := by
-    simpa only [Function.comp_def, Function.uncurry_apply_pair] using
+    simpa only [Function.comp_def, Function.uncurry_apply_pair] using!
       hF.comp_hasDerivAt (x + speed * t)
         ((hasDerivAt_id (x + speed * t)).prodMk (hasDerivAt_const _ t))
   have ht' : HasDerivAt (fun τ => q (x + speed * t) τ) (F (0, 1)) t := by
@@ -40,9 +40,8 @@ theorem linearAdvection_hasDerivAt_characteristic
     rw [hpair, map_add, map_smul, hx'.unique hx, ht'.unique ht]
     simpa only [add_comm] using hzero
   have hcurve : HasDerivAt (fun τ : ℝ => (x + speed * τ, τ)) (speed, 1) t := by
-    convert ((hasDerivAt_const t x).add ((hasDerivAt_id t).const_mul speed)).prodMk
-      (hasDerivAt_id t) using 1
-    simp
+    simpa only [mul_one] using!
+      (((hasDerivAt_id t).const_mul speed).const_add x).prodMk (hasDerivAt_id t)
   simpa only [Function.comp_def, Function.uncurry_apply_pair, hvalue] using
     hF.comp_hasDerivAt (f := fun τ : ℝ => (x + speed * τ, τ)) t hcurve
 

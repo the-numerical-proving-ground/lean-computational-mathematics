@@ -177,7 +177,7 @@ private theorem frobNorm_absMatrix {n : Nat}
     (M : Fin n -> Fin n -> Real) :
     frobNorm (absMatrix n M) = frobNorm M := by
   rw [← frobNormRect_eq_frobNormFn, ← frobNormRect_eq_frobNormFn]
-  simpa [absMatrix] using (frobNormRect_abs M)
+  simpa [absMatrix] using! (frobNormRect_abs M)
 
 private theorem seminormalForwardErrorFrobNorm_smul_nonneg {n : Nat}
     (a : Real) (ha : 0 <= a) (M : Fin n -> Fin n -> Real) :
@@ -440,7 +440,7 @@ private theorem fixedRadiusCoefficient_le_uniform
             (frobNorm LH + rho * frobNorm LK +
               rho * (frobNorm P ^ 2 * beta)) * bnorm := by
     have hzeroNorm : vecNorm2 (0 : Fin m -> Real) = 0 := by
-      simpa only [Pi.zero_apply] using (vecNorm2_zero (n := m))
+      simpa only [Pi.zero_apply] using! (vecNorm2_zero (n := m))
     simp [fixedRadiusCoefficient,
       inverseDifferenceCoefficient,
       cancellationCoefficient,

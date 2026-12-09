@@ -146,14 +146,14 @@ theorem rhsTransform_unit_inverse_and_difference_actions
       BM * P = 1 := by
     ext i j
     have hij := congrFun (congrFun hBP i) j
-    simpa [matMul, idMatrix, Matrix.mul_apply] using hij
+    simpa [matMul, idMatrix, Matrix.mul_apply] using! hij
   have hPunit : IsUnit P.det := Matrix.isUnit_det_of_left_inverse hBPmat
   have hNPmat : N * P = 1 := by
     simpa [N, squareInverse] using Matrix.nonsing_inv_mul P hPunit
   have hNP : matMul m N P = idMatrix m := by
     ext i j
     have hij := congrFun (congrFun hNPmat i) j
-    simpa [matMul, idMatrix, Matrix.mul_apply] using hij
+    simpa [matMul, idMatrix, Matrix.mul_apply] using! hij
   have hNPleft : IsLeftInverse m P N := by
     intro i j
     have hij := congrFun (congrFun hNP i) j
@@ -169,7 +169,7 @@ theorem rhsTransform_unit_inverse_and_difference_actions
     (one_div_pos.mpr (sub_pos.mpr (by simpa [rho] using hrho))).le
   have hEtRaw :
       opNorm2Le (fun i j => N j i - Q j i) (nu * rho) := by
-    simpa [Qt, Dt] using
+    simpa [Qt, Dt] using!
       (qhat_inverse_transpose_defect_opNorm2Le_of_inverse_bound
         Qt P N Dt rho nu hQ.transpose
         (by
@@ -180,7 +180,7 @@ theorem rhsTransform_unit_inverse_and_difference_actions
   have hEraw : opNorm2Le (fun i j => N i j - Q i j) (nu * rho) := by
     have ht := opNorm2Le_transpose
       (fun i j => N j i - Q j i) (mul_nonneg hnu0 hrho0) hEtRaw
-    simpa [matTranspose] using ht
+    simpa [matTranspose] using! ht
   refine ⟨by simpa [P] using hPunit, ?_, ?_⟩
   · simpa [N, P, nu, rho, inverseEnvelope, one_div] using hNraw
   · have hcoeff : nu * rho = inverseDifferenceEnvelope fp m n := by
@@ -349,7 +349,7 @@ theorem identity_perturbation_unit_and_inverse_action
   let LM : Matrix (Fin k) (Fin k) ℝ := fun i j => L i j
   have hLBmat : LM * B = 1 := by
     ext i j
-    simpa [LM, Matrix.mul_apply, idMatrix] using hLB i j
+    simpa [LM, Matrix.mul_apply, idMatrix] using! hLB i j
   have hunit : IsUnit B.det := Matrix.isUnit_det_of_left_inverse hLBmat
   let Binv : Matrix (Fin k) (Fin k) ℝ := squareInverse B
   have hleft : IsLeftInverse k B Binv := by
@@ -357,7 +357,7 @@ theorem identity_perturbation_unit_and_inverse_action
       simpa [Binv, squareInverse] using Matrix.nonsing_inv_mul B hunit
     intro i j
     have hij := congrFun (congrFun hmat i) j
-    simpa [Matrix.mul_apply, idMatrix] using hij
+    simpa [Matrix.mul_apply, idMatrix] using! hij
   have hright : IsRightInverse k B Binv :=
     isRightInverse_of_isLeftInverse hleft
   have hlower : ∀ x : Fin k → ℝ,
@@ -552,7 +552,7 @@ theorem orthogonal_mul_transpose_rect {m n : ℕ}
     (hQ : IsOrthogonal m Q) :
     matMulRectLeft Q (matMulRectLeft (matTranspose Q) B) = B := by
   have hQQt : matMul m Q (matTranspose Q) = idMatrix m := by
-    simpa [matMul, finiteMatMul, idMatrix, finiteIdMatrix] using
+    simpa [matMul, finiteMatMul, idMatrix, finiteIdMatrix] using!
       finiteMatMul_self_matTranspose_of_isOrthogonal hQ
   rw [← matMulRectLeft_assoc, hQQt, matMulRectLeft_id]
 theorem column_norm_of_transformed_orthogonal {m n : ℕ}
@@ -722,7 +722,7 @@ theorem absorbedMatrix_columnwise_bound
       vecNorm2 (rectMatMulVec
           (fun i l => N i l - Q i l) (fun i : Fin (n + k) => Rbar i j)) ≤
         ξ * rNorm := by
-    simpa [N, P, ξ, rNorm, matMulVec, rectMatMulVec] using
+    simpa [N, P, ξ, rNorm, matMulVec, rectMatMulVec] using!
       hmetric.inverse_difference_action (fun i : Fin (n + k) => Rbar i j)
   have hNdiff :
       vecNorm2 (rectMatMulVec N (fun i : Fin (n + k) => S i j - Rbar i j)) ≤
@@ -957,7 +957,7 @@ theorem absorbedMatrix_isLeastSquaresMinimizer {n k : ℕ}
   have hgraph : (S.transpose * W).mulVec z = 0 := by
     dsimp [S, L]
     exact stack_metricGraph_mul_metric_mulVec_eq_zero_of_top_zero
-      W T hWsymm (by simpa [W, N] using hWunit) z hz_top
+      W T hWsymm (by simpa [W, N] using! hWunit) z hz_top
   have hres : lsRhsResidual C b x = N.mulVec z := by
     funext i
     have hCS : C.mulVec x = N.mulVec (S.mulVec x) := by
@@ -1088,7 +1088,7 @@ theorem householder_qr_fl_backSub_matrix_only_backward_error
   have hc_fixedQ' : ∀ i, cfull i =
       matMulVec m (fun p q => Q q p) (fun j => b j + db j) i := by
     intro i
-    simpa [cfull, Q, matTranspose, matMulRectLeft] using hc_fixedQ i
+    simpa [cfull, Q, matTranspose, matMulRectLeft] using! hc_fixedQ i
   rcases vector_QplusDeltaQ_form
       Q hpanel.orth b cfull db hb hc_fixedQ' hdb with
     ⟨D, hcD, hDnorm⟩
@@ -1210,7 +1210,7 @@ theorem householder_qr_fl_backSub_matrix_only_backward_error_all_rhs
           (le_max_right (matrixOnlyCoeff fp (n + k) n)
             (HouseholderLeastSquaresBackwardError.gamma_tilde_mn fp (n + k) n))
           (vecNorm2_nonneg _))
-    · simpa [hdb0] using hmin
+    · simpa [hdb0] using! hmin
   · rcases householder_qr_fl_backSub_matrix_only_backward_error
         fp A b hn hb hvalid hdiag hν0 hξ0 hlam0 hmetric with
       ⟨ΔA, hA, hmin⟩

@@ -79,7 +79,7 @@ theorem advectionRefinement_courant_le_of_cellMeanLpConvergence :
     exists_advection_missedCone_cellAverage_window speed origin T ratio radius hT hratio hmiss
   let f : ℝ → ℝ := cutoff
   have hzcompact : HasCompactSupport z := by
-    simpa only [z] using (HasCompactSupport.zero : HasCompactSupport (0 : ℝ → ℝ))
+    simpa only [z] using! (HasCompactSupport.zero : HasCompactSupport (0 : ℝ → ℝ))
   have hzrange : ∀ x, 0 ≤ z x ∧ z x ≤ 1 := by intro x; simp [z]
   have hfrange : ∀ x, 0 ≤ f x ∧ f x ≤ 1 := by
     intro x

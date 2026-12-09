@@ -11,6 +11,7 @@ import Mathlib.Probability.Distributions.Gaussian.Real
 import Mathlib.Topology.Bases
 import Mathlib.Topology.Instances.Matrix
 import ComputationalMathematics.Analysis.Probability.Haar.HomogeneousSpaceUniqueness
+import ComputationalMathematics.Analysis.Probability.MathlibCompatibility
 
 /-!
 # NumStability Analysis TestMatrices Orthogonal OrthogonalHaar

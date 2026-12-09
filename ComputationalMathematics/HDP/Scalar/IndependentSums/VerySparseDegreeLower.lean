@@ -93,7 +93,7 @@ lemma tendsto_verySparseDegreeThreshold_div_log :
     have hloglogpos : 0 < Real.log (Real.log (n : ℝ)) := Real.log_pos hlogOne
     have hfloor : (verySparseDegreeThreshold n : ℝ) ≤
         logLogDegreeScale n / 64 := by
-      simpa [verySparseDegreeThreshold] using Nat.floor_le
+      exact Nat.floor_le
         (div_nonneg (div_nonneg hlogpos.le hloglogpos.le) (by norm_num : (0 : ℝ) ≤ 64))
     rw [div_le_iff₀ hlogpos]
     rw [show (64 * Real.log (Real.log (n : ℝ)))⁻¹ * Real.log (n : ℝ) =
@@ -202,7 +202,7 @@ lemma eventually_two_threshold_mul_log_le_log_div_32 :
     exact_mod_cast (show 0 < verySparseDegreeThreshold n by omega)
   have hkUpper : (verySparseDegreeThreshold n : ℝ) ≤
       logLogDegreeScale n / 64 := by
-    simpa [verySparseDegreeThreshold] using Nat.floor_le
+    exact Nat.floor_le
       (div_nonneg (div_nonneg hlogpos.le hllpos.le) (by norm_num : (0 : ℝ) ≤ 64))
   have hscaleLeLog : logLogDegreeScale n / 64 ≤ Real.log (n : ℝ) := by
     dsimp [logLogDegreeScale]

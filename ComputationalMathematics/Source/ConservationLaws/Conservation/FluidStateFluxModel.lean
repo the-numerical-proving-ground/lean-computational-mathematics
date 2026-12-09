@@ -3,7 +3,7 @@ SPDX-License-Identifier: MIT
 -/
 
 import Mathlib.Data.Fin.VecNotation
-import Mathlib.Data.Real.Basic
+import Mathlib.Basic.Real.Basic
 
 /-!
 # Conserved coordinates for the density-only gas model

@@ -1,5 +1,5 @@
 import Mathlib.Data.Nat.Digits.Lemmas
-import Mathlib.Data.Real.Basic
+import Mathlib.Basic.Real.Basic
 import Mathlib.Tactic.FieldSimp
 import Mathlib.Tactic.Ring
 import ComputationalMathematics.Analysis.Error.Measures.ScalarDefinitions
@@ -377,7 +377,7 @@ theorem normalizedValue_add_sameSign_sameExponent_exists_scaledIntegerCoeff
           fmt.signValue negative * (k : ℝ) *
             fmt.betaR ^ (e - (fmt.t : ℤ)) := by
   refine ⟨((m + n : ℕ) : ℤ), ?_, ?_⟩
-  · simpa using
+  · simpa using!
       normalizedMantissa_add_lt_two_mul_mantissaBound
         (fmt := fmt) hm hn
   · exact fmt.normalizedValue_add_sameSign_sameExponent_eq_scaledInteger
@@ -395,7 +395,7 @@ theorem normalizedValue_add_sameSign_sameExponent_finiteSystem_of_add_lt_mantiss
   exact
     fmt.scaledIntegerValue_finiteSystem_of_natAbs_lt_mantissaBound
       (negative := negative) (k := ((m + n : ℕ) : ℤ)) (e := e) he
-      (by simpa using hadd)
+      (by simpa using! hadd)
 /-- Same-sign normalized operands with ordered exponents add exactly when the
 higher-exponent operand is shifted onto the lower exponent lattice and the
 resulting coefficient still fits in `t` radix digits. -/
@@ -437,7 +437,7 @@ theorem normalizedValue_add_sameSign_orderedExponent_finiteSystem_of_alignedCoef
       (k := ((mHigh * fmt.beta ^ q + mLow : ℕ) : ℤ))
       (e := eLow)
       heLow
-      (by simpa [q] using hcoeff)
+      (by simpa [q] using! hcoeff)
   convert hfin using 1
   rw [← hshift]
   simp [normalizedValue, Nat.cast_add, Nat.cast_mul, Nat.cast_pow]
@@ -1834,7 +1834,7 @@ theorem subnormalValue_add_sameSign_finiteSystem_of_subnormalMantissas
       (k := ((m + n : ℕ) : ℤ))
       (e := fmt.emin)
       ⟨le_rfl, fmt.emin_le_emax⟩
-      (by simpa using hsum_lt_bound)
+      (by simpa using! hsum_lt_bound)
   convert hfin using 1
   simp [subnormalValue, Nat.cast_add]
   ring
@@ -1920,7 +1920,7 @@ theorem normalizedValue_add_sameSign_subnormal_finiteSystem_of_alignedCoeff_lt_m
       (k := ((m * fmt.beta ^ q + n : ℕ) : ℤ))
       (e := fmt.emin)
       ⟨le_rfl, fmt.emin_le_emax⟩
-      (by simpa [q] using hcoeff)
+      (by simpa [q] using! hcoeff)
   convert hfin using 1
   rw [hshift]
   simp [subnormalValue, Nat.cast_add, Nat.cast_mul, Nat.cast_pow]
@@ -5567,7 +5567,7 @@ theorem finiteUnderflowRoundTowardZeroNonneg_le
     have hmul := mul_le_mul_of_nonneg_right hfloor_le hηnonneg
     dsimp [q] at hmul
     rw [div_mul_cancel₀ x (ne_of_gt hηpos)] at hmul
-    simpa [mul_assoc] using hmul
+    simpa [mul_assoc] using! hmul
 theorem le_finiteUnderflowRoundTowardPositiveNonneg
     {fmt : FloatingPointFormat} {x : ℝ}
     (hxnonneg : 0 ≤ x) (hunder : fmt.finiteUnderflowRange x) :
@@ -5616,7 +5616,7 @@ theorem le_finiteUnderflowRoundTowardPositiveNonneg
       have hmul := mul_le_mul_of_nonneg_right hqhi hηnonneg
       dsimp [q] at hmul
       rw [div_mul_cancel₀ x (ne_of_gt hηpos)] at hmul
-      simpa [Nat.cast_add, Nat.cast_one, mul_assoc] using hmul
+      simpa [Nat.cast_add, Nat.cast_one, mul_assoc] using! hmul
 /-- The nonnegative round-up underflow selector never exceeds the smallest
 normal magnitude. -/
 theorem finiteUnderflowRoundTowardPositiveNonneg_le_minNormalMagnitude

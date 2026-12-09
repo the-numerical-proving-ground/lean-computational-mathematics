@@ -12,11 +12,83 @@ import Mathlib.Analysis.Calculus.FDeriv.Basic
 import Mathlib.Analysis.Calculus.ImplicitContDiff
 import Mathlib.Analysis.Normed.Operator.NNNorm
 import Mathlib.Analysis.SpecialFunctions.Pow.Real
-import Mathlib.Data.Real.Pointwise
+import Mathlib.Basic.Real.Pointwise
 import Mathlib.Tactic.FieldSimp
 import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.NormNum
 import Mathlib.Tactic.Ring
+
+section ImplicitFunctionCompatibility
+
+open Filter Topology
+open scoped Topology
+
+section
+
+variable {𝕜 D X Y : Type*} [NontriviallyNormedField 𝕜]
+  [NormedAddCommGroup D] [NormedSpace 𝕜 D]
+  [NormedAddCommGroup X] [NormedSpace 𝕜 X]
+  [NormedAddCommGroup Y] [NormedSpace 𝕜 Y]
+
+/--
+The hypotheses for the product-domain implicit function, with the derivative
+supplied explicitly. The record follows Mathlib's interface in
+`Mathlib/Analysis/Calculus/ImplicitContDiff.lean` at commit
+`e8ea1afc32790ce1d4e1a4e45cc412ba9388716b`.
+
+Copyright (c) 2025 Winston Yin. All rights reserved.
+Released under Apache 2.0 license as described in LICENSES/Apache-2.0.txt.
+-/
+structure IsContDiffImplicitAt (n : WithTop ℕ∞) (f : D × X → Y)
+    (f' : D × X →L[𝕜] Y) (a : D × X) : Prop where
+  hasFDerivAt : HasFDerivAt f f' a
+  contDiffAt : ContDiffAt 𝕜 n f a
+  bijective : Function.Bijective (f'.comp (ContinuousLinearMap.inr 𝕜 D X))
+  ne_zero : n ≠ 0
+
+end
+
+namespace IsContDiffImplicitAt
+
+variable {𝕜 D X Y : Type*} [RCLike 𝕜]
+  [NormedAddCommGroup D] [NormedSpace 𝕜 D] [CompleteSpace D]
+  [NormedAddCommGroup X] [NormedSpace 𝕜 X] [CompleteSpace X]
+  [NormedAddCommGroup Y] [NormedSpace 𝕜 Y] [CompleteSpace Y]
+  {n : WithTop ℕ∞} {f : D × X → Y} {f' : D × X →L[𝕜] Y} {a : D × X}
+
+omit [CompleteSpace D] in
+private theorem rightDerivative_isInvertible (h : IsContDiffImplicitAt n f f' a) :
+    ((fderiv 𝕜 f a).comp (ContinuousLinearMap.inr 𝕜 D X)).IsInvertible := by
+  rw [h.hasFDerivAt.fderiv]
+  let g := f'.comp (ContinuousLinearMap.inr 𝕜 D X)
+  have hker : g.ker = ⊥ := LinearMap.ker_eq_bot.mpr h.bijective.injective
+  have hrange : g.range = ⊤ := LinearMap.range_eq_top.mpr h.bijective.surjective
+  exact ⟨ContinuousLinearEquiv.ofBijective g hker hrange,
+    ContinuousLinearEquiv.coe_ofBijective g hker hrange⟩
+
+/-- Construct the local solution using Mathlib's implicit function theorem. -/
+noncomputable def implicitFunction (h : IsContDiffImplicitAt n f f' a) : D → X :=
+  ContDiffAt.implicitFunction (u := a) (f := f) (n := n)
+    h.contDiffAt h.ne_zero h.rightDerivative_isInvertible
+
+theorem apply_implicitFunction (h : IsContDiffImplicitAt n f f' a) :
+    ∀ᶠ d in 𝓝 a.1, f (d, h.implicitFunction d) = f a :=
+  ContDiffAt.eventually_apply_implicitFunction (u := a) (f := f) (n := n)
+    h.contDiffAt h.ne_zero h.rightDerivative_isInvertible
+
+theorem eventually_implicitFunction_apply_eq (h : IsContDiffImplicitAt n f f' a) :
+    ∀ᶠ v in 𝓝 a, f v = f a → h.implicitFunction v.1 = v.2 :=
+  (ContDiffAt.eventually_apply_eq_iff_implicitFunction (u := a) (f := f) (n := n)
+    h.contDiffAt h.ne_zero h.rightDerivative_isInvertible).mono fun _ hv => hv.mp
+
+theorem contDiffAt_implicitFunction (h : IsContDiffImplicitAt n f f' a) :
+    ContDiffAt 𝕜 n h.implicitFunction a.1 :=
+  ContDiffAt.contDiffAt_implicitFunction (u := a) (f := f) (n := n)
+    h.contDiffAt h.ne_zero h.rightDerivative_isInvertible
+
+end IsContDiffImplicitAt
+
+end ImplicitFunctionCompatibility
 
 namespace NumStability
 
@@ -535,7 +607,7 @@ theorem implicitFunction_hasFDerivAt
     simpa only [hphi0] using h.hasFDerivAt
   have hcomp : HasFDerivAt (fun d : D => f (d, phi d))
       (f'.comp ((ContinuousLinearMap.id ℝ D).prod A)) 0 := by
-    simpa only [Function.comp_apply] using hfAt.comp 0 hpair
+    simpa only [Function.comp_apply] using! hfAt.comp 0 hpair
   have hevent : (fun d : D => f (d, phi d)) =ᶠ[nhds (0 : D)]
       (fun _ : D => f (0, 0)) := h.apply_implicitFunction
   have hzero : f'.comp ((ContinuousLinearMap.id ℝ D).prod A) = 0 := by
@@ -574,9 +646,9 @@ theorem implicitFunction_local_solution_contract
   let uniqueSet : Set (D × X) :=
     {p | f p = f (0, 0) → phi p.1 = p.2}
   have hsolve : solveSet ∈ nhds (0 : D) := by
-    simpa [solveSet, phi] using h.apply_implicitFunction
+    simpa [solveSet, phi] using! h.apply_implicitFunction
   have hunique : uniqueSet ∈ nhds ((0 : D), (0 : X)) := by
-    simpa [uniqueSet, phi] using h.eventually_implicitFunction_apply_eq
+    simpa [uniqueSet, phi] using! h.eventually_implicitFunction_apply_eq
   rcases mem_nhds_prod_iff.mp hunique with ⟨U, hU, V, hV, hUV⟩
   have hphi0 : phi 0 = 0 := by
     have hbase := h.eventually_implicitFunction_apply_eq.self_of_nhds

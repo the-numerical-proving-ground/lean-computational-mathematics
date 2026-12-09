@@ -89,8 +89,8 @@ theorem wholeLineDiffusionL2_exists
           b i * ((after i + before i) - (after (i - 1) + before (i - 1)))) /
           width ^ 2))) :=
     tendsto_const_nhds.mul
-      ((((hcoeff (i + 1)).mul ((hsum (i + 1)).sub (hsum i))).sub
-        ((hcoeff i).mul ((hsum i).sub (hsum (i - 1))))).div_const (width ^ 2))
+      ((((hcoeff (i + 1)).mul (Tendsto.sub (G := ℝ) (hsum (i + 1)) (hsum i))).sub
+        ((hcoeff i).mul (Tendsto.sub (G := ℝ) (hsum i) (hsum (i - 1))))).div_const (width ^ 2))
   have heq : (fun k => F (φ k) i - before i) =
       (fun k => timeStep / 2 *
         ((min (b (i + 1)) (φ k : ℝ) *

@@ -72,14 +72,12 @@ theorem measure_one_sided_family_event_of_psiTwoNormMax_eq_zero
   by_cases hu : u ≤ 0
   · have hEvent : {ω | ∃ i, u ≤ X i ω} =ᵐ[μ] Set.univ := by
       filter_upwards [hAll] with ω hω
-      apply propext
       change (∃ i, u ≤ X i ω) ↔ True
       simp [hω, hu]
     rw [measure_congr hEvent]
     simp [hu]
   · have hEvent : {ω | ∃ i, u ≤ X i ω} =ᵐ[μ] (∅ : Set Ω) := by
       filter_upwards [hAll] with ω hω
-      apply propext
       change (∃ i, u ≤ X i ω) ↔ False
       simp [hω, hu]
     rw [measure_congr hEvent]
@@ -126,8 +124,8 @@ theorem psiTwoNormMax_zero_family_event
     (fun _ ↦ Filter.EventuallyEq.rfl)
   have hZero := measure_one_sided_family_event_of_psiTwoNormMax_eq_zero hMeas hFinite hMax 0
   have hOne := measure_one_sided_family_event_of_psiTwoNormMax_eq_zero hMeas hFinite hMax 1
-  rw [if_pos le_rfl] at hZero
-  rw [if_neg (by norm_num : ¬ (1 : ℝ) ≤ 0)] at hOne
+  rw [ite_eq_left le_rfl] at hZero
+  rw [ite_eq_right (by norm_num : ¬ (1 : ℝ) ≤ 0)] at hOne
   exact ⟨hMax, hZero, hOne⟩
 
 end NumStability.HDP.Scalar.SubGaussian

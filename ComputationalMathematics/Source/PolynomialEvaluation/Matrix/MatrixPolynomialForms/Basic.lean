@@ -1,4 +1,4 @@
-import Mathlib.Data.Real.Basic
+import Mathlib.Basic.Real.Basic
 import Mathlib.Tactic
 import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.Ring
@@ -117,7 +117,7 @@ theorem matrixPolyP3Desc_infNorm_le_majorant
       let tail : Fin n → Fin n → ℝ := matrixPolyP3Desc n X rest
       have hadd :
           infNorm (matAdd n term tail) ≤ infNorm term + infNorm tail := by
-        simpa [matAdd] using infNorm_add_le term tail
+        simpa [matAdd] using! infNorm_add_le term tail
       have hmul :
           infNorm term ≤ infNorm A * infNorm (matPow n X rest.length) := by
         simpa [term] using
@@ -148,7 +148,7 @@ theorem matrixPolyP3Desc_oneNorm_le_majorant
   | nil =>
       have hone_zero : oneNorm (zeroMatrix n) = 0 := by
         unfold oneNorm
-        simpa [zeroMatrix] using infNorm_zeroMatrix n
+        simpa [zeroMatrix] using! infNorm_zeroMatrix n
       simpa [matrixPolyP3Desc, matrixPolyP3OneNormMajorant, polyDesc]
         using le_of_eq hone_zero
   | cons A rest ih =>
@@ -156,7 +156,7 @@ theorem matrixPolyP3Desc_oneNorm_le_majorant
       let tail : Fin n → Fin n → ℝ := matrixPolyP3Desc n X rest
       have hadd :
           oneNorm (matAdd n term tail) ≤ oneNorm term + oneNorm tail := by
-        simpa [matAdd] using oneNorm_add_le term tail
+        simpa [matAdd] using! oneNorm_add_le term tail
       have hmul :
           oneNorm term ≤ oneNorm A * oneNorm (matPow n X rest.length) := by
         simpa [term] using

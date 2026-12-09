@@ -2,7 +2,7 @@
 SPDX-License-Identifier: MIT
 -/
 
-import Mathlib.Data.Complex.Basic
+import Mathlib.Basic.Complex.Basic
 
 /-!
 # ParabolicPrincipalSymbolModel

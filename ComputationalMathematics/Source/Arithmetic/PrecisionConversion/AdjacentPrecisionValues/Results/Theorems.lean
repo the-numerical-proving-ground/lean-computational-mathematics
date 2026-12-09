@@ -468,7 +468,7 @@ theorem precisionConversion_ieeeDouble_boundary_between_iff_mem
       simp [ieeeSingleFormat, ieeeDoubleFormat, normalizedValue, signValue,
         betaR, maxNormalMantissa]
       rw [precisionConversion_ieee_pow_split e]
-      simpa [mul_assoc] using hmul
+      simpa [mul_assoc] using! hmul
     · have hcoeff : (n : ℝ) < (2 : ℝ) ^ (53 : ℤ) := by
         have hcast : (n : ℝ) < ((2 ^ 53 : ℕ) : ℝ) := by
           exact_mod_cast hbounds.2
@@ -646,7 +646,7 @@ theorem precisionConversion_ieeeDouble_between_adjacent_ieeeSingle_boundary
       simp [ieeeSingleFormat, ieeeDoubleFormat, normalizedValue, signValue,
         betaR, maxNormalMantissa]
       rw [precisionConversion_ieee_pow_split e]
-      simpa [mul_assoc] using hmul
+      simpa [mul_assoc] using! hmul
     · have hn :
           ieeeSingleFormat.maxNormalMantissa *
               precisionConversion_singleToDoubleMantissaScale + r <
@@ -788,6 +788,7 @@ theorem precisionConversion_ieeeSingle_subnormalValue_eq_ieeeDouble_scaledMantis
             (2 : ℝ) ^ (((s : ℤ) - (148 : ℤ)) - (53 : ℤ)) := by
         ring
 
+set_option maxRecDepth 10000 in
 theorem precisionConversion_ieeeDouble_subnormalBlock_between_iff_mem
     {s m n : ℕ} (hs : s ≤ 52) :
     (ieeeSingleFormat.subnormalValue false m <
@@ -923,6 +924,7 @@ theorem precisionConversion_ieeeDouble_subnormalBlock_between_iff_mem
           rw [precisionConversion_subnormal_block_pow_split s hs]
           ring
 
+set_option maxRecDepth 10000 in
 theorem precisionConversion_ieeeDouble_subnormalBlock_negative_between_iff_mem
     {s m n : ℕ} (hs : s ≤ 52) :
     (ieeeSingleFormat.subnormalValue true (m + 1) <
@@ -1052,6 +1054,7 @@ theorem precisionConversion_subnormalBlockInteriorDoubleMantissa_normalized_of_m
     minNormalMantissa] at hscale_pos hlo hhi ⊢
   omega
 
+set_option maxRecDepth 10000 in
 private theorem precisionConversion_ieeeSingle_subnormalValue_false_succ_le_block_upper
     {s m : ℕ}
     (hmhi : m + 1 ≤ 2 ^ (s + 1)) :
@@ -1078,6 +1081,7 @@ private theorem precisionConversion_ieeeSingle_subnormalValue_false_succ_le_bloc
       congr 1
       omega
 
+set_option maxRecDepth 10000 in
 theorem precisionConversion_ieeeDouble_normalized_subnormalBlock_positive_between_mem
     {s m n : ℕ} {eD : ℤ} {negativeD : Bool}
     (hs : s ≤ 22)
@@ -1252,6 +1256,7 @@ theorem precisionConversion_ieeeDouble_between_ieeeSingle_positive_subnormal_blo
           rw [precisionConversion_subnormal_block_pow_split s hs52]
           ring
 
+set_option maxRecDepth 10000 in
 /-- Signed wrapper for the positive subnormal-grid branch. -/
 theorem precisionConversion_ieeeDouble_between_ieeeSingle_subnormal_block_signed
     {negative : Bool} {s m r : ℕ}
@@ -1531,6 +1536,7 @@ theorem precisionConversion_ieeeDouble_normalized_sameExponent_signed_between_me
           (negativeD := false) hm hmnext hnD hpos_between
       exact ⟨rfl, hpos.2.1, hpos.2.2⟩
 
+set_option maxRecDepth 10000 in
 theorem precisionConversion_ieeeDouble_finiteSystem_sameExponent_signed_between_exists_mem
     {negative : Bool} {m : ℕ} {e : ℤ} {z : ℝ}
     (hm : ieeeSingleFormat.normalizedMantissa m)
@@ -1675,6 +1681,7 @@ theorem precisionConversion_ieeeDouble_normalized_boundary_signed_between_mem
           hnD hpos_between
       exact ⟨rfl, hpos.2.1, hpos.2.2⟩
 
+set_option maxRecDepth 10000 in
 theorem precisionConversion_ieeeDouble_finiteSystem_boundary_signed_between_exists_mem
     {negative : Bool} {e : ℤ} {z : ℝ}
     (he : ieeeSingleFormat.exponentInRange e)
@@ -1763,6 +1770,7 @@ theorem precisionConversion_ieeeDouble_finiteSystem_boundary_signed_between_exis
           precisionConversion_adjacentSingleGapRightValue] using hbetween
       linarith
 
+set_option maxRecDepth 10000 in
 theorem precisionConversion_ieeeDouble_normalized_subnormalBlock_signed_between_mem
     {negative negativeD : Bool} {s m n : ℕ} {eD : ℤ}
     (hs : s ≤ 22)
@@ -1832,6 +1840,7 @@ theorem precisionConversion_ieeeDouble_normalized_subnormalBlock_signed_between_
           (negativeD := false) hs hmlo hmhi hnD hpos_between
       exact ⟨rfl, hpos.2.1, hpos.2.2⟩
 
+set_option maxRecDepth 10000 in
 theorem precisionConversion_ieeeDouble_finiteSystem_subnormalBlock_signed_between_exists_mem
     {negative : Bool} {s m : ℕ} {z : ℝ}
     (hs : s ≤ 22)

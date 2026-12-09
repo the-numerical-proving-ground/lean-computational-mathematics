@@ -81,7 +81,7 @@ theorem postQR_residual_difference_identities
     have hi := hdiff.1 i
     unfold lsAugmentedInverseActionTop lsRhsTop
       lsRhsBottom at hi
-    simpa only [mul_neg, Finset.sum_neg_distrib] using hi.symm
+    simpa only [mul_neg, Finset.sum_neg_distrib] using! hi.symm
   refine ⟨hfirst, ?_⟩
   intro i
   have hpert_i := hPert.1 i
@@ -176,7 +176,7 @@ theorem postQR_residual_quality_finite
           |∑ j : Fin n, Aplus j i *
             (∑ k : Fin m, DeltaA k j * rhat k)| := by
       rw [hexact]
-      simpa [abs_neg] using abs_add_le
+      simpa [abs_neg] using! abs_add_le
         (-rectMatMulVec A
           (rectMatMulVec Aplus
             (fun k => Deltab k - rectMatMulVec DeltaA xhat k)) i)
@@ -829,7 +829,7 @@ theorem postQR_residual_quality_euclidean_sharp_finite
     calc
       vecNorm2 lead ≤ vecNorm2 (fun i => -u0 i) +
           vecNorm2 (fun i => -v0 i) := by
-        simpa [lead] using vecNorm2_add_le (fun i => -u0 i) (fun i => -v0 i)
+        simpa [lead] using! vecNorm2_add_le (fun i => -u0 i) (fun i => -v0 i)
       _ = vecNorm2 u0 + vecNorm2 v0 := by rw [vecNorm2_neg, vecNorm2_neg]
       _ ≤ eps * vecNorm2 data + eps * vecNorm2 adj := add_le_add hu0 hv0
       _ = eps * (vecNorm2 data + vecNorm2 adj) := by ring
@@ -1150,7 +1150,7 @@ theorem householder_qr_fl_backSub_residual_quality_finite
   have hPert :
       LSAugmentedSystem (fun i j => A i j + DeltaA i j)
         (fun i => b i + Deltab i) (0 : Fin n → Real) rhat xhat := by
-    simpa [rhat] using
+    simpa [rhat] using!
       (LSPerturbedAugmentedSystem.of_isLeastSquaresMinimizer
         A DeltaA b Deltab xhat hmin')
   have hbound :=
@@ -1236,7 +1236,7 @@ theorem householder_qr_fl_backSub_residual_quality_euclidean_sharp_finite
   have hPert :
       LSAugmentedSystem (fun i j => A i j + DeltaA i j)
         (fun i => b i + Deltab i) (0 : Fin n → Real) rhat xhat := by
-    simpa [rhat] using
+    simpa [rhat] using!
       (LSPerturbedAugmentedSystem.of_isLeastSquaresMinimizer
         A DeltaA b Deltab xhat hmin')
   have hbound :=

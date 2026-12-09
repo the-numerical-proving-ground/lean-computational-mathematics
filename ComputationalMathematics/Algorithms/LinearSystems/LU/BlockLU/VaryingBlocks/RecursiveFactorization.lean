@@ -55,7 +55,7 @@ theorem VaryingStep_mul {r : ℕ} {rs : List ℕ}
       (VaryingStepL A Ls * VaryingStepU A Us) =
         VaryingToBlocks (VaryingStepL A Ls) *
           VaryingToBlocks (VaryingStepU A Us) by
-    simpa only using VaryingToBlocks_mul
+    exact VaryingToBlocks_mul
       (r := r) (n := rs.sum)
       (VaryingStepL A Ls) (VaryingStepU A Us)]
   simp only [VaryingStepL, VaryingStepU]

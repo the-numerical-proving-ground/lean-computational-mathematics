@@ -100,7 +100,7 @@ theorem SigmaMinRow_eq_zero_of_square_nontrivial_kernel
     apply hmulVec_injective
     ext i
     have hi := congrFun hMx i
-    simpa [MM, Matrix.mulVec, rectMatMulVec] using hi
+    simpa [MM, Matrix.mulVec, rectMatMulVec] using! hi
   exact hx hxzero
 
 /-- square-case note: for nonzero `y`, the
@@ -451,7 +451,6 @@ theorem scalar_formula_is_not_exactly_attainable :
       ScalarNonattainmentB,
       ScalarNonattainmentY, undetRhsResidual,
       rectMatMulVec, vecNorm2Sq, Fin.sum_univ_succ]
-    rfl
   have hsq :
       lsNormwiseBackwardErrorCostF 1 DeltaA Deltab ^ 2 =
         undetNormwiseBackwardErrorNonzeroFormulaRHS 1

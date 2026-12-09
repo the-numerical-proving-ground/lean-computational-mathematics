@@ -157,7 +157,7 @@ theorem Polynomial.negOnePow_card_roots_lt_mul_abs_eval
       (-1 : ℝ) ^ P.natDegree * P.eval x := by
   induction hcard : P.roots.card using Nat.strong_induction_on
       generalizing P x with
-  | h d ih =>
+  | ind d ih =>
       by_cases hroots : P.roots = 0
       · have heven : Even P.natDegree := by
           rcases Nat.even_or_odd P.natDegree with heven | hodd
@@ -231,7 +231,7 @@ theorem Polynomial.negOnePow_card_roots_lt_mul_abs_eval
               (P.roots.filter fun z => z < x).card =
                 (Q.roots.filter fun z => z < x).card + 1 := by
             rw [hrootsFactor, Multiset.filter_add, Multiset.card_add]
-            rw [Multiset.filter_singleton, if_pos hrx]
+            rw [Multiset.filter_singleton, ite_eq_left hrx]
             simp [add_comm]
           rw [hcount, hsignedEval, abs_mul, abs_of_neg (sub_neg.mpr hrx)]
           rw [pow_succ]
@@ -248,7 +248,7 @@ theorem Polynomial.negOnePow_card_roots_lt_mul_abs_eval
               (P.roots.filter fun z => z < x).card =
                 (Q.roots.filter fun z => z < x).card := by
             rw [hrootsFactor, Multiset.filter_add, Multiset.card_add]
-            rw [Multiset.filter_singleton, if_neg (not_lt_of_ge hxr.le)]
+            rw [Multiset.filter_singleton, ite_eq_right (not_lt_of_ge hxr.le)]
             simp
           rw [hcount, hsignedEval, abs_mul, abs_of_pos (sub_pos.mpr hxr)]
           calc

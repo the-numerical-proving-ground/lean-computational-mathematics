@@ -4,7 +4,7 @@ import Mathlib.Algebra.Order.AbsoluteValue.Basic
 import Mathlib.Algebra.Order.BigOperators.Group.Finset
 import Mathlib.Analysis.Asymptotics.Lemmas
 import Mathlib.Data.Finset.Max
-import Mathlib.Data.Real.Basic
+import Mathlib.Basic.Real.Basic
 import Mathlib.GroupTheory.Perm.Basic
 import Mathlib.LinearAlgebra.Matrix.Orthogonal
 import Mathlib.Logic.Equiv.Basic
@@ -551,7 +551,7 @@ theorem gjePositiveDefiniteSource_closureX_isBigO_one
       (gjePositiveDefiniteClosureX n (gjePositiveDefiniteSourceRunV F) 1) := by
   simpa [gjePositiveDefiniteClosureX, gjePositiveDefiniteSourceRunV,
     gjeSourceXabs, gjeSourceStages, gjeSourceQ]
-    using gjeSourceFamilyXabs_isBigOOne F.gje
+    using! gjeSourceFamilyXabs_isBigOOne F.gje
 
 theorem gjePositiveDefiniteSource_closureP_isBigO_one
     {I : Type*} {l : Filter I} {n : Nat}
@@ -561,7 +561,7 @@ theorem gjePositiveDefiniteSource_closureP_isBigO_one
       (gjePositiveDefiniteClosureP n (gjePositiveDefiniteSourceRunV F) 1) := by
   simpa [gjePositiveDefiniteClosureP, gjePositiveDefiniteSourceRunV,
     gjeSourcePabs, gjeSourceStages]
-    using gjeSourceFamilyPabs_isBigOOne F.gje
+    using! gjeSourceFamilyPabs_isBigOOne F.gje
 
 theorem gjePositiveDefiniteSource_y_isBigO_one
     {I : Type*} {l : Filter I} {n : Nat}
@@ -569,7 +569,7 @@ theorem gjePositiveDefiniteSource_y_isBigO_one
     (F : GJEPositiveDefiniteSourceRunFamily I l n A A_inv b x) :
     GJEPositiveDefiniteClosureVectorFamilyIsBigOOne l
       (fun t => gjePositiveDefiniteSourceRunXseq F t 1) := by
-  simpa using F.gje.y_isBigO_one
+  simpa using! F.gje.y_isBigO_one
 
 theorem gjePositiveDefiniteSource_residualRemainder_isBigO_u_sq
     {I : Type*} {l : Filter I} [NeBot l] {n : Nat}
@@ -588,7 +588,7 @@ theorem gjePositiveDefiniteSource_residualRemainder_isBigO_u_sq
       (gjePositiveDefiniteSourceRunV F) (gjePositiveDefiniteSourceRunXseq F)
       F.gje.x_hat 1 F.gje.unit_tendsto_zero F.gje.dimension_pos hn hsmall
       F.gje.L_hat_isBigO_one (gjePositiveDefiniteSource_closureX_isBigO_one F)
-      (by simpa using F.gje.U_hat_isBigO_one) F.U_inv_isBigO_one
+      (by simpa using! F.gje.U_hat_isBigO_one) F.U_inv_isBigO_one
       (gjePositiveDefiniteSource_y_isBigO_one F) F.gje.x_hat_isBigO_one
       F.uniform_inverse
 
@@ -609,7 +609,7 @@ theorem gjePositiveDefiniteSource_forwardRelativeRemainder_isBigO_u_sq
       (gjePositiveDefiniteSourceRunV F) (gjePositiveDefiniteSourceRunXseq F)
       F.z F.gje.x_hat x 1 F.gje.unit_tendsto_zero F.gje.dimension_pos hn
       hsmall F.gje.L_hat_isBigO_one
-      (by simpa using F.gje.U_hat_isBigO_one)
+      (by simpa using! F.gje.U_hat_isBigO_one)
       (gjePositiveDefiniteSource_closureP_isBigO_one F) F.U_inv_isBigO_one
       F.z_isBigO_one (gjePositiveDefiniteSource_y_isBigO_one F)
       F.gje.x_hat_isBigO_one F.uniform_inverse

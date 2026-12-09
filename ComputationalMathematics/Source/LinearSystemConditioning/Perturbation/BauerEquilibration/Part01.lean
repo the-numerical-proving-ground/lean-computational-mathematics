@@ -16698,15 +16698,15 @@ theorem toLin_spectralRadius_transpose_eq {n : ℕ}
     (A : Matrix (Fin n) (Fin n) ℂ) :
     spectralRadius ℂ (Matrix.toLin' A.transpose) =
       spectralRadius ℂ (Matrix.toLin' A) := by
-  unfold spectralRadius
+  simp only [spectralRadius_eq_of_unital]
   apply le_antisymm
   · apply iSup₂_le
     intro lam hlam
-    exact le_iSup₂ (α := ENNReal) lam
+    exact le_iSup₂ (f := fun k : ℂ => fun _ => (‖k‖₊ : ENNReal)) lam
       ((toLin_spectrum_transpose_iff A lam).mp hlam)
   · apply iSup₂_le
     intro lam hlam
-    exact le_iSup₂ (α := ENNReal) lam
+    exact le_iSup₂ (f := fun k : ℂ => fun _ => (‖k‖₊ : ENNReal)) lam
       ((toLin_spectrum_transpose_iff A lam).mpr hlam)
 
 /--  source fact `ρ(AB) = ρ(BA)` for the Mathlib
@@ -16715,15 +16715,15 @@ theorem toLin_spectralRadius_mul_comm_eq {n : ℕ}
     (A B : Matrix (Fin n) (Fin n) ℂ) :
     spectralRadius ℂ (Matrix.toLin' (A * B)) =
       spectralRadius ℂ (Matrix.toLin' (B * A)) := by
-  unfold spectralRadius
+  simp only [spectralRadius_eq_of_unital]
   apply le_antisymm
   · apply iSup₂_le
     intro lam hlam
-    exact le_iSup₂ (α := ENNReal) lam
+    exact le_iSup₂ (f := fun k : ℂ => fun _ => (‖k‖₊ : ENNReal)) lam
       ((toLin_spectrum_mul_comm_iff A B lam).mp hlam)
   · apply iSup₂_le
     intro lam hlam
-    exact le_iSup₂ (α := ENNReal) lam
+    exact le_iSup₂ (f := fun k : ℂ => fun _ => (‖k‖₊ : ENNReal)) lam
       ((toLin_spectrum_mul_comm_iff A B lam).mpr hlam)
 
 /-- repository real-matrix transpose form of

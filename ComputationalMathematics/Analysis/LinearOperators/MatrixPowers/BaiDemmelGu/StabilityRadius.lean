@@ -197,7 +197,7 @@ theorem norm_resolvent_le_inv_sub_norm_sub [Nontrivial A]
     have hEq := (Ring.inverse_mul_eq_iff_eq_mul
       (algebraMap ℂ A z - a) 1
       (resolvent a w * Ring.inverse (1 - q)) hz).2 hright.symm
-    simpa using hEq
+    simpa only [mul_one] using! hEq
   have hInvB : ‖Ring.inverse (1 - q)‖ ≤ (1 - ‖q‖)⁻¹ :=
     norm_ringInverse_one_sub_le q hq
   have hdenq : 0 < 1 - ‖q‖ := sub_pos.mpr hq
@@ -503,7 +503,8 @@ theorem pow_eq_zero_of_unitCircleStabilityRadius_eq_one
     have h : Tendsto (fun r : ℝ => r ^ m) (nhds (0 : ℝ))
         (nhds ((0 : ℝ) ^ m)) :=
       (continuousAt_id.pow m).tendsto
-    simpa [Nat.ne_of_gt hm] using h.mono_left inf_le_left
+    simpa only [zero_pow (Nat.ne_of_gt hm)] using!
+      h.mono_left (show nhdsWithin (0 : ℝ) (Ioo 0 1) ≤ nhds 0 from nhdsWithin_le_nhds)
   have hevent : ∀ᶠ r in nhdsWithin 0 (Ioo (0 : ℝ) 1),
       ‖a ^ m‖ ≤ r ^ m := by
     filter_upwards [self_mem_nhdsWithin] with r hrange
@@ -632,7 +633,6 @@ theorem baiDemmelGuAlpha_le_four (m : ℕ) (hm : 1 ≤ m) :
   · subst m
     unfold baiDemmelGuAlpha
     norm_num [div_self]
-    exact (show ((1 + 1 : ℝ) ^ 2) = 4 by ring).le
   by_cases hm2 : m = 2
   · subst m
     norm_num [baiDemmelGuAlpha]

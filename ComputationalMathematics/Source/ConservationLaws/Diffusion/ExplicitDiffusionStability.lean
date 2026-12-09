@@ -3,7 +3,7 @@ SPDX-License-Identifier: MIT
 -/
 
 import ComputationalMathematics.Source.ConservationLaws.Diffusion.ExplicitDiffusionStep
-import Mathlib.Data.Real.Archimedean
+import Mathlib.Algebra.Order.Archimedean.Real.Basic
 import Mathlib.Tactic.FinCases
 import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.Ring

@@ -3,6 +3,7 @@ SPDX-License-Identifier: MIT
 -/
 
 import Mathlib.Analysis.Calculus.Deriv.Basic
+import Mathlib.Analysis.Calculus.Deriv.Pow
 import Mathlib.Topology.Order.OrderClosed
 import Mathlib.Tactic
 
@@ -13,7 +14,7 @@ One-sided derivatives at thresholds and matching derivative germs support
 calculus for continuous piecewise formulas.
 -/
 
-open MeasureTheory Set Filter
+open Set Filter
 open scoped Topology
 
 namespace NumStability
@@ -27,17 +28,17 @@ theorem hasDerivWithinAt_if_lt_right {f g : ℝ → ℝ} {c x df dg : ℝ}
     HasDerivWithinAt (fun y => if y < c then f y else g y)
       (if x < c then df else dg) (Ioi x) x := by
   by_cases hx : x < c
-  · simp only [if_pos hx]
+  · simp only [ite_eq_left hx]
     apply (hf hx).congr_of_eventuallyEq
     · filter_upwards [(eventually_lt_nhds hx).filter_mono inf_le_left] with y hy
-      simp only [if_pos hy]
-    · simp only [if_pos hx]
-  · simp only [if_neg hx]
+      simp only [ite_eq_left hy]
+    · simp only [ite_eq_left hx]
+  · simp only [ite_eq_right hx]
     apply (hg (le_of_not_gt hx)).congr
     · intro y hy
       have hh : ¬ y < c := by linarith [mem_Ioi.mp hy]
-      simp only [if_neg hh]
-    · simp only [if_neg hx]
+      simp only [ite_eq_right hh]
+    · simp only [ite_eq_right hx]
 
 /-- Two differentiable formulas with matching values and derivatives can be glued
 over any predicate at the point. -/
@@ -47,16 +48,16 @@ theorem hasDerivAt_if_of_eq {f g : ℝ → ℝ} (p : ℝ → Prop) [DecidablePre
   have h₁ : HasDerivWithinAt (fun y => if p y then f y else g y) d {y | p y} x := by
     apply hf.hasDerivWithinAt.congr
     · intro y hy
-      simp only [mem_setOf_eq] at hy
-      simp only [if_pos hy]
+      simp only [mem_ofPred_eq] at hy
+      simp only [ite_eq_left hy]
     · split_ifs <;> simp [heq]
   have h₂ : HasDerivWithinAt (fun y => if p y then f y else g y) d {y | p y}ᶜ x := by
     apply hg.hasDerivWithinAt.congr
     · intro y hy
-      simp only [mem_compl_iff, mem_setOf_eq] at hy
-      simp only [if_neg hy]
+      simp only [mem_compl_iff, mem_ofPred_eq] at hy
+      simp only [ite_eq_right hy]
     · split_ifs <;> simp [heq]
-  exact hasDerivWithinAt_univ.mp (by simpa only [union_compl_self] using h₁.union h₂)
+  exact hasDerivWithinAt_univ.mp (by simpa only [union_compl_self] using! h₁.union h₂)
 
 theorem continuous_if_lt_of_closed {f g : ℝ → ℝ} {c : ℝ}
     (hf : ContinuousOn f (Iic c)) (hg : ContinuousOn g (Ici c)) (heq : f c = g c) :
@@ -66,8 +67,8 @@ theorem continuous_if_lt_of_closed {f g : ℝ → ℝ} {c : ℝ}
   convert hh using 1
   funext y
   by_cases hy : y < c
-  · simp only [if_pos hy, if_neg (not_le.mpr hy)]
-  · simp only [if_neg hy, if_pos (le_of_not_gt hy)]
+  · simp only [ite_eq_left hy, ite_eq_right (not_le.mpr hy)]
+  · simp only [ite_eq_right hy, ite_eq_left (le_of_not_gt hy)]
 
 /-- Squaring the positive part removes the corner at zero. -/
 theorem hasDerivAt_sq_max_zero (x : ℝ) :
@@ -89,7 +90,7 @@ theorem hasDerivAt_sq_max_zero (x : ℝ) :
     · norm_num
   · rw [max_eq_right hx.le]
     have hsq : HasDerivAt (fun y : ℝ => y ^ 2) (2 * x) x := by
-      simpa using (hasDerivAt_id x).pow 2
+      simpa using! (hasDerivAt_id x).pow 2
     apply hsq.congr_of_eventuallyEq
     filter_upwards [eventually_gt_nhds hx] with y hy
     simp [max_eq_right hy.le]

@@ -1,6 +1,6 @@
 -- Rounding.lean
 
-import Mathlib.Data.Real.Basic
+import Mathlib.Basic.Real.Basic
 import Mathlib.Algebra.BigOperators.Group.Finset.Basic
 import Mathlib.Algebra.BigOperators.Fin
 import Mathlib.Tactic.Linarith
@@ -829,9 +829,6 @@ lemma gamma_add_div_one_sub_gamma_le_of_le (fp : FPModel) (k j : ℕ)
     rw [hden_simpl]
     field_simp [hdA, hdB, hd2B, hd2B', hdAB]
     ring_nf
-    norm_num [Nat.rawCast]
-    change A * B * (Nat.rawCast 1 : ℝ) = A * B
-    simp [Nat.rawCast]
   rw [key]
   apply div_nonneg
   · apply mul_nonneg

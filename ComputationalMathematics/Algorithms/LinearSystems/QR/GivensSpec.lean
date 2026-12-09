@@ -8,8 +8,8 @@
 -- When c² + s² = 1, G is orthogonal. Applying G in floating-point
 -- yields ŷ = (G + ΔG)x with ‖ΔG‖_F ≤ c.
 
-import Mathlib.Data.Real.Basic
-import Mathlib.Data.Real.Sqrt
+import Mathlib.Basic.Real.Basic
+import Mathlib.Analysis.Real.Sqrt
 import Mathlib.Algebra.BigOperators.Group.Finset.Basic
 import Mathlib.Algebra.Order.BigOperators.Group.Finset
 import Mathlib.Tactic.Linarith
@@ -529,7 +529,7 @@ theorem givensRotation_orthogonal (n : ℕ) (p q : Fin n) (c s : ℝ)
       if a ∈ (Finset.univ.erase p).erase q then (if a = b then 1 else 0) else 0 := by
     intro a b
     by_cases ha : a ∈ (Finset.univ.erase p).erase q
-    · rw [if_pos ha]
+    · rw [ite_eq_left ha]
       trans ∑ k ∈ (Finset.univ.erase p).erase q,
           if k = a then (if a = b then (1:ℝ) else 0) else 0
       · apply Finset.sum_congr rfl; intro k _
@@ -537,7 +537,7 @@ theorem givensRotation_orthogonal (n : ℕ) (p q : Fin n) (c s : ℝ)
         · subst hka; simp
         · simp [hka]
       · simp [ha]
-    · rw [if_neg ha]
+    · rw [ite_eq_right ha]
       apply Finset.sum_eq_zero; intro k hk
       have hka : k ≠ a := fun heq => ha (heq ▸ hk)
       simp [hka]
@@ -561,36 +561,36 @@ theorem givensRotation_orthogonal (n : ℕ) (p q : Fin n) (c s : ℝ)
     · by_cases hjp : j = p
       · -- (p,p): c*c + (-s)*(-s) + 0 = 1
         subst hip; subst hjp
-        simp only [if_true, if_neg hpq, if_neg hpnr]
+        simp only [if_true, ite_eq_right hpq, ite_eq_right hpnr]
         nlinarith
       · by_cases hjq : j = q
         · -- (p,q): c*s + (-s)*c + 0 = 0 ≠ 1
           subst hip; subst hjq
-          simp only [if_true, if_neg hpq, if_neg hqp, if_neg hpnr]
+          simp only [if_true, ite_eq_right hpq, ite_eq_right hqp, ite_eq_right hpnr]
           ring
         · -- (p, other j): 0 + 0 + 0 = 0 ≠ 1
           subst hip
-          simp only [if_true, if_neg hjp, if_neg hjq, if_neg hpnr]
+          simp only [if_true, ite_eq_right hjp, ite_eq_right hjq, ite_eq_right hpnr]
           simp [Ne.symm hjp]
     · by_cases hiq : i = q
       · by_cases hjp : j = p
         · -- (q,p): s*c + c*(-s) + 0 = 0 ≠ 1
           subst hiq; subst hjp
-          simp only [if_neg hqp, if_true, if_neg hpq, if_neg hqnr]
+          simp only [ite_eq_right hqp, if_true, ite_eq_right hpq, ite_eq_right hqnr]
           ring
         · by_cases hjq : j = q
           · -- (q,q): s*s + c*c + 0 = 1
             subst hiq; subst hjq
-            simp only [if_neg hqp, if_true, if_neg hqnr]
+            simp only [ite_eq_right hqp, if_true, ite_eq_right hqnr]
             nlinarith
           · -- (q, other j): 0
             subst hiq
-            simp only [if_neg hqp, if_true, if_neg hjp, if_neg hjq, if_neg hqnr]
+            simp only [ite_eq_right hqp, if_true, ite_eq_right hjp, ite_eq_right hjq, ite_eq_right hqnr]
             simp [Ne.symm hjq]
       · -- i ∉ {p,q}
         have hir : i ∈ (Finset.univ.erase p).erase q := by
           rw [mem_rest]; exact ⟨hiq, hip⟩
-        simp only [if_neg hip, if_neg hiq, if_pos hir]
+        simp only [ite_eq_right hip, ite_eq_right hiq, ite_eq_left hir]
         by_cases hjp : j = p
         · subst hjp; simp
         · by_cases hjq : j = q
@@ -616,36 +616,36 @@ theorem givensRotation_orthogonal (n : ℕ) (p q : Fin n) (c s : ℝ)
     · by_cases hjp : j = p
       · -- (p,p): c*c + s*s + 0 = 1
         subst hip; subst hjp
-        simp only [if_true, if_neg hpq, if_neg hpnr]
+        simp only [if_true, ite_eq_right hpq, ite_eq_right hpnr]
         nlinarith
       · by_cases hjq : j = q
         · -- (p,q): c*(-s) + s*c + 0 = 0 ≠ 1
           subst hip; subst hjq
-          simp only [if_true, if_neg hpq, if_neg hqp, if_neg hpnr]
+          simp only [if_true, ite_eq_right hpq, ite_eq_right hqp, ite_eq_right hpnr]
           ring
         · -- (p, other j): 0
           subst hip
-          simp only [if_true, if_neg hjp, if_neg hjq, if_neg hpnr]
+          simp only [if_true, ite_eq_right hjp, ite_eq_right hjq, ite_eq_right hpnr]
           simp [Ne.symm hjp]
     · by_cases hiq : i = q
       · by_cases hjp : j = p
         · -- (q,p): (-s)*c + c*s + 0 = 0 ≠ 1
           subst hiq; subst hjp
-          simp only [if_neg hqp, if_true, if_neg hpq, if_neg hqnr]
+          simp only [ite_eq_right hqp, if_true, ite_eq_right hpq, ite_eq_right hqnr]
           ring
         · by_cases hjq : j = q
           · -- (q,q): (-s)*(-s) + c*c + 0 = 1
             subst hiq; subst hjq
-            simp only [if_neg hqp, if_true, if_neg hqnr]
+            simp only [ite_eq_right hqp, if_true, ite_eq_right hqnr]
             nlinarith
           · -- (q, other j): 0
             subst hiq
-            simp only [if_neg hqp, if_true, if_neg hjp, if_neg hjq, if_neg hqnr]
+            simp only [ite_eq_right hqp, if_true, ite_eq_right hjp, ite_eq_right hjq, ite_eq_right hqnr]
             simp [Ne.symm hjq]
       · -- i ∉ {p,q}
         have hir : i ∈ (Finset.univ.erase p).erase q := by
           rw [mem_rest]; exact ⟨hiq, hip⟩
-        simp only [if_neg hip, if_neg hiq, if_pos hir]
+        simp only [ite_eq_right hip, ite_eq_right hiq, ite_eq_left hir]
         by_cases hjp : j = p
         · subst hjp; simp
         · by_cases hjq : j = q

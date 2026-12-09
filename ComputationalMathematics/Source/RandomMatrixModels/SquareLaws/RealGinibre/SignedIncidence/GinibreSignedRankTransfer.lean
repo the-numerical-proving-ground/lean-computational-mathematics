@@ -147,7 +147,7 @@ theorem ginibreIncidenceRootRank_eq_deflatedBelowCount
   rw [ginibreCoordinatesFinMatrix_charpoly,
     ginibreCoordinatesMatrix_chart, hfullRoots,
     Multiset.filter_add, Multiset.card_add,
-    Multiset.filter_singleton, if_neg (lt_irrefl l)]
+    Multiset.filter_singleton, ite_eq_right (lt_irrefl l)]
   rfl
 
 /-- The part of the `k`th regular incidence sheet whose marked root lies

@@ -30,8 +30,8 @@
 -- `gamma` function `gamma fp k = k*u / (1 - k*u)`, proved for the concrete
 -- kernel; it is the same integer as the gamma_4.
 
-import Mathlib.Data.Real.Basic
-import Mathlib.Data.Real.Sqrt
+import Mathlib.Basic.Real.Basic
+import Mathlib.Analysis.Real.Sqrt
 import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.FieldSimp
 import ComputationalMathematics.FloatingPoint.Model

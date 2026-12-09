@@ -163,7 +163,7 @@ theorem rump_sign_real_eigenpair_of_componentwise_growth
     by_cases hzero : matMulVec n A x i = 0
     · simp [d, hzero]
     · have hden : 0 < |matMulVec n A x i| := abs_pos.mpr hzero
-      simp only [d, dif_neg hzero, abs_div, abs_mul, abs_of_nonneg hr]
+      simp only [d, dite_eq_right hzero, abs_div, abs_mul, abs_of_nonneg hr]
       exact (div_le_one hden).2 (hgrowth i)
   have hdaction : ∀ i : Fin n,
       d i * matMulVec n A x i = r * x i := by
@@ -200,7 +200,7 @@ theorem rump_sign_real_eigenpair_of_componentwise_growth
     rw [hpmonic.leadingCoeff]
     norm_num
   have hptop : Tendsto (fun t : ℝ ↦ p.eval t) atTop atTop :=
-    Polynomial.tendsto_atTop_of_leadingCoeff_nonneg p hpdeg hplead
+    Polynomial.tendsto_atTop_of_leadingCoeff_nonneg hpdeg hplead
   obtain ⟨t, htpos, hrt⟩ :=
     ((hptop.eventually_gt_atTop 0).and (eventually_ge_atTop r)).exists
   have hpreval : p.eval r ≤ 0 := by
@@ -253,7 +253,7 @@ theorem rump_normalized_fullCycle_eigenpair
   have hLD_lower : ∀ i j : Fin k, i.val < j.val → LD i j = 0 := by
     intro i j hij
     dsimp [LD]
-    rw [if_neg (Nat.not_le_of_gt hij)]
+    rw [ite_eq_right (Nat.not_le_of_gt hij)]
   obtain ⟨colSign, hcolSign, hLDdom⟩ :=
     exists_columnSignature_lowerTriangular_diagonal_dominance
       LD y hLD_lower
@@ -308,11 +308,11 @@ theorem rump_normalized_fullCycle_eigenpair
     intro j _
     by_cases hij : j.val ≤ i.val
     · dsimp [LD, U]
-      rw [if_pos hij, if_neg (Nat.not_lt_of_ge hij)]
+      rw [ite_eq_left hij, ite_eq_right (Nat.not_lt_of_ge hij)]
       ring
     · have hij' : i.val < j.val := Nat.lt_of_not_ge hij
       dsimp [LD, U]
-      rw [if_neg hij, if_pos hij']
+      rw [ite_eq_right hij, ite_eq_left hij']
       ring
   have hBgrowth : ∀ i : Fin k,
       y i - (∑ j ∈ Finset.Ioi i, y j) ≤ |matMulVec k B v i| := by
@@ -416,7 +416,7 @@ private lemma iterate_period_next {α : Type*}
     (hperiod : f^[k] x = x) (t : Fin k) :
     f (f^[t.val] x) = f^[(finRotate k t).val] x := by
   obtain ⟨m, rfl⟩ := Nat.exists_eq_succ_of_ne_zero (Nat.ne_of_gt hk)
-  rw [finRotate_succ_apply, Fin.val_add_one]
+  rw [coe_finRotate]
   by_cases ht : t = Fin.last m
   · subst t
     simpa [Function.iterate_succ_apply'] using hperiod
@@ -645,7 +645,9 @@ theorem nonempty_rumpEigenpairCertificate_of_subeigenvector
       simpa [K, M] using hKcycle t]
   have hHcycle : ∀ t : Fin k, H t (finRotate k t) = 1 := by
     intro t
-    simp [H, hGcycle t, ne_of_gt (hedge_pos t)]
+    change G t (finRotate k t) / edge t = 1
+    rw [hGcycle]
+    exact div_self (ne_of_gt (hedge_pos t))
   obtain ⟨row0, col0, lam0, z0, hrow0, hcol0, hz0, hlam0, heig0⟩ :=
     rump_normalized_fullCycle_eigenpair hk H hHbound hHcycle
   let w0 : Fin k → ℝ := fun u ↦ col0 u * z0 u
@@ -847,7 +849,7 @@ theorem nonempty_rumpEigenpairCertificate
         toLin_spectralRadius_eq_matrix_spectralRadius _
   have hnorm_eq : ‖mu‖ = scaledSingularSpectralRadius M := by
     have hreal := congrArg ENNReal.toReal hrad_matrix
-    simpa [scaledSingularSpectralRadius] using hreal
+    simpa [scaledSingularSpectralRadius] using! hreal
   apply nonempty_rumpEigenpairCertificate_of_subeigenvector
     hn Ainv E hE ‖mu‖ x
   · simpa [hnorm_eq, M] using hrho

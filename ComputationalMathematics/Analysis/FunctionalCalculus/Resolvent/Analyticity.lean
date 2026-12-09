@@ -32,7 +32,7 @@ W06 semantic leaf. Whole declaration commands are copied from the frozen C0005 o
 --
 --   ANALYTICITY OF THE RESOLVENT (gap (a), now closed).
 --   * `resolvent_hasDerivAt` — `HasDerivAt (resolvent a) (-R(z)^2) z` at each
---       resolvent point (a re-export/rename of `spectrum.hasDerivAt_resolvent`,
+--       resolvent point (a re-export/rename of `spectrum.hasDerivAt_resolvent_const_left`,
 --       stated in this namespace for downstream use).
 --   * `resolvent_differentiableAt` / `resolvent_differentiableOn` — the
 --       `A`-valued resolvent is complex-differentiable at every resolvent point
@@ -102,11 +102,11 @@ variable {A : Type*} [NormedRing A] [NormedAlgebra ℂ A] [CompleteSpace A]
     At every resolvent point `z`, the `A`-valued map `z ↦ resolvent a z` is
     complex-differentiable with derivative `-R(z)²`.  This is the standard
     resolvent identity `dR/dz = -R²`.  (Provided by Mathlib as
-    `spectrum.hasDerivAt_resolvent`; re-exported here for the functional
+    `spectrum.hasDerivAt_resolvent_const_left`; re-exported here for the functional
     calculus.) -/
 theorem resolvent_hasDerivAt (a : A) {z : ℂ} (hz : z ∈ resolventSet ℂ a) :
     HasDerivAt (resolvent a) (-resolvent a z ^ 2) z :=
-  spectrum.hasDerivAt_resolvent hz
+  spectrum.hasDerivAt_resolvent_const_left hz
 
 /-- **Resolvent is differentiable at each resolvent point** (
     ). Immediate from `resolvent_hasDerivAt`. -/

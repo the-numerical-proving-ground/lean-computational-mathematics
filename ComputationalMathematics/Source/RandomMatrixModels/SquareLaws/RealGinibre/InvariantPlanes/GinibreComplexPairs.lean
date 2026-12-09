@@ -56,8 +56,6 @@ theorem map_complexMatrixCharpoly_conj {n : ℕ} (A : GinibreRawMatrix n) :
       complexMatrixCharpoly A := by
   rw [complexMatrixCharpoly, Polynomial.map_map]
   congr 1
-  ext x
-  simp [Complex.conjAe_coe]
 
 /-- The complete complex root multiset of a real characteristic polynomial
 is invariant under conjugation.  Since this is a multiset equality, it
@@ -96,7 +94,7 @@ theorem card_filter_im_eq_zero_complexMatrixCharpoly
   have hc := congrArg Multiset.card hf
   rw [show (Matrix.charpoly (Matrix.of A)).map Complex.ofRealHom =
       complexMatrixCharpoly A by rfl, Multiset.card_map] at hc
-  simpa only [mem_range_complexOfReal_iff] using hc
+  simpa only [mem_range_complexOfReal_iff] using! hc
 
 end NumStability
 

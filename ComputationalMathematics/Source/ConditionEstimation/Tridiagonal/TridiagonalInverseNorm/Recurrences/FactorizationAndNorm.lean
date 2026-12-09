@@ -48,7 +48,7 @@ theorem forward_column_scaled {n : ℕ} (hn : 0 < n)
       forwardColumnNat T t * A_inv first last = A_inv ⟨t, ht⟩ last := by
     intro t
     induction t using Nat.strong_induction_on with
-    | h t ih =>
+    | ind t ih =>
         intro ht
         match t with
         | 0 => simp [forwardColumnNat, first]
@@ -141,7 +141,7 @@ theorem backward_row_scaled {n : ℕ} (hn : 0 < n)
         A_inv first ⟨n - 1 - t, by omega⟩ := by
     intro t
     induction t using Nat.strong_induction_on with
-    | h t ih =>
+    | ind t ih =>
         intro ht
         match t with
         | 0 => simp [backwardRowNat, last]
@@ -215,11 +215,11 @@ theorem backward_row_scaled {n : ℕ} (hn : 0 < n)
               simp [diagAt, col, hn]
             have ha : subAt T (n - (k + 2) + 1) = T.a next := by
               unfold subAt
-              rw [dif_pos (by omega)]
+              rw [dite_eq_left (by omega)]
               congr 1
             have hcAt : superAt T (n - (k + 2) - 1) = T.c target := by
               unfold superAt
-              rw [dif_pos (by omega)]
+              rw [dite_eq_left (by omega)]
               congr 1
             have hc : T.c target ≠ 0 := hIrred.2 target (by simp [target]; omega)
             have htarget : (⟨n - 1 - (k + 2), by omega⟩ : Fin n) = target := rfl
@@ -285,8 +285,8 @@ theorem yResidual_scaled {n : ℕ} (hn : 0 < n)
       A_inv first one at h1
     have hd : diagAt T 0 = T.d first := by simp [diagAt, first, hn]
     have ha : subAt T 1 = T.a one := by simp [subAt, one, hn2]
-    simp only [yResidual, dif_neg (by omega : n ≠ 0),
-      dif_neg hn1]
+    simp only [yResidual, dite_eq_right (by omega : n ≠ 0),
+      dite_eq_right hn1]
     rw [hd, ha]
     calc
       (T.d first * backwardRowNat T (n - 1) +
@@ -392,7 +392,7 @@ theorem backward_column_scaled {n : ℕ} (hn : 0 < n)
         A_inv ⟨n - 1 - t, by omega⟩ first := by
     intro t
     induction t using Nat.strong_induction_on with
-    | h t ih =>
+    | ind t ih =>
         intro ht
         match t with
         | 0 => simp [backwardColumnNat, last]
@@ -527,7 +527,7 @@ theorem forward_row_scaled {n : ℕ} (hn : 0 < n)
       forwardRowNat T t * A_inv last first = A_inv last ⟨t, ht⟩ := by
     intro t
     induction t using Nat.strong_induction_on with
-    | h t ih =>
+    | ind t ih =>
         intro ht
         match t with
         | 0 => simp [forwardRowNat, first]
@@ -656,8 +656,8 @@ theorem qResidual_scaled {n : ℕ} (hn : 0 < n)
       simp [superAt, prev, hn]
     have hd : diagAt T (n - 1) = T.d last := by
       simp [diagAt, last, hn]
-    simp only [qResidual, dif_neg (by omega : n ≠ 0),
-      dif_neg hn1]
+    simp only [qResidual, dite_eq_right (by omega : n ≠ 0),
+      dite_eq_right hn1]
     rw [hc, hd]
     calc
       (T.c prev * forwardRowNat T (n - 2) +
@@ -780,13 +780,13 @@ theorem absInvMul_correct {n : ℕ} (hn : 0 < n)
     have hk : k < n := Finset.mem_range.mp hkmem
     let j : Fin n := ⟨k, hk⟩
     by_cases hki : k < i.val
-    · rw [if_pos hki]
+    · rw [ite_eq_left hki]
       have hfac := hl i j (by simp [j]; omega)
       simp only [lw, lowerWeight]
       simp [finVectorAt, hk]
       rw [hfac, abs_mul]
       ring
-    · rw [if_neg hki]
+    · rw [ite_eq_right hki]
       have hfac := hu i j (by simp [j]; omega)
       simp only [uw, upperWeight]
       simp [finVectorAt, hk]

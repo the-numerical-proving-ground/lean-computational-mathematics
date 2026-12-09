@@ -2,6 +2,8 @@
 SPDX-License-Identifier: MIT
 -/
 
+import Mathlib.Analysis.Calculus.FDeriv.Mul
+import Mathlib.Analysis.Calculus.FDeriv.Pow
 import ComputationalMathematics.Source.ConservationLaws.FluidModels.IsothermalPressureResidualVariationTarget
 import Mathlib.Tactic
 
@@ -43,7 +45,7 @@ private theorem reciprocalPressureResidual_firstVariation
     exact hdiv.neg.mul_const volumeSpace
   have hproduct : HasDerivAt (fun amplitude : ℝ => amplitude * slope amplitude)
       (slope 0) 0 := by
-    simpa using (hasDerivAt_id (0 : ℝ)).mul hslopeDiff.hasDerivAt
+    simpa using! (hasDerivAt_id' (0 : ℝ)).fun_mul hslopeDiff.hasDerivAt
   have hevent :
       (fun amplitude : ℝ =>
         deriv (fun ξ =>
@@ -60,7 +62,7 @@ private theorem reciprocalPressureResidual_firstVariation
         (amplitude * slope amplitude) label := by
       have hinv := hspaceAmplitude.inv (by simpa [state] using hnonzero)
       convert hinv.const_mul (a ^ 2) using 1;
-        simp [slope, state, div_eq_mul_inv]; ring
+        simp [div_eq_mul_inv]; ring
     exact hpressureAmplitude.deriv
   have hresult := hproduct.congr_of_eventuallyEq hevent
   simpa [slope, state] using hresult
@@ -76,8 +78,8 @@ theorem isothermalPressureResidualVariation : isothermalPressureResidualVariatio
   have hpressure : HasDerivAt pressureLaw pressureSlope volumeBackground := by
     have hinv := (hasDerivAt_id (x := volumeBackground)).inv
       (ne_of_gt hvolume)
-    convert hinv.const_mul (a ^ 2) using 1;
-      simp [pressureSlope, div_eq_mul_inv]
+    simpa [pressureLaw, pressureSlope, div_eq_mul_inv, neg_div, mul_neg] using!
+      hinv.const_mul (a ^ 2)
   refine ⟨hpressure, ?_, ?_, ?_, ?_, ?_, ?_⟩
   · intro volumeVariation velocityVariation
     have hvolumeAmplitude : HasDerivAt
@@ -92,12 +94,12 @@ theorem isothermalPressureResidualVariation : isothermalPressureResidualVariatio
           velocityVariation 0 := by
         simpa using ((hasDerivAt_id (x := (0 : ℝ))).mul_const
           velocityVariation).const_add velocityBackground
-      convert hvelocityAmplitude.neg using 1
+      exact HasDerivAt.fun_neg hvelocityAmplitude
     · have hpressureAt :
           HasDerivAt pressureLaw pressureSlope
             (volumeBackground + 0 * volumeVariation) := by
         simpa using hpressure
-      convert hpressureAt.comp 0 hvolumeAmplitude using 1
+      exact HasDerivAt.comp 0 hpressureAt hvolumeAmplitude
   · intro volumeVariation velocityVariation label time
       volumeTime volumeSpace velocityTime velocitySpace
       hvolumeTime hvolumeSpace hvelocityTime hvelocitySpace
@@ -143,8 +145,7 @@ theorem isothermalPressureResidualVariation : isothermalPressureResidualVariatio
       rw [hfun]
       simpa using (hasDerivAt_id (0 : ℝ)).mul_const velocityTime
     refine ⟨hmass, ?_⟩
-    simpa [pressureLaw, pressureSlope] using
-      hvelocityVariation.add hpressureVariation
+    exact HasDerivAt.fun_add hvelocityVariation hpressureVariation
   · intro variationTime variationSpace
     constructor
     · intro hmatrix
@@ -199,9 +200,8 @@ theorem isothermalPressureResidualVariation : isothermalPressureResidualVariatio
       funext time
       ring
     rw [hfun]
-    convert ((hasDerivAt_id (x := (0 : ℝ))).const_mul
-      (volumeBackground * labelSpeed + velocityBackground)).add_const
-      (referenceLocation + volumeBackground * label) using 1; ring
+    rw [add_comm velocityBackground (volumeBackground * labelSpeed)]
+    exact (hasDerivAt_add_const_iff _).2 (hasDerivAt_const_mul _)
   · constructor <;> field_simp [ne_of_gt hvolume]; ring
 
 end NumStability.ConservationLaws

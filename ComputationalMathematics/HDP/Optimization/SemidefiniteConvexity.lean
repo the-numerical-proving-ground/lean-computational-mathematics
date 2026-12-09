@@ -1,6 +1,6 @@
 import ComputationalMathematics.HDP.Optimization.SemidefiniteProgram
 import Mathlib.Analysis.Convex.Basic
-import Mathlib.Data.Real.StarOrdered
+import Mathlib.Algebra.Order.Star.Real
 
 /-!
 # Convexity of finite semidefinite programs

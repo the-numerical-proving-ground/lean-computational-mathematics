@@ -146,11 +146,9 @@ theorem uniformRowOuterGramSample_neg_centered_log_cgf_le_scalar_of_forall_rowNo
             (1 : CStarMatrix (Fin n) (Fin n) ℂ)) =
           (((beta * L : ℝ) : ℂ) •
             (1 : CStarMatrix (Fin n) (Fin n) ℂ)) := by
-      ext i j
-      by_cases hij : i = j
-      · subst j
-        simp
-      · simp [hij]
+      change (beta : ℂ) • ((L : ℂ) • (1 : CStarMatrix (Fin n) (Fin n) ℂ)) =
+        ((beta * L : ℝ) : ℂ) • (1 : CStarMatrix (Fin n) (Fin n) ℂ)
+      rw [smul_smul, Complex.ofReal_mul]
     exact h1.trans (le_of_eq hEq)
   exact hbase.trans (by simpa [beta] using hscaled)
 
@@ -374,7 +372,7 @@ theorem uniformRowTraceProbability_eventProb_uniformRowSampleGram_finiteLoewnerL
     have hTdiv : T / (theta * (s : ℝ)) = ε := by
       dsimp [T]
       field_simp [(ne_of_gt htheta_s)]
-    have hGood : GoodLoewner samples := by
+    have hGood : samples ∈ GoodLoewner := by
       simpa [GoodLoewner, Eneg, hTdiv] using hunscaled
     exact hGood
   exact hEigProb.trans (FiniteProbability.eventProb_mono P hsubset)

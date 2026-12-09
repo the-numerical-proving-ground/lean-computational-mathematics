@@ -3,7 +3,7 @@ import Mathlib.Algebra.BigOperators.Ring.Finset
 import Mathlib.Algebra.Order.BigOperators.Group.Finset
 import Mathlib.Analysis.SpecificLimits.Basic
 import Mathlib.Data.Fintype.BigOperators
-import Mathlib.Data.Real.Basic
+import Mathlib.Basic.Real.Basic
 import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.Ring
 import ComputationalMathematics.Analysis.LinearOperators.MatrixPowers.ExactNormBounds.Complex
@@ -420,10 +420,10 @@ theorem complexMatrixInfNorm_cDiagMatrix_le {n : ℕ} (d : Fin n → ℂ) {c : �
   apply complexMatrixInfNorm_diagonal_le _ hc
   · intro i j hij
     show (if i = j then d i else 0) = 0
-    rw [if_neg hij]
+    rw [ite_eq_right hij]
   · intro i
     show ‖if i = i then d i else 0‖ ≤ c
-    rw [if_pos rfl]
+    rw [ite_eq_left rfl]
     exact hd i
 
 -- ============================================================

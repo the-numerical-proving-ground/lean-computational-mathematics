@@ -34,9 +34,7 @@ theorem burgersInitialPotential_space_rightDeriv (left right x : ℝ) :
   have hd := hasDerivWithinAt_if_lt_right (c := 0)
     (fun _ => ((hasDerivAt_id x).const_mul left).hasDerivWithinAt)
     (fun _ => ((hasDerivAt_id x).const_mul right).hasDerivWithinAt)
-  convert hd using 1
-  simp only [riemannData]
-  split_ifs <;> simp
+  simpa [riemannData, burgersInitialPotential] using! hd
 
 /-- The initial Riemann mass is an endpoint difference of its primitive. -/
 theorem burgersInitialPotential_mass (left right a b : ℝ) :
@@ -85,8 +83,8 @@ theorem burgersRarefactionPotential_initialTrace
     have ht : Tendsto (fun t : ℝ => left * x - left ^ 2 * t / 2)
         (nhdsWithin 0 (Ioi 0)) (nhds (left * x)) := by
       have hc : Continuous (fun t : ℝ => left * x - left ^ 2 * t / 2) := by fun_prop
-      simpa using (hc.continuousAt (x := 0)).tendsto.mono_left inf_le_left
-    simpa only [burgersInitialPotential, if_pos hx] using ht.congr'
+      simpa using! (hc.continuousAt (x := 0)).tendsto.mono_left nhdsWithin_le_nhds
+    simpa only [burgersInitialPotential, ite_eq_left hx] using ht.congr'
       (by
         filter_upwards [hev.filter_mono inf_le_left, self_mem_nhdsWithin] with t ht hpos
         exact (burgersRarefactionPotential_leftRegion left right x t
@@ -97,7 +95,7 @@ theorem burgersRarefactionPotential_initialTrace
         (nhdsWithin 0 (Ioi 0)) (nhds 0) := by
       have hc : Continuous (fun t : ℝ =>
           -(burgersRarefactionProfile left right 0) ^ 2 * t / 2) := by fun_prop
-      simpa using (hc.continuousAt (x := 0)).tendsto.mono_left inf_le_left
+      simpa using! (hc.continuousAt (x := 0)).tendsto.mono_left nhdsWithin_le_nhds
     simpa only [burgersInitialPotential, lt_self_iff_false, if_false, mul_zero]
       using ht.congr' (by
         filter_upwards [self_mem_nhdsWithin] with t hpos
@@ -110,8 +108,8 @@ theorem burgersRarefactionPotential_initialTrace
     have ht : Tendsto (fun t : ℝ => right * x - right ^ 2 * t / 2)
         (nhdsWithin 0 (Ioi 0)) (nhds (right * x)) := by
       have hc : Continuous (fun t : ℝ => right * x - right ^ 2 * t / 2) := by fun_prop
-      simpa using (hc.continuousAt (x := 0)).tendsto.mono_left inf_le_left
-    simpa only [burgersInitialPotential, if_neg (not_lt.mpr hx.le)] using ht.congr'
+      simpa using! (hc.continuousAt (x := 0)).tendsto.mono_left nhdsWithin_le_nhds
+    simpa only [burgersInitialPotential, ite_eq_right (not_lt.mpr hx.le)] using ht.congr'
       (by
         filter_upwards [hev.filter_mono inf_le_left, self_mem_nhdsWithin] with t ht hpos
         exact (burgersRarefactionPotential_rightRegion left right x t

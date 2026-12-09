@@ -95,7 +95,7 @@ theorem finiteWindowLp_not_both_tendsto_zero
     intro j hj
     change finiteWindowLp p (window n) (error0 n) j -
       finiteWindowLp p (window n) (error1 n) j = _
-    simpa only [finiteWindowLp_apply, if_pos hj] using hn j hj
+    simpa only [finiteWindowLp_apply, ite_eq_left hj] using hn j hj
   have hDlim : Tendsto (fun n => weight n * ‖e0 n - e1 n‖) atTop (𝓝 0) := by
     apply squeeze_zero (fun n => mul_nonneg (hwpos n).le (norm_nonneg _))
       (fun n => (mul_le_mul_of_nonneg_left (norm_sub_le (e0 n) (e1 n))

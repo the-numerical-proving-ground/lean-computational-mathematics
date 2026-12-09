@@ -59,12 +59,12 @@ theorem barrlund_normwise_factor_bounds_without_min_premise
   have hUt : opNorm2Le (matTranspose U) (opNorm2 U) :=
     opNorm2Le_transpose U (opNorm2_nonneg U) (opNorm2Le_opNorm2 U)
   have hUrect : rectOpNorm2Le (finiteTranspose U) (opNorm2 U) := by
-    simpa [finiteTranspose, matTranspose] using
+    simpa [finiteTranspose, matTranspose] using!
       opNorm2Le_to_rectOpNorm2Le hUt
   have hGt : opNorm2Le (matTranspose G) (opNorm2 G) :=
     opNorm2Le_transpose G (opNorm2_nonneg G) (opNorm2Le_opNorm2 G)
   have hGrectT : rectOpNorm2Le (finiteTranspose G) (opNorm2 G) := by
-    simpa [finiteTranspose, matTranspose] using
+    simpa [finiteTranspose, matTranspose] using!
       opNorm2Le_to_rectOpNorm2Le hGt
   constructor
   · simpa [G] using
@@ -116,11 +116,11 @@ theorem barrlund_normwise_source_ratio_without_min_premise
   have hLrect : rectMatMul L Linv = idMatrix n := by
     ext i j
     have hij := congrArg (fun M : Matrix (Fin n) (Fin n) ℝ => M i j) hLLinv
-    simpa [rectMatMul, Matrix.mul_apply, idMatrix] using hij
+    simpa [rectMatMul, Matrix.mul_apply, idMatrix] using! hij
   have hUrect : rectMatMul Uinv U = idMatrix n := by
     ext i j
     have hij := congrArg (fun M : Matrix (Fin n) (Fin n) ℝ => M i j) hUinvU
-    simpa [rectMatMul, Matrix.mul_apply, idMatrix] using hij
+    simpa [rectMatMul, Matrix.mul_apply, idMatrix] using! hij
   have hLpos : 0 < opNorm2 L :=
     opNorm2_pos_of_rectMatMul_right_inverse L Linv hLrect
   have hUpos : 0 < opNorm2 U :=

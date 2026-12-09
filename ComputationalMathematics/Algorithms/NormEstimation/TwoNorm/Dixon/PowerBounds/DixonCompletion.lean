@@ -4,7 +4,7 @@ import Mathlib.Algebra.BigOperators.Ring.Finset
 import Mathlib.Algebra.Order.BigOperators.Group.Finset
 import Mathlib.Analysis.Matrix.Order
 import Mathlib.Analysis.Real.Pi.Bounds
-import Mathlib.Data.Real.Basic
+import Mathlib.Basic.Real.Basic
 import Mathlib.LinearAlgebra.Matrix.Block
 import Mathlib.LinearAlgebra.Matrix.NonsingularInverse
 import Mathlib.MeasureTheory.Integral.MeanInequalities
@@ -53,7 +53,7 @@ theorem Closure_quadForm_power_lower_of_unit_eigenvector {n : ℕ}
   have hHsym : IsSymmetricFiniteMatrix H := by
     simpa [H] using Closure_matPow_symmetric M hM k
   have hHeig : finiteMatVec H v = fun i => lam ^ k * v i := by
-    simpa [H, finiteMatVec, matMulVec] using
+    simpa [H, finiteMatVec, matMulVec] using!
       Closure_matPow_mulVec_eigenvector M v lam hEig k
   have hyorth : (∑ i : Fin n, v i * y i) = 0 := by
     calc

@@ -123,7 +123,7 @@ theorem companion_orderAtLeastThree_isStarNormal_iff
       by_cases hi : i = ell
       · subst i
         simp [ell]
-      · rw [if_neg hi]
+      · rw [ite_eq_right hi]
         apply ha
         · have hiv : i.val ≠ m + 2 := by
             intro hiv

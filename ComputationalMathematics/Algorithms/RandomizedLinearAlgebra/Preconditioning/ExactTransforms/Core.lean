@@ -2,7 +2,7 @@ import Mathlib.Algebra.BigOperators.Group.Finset.Basic
 import Mathlib.Algebra.Order.BigOperators.Group.Finset
 import Mathlib.Analysis.SpecialFunctions.Trigonometric.Series
 import Mathlib.Data.Fin.Tuple.Basic
-import Mathlib.Data.Real.Basic
+import Mathlib.Basic.Real.Basic
 import Mathlib.Tactic.Ring
 import ComputationalMathematics.Algorithms.MatMul
 import ComputationalMathematics.Algorithms.RandomizedLinearAlgebra.Sampling.LeverageScore.Core
@@ -8930,9 +8930,9 @@ theorem rademacherSignVector_sub_flip {m : ℕ} (i j : Fin m)
       if j = i then 2 * rademacherSignVector ω i else 0 := by
   by_cases hji : j = i
   · subst j
-    rw [if_pos rfl, rademacherSignVector_flip_self]
+    rw [ite_eq_left rfl, rademacherSignVector_flip_self]
     ring
-  · rw [if_neg hji, rademacherSignVector_flip_of_ne i j ω hji]
+  · rw [ite_eq_right hji, rademacherSignVector_flip_of_ne i j ω hji]
     ring
 
 theorem rademacherTrace_card (m : ℕ) :
@@ -10079,7 +10079,7 @@ theorem rademacherTraceProbability_expectationReal_sign_pair_mul_sign_pair_eq
         apply congrArg P.expectationReal
         funext ω
         ring
-      rw [if_pos ⟨rfl, rfl⟩]
+      rw [ite_eq_left ⟨rfl, rfl⟩]
       exact hshape.trans hsame
     · have hzero :=
         rademacherTraceProbability_expectationReal_sign_four_eq_zero_of_left_unpaired
@@ -10102,7 +10102,7 @@ theorem rademacherTraceProbability_expectationReal_sign_pair_mul_sign_pair_eq
       have hnot_rev : ¬ (a = d ∧ b = a) := by
         intro h
         exact hab h.2.symm
-      rw [if_neg hnot_same, if_neg hnot_rev]
+      rw [ite_eq_right hnot_same, ite_eq_right hnot_rev]
       exact hshape.trans hzero
   · by_cases had : a = d
     · subst d
@@ -10126,7 +10126,7 @@ theorem rademacherTraceProbability_expectationReal_sign_pair_mul_sign_pair_eq
         have hnot_same : ¬ (a = b ∧ b = a) := by
           intro h
           exact hab h.1
-        rw [if_neg hnot_same, if_pos ⟨rfl, rfl⟩]
+        rw [ite_eq_right hnot_same, ite_eq_left ⟨rfl, rfl⟩]
         exact hshape.trans hrev
       · have hzero :=
           rademacherTraceProbability_expectationReal_sign_four_eq_zero_of_left_unpaired
@@ -10149,7 +10149,7 @@ theorem rademacherTraceProbability_expectationReal_sign_pair_mul_sign_pair_eq
         have hnot_rev : ¬ (a = a ∧ b = c) := by
           intro h
           exact hbc h.2
-        rw [if_neg hnot_same, if_neg hnot_rev]
+        rw [ite_eq_right hnot_same, ite_eq_right hnot_rev]
         exact hshape.trans hzero
     · have hzero :=
         rademacherTraceProbability_expectationReal_sign_four_eq_zero_of_left_unpaired
@@ -10172,7 +10172,7 @@ theorem rademacherTraceProbability_expectationReal_sign_pair_mul_sign_pair_eq
       have hnot_rev : ¬ (a = d ∧ b = c) := by
         intro h
         exact had h.1
-      rw [if_neg hnot_same, if_neg hnot_rev]
+      rw [ite_eq_right hnot_same, ite_eq_right hnot_rev]
       exact hshape.trans hzero
 
 /-- Exact MGF factorization for a finite Rademacher signed linear form.
@@ -10303,7 +10303,7 @@ theorem rademacherTraceProbability_expectationReal_exp_sum_mul_sign_le_exp_sum_s
   calc
     (∏ k : Fin m, (Real.exp (a k) + Real.exp (-(a k))) / 2)
         ≤ ∏ k : Fin m, Real.exp ((a k) ^ 2 / 2) := by
-          apply Finset.prod_le_prod
+          apply Finset.prod_le_prod₀
           · intro k _
             exact div_nonneg
               (add_nonneg (le_of_lt (Real.exp_pos (a k)))
@@ -11961,7 +11961,7 @@ theorem fl_countSketchSparseGramDot_perturb_bound
     countSketchSparseGramFullFpPerturbBudget,
     countSketchSparseGramDotRoundoffBudget,
     countSketchSparseGramApplyPerturbBudget,
-    B, Bhat, E] using hmain
+    B, Bhat, E] using! hmain
 
 /-- Sparse floating-point CountSketch matrix application with one exact
 permutation of the selected bucket entries for each output row.  This covers
@@ -12130,7 +12130,7 @@ theorem fl_countSketchSparseGramDotPermuted_perturb_bound
     countSketchSparseGramPermutedFullFpPerturbBudget,
     countSketchSparseGramDotRoundoffPermutedBudget,
     countSketchSparseGramApplyPermutedPerturbBudget,
-    B, Bhat, E] using hmain
+    B, Bhat, E] using! hmain
 
 /-- Sum over a padded `Fin (b + 1)` index set whose last entry is zero.
 This helper lets tree-reduction bucket routines cover empty CountSketch
@@ -12506,7 +12506,7 @@ theorem fl_countSketchSparseGramDotTree_perturb_bound
     countSketchSparseGramTreeFullFpPerturbBudget,
     countSketchSparseGramDotRoundoffTreeBudget,
     countSketchSparseGramApplyTreePerturbBudget,
-    B, Bhat, E] using hmain
+    B, Bhat, E] using! hmain
 
 /-- Exact CountSketch output deviation caused only by storing the realized sign
 table before using it in the sparse bucket routine.  The hash and probability
@@ -12657,7 +12657,7 @@ theorem fl_countSketchSparseApplyWithStoredSign_entry_error_bound
       preconditionRows (countSketchRows hash sign) A i j| ≤
       countSketchSparseApplyStoredSignEntryFpAbsBudget
         fp hash sign signhat A i j := by
-  simpa [fl_countSketchSparseApplyWithStoredSign] using
+  simpa [fl_countSketchSparseApplyWithStoredSign] using!
     fl_countSketchSparseApplyEntry_withStoredSign_error_bound
       fp hash sign signhat A i j (hb i)
 
@@ -12782,7 +12782,7 @@ theorem fl_countSketchSparseGramDotWithStoredSign_perturb_bound
     countSketchSparseGramStoredSignFullFpPerturbBudget,
     countSketchSparseGramDotRoundoffStoredSignBudget,
     countSketchSparseGramApplyStoredSignPerturbBudget,
-    B, Bhat, E] using hmain
+    B, Bhat, E] using! hmain
 
 /-- Exact CountSketch output deviation caused by storing the realized sign
 table, stated for any fixed permutation of the selected bucket entries.  The
@@ -13093,7 +13093,7 @@ theorem fl_countSketchSparseGramDotWithStoredSignPermuted_perturb_bound
     countSketchSparseGramStoredSignPermutedFullFpPerturbBudget,
     countSketchSparseGramDotRoundoffStoredSignPermutedBudget,
     countSketchSparseGramApplyStoredSignPermutedPerturbBudget,
-    B, Bhat, E] using hmain
+    B, Bhat, E] using! hmain
 
 /-- Concrete stored-sign permuted-bucket CountSketch Gram bound for signs
 copied by `fl_mul sign_i 1`. -/
@@ -13476,7 +13476,7 @@ theorem fl_countSketchSparseGramDotWithStoredSignTree_perturb_bound
     countSketchSparseGramStoredSignTreeFullFpPerturbBudget,
     countSketchSparseGramDotRoundoffStoredSignTreeBudget,
     countSketchSparseGramApplyStoredSignTreePerturbBudget,
-    B, Bhat, E] using hmain
+    B, Bhat, E] using! hmain
 
 /-- Concrete stored-sign tree-reduced CountSketch Gram bound for signs copied
 by `fl_mul sign_i 1`. -/
@@ -13645,7 +13645,7 @@ theorem fl_countSketchSparseGramDot_rowGram_perturb_bound_of_hash_injective
   have hgram :
       rowSketchGram (preconditionRows (countSketchRows hash sign) A) =
         rowGram A := by
-    simpa [rowSketchGram, rowGram] using
+    simpa [rowSketchGram, rowGram] using!
       rowGram_preconditionRows_countSketchRows_eq_of_hash_injective
         hash sign A hinj hsign
   simpa [hgram] using hmain
@@ -13846,7 +13846,7 @@ theorem countSketchRows_inner_col_mul_eq {r m n : ℕ}
       else 0 := by
   classical
   by_cases h : hash a = hash b
-  · rw [if_pos h]
+  · rw [ite_eq_left h]
     calc
       (∑ i : Fin r,
         (countSketchRows hash sign i a * A a j) *
@@ -13869,7 +13869,7 @@ theorem countSketchRows_inner_col_mul_eq {r m n : ℕ}
               simp at hmem
       _ = sign a * sign b * A a j * A b l := by
             simp [countSketchRows, h, mul_left_comm, mul_comm]
-  · rw [if_neg h]
+  · rw [ite_eq_right h]
     apply Finset.sum_eq_zero
     intro i _
     by_cases ha : hash a = i
@@ -14563,7 +14563,7 @@ theorem finiteQuadraticForm_rowGram_eq_vecNorm2Sq_rectMatMulVec
     vecNorm2Sq_rowSketch_linearCombination_eq_quadratic_rowSketchGram
       (B := A) x
   simpa [finiteQuadraticForm, finiteMatVec, matMulVec, rectMatMulVec,
-    rowSketchGram, rowGram] using h.symm
+    rowSketchGram, rowGram] using! h.symm
 
 /-- A one-column row Gram is the squared norm of its column. -/
 theorem rowGram_singleton_col_eq_vecNorm2Sq {m : ℕ}
@@ -18755,7 +18755,7 @@ theorem sylvesterHadamardSignPattern_col_inner
       if i = j then ((2 ^ p : ℕ) : ℝ) else 0 := by
   by_cases hij : i = j
   · subst j
-    rw [if_pos rfl]
+    rw [ite_eq_left rfl]
     have hS := sylvesterHadamardSignPattern_isSignPattern p
     calc
       (∑ k : Fin (2 ^ p),
@@ -19682,7 +19682,7 @@ theorem signedHadamard_row_vecNorm2_convex
           (rowNormSq
             (preconditionRows (matMul m H (diagMatrix x)) U) i)) := by
   simpa [FiniteVecConvex, vecNorm2, rowNormSq,
-    signedHadamardPreconditionRows_entry] using
+    signedHadamardPreconditionRows_entry] using!
     (vecNorm2_linear_combination_convex
       (fun k : Fin m => fun j : Fin n => H i k * U k j))
 

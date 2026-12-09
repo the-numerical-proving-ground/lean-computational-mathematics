@@ -42,7 +42,6 @@ theorem integral_abs_mul_exp_neg_mul_sq (b : ℝ) (hb : 0 < b) :
     rw [hgamma]
     have hG : Real.Gamma (((1 : ℝ) + 1) / 2) = 1 := by
       norm_num
-      exact Real.Gamma_one
     rw [hG]
     norm_num [Real.rpow_neg_one]
     ring
@@ -125,7 +124,8 @@ theorem gaussianReal_prod_map_sub :
     rw [← Measure.map_map measurable_neg measurable_snd]
     simp [μ, gaussianReal_map_neg]
   have hadd := gaussianReal_add_gaussianReal_of_indepFun
-    hInd.neg_right hfst hsndNeg
+    hInd.neg_right ⟨measurable_fst.aemeasurable, hfst⟩
+      ⟨measurable_snd.neg.aemeasurable, hsndNeg⟩
   change (μ.prod μ).map ((fun p : ℝ × ℝ => p.1) +
     -(fun p : ℝ × ℝ => p.2)) = gaussianReal 0 2
   convert hadd using 1
@@ -145,7 +145,7 @@ theorem integral_abs_standardGaussian_difference :
   calc
     (∫ p : ℝ × ℝ, |p.1 - p.2| ∂μ) =
         ∫ x : ℝ, |x| ∂μ.map sub := by
-      rw [integral_map hsub measurable_abs.aestronglyMeasurable]
+      rw [integral_map hsub continuous_abs.measurable.aestronglyMeasurable]
     _ = ∫ x : ℝ, |x| ∂gaussianReal 0 2 := by
       rw [show μ.map sub = gaussianReal 0 2 by
         simpa [μ, sub] using gaussianReal_prod_map_sub]

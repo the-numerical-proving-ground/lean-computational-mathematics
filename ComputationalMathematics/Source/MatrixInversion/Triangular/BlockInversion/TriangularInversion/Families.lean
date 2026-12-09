@@ -3,7 +3,7 @@ import Mathlib.Algebra.BigOperators.Group.Finset.Basic
 import Mathlib.Algebra.BigOperators.Ring.Finset
 import Mathlib.Algebra.Order.BigOperators.Group.Finset
 import Mathlib.Analysis.Asymptotics.Lemmas
-import Mathlib.Data.Real.Basic
+import Mathlib.Basic.Real.Basic
 import Mathlib.LinearAlgebra.Matrix.Orthogonal
 import Mathlib.Tactic.FieldSimp
 import Mathlib.Tactic.Linarith
@@ -461,7 +461,7 @@ theorem maxEntryNorm_mul_family_isBigO_one {ι : Type*}
           (maxEntryNormRect_nonneg hm hn (A t)))
         (maxEntryNormRect_nonneg hn hp (B t))
     · intro t
-      simpa [productBound, rectMatMul, Matrix.mul_apply] using
+      simpa [productBound, rectMatMul, Matrix.mul_apply] using!
         maxEntryNormRect_rectMatMul_le hm hn hp (A t) (B t)
   exact hdom.trans hproductBound
 
@@ -537,7 +537,7 @@ theorem Method2BStepFamily.updateDelta_family
         maxEntryNormRect hm hr (DeltaFirst t * X11 t) ≤
             (r : ℝ) * maxEntryNormRect hm hr (DeltaFirst t) *
               maxEntryNormRect hr hr (X11 t) := by
-          simpa [rectMatMul, Matrix.mul_apply] using
+          simpa [rectMatMul, Matrix.mul_apply] using!
             maxEntryNormRect_rectMatMul_le hm hr hr
               (DeltaFirst t) (X11 t)
         _ = maxEntryNormRect hm hr (DeltaFirst t) *
@@ -637,7 +637,7 @@ theorem Method2BStepFamily.offdiag_residual_family
               (method2B_updateDelta
                 (DeltaFirst t) (X11 t) (DeltaSecond t)) *
               maxEntryNormRect hr hr (L11 t) := by
-          simpa [rectMatMul, Matrix.mul_apply] using
+          simpa [rectMatMul, Matrix.mul_apply] using!
             maxEntryNormRect_rectMatMul_le hm hr hr
               (method2B_updateDelta
                 (DeltaFirst t) (X11 t) (DeltaSecond t)) (L11 t)
@@ -663,7 +663,7 @@ theorem Method2BStepFamily.offdiag_residual_family
         maxEntryNormRect hm hr ((X22 t * L21 t) * Delta11 t) ≤
             (r : ℝ) * maxEntryNormRect hm hr (X22 t * L21 t) *
               maxEntryNormRect hr hr (Delta11 t) := by
-          simpa [rectMatMul, Matrix.mul_apply] using
+          simpa [rectMatMul, Matrix.mul_apply] using!
             maxEntryNormRect_rectMatMul_le hm hr hr
               (X22 t * L21 t) (Delta11 t)
         _ = maxEntryNormRect hr hr (Delta11 t) *

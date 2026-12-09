@@ -2,6 +2,7 @@
 SPDX-License-Identifier: MIT
 -/
 
+import Mathlib.Analysis.Calculus.Deriv.Mul
 import ComputationalMathematics.Source.ConservationLaws.Elasticity.PWaveMatrixSystemTarget
 import ComputationalMathematics.Source.ConservationLaws.Models.LongitudinalMotionSystem
 import Mathlib.Tactic
@@ -52,7 +53,7 @@ theorem pWaveMatrixSystem : pWaveMatrixSystemTarget := by
   · ext i
     fin_cases i
     · simpa [pWaveCoefficientMatrix, Matrix.mulVec, dotProduct,
-        Fin.sum_univ_two] using hfirst'
+        Fin.sum_univ_two] using! hfirst'
     · have hd : density ≠ 0 := ne_of_gt hdensity
       simp [pWaveCoefficientMatrix]
       field_simp [hd]

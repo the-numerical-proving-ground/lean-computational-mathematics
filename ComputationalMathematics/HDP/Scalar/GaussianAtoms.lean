@@ -19,8 +19,8 @@ open NumStability.HDP.Scalar.LimitTheorems
 /-- Every singleton has literal zero `ℝ≥0∞` mass under the standard-normal law. -/
 theorem standardNormalLaw_singleton (x : ℝ) :
     standardNormalLaw {x} = 0 := by
-  letI : NoAtoms (gaussianReal 0 1) :=
-    noAtoms_gaussianReal (by norm_num : (1 : NNReal) ≠ 0)
+  let _ : NullSingletonClass (gaussianReal 0 1) :=
+    nullSingletonClass_gaussianReal (by norm_num : (1 : NNReal) ≠ 0)
   rw [standardNormalLaw, measure_singleton]
 
 /-- Real-valued corollary of `standardNormalLaw_singleton`. -/

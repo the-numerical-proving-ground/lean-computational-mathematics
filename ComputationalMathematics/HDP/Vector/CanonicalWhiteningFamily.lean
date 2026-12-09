@@ -104,7 +104,7 @@ theorem canonical_first_case_whitening_family :
       ext j k
       have hprod := (hZLaw i).comp
         ((measurable_pi_apply j).mul (measurable_pi_apply k))
-      simpa only [Covariance.secondMomentMatrix, Function.comp_def] using hprod.integral_eq
+      simpa only [Covariance.secondMomentMatrix, Function.comp_def] using! hprod.integral_eq
     exact hMoments.trans hIso
   have hWIso : ∀ o, Isotropy.IsIsotropic μ (fun j ω ↦ W o ω j) := by
     intro o

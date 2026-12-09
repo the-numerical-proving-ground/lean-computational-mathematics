@@ -3,7 +3,7 @@ import Mathlib.Algebra.BigOperators.Ring.Finset
 import Mathlib.Algebra.Order.BigOperators.Group.Finset
 import Mathlib.Data.Finset.Max
 import Mathlib.Data.Fintype.BigOperators
-import Mathlib.Data.Real.Basic
+import Mathlib.Basic.Real.Basic
 import Mathlib.Tactic.FieldSimp
 import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.Ring
@@ -2261,8 +2261,8 @@ theorem jacobi_splitting_abs (n : ℕ) (A : Fin n → Fin n → ℝ)
   intro i j
   by_cases hij : i = j
   · subst hij
-    rw [hM i i, if_pos rfl, hN i i, hM i i, if_pos rfl, sub_self, abs_zero, add_zero]
-  · rw [hM i j, if_neg hij, hN i j, hM i j, if_neg hij, zero_sub, abs_zero, zero_add, abs_neg]
+    rw [hM i i, ite_eq_left rfl, hN i i, hM i i, ite_eq_left rfl, sub_self, abs_zero, add_zero]
+  · rw [hM i j, ite_eq_right hij, hN i j, hM i j, ite_eq_right hij, zero_sub, abs_zero, zero_add, abs_neg]
 
 -- ============================================================
 --   SOR specialization

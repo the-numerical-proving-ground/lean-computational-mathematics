@@ -2,6 +2,8 @@
 SPDX-License-Identifier: MIT
 -/
 
+import Mathlib.Analysis.Calculus.Deriv.Add
+import Mathlib.Analysis.Calculus.Deriv.Mul
 import ComputationalMathematics.Source.ConservationLaws.GasDynamics.GasPrimitivePrimitiveLinearizationTarget
 import Mathlib.Tactic
 
@@ -14,7 +16,7 @@ namespace NumStability.ConservationLaws
 private theorem amplitude_mul_hasDerivAt
     (g : ℝ → ℝ) (hg : DifferentiableAt ℝ g 0) :
     HasDerivAt (fun amplitude => amplitude * g amplitude) (g 0) 0 := by
-  simpa using (hasDerivAt_id (0 : ℝ)).mul hg.hasDerivAt
+  simpa using! (hasDerivAt_id' (0 : ℝ)).fun_mul hg.hasDerivAt
 
 /-- At a constant positive-density state, the first amplitude variation of
 the primitive nonlinear residual is exactly the pressure-velocity acoustic
@@ -45,25 +47,25 @@ theorem primitiveLinearization :
   have hpAmplitude :
       HasDerivAt (fun amplitude : ℝ => p0 + amplitude * pValue)
         pValue 0 := by
-    convert (hasDerivAt_const (0 : ℝ) p0).add
-      ((hasDerivAt_id (0 : ℝ)).mul_const pValue) using 1; simp
+    exact HasDerivAt.const_add _ (hasDerivAt_mul_const _)
   have huAmplitude :
       HasDerivAt (fun amplitude : ℝ =>
         backgroundVelocity + amplitude * uValue) uValue 0 := by
-    convert (hasDerivAt_const (0 : ℝ) backgroundVelocity).add
-      ((hasDerivAt_id (0 : ℝ)).mul_const uValue) using 1; simp
+    exact HasDerivAt.const_add _ (hasDerivAt_mul_const _)
   have hRAmplitude : DifferentiableAt ℝ
       (fun amplitude : ℝ =>
         densityFromPressure (p0 + amplitude * pValue)) 0 := by
     have hRdiff' : DifferentiableAt ℝ densityFromPressure
         (p0 + 0 * pValue) := by simpa [p0] using hRdiff
-    exact hRdiff'.comp 0 hpAmplitude.differentiableAt
+    exact DifferentiableAt.fun_comp' (0 : ℝ)
+      (f := fun amplitude => p0 + amplitude * pValue) hRdiff' hpAmplitude.differentiableAt
   have hSAmplitude : DifferentiableAt ℝ
       (fun amplitude : ℝ =>
         slopeFromPressure (p0 + amplitude * pValue)) 0 := by
     have hSdiff' : DifferentiableAt ℝ slopeFromPressure
         (p0 + 0 * pValue) := by simpa [p0] using hSdiff
-    exact hSdiff'.comp 0 hpAmplitude.differentiableAt
+    exact DifferentiableAt.fun_comp' (0 : ℝ)
+      (f := fun amplitude => p0 + amplitude * pValue) hSdiff' hpAmplitude.differentiableAt
   have hRAmplitudeInv : DifferentiableAt ℝ
       (fun amplitude : ℝ =>
         (densityFromPressure (p0 + amplitude * pValue))⁻¹) 0 := by

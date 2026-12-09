@@ -1,7 +1,7 @@
 --
 
 import Mathlib.Data.List.Permutation
-import Mathlib.Data.Real.Basic
+import Mathlib.Basic.Real.Basic
 import Mathlib.Order.Interval.Finset.Nat
 import Mathlib.Tactic
 

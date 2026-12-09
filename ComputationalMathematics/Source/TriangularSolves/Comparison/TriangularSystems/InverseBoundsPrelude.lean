@@ -1,6 +1,6 @@
 import Mathlib.Data.Finset.Max
 import Mathlib.Data.Matrix.Basis
-import Mathlib.Data.Sign.Basic
+import Mathlib.Basic.Sign.Basic
 import Mathlib.LinearAlgebra.Matrix.ToLinearEquiv
 import Mathlib.Order.Interval.Finset.Fin
 import ComputationalMathematics.Algorithms.LU.GrowthFactor
@@ -3890,7 +3890,7 @@ lemma ZInvFormula_nonneg (n : ℕ) {α β : ℝ}
     · have hpow : 0 ≤ (1 + β) ^ (j.val - i.val - 1) := by
         apply pow_nonneg
         linarith
-      rw [stressUpperInvFormula, if_neg hij, if_pos hlt]
+      rw [stressUpperInvFormula, ite_eq_right hij, ite_eq_left hlt]
       exact mul_nonneg hscale (mul_nonneg hβ hpow)
     · simp [stressUpperInvFormula, hij, hlt]
 

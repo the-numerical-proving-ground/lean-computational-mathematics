@@ -2558,7 +2558,7 @@ theorem fl_householderStoredPanel_sequence_leadingBlock_offdiag_budget_of_exact_
           (by simpa [col, qrLeadingColumn] using hjk)
       have hstop : stop = j.val + 1 := by
         simp [stop, qrLeadingOffdiagStop, hjk]
-      simpa [stop, hstop] using hpres
+      simpa [stop, hstop] using! hpres
     · have hle : j.val ≤ k := Nat.le_of_lt_succ j.isLt
       have heq : j.val = k := le_antisymm hle (le_of_not_gt hjk)
       simp [stop, qrLeadingOffdiagStop, heq]
@@ -2898,7 +2898,7 @@ theorem vecNorm2Sq_qrLeadingRow_padded_eq {m k : ℕ}
     intro i _ hi
     simp only [Finset.mem_filter, Finset.mem_univ, true_and] at hi
     have hzero : padded i = 0 := by
-      exact dif_neg hi
+      exact dite_eq_right hi
     simp [hzero]
   calc
     vecNorm2Sq
@@ -2924,7 +2924,7 @@ theorem vecNorm2Sq_qrLeadingRow_padded_eq {m k : ℕ}
             simp [qrLeadingRow]
           have hpad : padded (qrLeadingRow m k hkm r) = v r := by
             dsimp [padded]
-            rw [dif_pos hlt]
+            rw [dite_eq_left hlt]
             rw [hrow]
           rw [hpad]
     _ = vecNorm2Sq v := by

@@ -34,8 +34,8 @@ theorem pow_two_le_packingNumberAt_toNat_mul_hammingBallVolume (n m : ℕ) :
   have hENat : (2 ^ n : ℕ∞) ≤
       binaryHammingPackingNumberAt n m * hammingBallVolume n m :=
     hbounds.1.trans hmono
-  rw [← ENat.coe_toNat hfinite] at hENat
-  exact ENat.coe_le_coe.mp (by simpa only [Nat.cast_mul] using hENat)
+  rw [← ENat.natCast_toNat hfinite] at hENat
+  exact ENat.natCast_le_natCast.mp (by simpa only [Nat.cast_mul, Nat.cast_pow, Nat.cast_ofNat] using! hENat)
 
 /-- The real logarithmic length condition implies the power comparison used
 to cancel the Hamming-ball estimate. -/
@@ -99,8 +99,8 @@ noncomputable def errorCorrectingCodeOfLengthLogBound
       (Set.univ : Set (BinaryHammingSpace n))).trans_lt (by simp)
   have hpack : ENat.card (BinaryWord k) ≤ binaryHammingPackingNumber n r := by
     rw [ENat.card_eq_coe_fintype_card, card_binaryWord]
-    rw [← ENat.coe_toNat hfinite]
-    exact ENat.coe_le_coe.mpr (by simpa [hsame] using hpackNat)
+    rw [← ENat.natCast_toNat hfinite]
+    exact ENat.natCast_le_natCast.mpr (by simpa [hsame] using hpackNat)
   exact errorCorrectingCodeOfPacking hpack
 
 end NumStability.HDP.Coding

@@ -1,7 +1,7 @@
 import Mathlib.Algebra.BigOperators.Group.Finset.Basic
 import Mathlib.Algebra.Order.BigOperators.Group.Finset
 import Mathlib.Analysis.Matrix.Spectrum
-import Mathlib.Data.Real.Basic
+import Mathlib.Basic.Real.Basic
 import Mathlib.LinearAlgebra.Matrix.Rank
 import Mathlib.Tactic.FieldSimp
 import Mathlib.Tactic.Linarith
@@ -646,7 +646,7 @@ theorem leastSquaresLsAugmented_numerator_bound_of_perturbation_bounds {m n : �
         ν (realVecToComplex left) + ν (realVecToComplex right) := by
     have h := realVecToComplex_norm_add_le hν left right
     simpa [major, left, right, constrainedLeastSquaresLsAugmentedMajorant,
-      constrainedLeastSquaresLsAugmentedLeftMajorant, constrainedLeastSquaresLsAugmentedRightMajorant] using h
+      constrainedLeastSquaresLsAugmentedLeftMajorant, constrainedLeastSquaresLsAugmentedRightMajorant] using! h
   have hbound :
       ν (realVecToComplex z) ≤
         eps * (ν (realVecToComplex left) + ν (realVecToComplex right)) := by
@@ -916,7 +916,7 @@ theorem lsAugmented_numerator_bound_of_perturbation_bounds {m n : ℕ}
         ν (realVecToComplex left) + ν (realVecToComplex right) := by
     have h := realVecToComplex_norm_add_le hν left right
     simpa [major, left, right, lsAugmentedMajorant,
-      lsAugmentedLeftMajorant, lsAugmentedRightMajorant] using h
+      lsAugmentedLeftMajorant, lsAugmentedRightMajorant] using! h
   have hbound :
       ν (realVecToComplex z) ≤
         eps * (ν (realVecToComplex left) + ν (realVecToComplex right)) := by
@@ -1660,7 +1660,7 @@ theorem lsProjector_apply_self {m : ℕ} (s : Fin m → ℝ)
   unfold lsProjector vecNorm2Sq
   let D : ℝ := ∑ k : Fin m, s k ^ 2
   have hD : D ≠ 0 := by
-    simpa [D] using hsq
+    simpa [D] using! hsq
   change (∑ j : Fin m, (s i * s j / D) * s j) = s i
   calc
     (∑ j : Fin m, (s i * s j / D) * s j)
@@ -1737,7 +1737,7 @@ theorem lsProjector_idempotent {m : ℕ} (s : Fin m → ℝ)
   unfold matMul lsProjector vecNorm2Sq
   let D : ℝ := ∑ k : Fin m, s k ^ 2
   have hD : D ≠ 0 := by
-    simpa [D] using hsq
+    simpa [D] using! hsq
   change (∑ k : Fin m, (s i * s k / D) * (s k * s j / D)) = s i * s j / D
   calc
     (∑ k : Fin m, (s i * s k / D) * (s k * s j / D))
@@ -2944,7 +2944,7 @@ theorem lsResidualComplementProjector_rectOpNorm2Le_one {m : ℕ}
   have hsq :
       vecNorm2Sq (rectMatMulVec (lsResidualComplementProjector r) x) ≤
         vecNorm2Sq x := by
-    simpa [rectMatMulVec, matMulVec, lsResidualComplementProjector] using
+    simpa [rectMatMulVec, matMulVec, lsResidualComplementProjector] using!
     lsProjectorComplement_vecNorm2Sq_le r hrsq x
   simpa [vecNorm2] using Real.sqrt_le_sqrt hsq
 /-- Conservative operator-2 upper bound for the source block
@@ -2974,7 +2974,7 @@ theorem lsNormwiseBackwardErrorFormulaMatrix_rectOpNorm2Le {m n : ℕ}
   have hCw :
       vecNorm2 (matMulVec m (lsResidualComplementProjector r) w) ≤
         vecNorm2 w := by
-    simpa [rectMatMulVec, matMulVec] using hC w
+    simpa [rectMatMulVec, matMulVec] using! hC w
   have hright :
       vecNorm2
           (fun i : Fin m =>
@@ -3106,7 +3106,7 @@ theorem lsRealRectColRank_rectMatMulVec_eq_zero_of_colRank_eq_card {m n : ℕ}
       simpa [hker_bot] using hxmem
     simpa using hxbot
   have hre := congrArg euclideanReVec hxE_zero
-  simpa using hre
+  simpa using! hre
 /-- Full source column rank of the real rectangular least-squares matrix makes
     the real matrix-vector action injective. -/
 theorem lsRealRectColRank_rectMatMulVec_injective_of_colRank_eq_card {m n : ℕ}
@@ -3615,7 +3615,7 @@ private theorem
         0 := by
     rw [hnorm_A, hre_A_zero, him_A_zero]
     have hzero_norm : vecNorm2 (0 : Fin n → ℝ) = 0 := by
-      simpa using (vecNorm2_zero (n := n))
+      simpa using! (vecNorm2_zero (n := n))
     rw [hzero_norm]
     norm_num
   exact sq_eq_zero_iff.mp hA_sq
@@ -3642,7 +3642,7 @@ theorem lsNormwiseBackwardErrorFormulaMatrixRowRank_eq_card_of_left_panel_rowRan
         realRectToCMatrix_finiteTranspose_formulaMatrix_left_panel_kernel
           theta A r y (z := z) (by simpa [MF] using hz)
     exact (LinearMap.ker_eq_bot'.mp hkerA) z hzA
-  simpa [lsNormwiseBackwardErrorFormulaMatrixRowRank, MF] using
+  simpa [lsNormwiseBackwardErrorFormulaMatrixRowRank, MF] using!
     complexMatrixRank_eq_card_of_euclideanLin_ker_eq_bot MF hkerF
 /-- Positive source-block `sigma_min` gives full row rank for the
     formula matrix. -/
@@ -4609,7 +4609,7 @@ theorem lsPerturbation_norm_bound_two_operator {m n : ℕ}
             intro j _
             ring
       _ = matMulVec m Q u i + matMulVec m P v i := by
-            simpa [u, v] using congrArg₂ (fun a b => a + b) hQ hP
+            simpa [u, v] using! congrArg₂ (fun a b => a + b) hQ hP
   have hpyth :
       vecNorm2Sq (fun i : Fin m => matMulVec m Q u i + matMulVec m P v i) =
         vecNorm2Sq (matMulVec m Q u) + vecNorm2Sq (matMulVec m P v) := by
@@ -4792,7 +4792,7 @@ theorem LSAsymmetricPerturbedAugmentedSystem.to_augmentedSystem_of_s_ne_zero
       have hleft := congrFun hmatrix i
       have hright := congrFun
         (rectMatMulVec_matMulRectLeft (lsProjector s) H y) i
-      simpa [DeltaA, lsPerturbation, H, v, hright, add_assoc] using hleft
+      simpa [DeltaA, lsPerturbation, H, v, hright, add_assoc] using! hleft
     have hproj := lsProjector_apply_vec s v i
     rw [hsplit, hproj]
     unfold sbar lsBeta v H
@@ -5010,7 +5010,7 @@ theorem lsOneHotMajorant_frobNorm {m : ℕ}
             (frobNormRect_eq_frobNormFn
               (lsOneHotMajorant row0 col0)).symm
     _ = |(1 : ℝ)| := by
-            simpa [lsOneHotMajorant] using
+            simpa [lsOneHotMajorant] using!
               frobNormRect_single_left row0 col0 (1 : ℝ)
     _ = 1 := by norm_num
 /-- matrix-side source-shape QR
@@ -9227,7 +9227,7 @@ theorem IsLeastSquaresMinimizer.wedin_rangeProjection_rhs_residual_eq_zero
       ∀ j : Fin (k + 1), ∑ i : Fin m, A i j * r i = 0 :=
     IsLeastSquaresMinimizer.rhs_residual_orthogonal
       (A := A) (b := b) (x := x) (s := r) hmin
-      (by simpa [lsRhsResidual] using hr)
+      (by simpa [lsRhsResidual] using! hr)
   exact
     wedin_rangeProjection_perturbed_residual_eq_zero_of_column_orthogonal
       A Aplus r hSymA horth
@@ -10241,7 +10241,7 @@ theorem lsNormwiseBackwardErrorRankTwoExtraDeltaA_frobNormSq
   calc
     frobNormSqRect (lsNormwiseBackwardErrorRankTwoExtraDeltaA beta q y)
         = (beta / vecNorm2Sq y) ^ 2 * vecNorm2Sq q * vecNorm2Sq y := by
-            simpa [lsNormwiseBackwardErrorRankTwoExtraDeltaA] using h
+            simpa [lsNormwiseBackwardErrorRankTwoExtraDeltaA] using! h
     _ = beta ^ 2 * vecNorm2Sq q / vecNorm2Sq y := by
             field_simp [hy]
 /-- Frobenius square of the combined rank-one plus extra outer-product WKS
@@ -11827,7 +11827,7 @@ theorem lsNormwiseBackwardErrorFormulaMatrix_transpose_source_residual_right_vec
   have hCq :
       vecNorm2 (matMulVec (m + 1) (lsResidualComplementProjector r) q) ≤
         vecNorm2 q := by
-    simpa [rectMatMulVec, matMulVec] using hC q
+    simpa [rectMatMulVec, matMulVec] using! hC q
   calc
     vecNorm2
         (fun k : Fin (m + 1) =>
@@ -13228,10 +13228,10 @@ theorem lsNormwiseBackwardErrorFormulaMatrixRowRank_eq_card_of_positive_theta_no
     have hnorm_sq := euclidean_norm_sq_re_im z
     rw [hre_zero, him_zero] at hnorm_sq
     have hzero_norm : vecNorm2 (0 : Fin (m + 1) → ℝ) = 0 := by
-      simpa using (vecNorm2_zero (n := m + 1))
+      simpa using! (vecNorm2_zero (n := m + 1))
     rw [hzero_norm] at hnorm_sq
     exact sq_eq_zero_iff.mp (by simpa using hnorm_sq)
-  simpa [lsNormwiseBackwardErrorFormulaMatrixRowRank, MF] using
+  simpa [lsNormwiseBackwardErrorFormulaMatrixRowRank, MF] using!
     complexMatrixRank_eq_card_of_euclideanLin_ker_eq_bot MF hker
 /-- Non-minimizer zero-case classification for the relation: after excluding
     the exact-minimizer branch, a zero printed RHS is equivalent to the
@@ -14974,12 +14974,10 @@ theorem exactHouseholderQRDiagDominanceCounterexample_alpha_sq :
       exactHouseholderQRDiagDominanceCounterexampleSeq,
       diagDominanceCounterexample2, householderTrailingNorm2Sq,
       vecNorm2Sq, householderTrailingPart]
-    rfl
   · norm_num [exactHouseholderQRDiagDominanceCounterexampleAlpha,
       exactHouseholderQRDiagDominanceCounterexampleSeq,
       exactHouseholderQRDiagDominanceCounterexampleA1,
       householderTrailingNorm2Sq, vecNorm2Sq, householderTrailingPart]
-    rfl
 /-- The exact Householder denominators in the counterexample are nonzero. -/
 theorem exactHouseholderQRDiagDominanceCounterexample_den_ne_zero :
     ∀ k (hk : k < 2),
@@ -16017,7 +16015,7 @@ theorem activeMaxPivotRowBudgetDiagCounterexample_rowMaxDiagDefectBudget_pos :
             (by omega : 2 ≤ 2)))
           (by norm_num : 1 < 2) i i| = 1 := by
     rw [qrLeadingStrictUpperRowMaxBudget]
-    rw [dif_pos (by norm_num : i.val < 1)]
+    rw [dite_eq_left (by norm_num : i.val < 1)]
     have hsup :
         (Finset.univ.filter (fun j : Fin (1 + 1) => i.val < j.val)).sup'
             (by
@@ -16043,7 +16041,6 @@ theorem activeMaxPivotRowBudgetDiagCounterexample_rowMaxDiagDefectBudget_pos :
     norm_num [i, activeMaxPivotRowBudgetDiagCounterexampleSeq,
       diagDominanceCounterexample2, qrLeadingBlock, qrLeadingRow,
       qrLeadingColumn]
-    rfl
   have hbudget :
       (1 : ℝ) ≤ storedQRRowMaxDiagDefectBudget (by omega : 2 ≤ 2)
         activeMaxPivotRowBudgetDiagCounterexampleSeq := by
@@ -16356,7 +16353,6 @@ theorem activeMaxPivotRowBudgetDiagCounterexample_stageDiagLowerDefectBudget_pos
     norm_num [i, activeMaxPivotRowBudgetDiagCounterexampleSeq,
       diagDominanceCounterexample2, qrLeadingBlock, qrLeadingRow,
       qrLeadingColumn]
-    rfl
   have hbudget :
       (1 : ℝ) ≤ storedQRStageDiagLowerDefectBudget (by omega : 2 ≤ 2)
         activeMaxPivotRowBudgetDiagCounterexampleSeq (fun _ => (2 : ℝ)) := by
@@ -17095,7 +17091,7 @@ theorem activeMaxPivotRowMaxComparisonCounterexample_stageRowMaxComparisonDefect
             activeMaxPivotRowMaxComparisonCounterexampleSeq 1
             (by norm_num) i = 1 := by
     rw [qrLeadingStrictUpperRowMaxBudget]
-    rw [dif_pos (by norm_num : i.val < 1)]
+    rw [dite_eq_left (by norm_num : i.val < 1)]
     have hsup :
         (Finset.univ.filter (fun j : Fin (1 + 1) => i.val < j.val)).sup'
             (by
@@ -17432,7 +17428,6 @@ theorem activeMaxPivotRowMaxComparisonCounterexample_stageDiagLowerDefectBudget_
     norm_num [i, activeMaxPivotRowMaxComparisonCounterexampleSeq,
       activeMaxPivotRowMaxComparisonCounterexampleA0, qrLeadingBlock,
       qrLeadingRow, qrLeadingColumn]
-    rfl
   have hbudget :
       (1 : ℝ) ≤
         storedQRStageDiagLowerDefectBudget (by omega : 2 ≤ 2)
@@ -18344,7 +18339,7 @@ theorem exactHouseholderQRDiagDominanceCounterexample_rowMaxDiagDefectBudget_pos
             (by omega : 2 ≤ 2)))
           (by norm_num : 1 < 2) i i| = 1 := by
     rw [qrLeadingStrictUpperRowMaxBudget]
-    rw [dif_pos (by norm_num : i.val < 1)]
+    rw [dite_eq_left (by norm_num : i.val < 1)]
     have hsup :
         (Finset.univ.filter (fun j : Fin (1 + 1) => i.val < j.val)).sup'
             (by
@@ -18370,7 +18365,6 @@ theorem exactHouseholderQRDiagDominanceCounterexample_rowMaxDiagDefectBudget_pos
     norm_num [i, exactHouseholderQRDiagDominanceCounterexampleSeq,
       exactHouseholderQRDiagDominanceCounterexampleA1,
       qrLeadingBlock, qrLeadingRow, qrLeadingColumn]
-    rfl
   have hbudget :
       (1 : ℝ) ≤ storedQRRowMaxDiagDefectBudget (by omega : 2 ≤ 2)
         exactHouseholderQRDiagDominanceCounterexampleSeq := by
@@ -18445,7 +18439,6 @@ theorem exactHouseholderQRDiagDominanceCounterexample_stageDiagLowerDefectBudget
     norm_num [i, exactHouseholderQRDiagDominanceCounterexampleSeq,
       exactHouseholderQRDiagDominanceCounterexampleA1,
       qrLeadingBlock, qrLeadingRow, qrLeadingColumn]
-    rfl
   have hbudget :
       (1 : ℝ) ≤ storedQRStageDiagLowerDefectBudget (by omega : 2 ≤ 2)
         exactHouseholderQRDiagDominanceCounterexampleSeq (fun _ => (2 : ℝ)) := by
@@ -18518,7 +18511,7 @@ theorem exactHouseholderQRDiagDominanceCounterexample_stageRowMaxComparisonDefec
             exactHouseholderQRDiagDominanceCounterexampleSeq 1
             (by norm_num) i = 1 := by
     rw [qrLeadingStrictUpperRowMaxBudget]
-    rw [dif_pos (by norm_num : i.val < 1)]
+    rw [dite_eq_left (by norm_num : i.val < 1)]
     have hsup :
         (Finset.univ.filter (fun j : Fin (1 + 1) => i.val < j.val)).sup'
             (by
@@ -19015,7 +19008,6 @@ theorem storedDiagDominantComparisonCounterexample_stageDiagLowerDefectBudget_po
     norm_num [i, storedDiagDominantComparisonCounterexampleSeq,
       storedDiagDominantComparisonCounterexampleA1, qrLeadingBlock,
       qrLeadingRow, qrLeadingColumn]
-    rfl
   have hbudget :
       (1 : ℝ) ≤
         storedQRStageDiagLowerDefectBudget (by omega : 2 ≤ 2)
@@ -19040,7 +19032,7 @@ theorem storedDiagDominantComparisonCounterexample_stageRowMaxComparisonDefectBu
             storedDiagDominantComparisonCounterexampleSeq 1
             (by norm_num) i = 1 := by
     rw [qrLeadingStrictUpperRowMaxBudget]
-    rw [dif_pos (by norm_num : i.val < 1)]
+    rw [dite_eq_left (by norm_num : i.val < 1)]
     have hsup :
         (Finset.univ.filter (fun j : Fin (1 + 1) => i.val < j.val)).sup'
             (by
@@ -20114,7 +20106,7 @@ theorem storedDiagDominantComparisonCounterexample_stageRowMaxComparisonDefectBu
             storedDiagDominantComparisonCounterexampleSeq 1
             (by norm_num) i = 1 := by
     rw [qrLeadingStrictUpperRowMaxBudget]
-    rw [dif_pos (by norm_num : i.val < 1)]
+    rw [dite_eq_left (by norm_num : i.val < 1)]
     have hsup :
         (Finset.univ.filter (fun j : Fin (1 + 1) => i.val < j.val)).sup'
             (by
@@ -20139,7 +20131,6 @@ theorem storedDiagDominantComparisonCounterexample_stageRowMaxComparisonDefectBu
         qrLeadingRow, qrLeadingColumn]
     rw [hsup]
     norm_num [storedDiagDominantComparisonCounterexampleGlobalBudgetStageBudget]
-    rfl
   have hbudget :
       (1 : ℝ) ≤
         storedQRStageRowMaxComparisonDefectBudget (by omega : 2 ≤ 2)
@@ -20612,7 +20603,7 @@ theorem storedDiagDominantComparisonCounterexample_stageRowMaxComparisonDefectBu
             storedDiagDominantComparisonCounterexampleSeq 1
             (by norm_num) i = 8 := by
     rw [qrLeadingStrictUpperRowMaxBudget]
-    rw [dif_pos (by norm_num : i.val < 1)]
+    rw [dite_eq_left (by norm_num : i.val < 1)]
     have hsup :
         (Finset.univ.filter (fun j : Fin (1 + 1) => i.val < j.val)).sup'
             (by
@@ -20637,7 +20628,6 @@ theorem storedDiagDominantComparisonCounterexample_stageRowMaxComparisonDefectBu
         qrLeadingRow, qrLeadingColumn]
     rw [hsup]
     norm_num [storedDiagDominantComparisonCounterexampleFinalSurfaceStageBudget]
-    rfl
   have hbudget :
       (8 : ℝ) ≤
         storedQRStageRowMaxComparisonDefectBudget (by omega : 2 ≤ 2)
@@ -20710,14 +20700,14 @@ theorem storedDiagDominantComparisonCounterexample_kappaBudget_le :
         storedDiagDominantComparisonCounterexampleKappaBudget k := by
   intro k hk
   unfold storedDiagDominantComparisonCounterexampleKappaBudget
-  rw [dif_pos hk]
+  rw [dite_eq_left hk]
 /-- The witness local `K` budget is strictly positive. -/
 theorem storedDiagDominantComparisonCounterexample_kappaNormSqBudget_pos :
     ∀ k (_hk : k < 2),
       0 < storedDiagDominantComparisonCounterexampleKappaNormSqBudget k := by
   intro k hk
   unfold storedDiagDominantComparisonCounterexampleKappaNormSqBudget
-  rw [dif_pos hk]
+  rw [dite_eq_left hk]
   have hnonneg :
       0 ≤
         ((k + 1 : ℕ) : ℝ) *
@@ -20741,7 +20731,7 @@ theorem storedDiagDominantComparisonCounterexample_kappaNormSqBudget :
         storedDiagDominantComparisonCounterexampleKappaNormSqBudget k := by
   intro k hk
   unfold storedDiagDominantComparisonCounterexampleKappaNormSqBudget
-  rw [dif_pos hk]
+  rw [dite_eq_left hk]
   linarith
 /-- The exact witness satisfies the local `κ∞`/self-norm dual compact-budget
     inequality because the compact component budget is zero. -/
@@ -23301,7 +23291,7 @@ theorem storedDiagDominantComparisonCounterexample_concreteFrobStageBudget_stage
           (by omega : 2 ≤ 2) activeMaxPivotRowMaxComparisonCounterexampleA0)
         1 (by norm_num) i = 2 := by
     rw [qrLeadingStrictUpperRowMaxBudget]
-    rw [dif_pos (by norm_num : i.val < 1)]
+    rw [dite_eq_left (by norm_num : i.val < 1)]
     have hsup :
         (Finset.univ.filter (fun j : Fin (1 + 1) => i.val < j.val)).sup'
             (by

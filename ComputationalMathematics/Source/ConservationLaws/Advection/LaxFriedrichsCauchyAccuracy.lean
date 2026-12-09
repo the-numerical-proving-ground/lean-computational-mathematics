@@ -110,7 +110,7 @@ theorem linearLaxFriedrichs_actualCauchy_globalError
     deriv (profile p) (x - speeds p * ((j : ℝ) * ratio * width))
   have hd : ∀ p j x, HasDerivAt (translated p j) (translated' p j x) x := by
     intro p j x
-    simpa only [translated, translated', mul_one] using
+    simpa only [translated, translated', mul_one] using!
       ((hprofile p _).hasDerivAt.comp x
         ((hasDerivAt_id x).sub_const (speeds p * ((j : ℝ) * ratio * width))))
   have hl : ∀ p j x y,

@@ -1,7 +1,7 @@
 import Mathlib.Algebra.BigOperators.Group.Finset.Basic
 import Mathlib.Algebra.Order.BigOperators.Group.Finset
-import Mathlib.Data.Real.Basic
-import Mathlib.Data.Real.Sqrt
+import Mathlib.Basic.Real.Basic
+import Mathlib.Analysis.Real.Sqrt
 import Mathlib.LinearAlgebra.Matrix.Block
 import Mathlib.LinearAlgebra.Matrix.NonsingularInverse
 import Mathlib.Tactic.FieldSimp
@@ -65,8 +65,8 @@ private lemma suffix_mul_prefix_eq_prod (m : ℕ) (δ : Fin m → ℝ) (k : Fin 
   apply Finset.prod_congr rfl
   intro j _
   rcases Nat.lt_or_ge j.val k.val with h | h
-  · rw [if_neg (Nat.not_le.mpr h), if_pos h, one_mul]
-  · rw [if_pos h, if_neg (Nat.not_lt.mpr h), mul_one]
+  · rw [ite_eq_right (Nat.not_le.mpr h), ite_eq_left h, one_mul]
+  · rw [ite_eq_left h, ite_eq_right (Nat.not_lt.mpr h), mul_one]
 
 /-- The Cholesky per-term local factor `(1 + μ)/(prefix product)` is a
     Stewart counter of `m + 1` factors, hence within `γ_{m+1}` of `1`. -/

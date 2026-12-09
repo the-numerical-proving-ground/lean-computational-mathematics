@@ -39,9 +39,9 @@ private theorem linearValue_le_extremalSign {n : ℕ}
   apply Finset.sum_le_sum
   intro i hi
   by_cases hc : 0 ≤ c i
-  · rw [extremalSign, if_pos hc]
+  · rw [extremalSign, ite_eq_left hc]
     exact mul_le_mul_of_nonneg_left (abs_le.mp (hx i)).2 hc
-  · rw [extremalSign, if_neg hc]
+  · rw [extremalSign, ite_eq_right hc]
     exact mul_le_mul_of_nonpos_left (abs_le.mp (hx i)).1 (le_of_not_ge hc)
 
 /-- A bilinear form bounded by one on pairs of sign vectors is bounded by one

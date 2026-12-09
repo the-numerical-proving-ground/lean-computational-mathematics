@@ -9,10 +9,10 @@ import Mathlib.Analysis.Calculus.LocalExtr.Basic
 import Mathlib.Analysis.InnerProductSpace.NormPow
 import Mathlib.Analysis.InnerProductSpace.Rayleigh
 import Mathlib.Analysis.Normed.Algebra.GelfandFormula
-import Mathlib.Analysis.Seminorm
+import Mathlib.Analysis.Normed.Module.Seminorm.Basic
 import Mathlib.Analysis.SpecialFunctions.Sqrt
 import Mathlib.Data.Fintype.BigOperators
-import Mathlib.Data.Real.Basic
+import Mathlib.Basic.Real.Basic
 import Mathlib.LinearAlgebra.Matrix.Irreducible.Defs
 import Mathlib.Order.Fin.Basic
 import Mathlib.Tactic.FieldSimp
@@ -341,7 +341,7 @@ theorem boydWeightedProjection_sq {n : ℕ} (p : ℝ)
   rw [show boydWeightedProjection p x h = fun j => h j - c * x j by rfl]
   rw [boydWeightedPair_sub_left]
   have hzero : boydWeightedPair p x x (fun j => h j - c * x j) = 0 := by
-    simpa [c, boydWeightedProjection] using hPtan
+    simpa [c, boydWeightedProjection] using! hPtan
   rw [hzero, mul_zero, sub_zero]
   rw [boydWeightedPair_sub_right, boydWeightedPair_symm p x h x]
   dsimp [c]

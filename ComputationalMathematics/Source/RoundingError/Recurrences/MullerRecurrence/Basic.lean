@@ -1,5 +1,5 @@
 import Mathlib.Analysis.SpecificLimits.Basic
-import Mathlib.Data.Real.Basic
+import Mathlib.Basic.Real.Basic
 import Mathlib.Tactic.FieldSimp
 import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.NormNum
@@ -42,8 +42,6 @@ theorem mullerY_linear_recurrence (k : ℕ) :
       111 * mullerY (k + 2) - 1130 * mullerY (k + 1) + 3000 * mullerY k := by
   unfold mullerY
   ring_nf
-  norm_num
-  rfl
 
 /-- The ratio at the initial index. -/
 theorem mullerExact_initial0 :
@@ -75,8 +73,9 @@ theorem mullerExact_lt_succ (k : ℕ) :
   have h0 : 0 < (5 : ℝ) ^ k + (6 : ℝ) ^ k := by positivity
   have h1 : 0 < (5 : ℝ) ^ (k + 1) + (6 : ℝ) ^ (k + 1) := by positivity
   field_simp [ne_of_gt h0, ne_of_gt h1]
-  ring_nf
-  norm_num
+  simp only [pow_succ]
+  nlinarith [mul_pos (pow_pos (by norm_num : (0 : ℝ) < 5) k)
+    (pow_pos (by norm_num : (0 : ℝ) < 6) k)]
 
 /-- The exact sequence is bounded above by its limit `6`. -/
 theorem mullerExact_lt_six (k : ℕ) :
@@ -117,7 +116,7 @@ theorem mullerExact_tendsto_six :
   have hlim :
       Tendsto mullerExactLimitForm atTop (𝓝 6) := by
     have hdiv := hnum.div hden (by norm_num)
-    simpa [mullerExactLimitForm] using hdiv
+    simpa [mullerExactLimitForm] using! hdiv
   have hfun : mullerExact = mullerExactLimitForm := by
     funext n
     exact mullerExact_eq_limitForm n
@@ -152,8 +151,6 @@ theorem mullerModeY_linear_recurrence (c : ℝ) (k : ℕ) :
         1130 * mullerModeY c (k + 1) + 3000 * mullerModeY c k := by
   unfold mullerModeY
   ring_nf
-  norm_num
-  rfl
 
 /-- Generic three-mode ratio identity exposing the pull toward the root `100`. -/
 theorem threeModeRatio_eq_hundred_sub

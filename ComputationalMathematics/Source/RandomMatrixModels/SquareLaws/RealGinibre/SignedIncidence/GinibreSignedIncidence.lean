@@ -111,9 +111,9 @@ theorem ginibreTruncatedExternalShiftWeight_charpoly
         (u - x) * (A - x • (1 : RSqMat m)).det else 0 := by
   unfold ginibreTruncatedExternalShiftWeight
   by_cases hux : u < x
-  · rw [if_pos hux, if_pos hux,
+  · rw [ite_eq_left hux, ite_eq_left hux,
       det_sub_smul_one_eq_neg_one_pow_mul_charpoly_eval]
-  · rw [if_neg hux, if_neg hux]
+  · rw [ite_eq_right hux, ite_eq_right hux]
 
 theorem ginibreTruncatedExternalShiftWeight_incidence
     {m : ℕ} (q : GinibreIncidenceCoordinates m) (x : ℝ) :
@@ -127,9 +127,9 @@ theorem ginibreTruncatedExternalShiftWeight_incidence
       else 0 := by
   rw [ginibreTruncatedExternalShiftWeight_charpoly]
   by_cases hux : ginibreIncidenceEigenvalue q < x
-  · rw [if_pos hux, if_pos hux,
+  · rw [ite_eq_left hux, ite_eq_left hux,
       det_ginibreIncidenceFull_sub_externalShift]
-  · rw [if_neg hux, if_neg hux]
+  · rw [ite_eq_right hux, ite_eq_right hux]
 
 end NumStability
 

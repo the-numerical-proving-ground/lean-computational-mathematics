@@ -57,6 +57,7 @@ theorem bernoulli_lower_chernoff_source
         _ = (Fintype.card ι : ℝ) := by simp
     rw [Real.norm_eq_abs, abs_of_pos (Real.exp_pos _)]
     apply Real.exp_le_exp.mpr
+    change lam * (-(∑ i, (if B i ω then (1 : ℝ) else 0))) ≤ _
     nlinarith [le_abs_self lam, neg_le_abs lam, abs_nonneg lam]
   exact
     NumStability.HDP.Scalar.IndependentSums.Chernoff.poissonBinomialLowerChernoffBound

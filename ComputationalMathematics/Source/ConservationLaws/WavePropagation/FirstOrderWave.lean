@@ -24,9 +24,9 @@ theorem firstOrderWave : firstOrderWaveTarget := by
         qt + (!![0, c₀ ^ 2; 1, 0]).mulVec qx = 0
   refine ⟨![ptt, -pxt], ![ptx, -pxx], ?_, ?_, ?_⟩
   · apply hasDerivAt_pi.mpr
-    simpa [Fin.forall_fin_two] using And.intro hptt hpxt.neg
+    simpa [Fin.forall_fin_two] using! And.intro hptt hpxt.neg
   · apply hasDerivAt_pi.mpr
-    simpa [Fin.forall_fin_two] using And.intro hptx hpxx.neg
+    simpa [Fin.forall_fin_two] using! And.intro hptx hpxx.neg
   · ext i
     fin_cases i
     · simp [hwave, mul_comm]

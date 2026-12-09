@@ -18,8 +18,7 @@ matrices have different traces, refuting the printed universal similarity. -/
 theorem printedSimilarityCounterexample :
     ¬ printedSimilarityTarget := by
   intro hprinted
-  have hpressure : HasDerivAt (fun r : ℝ => r) 1 1 := by
-    simpa using hasDerivAt_id (1 : ℝ)
+  have hpressure : HasDerivAt (fun r : ℝ => r) 1 1 := hasDerivAt_id (1 : ℝ)
   obtain ⟨S, SInv, _, hright, hsimilar⟩ :=
     hprinted (fun r : ℝ => r) 1 1 1 (by norm_num) (by norm_num) hpressure
   have htrace := congrArg Matrix.trace hsimilar

@@ -2,7 +2,7 @@ import Mathlib.Algebra.BigOperators.Group.Finset.Basic
 import Mathlib.Algebra.Order.BigOperators.Group.Finset
 import Mathlib.Analysis.SpecialFunctions.Log.Basic
 import Mathlib.Data.Fin.Tuple.Basic
-import Mathlib.Data.Real.Basic
+import Mathlib.Basic.Real.Basic
 import Mathlib.Tactic.FieldSimp
 import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.Ring
@@ -9550,7 +9550,7 @@ theorem sqMagTraceProbability_eventProb_algorithm1ExactEntrywiseEvent_ge_one_sub
         (((m * n : ℕ) : ℝ) * δ) := by
     simp [δ, Finset.sum_const, Fintype.card_prod, Fintype.card_fin,
       nsmul_eq_mul, Nat.cast_mul]
-  simpa [hset, hsum, δ] using hAll
+  simpa [hset, hsum, δ] using! hAll
 
 /-- Squared-Frobenius second-moment bound for the exact Algorithm 1 residual
     under the canonical independent squared-magnitude trace law. -/

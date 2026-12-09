@@ -21,7 +21,7 @@ theorem card_filter_symmetric_eigenvalues_eq_finrank
       Module.finrank ℝ (eigenspace T μ) := by
   classical
   by_cases hμ : HasEigenvalue T μ
-  · exact hT.card_filter_eigenvalues_eq hn hμ
+  · exact hT.card_filter_eigenvalues_eq hn μ
   · have hspace : eigenspace T μ = ⊥ := by
       by_contra hne
       exact hμ (hasEigenvalue_iff.mpr hne)
@@ -29,7 +29,7 @@ theorem card_filter_symmetric_eigenvalues_eq_finrank
       apply Finset.card_eq_zero.mpr
       apply Finset.filter_eq_empty_iff.mpr
       intro i _ hi
-      exact hμ (by simpa only [hi] using hT.hasEigenvalue_eigenvalues hn i)
+      exact hμ (by simpa only [hi] using! hT.hasEigenvalue_eigenvalues hn i)
     rw [hcount, hspace, finrank_bot]
 
 

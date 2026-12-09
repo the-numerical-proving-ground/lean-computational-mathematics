@@ -69,7 +69,7 @@ theorem exists_HessenbergGEPPUTrace_sylvesterTriangularShiftedCoeff_of_det_ne_ze
     exists_HessenbergGEPPUTrace_of_det_ne_zero
       hm (sylvesterTriangularShiftedCoeff m R t)
       (sylvesterTriangularShiftedCoeff_isUpperHessenberg m R t hR)
-      (by simpa [Matrix.of_apply] using hdet)
+      (by simpa [Matrix.of_apply] using! hdet)
 
 /-- Hessenberg-Schur handoff:
     the upper-Hessenberg GEPP trace for a nonsingular shifted
@@ -91,7 +91,7 @@ theorem exists_HessenbergGEPPUTrace_growthFactorEntry_le_card_sylvesterTriangula
     exists_HessenbergGEPPUTrace_growthFactorEntry_le_card_of_det_ne_zero
       hm (sylvesterTriangularShiftedCoeff m R t)
       (sylvesterTriangularShiftedCoeff_isUpperHessenberg m R t hR)
-      (by simpa [Matrix.of_apply] using hdet)
+      (by simpa [Matrix.of_apply] using! hdet)
       hmax
 
 /-- Hessenberg-Schur handoff:
@@ -113,7 +113,7 @@ theorem exists_HessenbergGEPPUTrace_growthFactorEntry_le_card_sylvesterTriangula
     exists_HessenbergGEPPUTrace_growthFactorEntry_le_card_of_det_ne_zero_exists_hAmax
       hm (sylvesterTriangularShiftedCoeff m R t)
       (sylvesterTriangularShiftedCoeff_isUpperHessenberg m R t hR)
-      (by simpa [Matrix.of_apply] using hdet)
+      (by simpa [Matrix.of_apply] using! hdet)
 
 /--
     source-numbered alias for preservation of upper-Hessenberg structure by the

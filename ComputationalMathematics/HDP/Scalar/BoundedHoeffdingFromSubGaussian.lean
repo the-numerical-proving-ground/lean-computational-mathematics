@@ -138,7 +138,7 @@ theorem boundedIndependentTwoSidedFromSubGaussian
         · simp [hMm]
         · simp [hMm]
           fun_prop)
-    simpa [Y, width, normalizedCentered, Function.comp_def] using hcomp
+    exact hcomp
   have hTail := independentWeightedCenteredSubGaussianTail
     (μ := μ) (X := Y) (K := 1) (a := width) (t := t)
     (by norm_num) hY hIndepY (by simpa [width] using hWidth) ht
@@ -172,8 +172,11 @@ theorem boundedIndependentTwoSidedFromSubGaussian
     exact Finset.sum_congr rfl fun i hi => hω i
   have hevent :
       {ω | |∑ i, width i * Y i ω| ≥ t} =ᵐ[μ]
-        {ω | |∑ i, (X i ω - ∫ y, X i y ∂μ)| ≥ t} :=
-    hsum.fun_comp fun z => |z| ≥ t
+        {ω | |∑ i, (X i ω - ∫ y, X i y ∂μ)| ≥ t} := by
+    filter_upwards [hsum] with ω hω
+    change (t ≤ |∑ i, width i * Y i ω|) ↔
+      (t ≤ |∑ i, (X i ω - ∫ y, X i y ∂μ)|)
+    rw [hω]
   calc
     μ.real {ω | |∑ i, (X i ω - ∫ y, X i y ∂μ)| ≥ t} =
         μ.real {ω | |∑ i, width i * Y i ω| ≥ t} := by

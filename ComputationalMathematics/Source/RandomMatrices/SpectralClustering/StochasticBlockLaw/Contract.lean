@@ -44,7 +44,7 @@ theorem stochastic_block_law (k : ℕ)
   refine ⟨by simp, ?_, ?_, ?_, ?_⟩
   · simp [NumStability.HDP.Graph.StochasticBlock.graphMeasure]
   · intro e
-    simpa using
+    simpa [NumStability.HDP.Graph.StochasticBlock.edgeProbability] using
       NumStability.HDP.Graph.StochasticBlock.graphMeasure_finite_configuration
         k θ {e} (fun _ ↦ true)
   · intro S v

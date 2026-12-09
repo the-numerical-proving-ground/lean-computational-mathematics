@@ -89,7 +89,6 @@ theorem correctionFormulaStrictSterbenzEndpoint_round_one_add_three_quarters :
     · norm_num [x, fmt, correctionFormulaStrictSterbenzEndpointFormat,
         FloatingPointFormat.maxFiniteMagnitude, FloatingPointFormat.betaR,
         zpow_neg]
-      exact (le_of_not_gt (by norm_num : ¬ (3 : ℝ) < 7 / 4))
   have hpolicy :
       fmt.sourceRoundToEvenEvidence x (fmt.finiteRoundToEven x) :=
     fmt.finiteRoundToEven_sourceRoundToEvenEvidence_of_finiteNormalRange
@@ -149,7 +148,6 @@ theorem correctionFormula_base2_abs_gt_inexact_not_imply_signed_sterbenz :
     · norm_num [FloatingPointFormat.normalizedValue,
         FloatingPointFormat.signValue, FloatingPointFormat.betaR,
         correctionFormulaStrictSterbenzEndpointFormat, zpow_neg]
-      rfl
   · refine Or.inr (Or.inl ?_)
     refine ⟨false, 3, (0 : ℤ), ?_, ?_, ?_⟩
     · norm_num [FloatingPointFormat.normalizedMantissa,
@@ -166,7 +164,6 @@ theorem correctionFormula_base2_abs_gt_inexact_not_imply_signed_sterbenz :
     norm_num [FloatingPointFormat.minNormalMagnitude,
       FloatingPointFormat.maxFiniteMagnitude, FloatingPointFormat.betaR,
       correctionFormulaStrictSterbenzEndpointFormat, zpow_neg]
-    exact (le_of_not_gt (by norm_num : ¬ (3 : ℝ) < 7 / 4))
   · rw [correctionFormulaStrictSterbenzEndpoint_round_one_add_three_quarters]
     norm_num
   · rw [correctionFormulaStrictSterbenzEndpoint_round_one_add_three_quarters]

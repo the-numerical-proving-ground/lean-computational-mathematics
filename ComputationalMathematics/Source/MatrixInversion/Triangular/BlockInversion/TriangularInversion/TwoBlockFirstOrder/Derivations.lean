@@ -178,7 +178,7 @@ theorem Method1BDerivation.right_residual_firstOrder
         rw [solve.equation]
         abel
       rw [heq]
-      simpa using solve.norm_bound
+      simpa using! solve.norm_bound
   | split hr hm cMul cSolve leading11 leading22 L11 X11 L21 X21 L22 X22
       That DeltaMul DeltaSolve head tail step ihHead ihTail =>
       intro _hsum
@@ -203,7 +203,7 @@ theorem Method2CDerivation.left_residual_firstOrder
         rw [solve.equation]
         abel
       rw [heq]
-      simpa using solve.norm_bound
+      simpa using! solve.norm_bound
   | split hr hm cMul cSolve leading11 leading22 L11 X11 L21 X21 L22 X22
       That DeltaMul DeltaSolve head tail step ihHead ihTail =>
       intro _hsum

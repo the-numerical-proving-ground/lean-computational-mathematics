@@ -51,7 +51,6 @@ private theorem kahanAbsoluteIeeeDouble_finiteSystem_one :
   · norm_num [FloatingPointFormat.ieeeDoubleFormat,
       FloatingPointFormat.normalizedValue, FloatingPointFormat.signValue,
       FloatingPointFormat.betaR, zpow_neg]
-    rfl
 
 private theorem kahanAbsoluteIeeeDouble_minNormalMagnitude_le_half :
     FloatingPointFormat.ieeeDoubleFormat.minNormalMagnitude ≤ (1 / 2 : ℝ) := by

@@ -30,19 +30,19 @@ theorem integral_vecNorm2Sq_sub_eq_two_mul_card
   have hYint : ∀ i, Integrable (Y i) μ :=
     fun i => (hYLp i).integrable (by norm_num)
   have hXsq : Integrable (fun ω => ∑ i, (X i ω) ^ 2) μ := by
-    apply integrable_finset_sum
+    apply integrable_finsetSum
     intro i _
-    simpa [pow_two] using (hXLp i).integrable_mul (hXLp i)
+    simpa [pow_two] using! (hXLp i).integrable_mul (hXLp i)
   have hYsq : Integrable (fun ω => ∑ i, (Y i ω) ^ 2) μ := by
-    apply integrable_finset_sum
+    apply integrable_finsetSum
     intro i _
-    simpa [pow_two] using (hYLp i).integrable_mul (hYLp i)
+    simpa [pow_two] using! (hYLp i).integrable_mul (hYLp i)
   have hXY : Integrable (fun ω => ∑ i, X i ω * Y i ω) μ := by
-    apply integrable_finset_sum
+    apply integrable_finsetSum
     intro i _
     exact (hXLp i).integrable_mul (hYLp i)
   have hCross : (∫ ω, ∑ i, X i ω * Y i ω ∂μ) = 0 := by
-    rw [integral_finset_sum]
+    rw [integral_finsetSum]
     · apply Finset.sum_eq_zero
       intro i _
       have hi := hIndep.comp (measurable_pi_apply i) (measurable_pi_apply i)

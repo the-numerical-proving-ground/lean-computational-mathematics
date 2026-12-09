@@ -73,10 +73,10 @@ theorem stochasticBlock_mean_matrix_isHermitian {k : ℕ} (hk : 0 < k)
   · subst j
     rfl
   · have hji : j ≠ i := Ne.symm hij
-    simp only [hij, hji, if_false]
+    simp only [hij, hji, ite_false]
     by_cases hc : i.1 = j.1
-    · rw [if_pos hc, if_pos hc.symm]
-    · rw [if_neg hc, if_neg (Ne.symm hc)]
+    · rw [ite_eq_left hc, ite_eq_left hc.symm]
+    · rw [ite_eq_right hc, ite_eq_right (Ne.symm hc)]
 
 /-- The signed eigenvalue list of the actual mean contains `-p` exactly
 `2*k-2` times. This count is zero for singleton communities (`k = 1`). -/
@@ -85,7 +85,7 @@ theorem stochasticBlock_mean_sorted_residual_count {k : ℕ} (hk : 0 < k)
     let A : Matrix (Vertex k) (Vertex k) ℝ := fun i j =>
       ∫ ω, stochasticBlockAdjacency ω i j ∂graphMeasure k θ
     let hT : A.toEuclideanLin.IsSymmetric :=
-      Matrix.isHermitian_iff_isSymmetric.mp
+      Matrix.isSymmetric_toEuclideanLin_iff.mpr
         (stochasticBlock_mean_matrix_isHermitian hk θ hpq)
     let hn : Module.finrank ℝ (EuclideanSpace ℝ (Vertex k)) = 2 * k := by
       simp [Vertex]
@@ -118,7 +118,7 @@ theorem stochasticBlock_mean_hasEigenvalue_iff {k : ℕ} (hk : 0 < k)
     by_cases hres : μ = -(θ.p : ℝ)
     · exact Or.inr (Or.inr ⟨hres,
         (expectedAdjacency_sub_diagonal_has_residual_eigenvalue_iff hk
-          θ.q.coe_nonneg hpq).mp (by simpa only [hres] using h)⟩)
+          θ.q.coe_nonneg hpq).mp (by simpa only [hres] using! h)⟩)
     · have hshift : μ + (θ.p : ℝ) ≠ 0 := by
         intro hz
         apply hres
@@ -150,13 +150,13 @@ theorem stochasticBlock_mean_hasEigenvalue_iff {k : ℕ} (hk : 0 < k)
       rw [looplessExpectedAdjacency_eq_displayed_sub_diagonal] at heig
       apply Module.End.hasEigenvalue_of_hasEigenvector
       exact ⟨Module.End.mem_eigenspace_iff.mpr
-        (by simpa only [Matrix.mulVecLin_apply] using heig),
+        (by simpa only [Matrix.mulVecLin_apply] using! heig),
         (linearIndependent_allOnes_communitySign hk).ne_zero 0⟩
     · have heig := (sbm_loopless_corrections_corrected hk θ hpq).2
       rw [looplessExpectedAdjacency_eq_displayed_sub_diagonal] at heig
       apply Module.End.hasEigenvalue_of_hasEigenvector
       exact ⟨Module.End.mem_eigenspace_iff.mpr
-        (by simpa only [Matrix.mulVecLin_apply] using heig),
+        (by simpa only [Matrix.mulVecLin_apply] using! heig),
         (linearIndependent_allOnes_communitySign hk).ne_zero 1⟩
     · exact (expectedAdjacency_sub_diagonal_has_residual_eigenvalue_iff hk
         θ.q.coe_nonneg hpq).mpr hk2

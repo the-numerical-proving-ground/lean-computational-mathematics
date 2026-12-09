@@ -2,9 +2,9 @@ import Mathlib.Algebra.BigOperators.Field
 import Mathlib.Algebra.BigOperators.Group.Finset.Basic
 import Mathlib.Algebra.Order.BigOperators.Group.Finset
 import Mathlib.Analysis.SpecialFunctions.Pow.Real
-import Mathlib.Data.Complex.Basic
-import Mathlib.Data.Real.Basic
-import Mathlib.Data.Real.Sqrt
+import Mathlib.Basic.Complex.Basic
+import Mathlib.Basic.Real.Basic
+import Mathlib.Analysis.Real.Sqrt
 import Mathlib.LinearAlgebra.Matrix.Block
 import Mathlib.LinearAlgebra.Matrix.NonsingularInverse
 import Mathlib.LinearAlgebra.Matrix.Rank
@@ -225,7 +225,6 @@ theorem counterR_opNorm2 :
       fin_cases i
       · norm_num
       · norm_num
-        exact_mod_cast (by norm_num : (1 / 2 : ℝ) ≤ 1)
     · simpa using Finset.le_sup
         (s := Finset.univ)
         (f := fun i : Fin 2 => ‖if i.val = 0 then (1 : ℝ) else 1 / 2‖₊)
@@ -248,8 +247,6 @@ theorem counterAinv_opNorm2 :
       intro i _hi
       fin_cases i
       · norm_num
-        change (1 : ℝ) ≤ 4
-        norm_num
       · norm_num
     · simpa using Finset.le_sup
         (s := Finset.univ)
@@ -265,7 +262,6 @@ theorem counter_product :
   fin_cases i <;> fin_cases j <;>
     norm_num [matMul, Fin.sum_univ_two, counterAinv,
       counterDeltaA]
-  rfl
 
 theorem counterDeltaA_opNorm2 :
     opNorm2 counterDeltaA = 1 / 2 := by
@@ -285,13 +281,11 @@ theorem counterDeltaA_opNorm2 :
       fin_cases i
       · norm_num
       · norm_num
-        exact (zero_le (1 / 2 : NNReal))
     · have h := Finset.le_sup
         (s := Finset.univ)
         (f := fun i : Fin 2 => ‖if i.val = 0 then (1 / 2 : ℝ) else 0‖₊)
         (Finset.mem_univ (0 : Fin 2))
       norm_num at h ⊢
-      exact h
   rw [hsup]
   norm_num
 

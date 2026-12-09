@@ -1,7 +1,7 @@
 import Mathlib.Algebra.BigOperators.Group.Finset.Basic
 import Mathlib.Algebra.Order.BigOperators.Group.Finset
 import Mathlib.Analysis.Matrix.Spectrum
-import Mathlib.Data.Real.Basic
+import Mathlib.Basic.Real.Basic
 import Mathlib.LinearAlgebra.Matrix.Rank
 import Mathlib.Tactic.FieldSimp
 import Mathlib.Tactic.Linarith
@@ -1938,7 +1938,7 @@ theorem lsScaledAugmentedMatrix_singularPair_plus_abs_eigenvalue_le_of_finiteOpN
   have heig :
       finiteMatVec (lsScaledAugmentedMatrix alpha A) z =
         fun k => lsScaledAugmentedEigenvaluePlus alpha sigma * z k := by
-    simpa [z, finiteMatVec, rectMatMulVec] using heig_rect.1
+    simpa [z, finiteMatVec, rectMatMulVec] using! heig_rect.1
   exact
     finiteOpNorm2Le_abs_eigenvalue_le
       (M := lsScaledAugmentedMatrix alpha A)
@@ -1985,7 +1985,7 @@ theorem lsScaledAugmentedMatrix_singularPair_minus_abs_eigenvalue_le_of_finiteOp
   have heig :
       finiteMatVec (lsScaledAugmentedMatrix alpha A) z =
         fun k => lsScaledAugmentedEigenvalueMinus alpha sigma * z k := by
-    simpa [z, finiteMatVec, rectMatMulVec] using heig_rect.1
+    simpa [z, finiteMatVec, rectMatMulVec] using! heig_rect.1
   exact
     finiteOpNorm2Le_abs_eigenvalue_le
       (M := lsScaledAugmentedMatrix alpha A)
@@ -2018,7 +2018,7 @@ theorem lsScaledAugmentedMatrix_singularPair_plus_abs_recip_eigenvalue_le_of_inv
   have heig :
       finiteMatVec (lsScaledAugmentedMatrix alpha A) z =
         fun k => lsScaledAugmentedEigenvaluePlus alpha sigma * z k := by
-    simpa [z, finiteMatVec, rectMatMulVec] using heig_rect.1
+    simpa [z, finiteMatVec, rectMatMulVec] using! heig_rect.1
   exact
     finiteOpNorm2Le_inverse_abs_recip_eigenvalue_le_of_isLeftInverse
       (M := lsScaledAugmentedMatrix alpha A) (Minv := Cinv)
@@ -2052,7 +2052,7 @@ theorem lsScaledAugmentedMatrix_singularPair_minus_abs_recip_eigenvalue_le_of_in
   have heig :
       finiteMatVec (lsScaledAugmentedMatrix alpha A) z =
         fun k => lsScaledAugmentedEigenvalueMinus alpha sigma * z k := by
-    simpa [z, finiteMatVec, rectMatMulVec] using heig_rect.1
+    simpa [z, finiteMatVec, rectMatMulVec] using! heig_rect.1
   exact
     finiteOpNorm2Le_inverse_abs_recip_eigenvalue_le_of_isLeftInverse
       (M := lsScaledAugmentedMatrix alpha A) (Minv := Cinv)
@@ -3881,7 +3881,7 @@ theorem
       finiteMatVec (lsScaledAugmentedMatrix alpha A) (fun r => Q r c) =
         fun r => d c * Q r c := by
     intro c
-    simpa [Q, d, finiteMatVec, rectMatMulVec] using
+    simpa [Q, d, finiteMatVec, rectMatMulVec] using!
       lsScaledAugmentedMatrixBranchVector_eigenvector
         (alpha := alpha) (sigma := sigma) (A := A) (u := u) (v := v) (w := w)
         hAv hATu hATw halpha hsigma (e c)

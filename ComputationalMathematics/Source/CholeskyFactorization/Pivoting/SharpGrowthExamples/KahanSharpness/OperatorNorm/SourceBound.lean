@@ -1,9 +1,9 @@
 import Mathlib.Algebra.BigOperators.Field
 import Mathlib.Algebra.BigOperators.Group.Finset.Basic
 import Mathlib.Algebra.Order.BigOperators.Group.Finset
-import Mathlib.Data.Complex.Basic
-import Mathlib.Data.Real.Basic
-import Mathlib.Data.Real.Sqrt
+import Mathlib.Basic.Complex.Basic
+import Mathlib.Basic.Real.Basic
+import Mathlib.Analysis.Real.Sqrt
 import Mathlib.LinearAlgebra.Matrix.Block
 import Mathlib.LinearAlgebra.Matrix.NonsingularInverse
 import Mathlib.LinearAlgebra.Matrix.Rank
@@ -140,7 +140,7 @@ theorem KahanR_tail_le
           ∑ v ∈ Finset.Ico 0 k.val,
             (if k.val ≤ v then c ^ 2 * s ^ (2 * v) else 0) = 0 :=
         Finset.sum_eq_zero fun v hv => by
-          rw [if_neg (by
+          rw [ite_eq_right (by
             simp only [Finset.mem_Ico] at hv
             omega)]
       rw [hzero, zero_add]
@@ -149,7 +149,7 @@ theorem KahanR_tail_le
       apply Finset.sum_congr rfl
       intro t ht
       simp only [Finset.mem_range] at ht
-      rw [if_pos (by omega)]
+      rw [ite_eq_left (by omega)]
     rw [Finset.sum_congr rfl (fun i _ => hentry i), hsum,
       ← Finset.range_eq_Ico,
       Kahan_geometric_segment c s hcs]
@@ -157,7 +157,7 @@ theorem KahanR_tail_le
         kahanR r (r + m) c s k ⟨k.val, by omega⟩ ^ 2 =
           s ^ (2 * k.val) := by
       unfold kahanR
-      rw [if_pos rfl, ← pow_mul]
+      rw [ite_eq_left rfl, ← pow_mul]
       congr 1
       omega
     rw [hdiag]

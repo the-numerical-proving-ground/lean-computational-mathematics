@@ -30,11 +30,11 @@ theorem riemannData_intervalIntegrable (leftState valueAtOrigin rightState : E) 
   have hc (v : E) : Integrable (fun _ : ℝ => v) (volume.restrict (Set.uIoc a b)) :=
     (intervalIntegrable_const (a := a) (b := b) (c := v)).def'
   have hright := Integrable.piecewise (μ := volume.restrict (Set.uIoc a b))
-    (s := Set.Ioi (0 : ℝ)) measurableSet_Ioi
+    (s := Set.Ioi (0 : ℝ)) measurableSet_Ioi.nullMeasurableSet
     (hc rightState).integrableOn (hc valueAtOrigin).integrableOn
   have hfull := Integrable.piecewise (μ := volume.restrict (Set.uIoc a b))
-    (s := Set.Iio (0 : ℝ)) measurableSet_Iio (hc leftState).integrableOn hright.integrableOn
-  simpa only [Set.piecewise, Set.mem_Iio, Set.mem_Ioi, riemannData] using hfull
+    (s := Set.Iio (0 : ℝ)) measurableSet_Iio.nullMeasurableSet (hc leftState).integrableOn hright.integrableOn
+  simpa only [Set.piecewise, Set.mem_Iio, Set.mem_Ioi, riemannData] using! hfull
 
 theorem eigenmodeTravelingWave_isRectangleSolution
     {ι : Type*} [Fintype ι] (coefficient : Matrix ι ι ℝ)
@@ -65,11 +65,11 @@ theorem finite_sum_isRectangleSolution
     simpa only [Finset.sum_fn] using
       IntervalIntegrable.sum Finset.univ (fun p _ => (hq p).2.1 x s t)
   · intro a b s t
-    rw [intervalIntegral.integral_finset_sum (fun p _ => (hq p).1 a b t),
-      intervalIntegral.integral_finset_sum (fun p _ => (hq p).1 a b s),
+    rw [intervalIntegral.integral_finsetSum (fun p _ => (hq p).1 a b t),
+      intervalIntegral.integral_finsetSum (fun p _ => (hq p).1 a b s),
       ← Finset.sum_sub_distrib]
     simp_rw [(hq _).2.2 a b s t, Matrix.mulVec_sum, ← Finset.sum_sub_distrib]
-    exact (intervalIntegral.integral_finset_sum
+    exact (intervalIntegral.integral_finsetSum
       (fun p _ => ((hq p).2.1 a s t).sub ((hq p).2.1 b s t))).symm
 
 /-- The eigenmode superposition solving the Riemann problem for a constant-coefficient linear
@@ -111,10 +111,10 @@ theorem linearRiemannSolution_initial
     exact eigenbasis.equivFun.symm_apply_apply state
   simp only [linearRiemannSolution, eigenmodeTravelingWave, travelingWave, mul_zero, sub_zero]
   rcases lt_trichotomy x 0 with hx | hx | hx
-  · simpa only [riemannData, hx, if_pos] using hexpand leftState
+  · simpa only [riemannData, hx, ite_eq_left] using hexpand leftState
   · subst x
     simpa only [riemannData_zero] using hexpand valueAtOrigin
-  · simpa only [riemannData, hx, not_lt_of_ge hx.le, if_pos, if_false] using hexpand rightState
+  · simpa only [riemannData, hx, not_lt_of_ge hx.le, ite_eq_left, ite_false] using hexpand rightState
 
 /-- To the left of every characteristic ray, a linear Riemann solution
     remains in its left constant state. -/

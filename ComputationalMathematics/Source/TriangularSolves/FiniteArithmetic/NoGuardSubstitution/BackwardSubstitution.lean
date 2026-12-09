@@ -597,8 +597,8 @@ theorem noGuard_backSub_backward_error (fp : NoGuardFPModel) (n : ℕ)
           ΔU i ⟨i.val + 1 + q.val, hbound q⟩ =
             U i ⟨i.val + 1 + q.val, hbound q⟩ * η_data i q := by
         simp only [ΔU]
-        rw [dif_neg (by omega : ¬(i.val + 1 + q.val = i.val)),
-          dif_pos (by omega : i.val < i.val + 1 + q.val)]
+        rw [dite_eq_right (by omega : ¬(i.val + 1 + q.val = i.val)),
+          dite_eq_left (by omega : i.val < i.val + 1 + q.val)]
         have hidx :
             (⟨(⟨i.val + 1 + q.val, hbound q⟩ : Fin n).val - (i.val + 1), by
                 change i.val + 1 + q.val - (i.val + 1) < n - i.val - 1

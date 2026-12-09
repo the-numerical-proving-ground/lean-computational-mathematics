@@ -681,7 +681,7 @@ theorem flQuasiBlockBackSub_singleton (fp : FPModel) (N : Nat)
         (quasiRowFold fp N T bb (flQuasiBlockBackSub fp N dbl T bb) r r.val)
         (T r r) := by
   rw [flQuasiBlockBackSub]
-  rw [dif_neg h2, dif_neg h1]
+  rw [dite_eq_right h2, dite_eq_right h1]
   rfl
 
 /-- Top row of a marked 2 x 2 block: the computed entry is the first
@@ -695,7 +695,7 @@ theorem flQuasiBlockBackSub_blockTop (fp : FPModel) (N : Nat)
     flQuasiBlockBackSub fp N dbl T bb r =
       (flQuasiBlockKernel fp N dbl T bb r ⟨r.val + 1, h1.2⟩).1 := by
   rw [flQuasiBlockBackSub]
-  rw [dif_neg h2, dif_pos h1]
+  rw [dite_eq_right h2, dite_eq_left h1]
   rfl
 
 /-- Bottom row of a marked 2 x 2 block: the computed entry is the second
@@ -708,7 +708,7 @@ theorem flQuasiBlockBackSub_blockBottom (fp : FPModel) (N : Nat)
     flQuasiBlockBackSub fp N dbl T bb r =
       (flQuasiBlockKernel fp N dbl T bb ⟨r.val - 1, by omega⟩ r).2 := by
   rw [flQuasiBlockBackSub]
-  rw [dif_pos h2]
+  rw [dite_eq_left h2]
   rfl
 
 -- ============================================================
@@ -908,7 +908,7 @@ theorem quasiRowFold_tight (fp : FPModel) (N : Nat)
       rw [hη_eq t]
       have hφ_idx : φ (idx t) = η_vals t := by
         simp only [φ, idx]
-        rw [dif_pos (by omega : e < e + 1 + t.val)]
+        rw [dite_eq_left (by omega : e < e + 1 + t.val)]
         congr 1
         exact Fin.ext (Nat.add_sub_cancel_left (e + 1) t.val)
       rw [hφ_idx]
@@ -960,7 +960,7 @@ theorem quasiGrowthTerm_block (N : Nat) (dbl : Fin N → Bool)
   have h0 : 0 < K1.val := by omega
   have hmk : (⟨K1.val - 1, by omega⟩ : Fin N) = K :=
     Fin.ext (show K1.val - 1 = K.val by omega)
-  rw [if_pos ⟨h0, by rw [hmk]; exact hdK, rfl⟩, hmk]
+  rw [ite_eq_left ⟨h0, by rw [hmk]; exact hdK, rfl⟩, hmk]
 
 -- ============================================================
 -- Sum-splitting bookkeeping for the row equations
@@ -1137,7 +1137,7 @@ theorem flQuasiBlockBackSub_row_singleton (fp : FPModel) (N : Nat)
     simp only []
     by_cases hc : c = r
     · subst hc
-      rw [if_pos rfl, abs_mul]
+      rw [ite_eq_left rfl, abs_mul]
       calc |T c c| * |φd|
           ≤ |T c c| * gamma fp (N - c.val - 1 + 2 * 1) :=
             mul_le_mul_of_nonneg_left hφd (abs_nonneg _)
@@ -1149,9 +1149,9 @@ theorem flQuasiBlockBackSub_row_singleton (fp : FPModel) (N : Nat)
             exact mul_le_mul_of_nonneg_left
               (le_add_of_nonneg_right (quasiGrowthTerm_nonneg N dbl T c c))
               hγnn
-    · rw [if_neg hc]
+    · rw [ite_eq_right hc]
       by_cases hc2 : r.val < c.val
-      · rw [if_pos hc2, abs_mul]
+      · rw [ite_eq_left hc2, abs_mul]
         calc |T r c| * |φ c|
             ≤ |T r c| * gamma fp (c.val - r.val) :=
               mul_le_mul_of_nonneg_left (hφ c hc2) (abs_nonneg _)
@@ -1163,7 +1163,7 @@ theorem flQuasiBlockBackSub_row_singleton (fp : FPModel) (N : Nat)
               exact mul_le_mul_of_nonneg_left
                 (le_add_of_nonneg_right (quasiGrowthTerm_nonneg N dbl T r c))
                 hγnn
-      · rw [if_neg hc2, abs_zero]
+      · rw [ite_eq_right hc2, abs_zero]
         exact mul_nonneg hγnn
           (add_nonneg (abs_nonneg _) (quasiGrowthTerm_nonneg N dbl T r c))
   · -- The row equation.
@@ -1189,14 +1189,14 @@ theorem flQuasiBlockBackSub_row_singleton (fp : FPModel) (N : Nat)
       have hne : ¬(c = r) := fun h => by
         rw [h] at hlt
         exact lt_irrefl _ hlt
-      rw [hTz, if_neg hne, if_neg (by omega : ¬(r.val < c.val))]
+      rw [hTz, ite_eq_right hne, ite_eq_right (by omega : ¬(r.val < c.val))]
       ring
     rw [sum_split_singleton _ r hbelow]
     have hdiag : (T r r + (if r = r then T r r * φd
         else if r.val < r.val then T r r * φ r else 0)) *
         flQuasiBlockBackSub fp N dbl T bb r =
         T r r * (1 + φd) * flQuasiBlockBackSub fp N dbl T bb r := by
-      rw [if_pos rfl]
+      rw [ite_eq_left rfl]
       ring
     rw [hdiag]
     have hoffsum : (∑ c ∈ Finset.filter (fun c : Fin N => r.val < c.val)
@@ -1212,7 +1212,7 @@ theorem flQuasiBlockBackSub_row_singleton (fp : FPModel) (N : Nat)
       have hne : ¬(c = r) := fun h => by
         rw [h] at hc
         exact lt_irrefl _ hc
-      rw [if_neg hne, if_pos hc]
+      rw [ite_eq_right hne, ite_eq_left hc]
       ring
     rw [hoffsum]
     linear_combination -hmain
@@ -1897,7 +1897,7 @@ theorem sylvesterQuasiSchurBackSubCoeff_eq_zero (m n : Nat)
   set p := (Wave14.sylvesterBackSubIndexEquiv m n).symm a with hp_def
   set q := (Wave14.sylvesterBackSubIndexEquiv m n).symm b with hq_def
   by_cases hcol : p.1 = q.1
-  · rw [if_pos hcol]
+  · rw [ite_eq_left hcol]
     have hprod : m * (n - (p.1.val + 1)) = m * (n - (q.1.val + 1)) := by
       rw [hcol]
     rw [hprod] at hva
@@ -1905,7 +1905,7 @@ theorem sylvesterQuasiSchurBackSubCoeff_eq_zero (m n : Nat)
     have hne : ¬(p.2 = q.2) := fun h => by
       rw [h] at hij
       exact lt_irrefl _ hij
-    rw [if_neg hne, sub_zero]
+    rw [ite_eq_right hne, sub_zero]
     by_cases hstep : q.2.val + 1 < p.2.val
     · exact hR.1 p.2 q.2 hstep
     · have hstep1 : q.2.val + 1 = p.2.val := by omega
@@ -1918,9 +1918,9 @@ theorem sylvesterQuasiSchurBackSubCoeff_eq_zero (m n : Nat)
         omega
       rw [decide_eq_true hq2, Bool.and_true] at hdbl
       exact hR.2 p.2 q.2 hstep1 hdbl
-  · rw [if_neg hcol]
+  · rw [ite_eq_right hcol]
     by_cases hrow : p.2 = q.2
-    · rw [if_pos hrow]
+    · rw [ite_eq_left hrow]
       have hval_eq : p.2.val = q.2.val := by rw [hrow]
       have hmul_lt : m * (n - (q.1.val + 1)) < m * (n - (p.1.val + 1)) := by
         omega
@@ -1933,7 +1933,7 @@ theorem sylvesterQuasiSchurBackSubCoeff_eq_zero (m n : Nat)
       have hSz : S q.1 p.1 = 0 := hS q.1 p.1 (Fin.lt_def.mpr hkq)
       rw [hSz]
       ring
-    · rw [if_neg hrow]
+    · rw [ite_eq_right hrow]
       ring
 
 /-- same-column off-diagonal

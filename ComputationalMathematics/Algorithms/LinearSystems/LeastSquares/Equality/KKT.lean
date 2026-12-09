@@ -1,7 +1,7 @@
 import Mathlib.Algebra.BigOperators.Group.Finset.Basic
 import Mathlib.Algebra.Order.BigOperators.Group.Finset
 import Mathlib.Data.Fin.Tuple.Sort
-import Mathlib.Data.Real.Basic
+import Mathlib.Basic.Real.Basic
 import Mathlib.LinearAlgebra.Dual.Lemmas
 import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.Ring
@@ -56,7 +56,7 @@ noncomputable def LSEKKTLinearMap {m n p : ℕ}
       have hmul :
           rectMatMulVec A (u.2.1 + v.2.1) i =
             rectMatMulVec A u.2.1 i + rectMatMulVec A v.2.1 i := by
-        simpa using congrFun (rectMatMulVec_add A u.2.1 v.2.1) i
+        simpa using! congrFun (rectMatMulVec_add A u.2.1 v.2.1) i
       rw [hmul]
       ring
     · apply Prod.ext
@@ -85,7 +85,7 @@ noncomputable def LSEKKTLinearMap {m n p : ℕ}
         have hmul :
             rectMatMulVec B (u.2.1 + v.2.1) r =
               rectMatMulVec B u.2.1 r + rectMatMulVec B v.2.1 r := by
-          simpa using congrFun (rectMatMulVec_add B u.2.1 v.2.1) r
+          simpa using! congrFun (rectMatMulVec_add B u.2.1 v.2.1) r
         exact hmul
   map_smul' := by
     intro a u
@@ -95,7 +95,7 @@ noncomputable def LSEKKTLinearMap {m n p : ℕ}
       have hmul :
           rectMatMulVec A (a • u.2.1) i =
             a * rectMatMulVec A u.2.1 i := by
-        simpa using congrFun (rectMatMulVec_smul A a u.2.1) i
+        simpa using! congrFun (rectMatMulVec_smul A a u.2.1) i
       rw [hmul]
       ring
     · apply Prod.ext
@@ -122,7 +122,7 @@ noncomputable def LSEKKTLinearMap {m n p : ℕ}
         have hmul :
             rectMatMulVec B (a • u.2.1) r =
               a * rectMatMulVec B u.2.1 r := by
-          simpa using congrFun (rectMatMulVec_smul B a u.2.1) r
+          simpa using! congrFun (rectMatMulVec_smul B a u.2.1) r
         exact hmul
 /-- Component form of the source KKT linear-map equation. -/
 theorem LSEKKTSystem.iff_linearMap_eq {m n p : ℕ}

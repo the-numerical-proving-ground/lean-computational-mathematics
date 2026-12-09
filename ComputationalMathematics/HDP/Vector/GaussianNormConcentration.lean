@@ -166,9 +166,7 @@ theorem standardGaussianEuclideanNorm_lowerHalf_tail :
     exact Real.sq_sqrt (by positivity)
   have hStandard : IsStandardNormal mu
       (fun i (x : Fin n → ℝ) ↦ x i) := by
-    simpa [mu] using
-      (ProbabilityTheory.HasLaw.id
-        (μ := NumStability.standardGaussianVectorMeasure n))
+    exact ProbabilityTheory.HasLaw.id (μ := NumStability.standardGaussianVectorMeasure n)
   have hDeviation := hTail
     (X := fun i (x : Fin n → ℝ) ↦ x i)
     (fun _ ↦ measurable_pi_apply _)

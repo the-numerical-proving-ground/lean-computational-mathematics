@@ -500,11 +500,7 @@ private theorem cgs_stage2_residual_entry
       cGSStage2Roff,
       cGSStage2Residual, hepsilon_sq_ne_one,
       hneg_one_ne_sq]
-  case «0» => rfl
-  case «2» =>
-    simp [ne_of_lt hepsilon_one]
-    rfl
-  case «3» => rfl
+  simp [ne_of_lt hepsilon_one] <;> rfl
 
 private theorem cgs_stage2_norm
     (epsilon : Real) (hepsilon : 0 < epsilon)
@@ -905,7 +901,7 @@ private theorem mgs_step_zero
   rw [mgs_normalized_zero epsilon hepsilon]
   funext j i
   by_cases hj : (0 : Fin 3) < j
-  · rw [dif_pos hj,
+  · rw [dite_eq_left hj,
       mgs_projection_zero_of_pos
         epsilon hepsilon hj]
     fin_cases j <;> fin_cases i
@@ -916,7 +912,7 @@ private theorem mgs_step_zero
       lauchliOrthogonalityMGSQ0,
       mGSStage1]
     all_goals rfl
-  · rw [dif_neg hj]
+  · rw [dite_eq_right hj]
     fin_cases j <;> fin_cases i
     all_goals (try norm_num at hj)
     all_goals norm_num [mGSStage0,
@@ -1011,7 +1007,7 @@ private theorem mgs_step_one
     epsilon hepsilon hepsilon_one]
   funext j i
   by_cases hj : (1 : Fin 3) < j
-  · rw [dif_pos hj]
+  · rw [dite_eq_left hj]
     have hj_two : j = (2 : Fin 3) := by
       fin_cases j
       · norm_num at hj
@@ -1030,7 +1026,7 @@ private theorem mgs_step_one
     all_goals (try nlinarith
       [Real.sq_sqrt (by norm_num : (0 : Real) ≤ 2)])
     all_goals rfl
-  · rw [dif_neg hj]
+  · rw [dite_eq_right hj]
     have hj_ne_two : j ≠ (2 : Fin 3) := by
       intro hj_two
       subst j
@@ -1096,7 +1092,7 @@ private theorem mgs_norm_two
       intro h
       exact hquarter_mul_ne_one h.1
     ring_nf
-    rw [if_neg houter, if_neg hinner]
+    rw [ite_eq_right houter, ite_eq_right hinner]
     ring
   have hsqrt :
       Real.sqrt ((3 / 2 : Real) * epsilon ^ 2) =
@@ -1328,7 +1324,6 @@ noncomputable def halfUnitSensitiveAddFP : FPModel where
     by_cases h : x = 1 ∧ y = 1
     · refine ⟨-(1 / 2), by norm_num, ?_⟩
       norm_num [h]
-      rfl
     · refine ⟨0, by norm_num, ?_⟩
       simp [h]
   model_sub := by
@@ -1456,7 +1451,6 @@ theorem exactDivWitness_first_entry :
     exact_witness_residual_entry_zero]
   norm_num [exactDivWitnessFP,
     CrossProductExampleFP, lauchli]
-  rfl
 
 theorem doubledDivWitness_first_entry :
     fl_classicalGramSchmidtQ doubledDivWitnessFP
@@ -1480,7 +1474,6 @@ theorem doubledDivWitness_first_entry :
   norm_num [doubledDivWitnessFP,
     exactDivWitnessFP,
     CrossProductExampleFP, lauchli]
-  rfl
 
 /-- Formal source-interface discrepancy: equal unit roundoff and the printed
 rounding event do not determine the rounded CGS output in the abstract model. -/

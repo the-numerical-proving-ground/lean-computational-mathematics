@@ -1,5 +1,5 @@
 import Mathlib.Data.Nat.Digits.Lemmas
-import Mathlib.Data.Real.Basic
+import Mathlib.Basic.Real.Basic
 import Mathlib.Tactic.FieldSimp
 import Mathlib.Tactic.Ring
 import ComputationalMathematics.Analysis.Error.Measures.ScalarDefinitions
@@ -30,7 +30,8 @@ theorem finiteRoundToMode_ieeeUnderflowModeRoundingEvidence_of_finiteUnderflowRa
     fmt.ieeeUnderflowModeRoundingEvidence mode x
       (fmt.finiteRoundToMode mode x) := by
   cases mode
-  · simpa [finiteRoundToMode] using fmt.finiteRoundToEven_nearestRoundingToFinite x
+  · simpa [finiteRoundToMode, ieeeUnderflowModeRoundingEvidence] using
+      fmt.finiteRoundToEven_nearestRoundingToFinite x
   · constructor
     · rw [finiteRoundToMode_towardZero,
         fmt.finiteRoundTowardZero_eq_underflow hunder]
@@ -2615,7 +2616,6 @@ theorem finiteRoundToEvenOp_add_negative_pos_orderedExponent_eq_exact_of_low_eq_
       fmt.normalizedValue true mHigh eHigh +
           fmt.normalizedValue false mLow eLow =
         fmt.normalizedValue true (mHigh - 1) eHigh := by
-    dsimp [a, b]
     rw [fmt.normalizedValue_true_eq_neg_false, hlow]
     rw [show fmt.normalizedValue true (mHigh - 1) eHigh = -a by
       rw [fmt.normalizedValue_true_eq_neg_false]]
@@ -3255,7 +3255,6 @@ theorem finiteRoundToEvenOp_add_negative_min_pos_orderedExponent_eq_exact_of_low
       fmt.normalizedValue true fmt.minNormalMantissa eHigh +
           fmt.normalizedValue false mLow eLow =
         fmt.normalizedValue true fmt.maxNormalMantissa (eHigh - 1) := by
-    dsimp [a, b]
     rw [fmt.normalizedValue_true_eq_neg_false, hlow]
     rw [show fmt.normalizedValue true fmt.maxNormalMantissa (eHigh - 1) = -a by
       rw [fmt.normalizedValue_true_eq_neg_false]]
@@ -8581,9 +8580,6 @@ theorem subnormalValue_false_lt_half_ulpAtExponent_of_exponent_gap_ge_t
     rw [mul_comm (2 ^ (e - (fmt.t : ℤ) - 1)) 2]
     rw [← mul_assoc]
     norm_num
-    change (1 : ℝ) * 2 ^ (e - (fmt.t : ℤ) - 1) =
-      2 ^ (e - (fmt.t : ℤ) - 1)
-    rw [one_mul]
   exact lt_of_lt_of_le hlow_lt_min (by rw [hhalf_eq]; exact hpow_le)
 /-- Positive normal plus negative subnormal has finite local error in the
 strict predecessor half-cell, provided the high normal has a same-exponent
@@ -9667,7 +9663,6 @@ theorem finiteRoundToEvenOp_add_negative_min_normalized_pos_subnormal_eq_exact_o
       fmt.normalizedValue true fmt.minNormalMantissa eHigh +
           fmt.subnormalValue false n =
         fmt.normalizedValue true fmt.maxNormalMantissa (eHigh - 1) := by
-    dsimp [a, b]
     rw [fmt.normalizedValue_true_eq_neg_false, hlow]
     rw [show fmt.normalizedValue true fmt.maxNormalMantissa (eHigh - 1) = -a by
       rw [fmt.normalizedValue_true_eq_neg_false]]
@@ -10533,7 +10528,6 @@ theorem finiteRoundToEvenOp_add_negative_normalized_pos_subnormal_eq_exact_of_lo
   have hsource_eq :
       fmt.normalizedValue true m e + fmt.subnormalValue false n =
         fmt.normalizedValue true (m - 1) e := by
-    dsimp [a, b]
     rw [fmt.normalizedValue_true_eq_neg_false, hlow]
     rw [show fmt.normalizedValue true (m - 1) e = -a by
       rw [fmt.normalizedValue_true_eq_neg_false]]

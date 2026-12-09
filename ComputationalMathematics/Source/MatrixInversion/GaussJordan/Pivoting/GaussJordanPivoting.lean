@@ -1,6 +1,6 @@
 import Mathlib.Algebra.Order.AbsoluteValue.Basic
 import Mathlib.Data.Finset.Max
-import Mathlib.Data.Real.Basic
+import Mathlib.Basic.Real.Basic
 import Mathlib.GroupTheory.Perm.Basic
 import Mathlib.Logic.Equiv.Basic
 import Mathlib.Tactic.Linarith
@@ -169,7 +169,7 @@ lemma eliminate_eq_matMul (A : Fin n → Fin n → ℝ) (k : Fin n) :
   unfold matrixInverseEliminate NumStability.matMul
   by_cases hik : i = k
   · subst hik
-    rw [if_pos rfl]
+    rw [ite_eq_left rfl]
     -- row i of G_i is the unit vector e_i
     have hcongr : ∀ x ∈ (Finset.univ : Finset (Fin n)),
         elimMatrix A i i x * A x j = (if i = x then A x j else 0) := by
@@ -177,10 +177,10 @@ lemma eliminate_eq_matMul (A : Fin n → Fin n → ℝ) (k : Fin n) :
       unfold elimMatrix
       by_cases hx : i = x
       · subst hx; simp
-      · rw [if_neg hx, if_neg (by simpa [eq_comm] using hx), zero_mul, if_neg hx]
+      · rw [ite_eq_right hx, ite_eq_right (by simpa [eq_comm] using hx), zero_mul, ite_eq_right hx]
     rw [Finset.sum_congr rfl hcongr, Finset.sum_ite_eq]
     simp
-  · rw [if_neg hik]
+  · rw [ite_eq_right hik]
     -- row i of G_i has 1 at column i and -m_i at column k
     have hcongr : ∀ x ∈ (Finset.univ : Finset (Fin n)),
         elimMatrix A k i x * A x j =
@@ -190,12 +190,12 @@ lemma eliminate_eq_matMul (A : Fin n → Fin n → ℝ) (k : Fin n) :
       unfold elimMatrix
       by_cases hx : i = x
       · subst hx
-        rw [if_pos rfl, if_pos rfl, if_neg hik, one_mul, add_zero]
-      · rw [if_neg hx]
+        rw [ite_eq_left rfl, ite_eq_left rfl, ite_eq_right hik, one_mul, add_zero]
+      · rw [ite_eq_right hx]
         by_cases hxk : x = k
         · subst hxk
-          rw [if_pos rfl, if_pos rfl, if_neg hx, zero_add]
-        · rw [if_neg hxk, if_neg hx, if_neg hxk, zero_mul, add_zero]
+          rw [ite_eq_left rfl, ite_eq_left rfl, ite_eq_right hx, zero_add]
+        · rw [ite_eq_right hxk, ite_eq_right hx, ite_eq_right hxk, zero_mul, add_zero]
     rw [Finset.sum_congr rfl hcongr, Finset.sum_add_distrib,
       Finset.sum_ite_eq, Finset.sum_ite_eq']
     simp
@@ -209,12 +209,12 @@ lemma eliminate_column_zero
     ∀ i : Fin n, i ≠ k → matrixInverseEliminate A k i k = 0 := by
   intro i hik
   unfold matrixInverseEliminate matrixInverseMultiplier
-  rw [if_neg hik, div_mul_cancel₀ _ hpiv, sub_self]
+  rw [ite_eq_right hik, div_mul_cancel₀ _ hpiv, sub_self]
 
 /-- The step-`k` elimination leaves the pivot row `k` unchanged. -/
 lemma eliminate_pivot_row (A : Fin n → Fin n → ℝ) (k : Fin n) :
     ∀ j : Fin n, matrixInverseEliminate A k k j = A k j := by
-  intro j; unfold matrixInverseEliminate; rw [if_pos rfl]
+  intro j; unfold matrixInverseEliminate; rw [ite_eq_left rfl]
 
 /-- The step-`k` elimination does not touch any column `j` in which the pivot
     row already vanishes; in particular it preserves any earlier-zeroed
@@ -225,8 +225,8 @@ lemma eliminate_preserves_zero_column
   intro i
   unfold matrixInverseEliminate
   by_cases hik : i = k
-  · rw [if_pos hik]
-  · rw [if_neg hik, hj, mul_zero, sub_zero]
+  · rw [ite_eq_left hik]
+  · rw [ite_eq_right hik, hj, mul_zero, sub_zero]
 
 /-- One full pass of the loop body at column `k`: search the
     pivot, swap it into row `k`, then eliminate the whole off-diagonal
@@ -285,7 +285,7 @@ theorem reduce_ReducedUpTo (A : Fin n → Fin n → ℝ)
         set P := permRows (matrixInverseSwap k r) R with hP
         have hstep : matrixInverseReduce A (t + 1) = matrixInverseEliminate P k := by
           show (if h' : t < n then stepMat R ⟨t, h'⟩ else R) = _
-          rw [dif_pos h]; rfl
+          rw [dite_eq_left h]; rfl
         rw [hstep]
         have hkr : k ≤ r := pivotRow_ge R k
         -- P k k ≠ 0 is exactly the pivot hypothesis at step t
@@ -320,7 +320,7 @@ theorem reduce_ReducedUpTo (A : Fin n → Fin n → ℝ)
         have hstep : matrixInverseReduce A (t + 1) = matrixInverseReduce A t := by
           show (if h' : t < n then stepMat (matrixInverseReduce A t) ⟨t, h'⟩
                 else matrixInverseReduce A t) = _
-          rw [dif_neg h]
+          rw [dite_eq_right h]
         rw [hstep]
         have hjt : j.val < t := by
           have := j.isLt; omega

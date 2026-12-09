@@ -12025,7 +12025,7 @@ theorem isClosed_Op2RightScaledCondReciprocalCompactCore {m n : ℕ}
     IsClosed (Op2RightScaledCondReciprocalCompactCore Aplus K c) := by
   have hsum_cont : Continuous fun d : Fin n → ℝ => ∑ j : Fin n, |d j| := by
     simpa using
-      continuous_finset_sum (s := Finset.univ)
+      continuous_finsetSum (s := Finset.univ)
         (fun j _ => (continuous_apply j).abs)
   have hsum_closed :
       IsClosed {d : Fin n → ℝ | (∑ j : Fin n, |d j|) = 1} :=
@@ -12049,7 +12049,7 @@ theorem isClosed_Op2RightScaledCondReciprocalCompactCore {m n : ℕ}
           Continuous fun _d : Fin n → ℝ =>
             (K / (c * RectRowNorm2 Aplus j))⁻¹)
         ((continuous_apply j : Continuous fun d : Fin n → ℝ => d j).abs))
-  simpa [Op2RightScaledCondReciprocalCompactCore] using
+  simpa [Op2RightScaledCondReciprocalCompactCore] using!
     hsum_closed.inter hlower_closed
 
 theorem Op2RightScaledCondReciprocalCompactCore_subset_Icc {m n : ℕ}
@@ -12768,7 +12768,7 @@ theorem isClosed_Op2LeftScaledCondReciprocalCompactCore {m n : ℕ}
     IsClosed (Op2LeftScaledCondReciprocalCompactCore Aplus K c) := by
   have hsum_cont : Continuous fun d : Fin m → ℝ => ∑ i : Fin m, |d i| := by
     simpa using
-      continuous_finset_sum (s := Finset.univ)
+      continuous_finsetSum (s := Finset.univ)
         (fun i _ => (continuous_apply i).abs)
   have hsum_closed :
       IsClosed {d : Fin m → ℝ | (∑ i : Fin m, |d i|) = 1} :=
@@ -12792,7 +12792,7 @@ theorem isClosed_Op2LeftScaledCondReciprocalCompactCore {m n : ℕ}
           Continuous fun _d : Fin m → ℝ =>
             (K / (c * RectColumnNorm2 Aplus i))⁻¹)
         ((continuous_apply i : Continuous fun d : Fin m → ℝ => d i).abs))
-  simpa [Op2LeftScaledCondReciprocalCompactCore] using
+  simpa [Op2LeftScaledCondReciprocalCompactCore] using!
     hsum_closed.inter hlower_closed
 
 theorem Op2LeftScaledCondReciprocalCompactCore_subset_Icc {m n : ℕ}

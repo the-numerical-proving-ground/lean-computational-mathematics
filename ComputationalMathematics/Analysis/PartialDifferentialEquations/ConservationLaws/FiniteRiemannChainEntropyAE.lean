@@ -65,7 +65,7 @@ theorem finiteRiemannChain_entropy_rectangle_of_ae_ordered_profiles
         (fun j hj => (hint j hj).sub (intervalIntegrable_const (c := entropy (states j))))
     rw [intervalIntegral.integral_add intervalIntegrable_const hsum,
       intervalIntegral.integral_const,
-      intervalIntegral.integral_finset_sum (fun j hj => (hint j hj).sub intervalIntegrable_const)]
+      intervalIntegral.integral_finsetSum (fun j hj => (hint j hj).sub intervalIntegrable_const)]
     simp only [smul_eq_mul]
     congr 1
     apply Finset.sum_congr rfl
@@ -97,7 +97,7 @@ theorem finiteRiemannChain_entropy_rectangle_of_ae_ordered_profiles
       Finset.sum_le_sum (fun j hj => hlocal j (Finset.mem_range.mp hj))
     _ = ∫ τ in s..t, ∑ j ∈ Finset.range count,
         (entropyFlux (fields j a τ) - entropyFlux (fields j b τ)) :=
-      (intervalIntegral.integral_finset_sum (fun j hj =>
+      (intervalIntegral.integral_finsetSum (fun j hj =>
         (hflux j (Finset.mem_range.mp hj) a (by simp)).sub
           (hflux j (Finset.mem_range.mp hj) b (by simp)))).symm
     _ = _ := by

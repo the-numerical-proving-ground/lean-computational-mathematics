@@ -44,8 +44,8 @@ theorem maxwellDirectionalHyperbolicity :
   intro state component
   constructor
   · simp [maxwellDirectionalMatrix, Matrix.fromBlocks_mulVec,
-      maxwellCrossMatrix_mulVec, Matrix.smul_mulVec]
+      Matrix.neg_mulVec, maxwellCrossMatrix_mulVec, Matrix.smul_mulVec]
   · simp [maxwellDirectionalMatrix, Matrix.fromBlocks_mulVec,
-      maxwellCrossMatrix_mulVec, Matrix.smul_mulVec]
+      maxwellCrossMatrix_mulVec]
 
 end NumStability.ConservationLaws

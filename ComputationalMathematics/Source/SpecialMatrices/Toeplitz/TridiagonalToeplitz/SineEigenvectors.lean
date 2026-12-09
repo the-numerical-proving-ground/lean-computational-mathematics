@@ -193,7 +193,7 @@ theorem symmetricToeplitz_orthogonal_diagonalization
   · intro i j
     exact (sineMatrix_isOrthogonal hn).col_orthonormal i j
   · intro k
-    simpa [finiteMatVec, Matrix.mulVec, dotProduct, Pi.smul_apply, smul_eq_mul] using
+    simpa [finiteMatVec, Matrix.mulVec, dotProduct, Pi.smul_apply, smul_eq_mul] using!
       symmetricToeplitz_scaled_sine_eigenpair c d k
 
 end NumStability

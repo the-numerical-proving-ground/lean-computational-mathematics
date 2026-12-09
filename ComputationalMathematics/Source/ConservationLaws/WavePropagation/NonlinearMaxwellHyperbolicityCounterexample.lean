@@ -2,6 +2,8 @@
 SPDX-License-Identifier: MIT
 -/
 
+import Mathlib.Analysis.Calculus.Deriv.Inv
+import Mathlib.Analysis.Calculus.Deriv.Mul
 import ComputationalMathematics.Source.ConservationLaws.WavePropagation.MaxwellPlaneWaveSpeed
 import ComputationalMathematics.Source.ConservationLaws.WavePropagation.NonlinearMaxwellHyperbolicityCounterexampleTarget
 import Mathlib.Tactic
@@ -16,17 +18,17 @@ namespace NumStability.ConservationLaws
 hyperbolicity of the nonlinear Maxwell plane-wave reduction. -/
 theorem nonlinearMaxwellHyperbolicityCounterexample :
     nonlinearMaxwellHyperbolicityCounterexampleTarget := by
-  have hden : HasDerivAt (fun e : ℝ => 1 + e ^ 2) 4 2 := by
-    convert (hasDerivAt_const (2 : ℝ) (1 : ℝ)).add
-      ((hasDerivAt_id (2 : ℝ)).pow 2) using 1
+  have hsq : HasDerivAt (fun e : ℝ => e ^ 2) 4 2 := by
+    convert! (hasDerivAt_id (2 : ℝ)).pow 2 using 1
     norm_num
+  have hden : HasDerivAt (fun e : ℝ => 1 + e ^ 2) 4 2 := hsq.const_add 1
   have hε : HasDerivAt (fun e : ℝ => 1 / (1 + e ^ 2)) (-4 / 25) 2 := by
-    convert (hasDerivAt_const (2 : ℝ) (1 : ℝ)).div hden
+    convert! (hasDerivAt_const (2 : ℝ) (1 : ℝ)).div hden
       (by norm_num : (1 + (2 : ℝ) ^ 2) ≠ 0) using 1
     norm_num
   have hD : HasDerivAt
       (fun e : ℝ => (1 / (1 + e ^ 2)) * e) (-3 / 25) 2 := by
-    convert hε.mul (hasDerivAt_id (2 : ℝ)) using 1
+    convert! hε.mul (hasDerivAt_id (2 : ℝ)) using 1
     norm_num
   have hderiv :
       deriv (fun e : ℝ => (1 / (1 + e ^ 2)) * e) 2 = -3 / 25 :=
@@ -34,7 +36,7 @@ theorem nonlinearMaxwellHyperbolicityCounterexample :
   have hsymbol :
       (!![0, 1 / deriv (fun e : ℝ => (1 / (1 + e ^ 2)) * e) 2; 1, 0] :
         Matrix (Fin 2) (Fin 2) ℝ) = !![0, -25 / 3; 1, 0] := by
-    simp
+    rw [hderiv]
     norm_num
   dsimp [nonlinearMaxwellHyperbolicityCounterexampleTarget]
   refine ⟨?_, ?_, hD, hderiv, hsymbol, ?_⟩

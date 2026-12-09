@@ -107,6 +107,6 @@ theorem recursiveCertificate_product
   · exact recursiveErrorLe_mono r depth _ _ herrRaw (by
       ring_nf
       linarith)
-  · convert houtNorm using 1; dsimp [m]; ring
+  · convert houtNorm using 1; ring
 
 end NumStability

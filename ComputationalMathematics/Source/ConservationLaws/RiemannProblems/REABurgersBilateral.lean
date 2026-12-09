@@ -639,7 +639,7 @@ theorem burgersBilateralEvolution_scalarGodunovStep
   have hright := hface (cell + 1)
   dsimp only [faceFlux, method, old] at hleft hright
   rw [hleft, hright] at hcoord
-  simpa only [old, add_assoc] using hcoord
+  simpa only [old, add_assoc] using! hcoord
 
 /-- A periodic array lifted to the integer line has a concrete bilateral
 Burgers REA step equal to the evaluated periodic Godunov step. -/

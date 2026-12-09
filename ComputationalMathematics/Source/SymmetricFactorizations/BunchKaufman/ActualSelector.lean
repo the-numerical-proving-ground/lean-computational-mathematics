@@ -371,9 +371,9 @@ theorem flSelectedTwoByTwoSolve_selected_tridiagonal (fp : FPModel)
     fin_cases p
     · rw [Fin.sum_univ_two]
       simpa [ΔE, bunchKaufmanSelectedTwoBlock,
-        flSelectedTwoByTwoSolve, i₀, r] using hrow0
+        flSelectedTwoByTwoSolve, i₀, r] using! hrow0
     · rw [Fin.sum_univ_two]
       simpa [ΔE, bunchKaufmanSelectedTwoBlock,
-        flSelectedTwoByTwoSolve, i₀, r] using hrowR
+        flSelectedTwoByTwoSolve, i₀, r] using! hrowR
 
 end NumStability

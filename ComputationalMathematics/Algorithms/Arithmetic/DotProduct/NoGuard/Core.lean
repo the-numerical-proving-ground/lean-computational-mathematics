@@ -94,7 +94,7 @@ lemma noGuard_add_fold_unroll (fp : NoGuardFPModel) (m : ℕ)
           intro k _
           have hk : ¬ (Fin.last m).val < k.val :=
             Nat.not_lt.mpr (Nat.le_of_lt_succ k.isLt)
-          exact if_neg hk
+          exact ite_eq_right hk
         rw [hP, Fin.sum_univ_castSucc]
         simp only [beta, Fin.lastCases_castSucc, Fin.lastCases_last]
         rw [hTP_last]
@@ -248,10 +248,10 @@ theorem noGuardDotLocalFactor_abs_sub_one_le (fp : NoGuardFPModel) (m : ℕ)
     have htail : ∀ k, |tail k| ≤ fp.u := by
       intro k
       by_cases hk0 : k.val = 0
-      · simp only [tail, hk0, if_pos]
+      · simp only [tail, hk0, ite_eq_left]
         exact hbeta t
       · by_cases htk : t.val < k.val
-        · simp only [tail, hk0, if_false, htk, if_pos]
+        · simp only [tail, hk0, if_false, htk, ite_eq_left]
           exact halpha k
         · have hu : 0 ≤ fp.u := le_of_lt fp.u_pos
           simp only [tail, hk0, if_false, htk, abs_zero]
@@ -273,7 +273,7 @@ theorem noGuardDotLocalFactor_abs_sub_one_le (fp : NoGuardFPModel) (m : ℕ)
             ∏ k : Fin (q + 1),
               if t.val < k.val then (1 + alpha k) else 1 := by
       rw [Fin.prod_univ_succ, Fin.prod_univ_succ]
-      simp only [tail, Fin.val_zero, if_pos, Nat.not_lt_zero, if_false, one_mul]
+      simp only [tail, Fin.val_zero, ite_eq_left, Nat.not_lt_zero, if_false, one_mul]
       congr 1
       apply Finset.prod_congr rfl
       intro k _

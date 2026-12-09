@@ -181,7 +181,8 @@ theorem integerRepresentation_ieeeDouble_two_pow_53_add_one_not_finiteSystem :
           one_le_pow₀ (by norm_num : (1 : ℝ) ≤ 2)
         exact inv_le_one_of_one_le₀ hge
       have hbig : (1 : ℝ) < 9007199254740993 := by norm_num
-      exact False.elim ((not_lt_of_ge hupper) (lt_of_lt_of_le hbig hle))
+      have hle_one : (9007199254740993 : ℝ) ≤ 1 := hle.trans hupper
+      exact False.elim (not_lt_of_ge hle_one hbig)
   have hbetween :
       (a < (((2 ^ 53 + 1 : ℕ) : ℝ)) ∧
           (((2 ^ 53 + 1 : ℕ) : ℝ)) < b) ∨

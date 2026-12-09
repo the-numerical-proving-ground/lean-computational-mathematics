@@ -6,7 +6,7 @@ import Mathlib.Analysis.Calculus.LocalExtr.Basic
 import Mathlib.Analysis.InnerProductSpace.NormPow
 import Mathlib.Analysis.SpecialFunctions.Sqrt
 import Mathlib.Data.Fintype.BigOperators
-import Mathlib.Data.Real.Basic
+import Mathlib.Basic.Real.Basic
 import Mathlib.Order.Fin.Basic
 import Mathlib.Tactic.FieldSimp
 import Mathlib.Tactic.Linarith
@@ -45,11 +45,11 @@ lemma normalize2_eq_self_of_unit {n : ℕ} (hn : 0 < n)
     intro h
     subst x
     have hzero : vecNorm2 (0 : Fin n → ℝ) = 0 := by
-      simpa using (vecNorm2_zero (n := n))
+      simpa using! (vecNorm2_zero (n := n))
     rw [hzero] at hx
     norm_num at hx
   unfold normalize2
-  rw [if_neg hxne]
+  rw [ite_eq_right hxne]
   funext i
   simp [hx]
 

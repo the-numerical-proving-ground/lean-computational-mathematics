@@ -81,14 +81,14 @@ theorem integral_linearMarginal_mul_linearMarginal
           intro j _
           ring
     _ = ∑ i, ∑ j, ∫ ω, (u j * v i) * (X j ω * X i ω) ∂μ := by
-          rw [integral_finset_sum]
+          rw [integral_finsetSum]
           · apply Finset.sum_congr rfl
             intro i _
-            rw [integral_finset_sum]
+            rw [integral_finsetSum]
             intro j _
             exact hTerm i j
           · intro i _
-            exact integrable_finset_sum _ (fun j _ => hTerm i j)
+            exact integrable_finsetSum _ (fun j _ => hTerm i j)
     _ = ∑ i, ∑ j, (u j * v i) * (∫ ω, X j ω * X i ω ∂μ) := by
           apply Finset.sum_congr rfl
           intro i _
@@ -177,14 +177,14 @@ theorem indepFun_linearMarginals_of_isStandardNormal
   rw [covariance_eq_sub hPair.fst.memLp_two hPair.snd.memLp_two]
   have huMean : μ[linearMarginal X u] = 0 := by
     unfold linearMarginal
-    rw [integral_finset_sum]
+    rw [integral_finsetSum]
     · simp_rw [integral_mul_const]
       simp [(hCoord.2 _).integral_eq]
     · intro i _
       exact (hCoord.2 i).hasGaussianLaw.integrable.mul_const _
   have hvMean : μ[linearMarginal X v] = 0 := by
     unfold linearMarginal
-    rw [integral_finset_sum]
+    rw [integral_finsetSum]
     · simp_rw [integral_mul_const]
       simp [(hCoord.2 _).integral_eq]
     · intro i _

@@ -6,7 +6,7 @@ import Mathlib.Analysis.Calculus.LocalExtr.Basic
 import Mathlib.Analysis.InnerProductSpace.NormPow
 import Mathlib.Analysis.SpecialFunctions.Sqrt
 import Mathlib.Data.Fintype.BigOperators
-import Mathlib.Data.Real.Basic
+import Mathlib.Basic.Real.Basic
 import Mathlib.Tactic.FieldSimp
 import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.Ring
@@ -62,6 +62,7 @@ lemma realLpPowerSum_pos {n : ℕ} {p : ℝ} (hp : 1 < p)
     exact (lt_irrefl 0 hnormpos)
   exact lt_of_le_of_ne hsum_nonneg (Ne.symm hsum_ne)
 
+set_option maxHeartbeats 700000 in
 /-- Direct calculus proof that the concrete finite-dimensional real `l^p`
 norm is differentiable away from zero, with its standard gradient. -/
 theorem realVecLpNorm_hasDirectionalGradientAt {n : ℕ} {p : ℝ}
@@ -79,16 +80,12 @@ theorem realVecLpNorm_hasDirectionalGradientAt {n : ℕ} {p : ℝ}
       intro i _hi
       have hline : HasDerivAt (fun t : ℝ => x i + t * h i) (h i) 0 := by
         have hline' := (hasDerivAt_const (x := (0 : ℝ)) (x i)).add
-          ((hasDerivAt_id (𝕜 := ℝ) 0).const_mul (h i))
-        convert hline' using 1
-        · funext t
-          simp only [Pi.add_apply, id_eq]
-          ring
-        · ring
+          ((hasDerivAt_id (𝕜 := ℝ) 0).mul_const (h i))
+        simpa only [id_eq, zero_add, one_mul] using! hline'
       have hbase : HasDerivAt (fun u : ℝ => |u| ^ p)
           (p * |x i| ^ (p - 2) * x i) (x i + 0 * h i) := by
-        simpa using hasDerivAt_abs_rpow (x i) hp
-      convert hbase.comp 0 hline using 1
+        simpa only [zero_mul, add_zero] using hasDerivAt_abs_rpow (x i) hp
+      simpa only [Function.comp_apply] using! hbase.comp 0 hline
     convert HasDerivAt.fun_sum hterms using 1
     rw [Finset.mul_sum]
     apply Finset.sum_congr rfl

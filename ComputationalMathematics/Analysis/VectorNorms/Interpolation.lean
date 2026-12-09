@@ -595,7 +595,7 @@ lemma complexRieszThorinAnalyticVec_coord_differentiable
     Differentiable ℂ (fun z : ℂ =>
       complexRieszThorinAnalyticVec x
         (complexRieszThorinAffineExponent scale left right z) j) := by
-  simpa [Function.comp, complexRieszThorinAnalyticVec] using
+  simpa only [Function.comp, complexRieszThorinAnalyticVec] using!
     (complexRieszThorinAnalyticCoord_differentiable (x j)).comp
       (complexRieszThorinAffineExponent_differentiable scale left right)
 

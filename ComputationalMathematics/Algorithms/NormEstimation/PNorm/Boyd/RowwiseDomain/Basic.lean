@@ -10,10 +10,10 @@ import Mathlib.Analysis.Calculus.LocalExtr.Basic
 import Mathlib.Analysis.InnerProductSpace.NormPow
 import Mathlib.Analysis.InnerProductSpace.Rayleigh
 import Mathlib.Analysis.Normed.Algebra.GelfandFormula
-import Mathlib.Analysis.Seminorm
+import Mathlib.Analysis.Normed.Module.Seminorm.Basic
 import Mathlib.Analysis.SpecialFunctions.Sqrt
 import Mathlib.Data.Fintype.BigOperators
-import Mathlib.Data.Real.Basic
+import Mathlib.Basic.Real.Basic
 import Mathlib.LinearAlgebra.Matrix.Irreducible.Defs
 import Mathlib.Order.Fin.Basic
 import Mathlib.Tactic.FieldSimp
@@ -155,8 +155,6 @@ theorem boydRectInnerNormalMap_line_hasDerivAt_of_rowwise
         (boydRectActionCLM A h)) 0 := by
   let y := boydRectActionCLM A x
   let k := boydRectActionCLM A h
-  let S : Real := realLpPowerSum p y
-  let D : Real := boydWeightedPair p y y k
   have haction (t : Real) :
       boydRectActionCLM A (fun j => x j + t * h j) =
         fun i => y i + t * k i := by
@@ -172,74 +170,27 @@ theorem boydRectInnerNormalMap_line_hasDerivAt_of_rowwise
         Finset.sum_add_distrib
       _ = (∑ j, A i j * x j) + t * ∑ j, A i j * h j := by
         rw [Finset.mul_sum]
-  have hsum : HasDerivAt
-      (fun t : Real => realLpPowerSum p (fun i => y i + t * k i))
-      (p * D) 0 := by
-    unfold realLpPowerSum
-    have hterms : ∀ i ∈ (Finset.univ : Finset (Fin m)),
-        HasDerivAt (fun t : Real => |y i + t * k i| ^ p)
-          (p * |y i| ^ (p - 2) * y i * k i) 0 := by
-      intro i _hi
-      have hline : HasDerivAt (fun t : Real => y i + t * k i) (k i) 0 := by
-        have hline' := (hasDerivAt_const (x := (0 : Real)) (y i)).add
-          ((hasDerivAt_id (𝕜 := Real) 0).const_mul (k i))
-        convert hline' using 1
-        · funext t
-          simp only [Pi.add_apply, id_eq]
-          ring
-        · ring
-      have hbase : HasDerivAt (fun u : Real => |u| ^ p)
-          (p * |y i| ^ (p - 2) * y i) (y i + 0 * k i) := by
-        simpa using hasDerivAt_abs_rpow (y i) hp
-      convert hbase.comp 0 hline using 1
-    convert HasDerivAt.fun_sum hterms using 1
-    unfold D boydWeightedPair
-    rw [Finset.mul_sum]
-    apply Finset.sum_congr rfl
-    intro i _hi
-    ring
-  have hSpos : 0 < S := by
-    simpa [S, y] using realLpPowerSum_pos hp hy
-  have hscale := hsum.rpow_const
-    (p := p⁻¹ - 1) (Or.inl (by simpa [S] using ne_of_gt hSpos))
   rw [show (fun t : Real => boydRectInnerNormalMap p A
       (fun j => x j + t * h j)) =
       fun t : Real => realLpGradient p (fun i => y i + t * k i) by
     funext t
     simp [boydRectInnerNormalMap, haction]]
-  apply hasDerivAt_pi.2
+  apply realLpGradient_line_hasDerivAt_of_line_factors hp y k hy
   intro i
   have hline : HasDerivAt (fun t : Real => y i + t * k i) (k i) 0 := by
     have hline' := (hasDerivAt_const (x := (0 : Real)) (y i)).add
-      ((hasDerivAt_id (𝕜 := Real) 0).const_mul (k i))
-    convert hline' using 1
-    · funext t
-      simp only [Pi.add_apply, id_eq]
-      ring
-    · ring
-  have hfactor : HasDerivAt
-      (fun t : Real => |y i + t * k i| ^ (p - 2) * (y i + t * k i))
-      ((p - 1) * |y i| ^ (p - 2) * k i) 0 := by
-    rcases hrowwise i with hi | hzero
-    · have hbase : HasDerivAt (fun t : Real => |t| ^ (p - 2) * t)
-          ((p - 1) * |y i| ^ (p - 2)) (y i + 0 * k i) := by
-        simpa using hasDerivAt_abs_rpow_sub_two_mul_self p (y i) (by
-          simpa [y] using hi)
-      simpa using hbase.comp 0 hline
-    · have hyzero : y i = 0 := by
-          exact boydRectActionCLM_apply_eq_zero_of_row_zero A x i hzero
-      have hkzero : k i = 0 := by
-          exact boydRectActionCLM_apply_eq_zero_of_row_zero A h i hzero
-      simpa [hyzero, hkzero] using
-        (hasDerivAt_const (x := (0 : Real)) (0 : Real))
-  have hprod := hscale.mul hfactor
-  dsimp [D, S, y, k] at hprod
-  convert hprod using 1
-  unfold realLpGradientDirectional
-  simp only [zero_mul, add_zero]
-  unfold boydWeightedPair
-  field_simp [ne_of_gt (zero_lt_one.trans hp)]
-  ring
+      ((hasDerivAt_id (𝕜 := Real) 0).mul_const (k i))
+    simpa only [id_eq, zero_add, one_mul] using! hline'
+  rcases hrowwise i with hi | hzero
+  · have hbase : HasDerivAt (fun t : Real => |t| ^ (p - 2) * t)
+        ((p - 1) * |y i| ^ (p - 2)) (y i + 0 * k i) := by
+      simpa only [zero_mul, add_zero] using
+        hasDerivAt_abs_rpow_sub_two_mul_self p (y i) hi
+    exact HasDerivAt.comp (h := fun t : ℝ => y i + t * k i)
+      (h₂ := fun t : ℝ => |t| ^ (p - 2) * t) (x := (0 : ℝ)) hbase hline
+  · have hyzero : y i = 0 := boydRectActionCLM_apply_eq_zero_of_row_zero A x i hzero
+    have hkzero : k i = 0 := boydRectActionCLM_apply_eq_zero_of_row_zero A h i hzero
+    simpa [hyzero, hkzero] using (hasDerivAt_const (x := (0 : Real)) (0 : Real))
 
 /-- Actual Frechet derivative action of the inner normal-map composition on
 the rowwise domain. -/

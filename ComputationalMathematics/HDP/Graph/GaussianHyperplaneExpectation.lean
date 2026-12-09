@@ -39,8 +39,8 @@ theorem integrable_hyperplaneSign_value_mul {n : ℕ}
     ((measurable_hyperplaneSign_value u).mul
       (measurable_hyperplaneSign_value v)).aestronglyMeasurable 1
   filter_upwards with g
-  cases hyperplaneSign u (WithLp.toLp 2 g) <;>
-    cases hyperplaneSign v (WithLp.toLp 2 g) <;> norm_num
+  simp only [Pi.mul_apply, hyperplaneSign_value, Real.norm_eq_abs]
+  split_ifs <;> norm_num
 
 /-- A standard Gaussian has zero probability of landing on the hyperplane
 orthogonal to a unit vector. -/
@@ -68,7 +68,7 @@ theorem standardGaussian_inner_eq_zero {n : ℕ}
     ext g
     simp [← hinner]]
   rw [← Measure.map_apply hf (measurableSet_singleton 0), hLaw.map_eq]
-  letI : NoAtoms (gaussianReal 0 1) := noAtoms_gaussianReal one_ne_zero
+  letI : NullSingletonClass (gaussianReal 0 1) := nullSingletonClass_gaussianReal one_ne_zero
   exact measure_singleton 0
 
 /-- Away from its null tie event, the two-valued rounding label agrees with
@@ -174,7 +174,7 @@ theorem hyperplaneSign_gaussianUnitDirection_of_ne_zero (d : ℕ)
   have hinv : 0 < ‖WithLp.toLp 2 g‖⁻¹ := inv_pos.mpr hnorm
   change hyperplaneSign u (NumStability.gaussianUnitDirectionValue d g) = _
   unfold NumStability.gaussianUnitDirectionValue
-  rw [if_neg hg]
+  rw [ite_eq_right hg]
   unfold hyperplaneSign
   rw [inner_smul_right]
   change (if ‖WithLp.toLp 2 g‖⁻¹ * ⟪u, WithLp.toLp 2 g⟫_ℝ < 0 then _ else _) = _
@@ -207,7 +207,6 @@ theorem gaussianHyperplaneOppositeProbability_eq_uniformUnitSphereProbability
     simpa only [not_ne_iff, Set.setOf_eq_eq_singleton] using
       NumStability.standardGaussianVectorMeasure_singleton_zero d
   filter_upwards [hne] with g hg
-  apply propext
   change (hyperplaneSign u (WithLp.toLp 2 g) ≠
       hyperplaneSign v (WithLp.toLp 2 g)) ↔
     (hyperplaneSign u
@@ -254,7 +253,7 @@ theorem gaussianHyperplaneSignCorrelation_eq_one_sub_two_mul_oppositeProbability
       (∫ g : Fin n → ℝ, s.indicator (fun _ ↦ (1 : ℝ)) g
         ∂NumStability.standardGaussianVectorMeasure n) =
       (NumStability.standardGaussianVectorMeasure n).real s := by
-    simpa only [Pi.one_apply] using
+    simpa only [Pi.one_apply] using!
       (integral_indicator_one (μ := NumStability.standardGaussianVectorMeasure n) hs)
   rw [hind]
   simp [s, gaussianHyperplaneOppositeProbability]
@@ -294,7 +293,7 @@ theorem gaussianHyperplaneSignCorrelation_self {n : ℕ}
   have hpoint (g : Fin n → ℝ) :
       (hyperplaneSign u (WithLp.toLp 2 g)).value *
         (hyperplaneSign u (WithLp.toLp 2 g)).value = 1 := by
-    cases hyperplaneSign u (WithLp.toLp 2 g) <;> norm_num; rfl
+    cases hyperplaneSign u (WithLp.toLp 2 g) <;> norm_num
   simp_rw [hpoint]
   simp
 
@@ -547,11 +546,11 @@ theorem gaussianHyperplaneCutExpectation_eq_correlation_sum {n : ℕ}
     (integrable_const (1 : ℝ)).sub (hprod i j)
   unfold gaussianHyperplaneCutExpectation signCutValueOfMatrix
   rw [integral_const_mul]
-  rw [integral_finset_sum]
+  rw [integral_finsetSum]
   · apply congrArg
     apply Finset.sum_congr rfl
     intro i _hi
-    rw [integral_finset_sum]
+    rw [integral_finsetSum]
     · apply Finset.sum_congr rfl
       intro j _hj
       rw [integral_const_mul]
@@ -566,7 +565,7 @@ theorem gaussianHyperplaneCutExpectation_eq_correlation_sum {n : ℕ}
     · intro j _hj
       exact (hsub i j).const_mul (A i j)
   · intro i _hi
-    apply integrable_finset_sum
+    apply integrable_finsetSum
     intro j _hj
     exact (hsub i j).const_mul (A i j)
 

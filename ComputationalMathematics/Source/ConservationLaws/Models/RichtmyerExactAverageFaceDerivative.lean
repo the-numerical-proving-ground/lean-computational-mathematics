@@ -74,6 +74,6 @@ theorem richtmyer_local_exactAverageFace_hasDerivAt
   have hp := richtmyerVectorPredictor_hasDerivAt
     flux (fderiv ℝ flux) left right (fun _ => leftSlope) (fun _ => rightSlope)
     dt h face hleft hright hfluxLeft hfluxRight
-  simpa only [richtmyerFlux] using hfluxPred.comp_hasDerivAt face hp
+  simpa only [richtmyerFlux] using! hfluxPred.comp_hasDerivAt face hp
 
 end NumStability

@@ -319,7 +319,7 @@ theorem rectRightGramLeftCompletionSeed_apply_castLE {m n : Nat}
     apply Fin.castLE_injective hnm
     exact (Classical.choose_spec hk).symm
   rw [rectRightGramLeftCompletionSeed]
-  rw [dif_pos hk]
+  rw [dite_eq_left hk]
   rw [hchoose]
 
 /-- In the tall case, the positive zero-safe left singular columns can be
@@ -814,7 +814,7 @@ theorem rectRightGramPolarResolvent_opNorm2Le_one {m n : Nat}
         (rectRightGramBasisSingularValue A)
         (fun i => rectRightGramBasisSingularValue_nonneg A i)
   have hVt : opNorm2Le Vt 1 := by
-    simpa [Vt, V, finiteTranspose, matTranspose] using
+    simpa [Vt, V, finiteTranspose, matTranspose] using!
       hVorth.transpose_opNorm2Le_one
   have hDinvVt : opNorm2Le (matMul n Dinv Vt) 1 := by
     have hprod :
@@ -828,6 +828,7 @@ theorem rectRightGramPolarResolvent_opNorm2Le_one {m n : Nat}
       (by norm_num) hV hDinvVt
   simpa [rectRightGramPolarResolvent, V, Vt, Dinv] using hprod
 
+set_option maxHeartbeats 800000 in
 /-- The resolvent factor converts the polar top-Gram identity
 `P11^T P11 = I - H^2` into the bridge matrix equation `T*P11 = I-H`. -/
 theorem rectRightGramPolarResolvent_mul_id_sub_polarH_sq {m n : Nat}
@@ -907,15 +908,12 @@ theorem rectRightGramPolarResolvent_mul_id_sub_polarH_sq {m n : Nat}
         (matMul n Vt
           (matMul n V
             (matMul n (fun i j => idMatrix n i j - D2 i j) Vt)))) := by
-        rw [matMul_assoc]
-        congr 1
-        rw [matMul_assoc]
+        simp only [matMul_assoc]
     _ =
       matMul n V (matMul n Dinv
         (matMul n (matMul n Vt V)
           (matMul n (fun i j => idMatrix n i j - D2 i j) Vt))) := by
-        congr 2
-        rw [<- matMul_assoc]
+        simp only [matMul_assoc]
     _ =
       matMul n V (matMul n Dinv
         (matMul n (idMatrix n)

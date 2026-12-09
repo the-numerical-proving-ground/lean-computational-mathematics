@@ -29,11 +29,11 @@ private theorem corner_action_normalized (left right velocity time : ℝ) (ht : 
       time * (if 0 ≤ velocity then velocity ^ 2 / 2 - left * velocity
         else velocity ^ 2 / 2 - right * velocity) := by
   by_cases hu : 0 ≤ velocity
-  · rw [if_pos hu, max_eq_right (mul_nonpos_of_nonpos_of_nonneg (neg_nonpos.mpr hu) ht.le),
+  · rw [ite_eq_left hu, max_eq_right (mul_nonpos_of_nonpos_of_nonneg (neg_nonpos.mpr hu) ht.le),
       mul_zero, add_zero]
     field_simp [ht.ne']
     ring
-  · rw [if_neg hu, max_eq_left (mul_nonneg (neg_nonneg.mpr (le_of_not_ge hu)) ht.le)]
+  · rw [ite_eq_right hu, max_eq_left (mul_nonneg (neg_nonneg.mpr (le_of_not_ge hu)) ht.le)]
     field_simp [ht.ne']
     ring
 

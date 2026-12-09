@@ -70,7 +70,7 @@ private theorem blockLUOpNorm2_eq_of_orthogonal_eigenbasis_attained {n : ℕ}
     apply finiteMatrix_eq_orthogonal_diagonalization_of_eigenvector_columns hQ
     intro k
     simpa [finiteMatVec, Matrix.mulVec, dotProduct, Pi.smul_apply,
-      smul_eq_mul] using heig k
+      smul_eq_mul] using! heig k
   apply le_antisymm
   · exact opNorm2_le_of_isOrthogonal_diagonalization hdiag hQ hL hbound
   · let x : RVec n := fun i => Q i kmax
@@ -78,7 +78,7 @@ private theorem blockLUOpNorm2_eq_of_orthogonal_eigenbasis_attained {n : ℕ}
       simpa [x] using hQ.column_vecNorm2_eq_one kmax
     have hop := opNorm2Le_opNorm2 M x
     have hMx : matMulVec n M x = d kmax • x := by
-      simpa [x, matMulVec, Matrix.mulVec, dotProduct] using heig kmax
+      simpa [x, matMulVec, Matrix.mulVec, dotProduct] using! heig kmax
     rw [hMx] at hop
     change vecNorm2 (fun i => d kmax * x i) ≤ opNorm2 M * vecNorm2 x at hop
     rw [vecNorm2_smul] at hop
@@ -164,7 +164,8 @@ private theorem demmel_energy_inequality
       (Commute.one_right (β • (1 : Matrix ι ι ℝ) - Am)).smul_right α
     exact hUA.sub_right hUaI
   have hUL : Matrix.PosSemidef (U * L) :=
-    (Matrix.PosSemidef.commute_iff hU hL).mp hcomm
+    open scoped MatrixOrder Matrix.Norms.L2Operator in
+    Matrix.nonneg_iff_posSemidef.mp (Commute.mul_nonneg hU.nonneg hL.nonneg hcomm)
   have hpoly :
       U * L =
         (α + β) • Am - Am * Am - (α * β) • (1 : Matrix ι ι ℝ) := by
@@ -182,7 +183,7 @@ private theorem demmel_energy_inequality
             α * β * finiteIdMatrix i j) := by
     ext i j
     have hp := congrArg (fun M : Matrix ι ι ℝ => M i j) hpoly
-    simpa [Am, finiteMatMul] using hp
+    simpa [Am, finiteMatMul] using! hp
   rw [hfun, finiteQuadraticForm_sub, finiteQuadraticForm_sub,
     finiteQuadraticForm_smul,
     finiteQuadraticForm_finiteMatMul_self_of_symmetric A hA,
@@ -227,7 +228,7 @@ theorem demmel_sharp_multiplier_of_spectral_interval
   let w : Fin r ⊕ Fin s → ℝ := Sum.elim z (fun _ => 0)
   let y : Fin s → ℝ := rectMatMulVec A21 z
   have hA11z : Matrix.mulVec A11 z = x := by
-    simpa [z, matMulVec, Matrix.mulVec, dotProduct] using
+    simpa [z, matMulVec, Matrix.mulVec, dotProduct] using!
       (matMulVec_of_isRightInverse A11 A11inv hA11inv x)
   have hAw : finiteMatVec A w = Sum.elim x y := by
     rw [show finiteMatVec A w = Matrix.mulVec A w by rfl]
@@ -644,7 +645,7 @@ private theorem DemmelSharpLeadingInv_rightInverse :
   have hj : j = 0 := Subsingleton.elim _ _
   subst i
   subst j
-  simp only [Fin.sum_univ_one, if_pos]
+  simp only [Fin.sum_univ_one, ite_eq_left]
   have hcast : Fin.castAdd 1 (0 : Fin 1) = (0 : Fin 2) := by rfl
   rw [show
       DemmelLeadingBlock (r := 1) (s := 1)

@@ -38,6 +38,20 @@ private theorem rectRightGram_complexification_toEuclideanLin {m n : ℕ}
   simp [rectRightGram, Matrix.mul_apply, realRectToCMatrix, complexCMatrixAsMatrix,
     Complex.ofReal_sum]
 
+private theorem symmetricEigenvalues_eq_of_eq {n a b : ℕ}
+    {T U : EuclideanSpace ℂ (Fin n) →ₗ[ℂ] EuclideanSpace ℂ (Fin n)}
+    (hTU : T = U) (hT : T.IsSymmetric) (hU : U.IsSymmetric)
+    (ha : Module.finrank ℂ (EuclideanSpace ℂ (Fin n)) = a)
+    (hb : Module.finrank ℂ (EuclideanSpace ℂ (Fin n)) = b)
+    (i : Fin a) (j : Fin b) (hij : i.val = j.val) :
+    hT.eigenvalues ha i = hU.eigenvalues hb j := by
+  subst U
+  subst a
+  subst b
+  have h : i = j := Fin.ext hij
+  subst j
+  rfl
+
 /-- The actual ordered eigenvalues of the real right Gram coincide with the
 canonical complexified Gram eigenvalues, with no change of indexing. -/
 theorem rectSingularValueSq_eq_complexMatrixGramEigenvalues {m n : ℕ}
@@ -48,10 +62,12 @@ theorem rectSingularValueSq_eq_complexMatrixGramEigenvalues {m n : ℕ}
     hG.map Complex.ofReal (by intro x; simp)
   have he := congrFun (hermitianEigenvalues_complexification hG hC) (finCardIndex n i)
   rw [rectSingularValueSq, ← he]
-  unfold Matrix.IsHermitian.eigenvalues₀ complexMatrixGramEigenvalues
-  simp only [rectRightGram_complexification_toEuclideanLin, finCardIndex]
-  congr 1 <;> try simp
-  exact (Fin.heq_ext_iff (Fintype.card_fin n)).mpr rfl
+  exact symmetricEigenvalues_eq_of_eq
+    (rectRightGram_complexification_toEuclideanLin A)
+    (Matrix.isSymmetric_toEuclideanLin_iff.mpr hC)
+    (complexMatrixGramLin_isSymmetric (realRectToCMatrix A))
+    finrank_euclideanSpace (finrank_euclideanSpace_fin (𝕜 := ℂ) (n := n))
+    (finCardIndex n i) i rfl
 
 /-- The real right-Gram square-root sequence is the canonical singular-value
 sequence used by uniqueness of SVD certificates. -/

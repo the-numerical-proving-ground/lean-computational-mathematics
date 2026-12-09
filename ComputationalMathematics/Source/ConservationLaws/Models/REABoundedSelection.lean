@@ -45,7 +45,7 @@ theorem reaBoundedEvolution_eq_profile
     have hj : (j : ℝ) < ((j + 1 : ℤ) : ℝ) := by exact_mod_cast (show j < j + 1 by omega)
     nlinarith
   unfold reaBoundedEvolution
-  simp only [bilateralRiemannChainEvolution, dif_pos htime]
+  simp only [bilateralRiemannChainEvolution, dite_eq_left htime]
   exact bilateralRiemannChainAssembly_eq_profile_of_ordered_fronts states
     (fun j => fields j x time) _
     (fun j => origin + (j : ℝ) * width + leftSpeed j * time)
@@ -82,7 +82,7 @@ theorem reaBoundedEvolution_eq_state
     have hj : (j : ℝ) < ((j + 1 : ℤ) : ℝ) := by exact_mod_cast (show j < j + 1 by omega)
     nlinarith
   unfold reaBoundedEvolution
-  simp only [bilateralRiemannChainEvolution, dif_pos htime]
+  simp only [bilateralRiemannChainEvolution, dite_eq_left htime]
   exact bilateralRiemannChainAssembly_eq_state_of_ordered_fronts states
     (fun j => fields j x time) _
     (fun j => origin + (j : ℝ) * width + leftSpeed j * time)

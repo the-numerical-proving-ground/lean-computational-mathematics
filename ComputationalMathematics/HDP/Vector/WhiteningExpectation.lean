@@ -28,9 +28,9 @@ theorem integrable_normalizedGram_error_of_coordinate_memLp
   apply NumStability.HDP.Matrix.integrable_realMatrixOperatorNorm_of_entries (m := r) (n := r)
   intro ij
   have hsum : Integrable (fun ω ↦ ∑ i, Zsample i ω ij.1 * Zsample i ω ij.2) μ :=
-    integrable_finset_sum _ (fun i _ ↦ (hLp i ij.1).integrable_mul (hLp i ij.2))
+    integrable_finsetSum _ (fun i _ ↦ (hLp i ij.1).integrable_mul (hLp i ij.2))
   simpa only [Matrix.sub_apply, Matrix.smul_apply, Matrix.mul_apply,
-    Matrix.transpose_apply, smul_eq_mul] using
+    Matrix.transpose_apply, smul_eq_mul] using!
     (hsum.const_mul (m : ℝ)⁻¹).sub
       (integrable_const ((1 : Matrix (Fin r) (Fin r) ℝ) ij.1 ij.2))
 
@@ -86,7 +86,7 @@ theorem actual_rectangular_expectation_transfer
     filter_upwards [hAll] with ω hω
     have h := (NumStability.HDP.Vector.Whitening.actual_rectangular_sample_error_of_rows
       B Sigma (fun i ↦ Xsample i ω) (A ω) hSigma hω).2
-    simpa only [mul_comm] using h
+    simpa only [mul_comm] using! h
   have hIntegral := integral_mono_ae hError
     (hGram.const_mul (NumStability.realMatrixOperatorNorm Sigma)) hPoint
   rw [integral_const_mul] at hIntegral
@@ -154,7 +154,7 @@ theorem exists_actual_whitened_gram_expectation_bound :
       have hprod := (hZLaw i).comp
         ((measurable_pi_apply j).mul (measurable_pi_apply k))
       simpa only [NumStability.HDP.Vector.Covariance.secondMomentMatrix,
-        Function.comp_def] using hprod.integral_eq
+        Function.comp_def] using! hprod.integral_eq
     exact hMoments.trans hIso
   have hAMeas : ∀ i j, Measurable (fun ω ↦ A ω i j) := by
     intro i j

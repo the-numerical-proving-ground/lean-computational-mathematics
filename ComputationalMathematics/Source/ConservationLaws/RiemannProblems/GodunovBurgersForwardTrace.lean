@@ -26,14 +26,14 @@ theorem burgersSelectedField_bounds
     -bound ≤ burgersSelectedField left right x t ∧
       burgersSelectedField left right x t ≤ bound := by
   by_cases horder : left ≤ right
-  · simp only [burgersSelectedField, if_pos horder,
+  · simp only [burgersSelectedField, ite_eq_left horder,
       burgersRarefactionGlobalCandidate]
     split_ifs
     · simp only [travelingWave, riemannData]
       split_ifs <;> first | exact hl | exact hr
     · have h := burgersRarefactionProfile_bounds left right (x / t) horder
       exact ⟨hl.1.trans h.1, h.2.trans hr.2⟩
-  · simp only [burgersSelectedField, if_neg horder, travelingWave, riemannData]
+  · simp only [burgersSelectedField, ite_eq_right horder, travelingWave, riemannData]
     split_ifs <;> first | exact hl | exact hr
 
 /-- A bounded selected Burgers Riemann field is the left state strictly
@@ -49,8 +49,8 @@ theorem burgersSelectedField_left_of_cone
     simp [riemannData, show x < 0 by simpa using hx]
   have htpos : 0 < t := lt_of_le_of_ne ht (Ne.symm ht0)
   by_cases horder : left ≤ right
-  · simp only [burgersSelectedField, if_pos horder,
-      burgersRarefactionGlobalCandidate, if_neg (not_le_of_gt htpos)]
+  · simp only [burgersSelectedField, ite_eq_left horder,
+      burgersRarefactionGlobalCandidate, ite_eq_right (not_le_of_gt htpos)]
     exact burgersRarefactionForward_leftRegion left right x t horder htpos
       (hx.le.trans (mul_le_mul_of_nonneg_right hl.1 ht))
   · have hspeed : -bound ≤ (left + right) / 2 := by linarith [hl.1, hr.1]
@@ -72,8 +72,8 @@ theorem burgersSelectedField_right_of_cone
       show ¬ x < 0 by simpa using not_lt.mpr (le_of_lt hx)]
   have htpos : 0 < t := lt_of_le_of_ne ht (Ne.symm ht0)
   by_cases horder : left ≤ right
-  · simp only [burgersSelectedField, if_pos horder,
-      burgersRarefactionGlobalCandidate, if_neg (not_le_of_gt htpos)]
+  · simp only [burgersSelectedField, ite_eq_left horder,
+      burgersRarefactionGlobalCandidate, ite_eq_right (not_le_of_gt htpos)]
     exact burgersRarefactionForward_rightRegion left right x t horder htpos
       ((mul_le_mul_of_nonneg_right hr.2 ht).trans hx.le)
   · have hspeed : (left + right) / 2 ≤ bound := by linarith [hl.2, hr.2]

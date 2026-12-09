@@ -35,14 +35,14 @@ private theorem composed_gammaUnitCoefficient_isBigO_one {ι : Type*}
     {l : Filter ι} (k : ℕ) {u : ι → ℝ} (hu : Tendsto u l (𝓝 0)) :
     (fun t => gammaUnitCoefficientScalar k (u t))
       =O[l] (fun _ : ι => (1 : ℝ)) := by
-  simpa only [Function.comp_apply] using
+  simpa only [Function.comp_apply] using!
     (gammaUnitCoefficientScalar_isBigO_one k).comp_tendsto hu
 
 private theorem composed_gammaQuadraticCoefficient_isBigO_one {ι : Type*}
     {l : Filter ι} (k : ℕ) {u : ι → ℝ} (hu : Tendsto u l (𝓝 0)) :
     (fun t => gammaQuadraticCoefficientScalar k (u t))
       =O[l] (fun _ : ι => (1 : ℝ)) := by
-  simpa only [Function.comp_apply] using
+  simpa only [Function.comp_apply] using!
     (gammaQuadraticCoefficientScalar_isBigO_one k).comp_tendsto hu
 
 /-- The Method 1 remainder is uniformly `O(u^2)` for a locally bounded
@@ -88,7 +88,7 @@ theorem spdGaussJordanFamilyRemainder_isBigO {ι : Type*} {l : Filter ι}
             (matrixInverseRightResidualEnvelopeRemainder n L L_inv
               (familyX n L F t))) i j)
         =O[l] (fun _ : ι => (1 : ℝ)) := by
-    simpa [familyX] using hu_sq.mul (hLIR i j)
+    simpa [familyX] using! hu_sq.mul (hLIR i j)
   have hcoeff := hterm1.add hterm2
   have hsq : (fun t => (F.model t).u ^ 2)
       =O[l] (fun t => (F.model t).u ^ 2) :=
@@ -115,7 +115,7 @@ theorem spdGaussJordanVanishing_family_endpoint {ι : Type*} {l : Filter ι}
           =O[l] (fun t => (F.model t).u ^ 2) := by
   constructor
   · intro t i j
-    simpa [familyX, spdGaussJordanFamilyRemainder] using
+    simpa [familyX, spdGaussJordanFamilyRemainder] using!
       (method1_forward_error_endpoint n (F.model t)
         L L_inv hL_diag hLT hInv (F.valid t) i j)
   · exact spdGaussJordanFamilyRemainder_isBigO n L L_inv F
@@ -273,14 +273,14 @@ theorem dominantGaussJordanFamilyRemainder_isBigO
   have hdet : Matrix.det (L_inv : Matrix (Fin n) (Fin n) ℝ) ≠ 0 := by
     apply Matrix.det_ne_zero_of_right_inverse
     ext i j
-    simpa [Matrix.mul_apply] using hInv i j
+    simpa [Matrix.mul_apply] using! hInv i j
   have hpos : 0 < infNorm L_inv := infNorm_pos_of_det_ne_zero hn L_inv hdet
   have hmatrix := matrixFamily_infNorm_isBigO
     (fun i j => spdGaussJordanFamilyRemainder_isBigO n L L_inv F i j)
   have hscaled := hmatrix.const_mul_left (infNorm L_inv)⁻¹
   simpa [dominantGaussJordanFamilyRemainder,
     familyRemainderMatrix, div_eq_mul_inv, mul_comm]
-    using hscaled
+    using! hscaled
 
 /-- Genuine family-level closure of. -/
 theorem dominantGaussJordanVanishing_family_endpoint
@@ -299,7 +299,7 @@ theorem dominantGaussJordanVanishing_family_endpoint
   have hdet : Matrix.det (L_inv : Matrix (Fin n) (Fin n) ℝ) ≠ 0 := by
     apply Matrix.det_ne_zero_of_right_inverse
     ext i j
-    simpa [Matrix.mul_apply] using hInv i j
+    simpa [Matrix.mul_apply] using! hInv i j
   have hpos : 0 < infNorm L_inv := infNorm_pos_of_det_ne_zero hn L_inv hdet
   constructor
   · intro t

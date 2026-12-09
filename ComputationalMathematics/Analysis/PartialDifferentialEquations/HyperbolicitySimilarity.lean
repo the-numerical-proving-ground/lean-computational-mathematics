@@ -25,7 +25,7 @@ theorem IsRealHyperbolicMatrix.of_symm
       (EuclideanSpace.equiv ι ℝ).toLinearEquiv
   refine ⟨hhermitian.eigenvalues, b, ?_⟩
   intro p
-  simpa only [b, Module.Basis.map_apply] using
+  simpa only [b, Module.Basis.map_apply] using!
     hhermitian.mulVec_eigenvectorBasis p
 
 /-- An invertible real change of state transports a complete real eigenbasis.

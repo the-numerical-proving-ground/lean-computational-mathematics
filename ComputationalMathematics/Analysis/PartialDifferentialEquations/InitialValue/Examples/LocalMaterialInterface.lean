@@ -29,8 +29,8 @@ theorem varyingMedium_hasJumpAt (origin : ℝ) :
   have hr : Tendsto (fun x : ℝ => x) (𝓝[>] 0) (𝓝 0) :=
     continuousAt_id.continuousWithinAt.tendsto
   refine ⟨?_, ?_, zero_ne_one⟩
-  · simpa only [varyingMedium, add_zero] using h.tendsto_left.add hl
-  · simpa only [varyingMedium, add_zero] using h.tendsto_right.add hr
+  · simpa only [varyingMedium, add_zero] using! h.tendsto_left.add hl
+  · simpa only [varyingMedium, add_zero] using! h.tendsto_right.add hr
 
 /-- The broader material model does not secretly impose constant half-lines. -/
 theorem varyingMedium_not_isRiemannData (origin : ℝ) :

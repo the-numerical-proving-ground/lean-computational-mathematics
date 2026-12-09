@@ -2,6 +2,7 @@
 SPDX-License-Identifier: MIT
 -/
 
+import Mathlib.Analysis.Calculus.Deriv.Mul
 import ComputationalMathematics.Source.ConservationLaws.Elasticity.PWaveStressVelocitySystemTarget
 import ComputationalMathematics.Source.ConservationLaws.Models.LongitudinalMotionSystem
 import Mathlib.Tactic

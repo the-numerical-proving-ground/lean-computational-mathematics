@@ -45,8 +45,8 @@ theorem burgersSelectedField_measurable (left right : ℝ) :
       burgersRarefactionGlobalCandidate left right z.1 z.2) := by
     exact Measurable.ite (measurableSet_le measurable_snd measurable_const) hstep hfan
   by_cases horder : left ≤ right
-  · simpa only [burgersSelectedField, if_pos horder] using hglobal
-  · simpa only [burgersSelectedField, if_neg horder] using hstep
+  · simpa only [burgersSelectedField, ite_eq_left horder] using hglobal
+  · simpa only [burgersSelectedField, ite_eq_right horder] using hstep
 
 /-- The exact endpoint maximum bounds the actual field at every point and
 every real time. This uses the existing all-state selected-field bounds. -/
@@ -57,7 +57,7 @@ theorem burgersSelectedField_abs_le_max (left right x t : ℝ) :
 
 private theorem burgers_initialData_measurable (left right : ℝ) :
     Measurable (riemannData left right right) := by
-  simpa only [Function.comp_def, burgersSelectedField_initial] using
+  simpa only [Function.comp_def, burgersSelectedField_initial] using!
     (burgersSelectedField_measurable left right).comp
       (measurable_id.prodMk (measurable_const : Measurable (fun _ : ℝ => (0 : ℝ))))
 
@@ -82,7 +82,7 @@ theorem burgersSelectedField_integrableOn_Icc
     (((burgersSelectedField_measurable left right).comp
       (measurable_id.prodMk measurable_const)).aestronglyMeasurable) (max |left| |right|)
   filter_upwards [] with x
-  simpa only [Real.norm_eq_abs] using burgersSelectedField_abs_le_max left right x t
+  simpa only [Real.norm_eq_abs] using! burgersSelectedField_abs_le_max left right x t
 
 private theorem burgers_initialError_bound (left right x t : ℝ) :
     |burgersSelectedField left right x t - riemannData left right right x| ≤

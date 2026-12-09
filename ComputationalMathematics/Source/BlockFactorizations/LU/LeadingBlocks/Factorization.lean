@@ -2,8 +2,8 @@ import Mathlib.Algebra.BigOperators.Group.Finset.Basic
 import Mathlib.Algebra.BigOperators.Ring.Finset
 import Mathlib.Algebra.Order.BigOperators.Group.Finset
 import Mathlib.Analysis.Asymptotics.Lemmas
-import Mathlib.Data.Real.Basic
-import Mathlib.Data.Real.Sqrt
+import Mathlib.Basic.Real.Basic
+import Mathlib.Analysis.Real.Sqrt
 import Mathlib.LinearAlgebra.Matrix.SchurComplement
 import Mathlib.Logic.Equiv.Fin.Basic
 import Mathlib.Tactic.Abel
@@ -79,7 +79,7 @@ theorem blockMatrixNonsingular_of_all_leadingBlockPrefixes {m r : ℕ}
   | zero =>
       exact False.elim ((Nat.lt_irrefl 0) hm)
   | succ m =>
-      simpa [leadingBlockPrefix] using hPrefix m (Nat.lt_succ_self m)
+      simpa [leadingBlockPrefix] using! hPrefix m (Nat.lt_succ_self m)
 
 /-- Determinant form of the full-matrix certificate contained in an
     all-leading-prefix nonsingularity table, stated for the uniform
@@ -210,7 +210,7 @@ theorem BlockLUFactSpec.of_leadingBlockPrefix {m r : ℕ}
   let hle : p + 1 ≤ m := Nat.succ_le_of_lt hp
   refine ⟨?_, ?_, ?_, ?_⟩
   · intro i
-    simpa [leadingBlockPrefix] using hLU.L_diag (Fin.castLE hle i)
+    simpa [leadingBlockPrefix] using! hLU.L_diag (Fin.castLE hle i)
   · intro i j hij
     exact hLU.L_upper_zero (Fin.castLE hle i) (Fin.castLE hle j) (by simpa using hij)
   · intro i j hij
@@ -373,7 +373,7 @@ theorem blockSchur_nonsingular_of_nonsingular_of_first_block_inverse {m r : ℕ}
     rw [Fin.sum_univ_succ] at h
     simpa [G, B, H, D, Matrix.mul_apply, Matrix.add_apply, Matrix.one_apply,
       blockMatrixIdentity, idBlock, zeroBlock, Fin.sum_univ_one, Matrix.sum_apply,
-      Finset.sum_apply, Pi.add_apply] using h
+      Finset.sum_apply, Pi.add_apply] using! h
   have hA00_F_B_H : A00 * F + B * H = 0 := by
     ext i j s t
     fin_cases i
@@ -381,14 +381,14 @@ theorem blockSchur_nonsingular_of_nonsingular_of_first_block_inverse {m r : ℕ}
     rw [Fin.sum_univ_succ] at h
     simpa [A00, F, B, H, Matrix.mul_apply, Matrix.add_apply, Matrix.zero_apply,
       blockMatrixIdentity, zeroBlock, Fin.sum_univ_one, Matrix.sum_apply,
-      Finset.sum_apply, Pi.add_apply] using h
+      Finset.sum_apply, Pi.add_apply] using! h
   have hC_F_D_H : C * F + D * H = 1 := by
     ext i j s t
     have h := hInv.2 (Fin.succ i) (Fin.succ j) s t
     rw [Fin.sum_univ_succ] at h
     simpa [C, F, D, H, Matrix.mul_apply, Matrix.add_apply, Matrix.one_apply,
       blockMatrixIdentity, idBlock, zeroBlock, Fin.sum_univ_one, Matrix.sum_apply,
-      Finset.sum_apply, Pi.add_apply] using h
+      Finset.sum_apply, Pi.add_apply] using! h
   have hHC : H * C = -(G * A00) := by
     rw [← add_eq_zero_iff_eq_neg]
     simpa [add_comm] using hG_A00_H_C
@@ -443,12 +443,12 @@ theorem blockSchur_nonsingular_of_nonsingular_of_first_block_inverse {m r : ℕ}
     have hblock := congr_fun (congr_fun hHS i) j
     have hscalar := congr_fun (congr_fun hblock s) t
     simpa [S, H, Matrix.mul_apply, Matrix.sum_apply, Finset.sum_apply,
-      blockMatrixIdentity, idBlock, zeroBlock, Matrix.one_apply] using hscalar
+      blockMatrixIdentity, idBlock, zeroBlock, Matrix.one_apply] using! hscalar
   · intro i j s t
     have hblock := congr_fun (congr_fun hSH i) j
     have hscalar := congr_fun (congr_fun hblock s) t
     simpa [S, H, Matrix.mul_apply, Matrix.sum_apply, Finset.sum_apply,
-      blockMatrixIdentity, idBlock, zeroBlock, Matrix.one_apply] using hscalar
+      blockMatrixIdentity, idBlock, zeroBlock, Matrix.one_apply] using! hscalar
 
 /-- converse-side dependency:
     if the first block has the supplied two-sided inverse and the Schur

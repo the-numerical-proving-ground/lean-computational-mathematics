@@ -46,10 +46,10 @@ theorem sourceConstructedPivotedStoredQRPseqTotal_orthogonal
     IsOrthogonal m
       (sourceConstructedPivotedStoredQRPseqTotal fp hn hmn A k) := by
   by_cases hk : k < n
-  · simp only [sourceConstructedPivotedStoredQRPseqTotal, if_pos hk]
+  · simp only [sourceConstructedPivotedStoredQRPseqTotal, ite_eq_left hk]
     exact sourceConstructedPivotedStoredQRPseq_orthogonal_unconditional
       fp hn hmn A k
-  · simp only [sourceConstructedPivotedStoredQRPseqTotal, if_neg hk]
+  · simp only [sourceConstructedPivotedStoredQRPseqTotal, ite_eq_right hk]
     exact idMatrix_orthogonal m
 theorem sourceConstructedPivotedStoredQR_step_with_residual_total
     (fp : FPModel) {m n : ℕ} (hn : 0 < n) (hmn : n ≤ m)
@@ -66,7 +66,7 @@ theorem sourceConstructedPivotedStoredQR_step_with_residual_total
   simp only [sourceConstructedPivotedStoredQRPseqTotal,
     sourceConstructedPivotedStoredQRSwapSeqTotal,
     sourceConstructedPivotedStoredQREseqTotal,
-    if_pos hk]
+    ite_eq_left hk]
   exact sourceConstructedPivotedStoredQR_step_with_residual
     fp hn hmn A k i j
 noncomputable def sourceConstructedPivotedStoredQRQ
@@ -159,14 +159,14 @@ theorem sourceConstructedPivotedStoredQR_QaccE_completed_column_zero
           (sourceConstructedPivotedStoredQRPseqTotal fp hn hmn A) (k + 1))
         (sourceConstructedPivotedStoredQREseqTotal fp hn hmn A k) i j = 0 := by
   by_cases hk : k < n
-  · simp only [sourceConstructedPivotedStoredQREseqTotal, if_pos hk]
+  · simp only [sourceConstructedPivotedStoredQREseqTotal, ite_eq_left hk]
     unfold matMulRect
     apply Finset.sum_eq_zero
     intro s _
     rw [sourceConstructedPivotedStoredQREseq_completed_column_zero
       fp hn hmn A k hk s j hj]
     ring
-  · simp only [sourceConstructedPivotedStoredQREseqTotal, if_neg hk]
+  · simp only [sourceConstructedPivotedStoredQREseqTotal, ite_eq_right hk]
     simp [matMulRect]
 
 /-! ## Local column norms and rounded-growth transport -/
@@ -319,13 +319,13 @@ theorem sourceConstructedPivotedStoredQREseq_trailing_vecNorm2_le
       have hv := sourceConstructedPivotedStoredQRExactRawVector_zero_prefix
         fp hn hmn A k hk i hi
       rw [show E i = 0 by simpa [E] using hE,
-        hbp i, if_pos hi,
+        hbp i, ite_eq_left hi,
         show v i = 0 by simpa [v] using hv]
       simp
     · have hraw :=
         sourceConstructedPivotedStoredQREseq_activeTrailing_abs_le_unconditional
           fp hn hmn A hvalid k hk i (Nat.le_of_not_gt hi) j hj
-      rw [hbp i, if_neg hi]
+      rw [hbp i, ite_eq_right hi]
       simpa [E, v, d, mul_assoc] using hraw
   have hbnorm : vecNorm2 bp ≤
       sourceConstructedPivotedStoredQRSigma fp hn hmn A k := by
@@ -566,10 +566,10 @@ theorem sourceConstructedPivotedStoredQREseqTotal_abs_le_printedAlphaScale
       sourceConstructedPivotedStoredQRLocalCoeff fp m *
         sourceConstructedPivotedStoredQRPrintedAlphaScale fp hn hmn A i := by
   by_cases hk : k < n
-  · simp only [sourceConstructedPivotedStoredQREseqTotal, if_pos hk]
+  · simp only [sourceConstructedPivotedStoredQREseqTotal, ite_eq_left hk]
     exact sourceConstructedPivotedStoredQREseq_abs_le_printedAlphaScale
       fp hn hmn A hvalid hgammaHalf k hk i j
-  · simp only [sourceConstructedPivotedStoredQREseqTotal, if_neg hk,
+  · simp only [sourceConstructedPivotedStoredQREseqTotal, ite_eq_right hk,
       Pi.zero_apply, abs_zero]
     exact mul_nonneg
       (sourceConstructedPivotedStoredQRLocalCoeff_nonneg fp m hvalid)
@@ -695,7 +695,7 @@ theorem sourceConstructedPivotedStoredQR_stageImage_entrywise_le
             hnorm q
       have hE := sourceConstructedPivotedStoredQREseq_eq_zero_of_input_eq_zero
         fp hn hmn A k hk hx
-      rw [sourceConstructedPivotedStoredQREseqTotal, if_pos hk, hE]
+      rw [sourceConstructedPivotedStoredQREseqTotal, ite_eq_left hk, hE]
       simp [matMulRect]
       exact mul_nonneg
         (sourceConstructedPivotedStoredQRStageCoeff_nonneg
@@ -709,7 +709,7 @@ theorem sourceConstructedPivotedStoredQR_stageImage_entrywise_le
             sourceConstructedPivotedStoredQRPseq fp hn hmn A q := by
         intro q
         exact householder_symmetric m (v q) (beta q)
-      rw [sourceConstructedPivotedStoredQREseqTotal, if_pos hk,
+      rw [sourceConstructedPivotedStoredQREseqTotal, ite_eq_left hk,
         sourceConstructedPivotedStoredQRQaccTotal_eq_actual
           fp hn hmn A (k + 1) (by omega),
         qacc_matMulRect_eq_applyProd
@@ -767,7 +767,7 @@ theorem sourceConstructedPivotedStoredQR_stageImage_entrywise_le
       convert hbound using 1
       push_cast
       ring
-  · rw [sourceConstructedPivotedStoredQREseqTotal, if_neg hk]
+  · rw [sourceConstructedPivotedStoredQREseqTotal, ite_eq_right hk]
     simp [matMulRect]
     exact mul_nonneg
       (sourceConstructedPivotedStoredQRStageCoeff_nonneg fp m n k hvalid)
@@ -806,7 +806,7 @@ theorem sourceConstructedPivotedStoredQRdA_abs_le_printedAlphaScale
       intro k col hcol
       by_cases hk : k < n
       · simp only [Sseq, sourceConstructedPivotedStoredQRSwapSeqTotal,
-          if_pos hk]
+          ite_eq_left hk]
         exact sourceConstructedPivotedStoredQRSwapSeq_fix_prefix
           fp hn hmn A k col hcol
       · simp [Sseq, sourceConstructedPivotedStoredQRSwapSeqTotal, hk])
@@ -814,7 +814,7 @@ theorem sourceConstructedPivotedStoredQRdA_abs_le_printedAlphaScale
       intro k col hcol
       by_cases hk : k < n
       · simp only [Sseq, sourceConstructedPivotedStoredQRSwapSeqTotal,
-          if_pos hk]
+          ite_eq_left hk]
         exact sourceConstructedPivotedStoredQRSwapSeq_maps_active
           fp hn hmn A k col hcol
       · simp [Sseq, sourceConstructedPivotedStoredQRSwapSeqTotal, hk]
@@ -940,14 +940,14 @@ theorem sourceConstructedPivotedStoredQRdA_abs_le_coxHigham
   · intro k col hcol
     by_cases hk : k < n
     · simp only [Sseq, sourceConstructedPivotedStoredQRSwapSeqTotal,
-        if_pos hk]
+        ite_eq_left hk]
       exact sourceConstructedPivotedStoredQRSwapSeq_fix_prefix
         fp hn hmn A k col hcol
     · simp [Sseq, sourceConstructedPivotedStoredQRSwapSeqTotal, hk]
   · intro k col hcol
     by_cases hk : k < n
     · simp only [Sseq, sourceConstructedPivotedStoredQRSwapSeqTotal,
-        if_pos hk]
+        ite_eq_left hk]
       exact sourceConstructedPivotedStoredQRSwapSeq_maps_active
         fp hn hmn A k col hcol
     · simp [Sseq, sourceConstructedPivotedStoredQRSwapSeqTotal, hk]
@@ -1118,14 +1118,14 @@ theorem sourceConstructedPivotedStoredQRdA_abs_le_coxHigham_linear
   · intro k col hcol
     by_cases hk : k < n
     · simp only [Sseq, sourceConstructedPivotedStoredQRSwapSeqTotal,
-        if_pos hk]
+        ite_eq_left hk]
       exact sourceConstructedPivotedStoredQRSwapSeq_fix_prefix
         fp hn hmn A k col hcol
     · simp [Sseq, sourceConstructedPivotedStoredQRSwapSeqTotal, hk]
   · intro k col hcol
     by_cases hk : k < n
     · simp only [Sseq, sourceConstructedPivotedStoredQRSwapSeqTotal,
-        if_pos hk]
+        ite_eq_left hk]
       exact sourceConstructedPivotedStoredQRSwapSeq_maps_active
         fp hn hmn A k col hcol
     · simp [Sseq, sourceConstructedPivotedStoredQRSwapSeqTotal, hk]
@@ -1406,7 +1406,7 @@ theorem sourceConstructedPivotedStoredQRRhs_step_with_residual_total
         sourceConstructedPivotedStoredQRRhsEseqTotal
           fp hn hmn A b k i := by
   simp only [sourceConstructedPivotedStoredQRPseqTotal,
-    sourceConstructedPivotedStoredQRRhsEseqTotal, if_pos hk]
+    sourceConstructedPivotedStoredQRRhsEseqTotal, ite_eq_left hk]
   exact sourceConstructedPivotedStoredQRRhs_step_with_residual
     fp hn hmn A b k i
 theorem sourceConstructedPivotedStoredQRRhs_telescope
@@ -1554,14 +1554,14 @@ theorem sourceConstructedPivotedStoredQRRhsEseq_vecNorm2_le_phi_sigma
         have hvi := sourceConstructedPivotedStoredQRExactRawVector_zero_prefix
           fp hn hmn A k hk i hi
         rw [show E i = 0 by simpa [E] using hEi,
-          hcp i, if_pos hi, show v i = 0 by simpa [v] using hvi]
+          hcp i, ite_eq_left hi, show v i = 0 by simpa [v] using hvi]
         simp
       · have hi' : k ≤ i.val := Nat.le_of_not_gt hi
         have hlocal :=
           sourceConstructedPivotedStoredQRRhsEseq_active_abs_le_scaled
             fp hn hmn A b hvalid k hk (by simpa [x] using hx)
-              phi hphi0 (by simpa [work, x, phi] using hworkNorm) i hi'
-        rw [hcp i, if_neg hi]
+              phi hphi0 (by simpa [work, x, phi] using! hworkNorm) i hi'
+        rw [hcp i, ite_eq_right hi]
         simpa [E, v, c, d, mul_assoc] using hlocal
     have hnorm := vecNorm2_le_of_abs_le_two_term E cp v fp.u d
       fp.u_nonneg hd hentry
@@ -1765,7 +1765,7 @@ theorem sourceConstructedPivotedStoredQRRhs_stageImage_entrywise_le
             hnorm q
       have hE := sourceConstructedPivotedStoredQRRhsEseq_eq_zero_of_input_eq_zero
         fp hn hmn A b k hk hx
-      rw [sourceConstructedPivotedStoredQRRhsEseqTotal, if_pos hk, hE]
+      rw [sourceConstructedPivotedStoredQRRhsEseqTotal, ite_eq_left hk, hE]
       simp [matMulVec]
       exact mul_nonneg
         (sourceConstructedPivotedStoredQRRhsStageCoeff_nonneg
@@ -1779,7 +1779,7 @@ theorem sourceConstructedPivotedStoredQRRhs_stageImage_entrywise_le
             sourceConstructedPivotedStoredQRPseq fp hn hmn A q := by
         intro q
         exact householder_symmetric m (v q) (beta q)
-      rw [sourceConstructedPivotedStoredQRRhsEseqTotal, if_pos hk,
+      rw [sourceConstructedPivotedStoredQRRhsEseqTotal, ite_eq_left hk,
         sourceConstructedPivotedStoredQRQaccTotal_eq_actual
           fp hn hmn A (k + 1) (by omega),
         qacc_matMulVec_eq_applyProd
@@ -1843,7 +1843,7 @@ theorem sourceConstructedPivotedStoredQRRhs_stageImage_entrywise_le
       convert hbound using 1
       push_cast
       ring
-  · rw [sourceConstructedPivotedStoredQRRhsEseqTotal, if_neg hk]
+  · rw [sourceConstructedPivotedStoredQRRhsEseqTotal, ite_eq_right hk]
     simp [matMulVec]
     exact mul_nonneg
       (sourceConstructedPivotedStoredQRRhsStageCoeff_nonneg fp m k hvalid)

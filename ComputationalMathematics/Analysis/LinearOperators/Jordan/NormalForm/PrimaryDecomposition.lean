@@ -1,6 +1,6 @@
 import Mathlib.Algebra.DirectSum.Module
 import Mathlib.Analysis.Complex.Polynomial.Basic
-import Mathlib.Data.Complex.Basic
+import Mathlib.Basic.Complex.Basic
 import Mathlib.Data.Matrix.Block
 import Mathlib.FieldTheory.IsAlgClosed.Basic
 import Mathlib.LinearAlgebra.Eigenspace.Basic
@@ -274,7 +274,7 @@ theorem toMatrix_primaryBasisFin_eq_reindex {n : ℕ} (f : Module.End ℂ (Fin n
   ext i j
   simp only [primaryBasisFin, LinearMap.toMatrix_apply, Basis.reindex_apply,
     Matrix.reindex_apply, Matrix.submatrix_apply, Basis.repr_reindex,
-    Finsupp.mapDomain_equiv_apply]
+    Finsupp.equivMapDomain_apply]
 
 /-- **Block-diagonality (off-diagonal blocks vanish).**  In the primary basis,
 the matrix of `f` has a zero entry whenever the row and column indices belong to
@@ -406,19 +406,19 @@ theorem jordanBlockNil_pow_apply (k p : ℕ) (i j : Fin k) :
     rcases Nat.eq_zero_or_pos (j : ℕ) with hj0 | hjpos
     · have hno : ∀ x : Fin k, ¬ ((j : ℕ) = (x : ℕ) + 1) := by intro x; omega
       simp only [hno, if_false, Finset.sum_const_zero]
-      rw [if_neg]; omega
+      rw [ite_eq_right]; omega
     · rw [Finset.sum_eq_single (⟨(j : ℕ) - 1, by omega⟩ : Fin k)]
       · have hcond : ((j : ℕ) = ((⟨(j : ℕ) - 1, by omega⟩ : Fin k) : ℕ) + 1) := by
           show (j : ℕ) = ((j : ℕ) - 1) + 1; omega
-        rw [if_pos hcond, ih]
+        rw [ite_eq_left hcond, ih]
         by_cases h : ((⟨(j : ℕ) - 1, by omega⟩ : Fin k) : ℕ) = (i : ℕ) + p
-        · rw [if_pos h, if_pos]; omega
-        · rw [if_neg h, if_neg]; omega
+        · rw [ite_eq_left h, ite_eq_left]; omega
+        · rw [ite_eq_right h, ite_eq_right]; omega
       · intro b _ hb
         by_cases hcb : ((j : ℕ) = (b : ℕ) + 1)
         · refine absurd (Fin.ext ?_) hb
           show (b : ℕ) = (j : ℕ) - 1; omega
-        · rw [if_neg hcb]
+        · rw [ite_eq_right hcb]
       · intro h; exact absurd (Finset.mem_univ _) h
 
 /-- The nilpotent Jordan block is a nilpotent matrix: `(jordanBlockNil k) ^ k = 0`.
@@ -426,7 +426,7 @@ This is a concrete instance of the missing nilpotent-canonical-form data. -/
 theorem isNilpotent_jordanBlockNil (k : ℕ) : IsNilpotent (jordanBlockNil k) := by
   refine ⟨k, ?_⟩
   ext i j
-  rw [jordanBlockNil_pow_apply, Matrix.zero_apply, if_neg]
+  rw [jordanBlockNil_pow_apply, Matrix.zero_apply, ite_eq_right]
   omega
 
 /-- The predicate that a matrix `M` is a **direct sum of nilpotent Jordan blocks**,

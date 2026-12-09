@@ -119,12 +119,12 @@ theorem tridiagonalToeplitz_mul_apply_right
         · have hpNone : ∀ x : Fin n, ¬x.val + 1 = i.val := by
             intro x h
             omega
-          simp_rw [if_neg (hpNone _)]
+          simp_rw [ite_eq_right (hpNone _)]
           simp [hs, hp, ip]
       · have hsNone : ∀ x : Fin n, ¬i.val + 1 = x.val := by
           intro x h
           omega
-        simp_rw [if_neg (hsNone _)]
+        simp_rw [ite_eq_right (hsNone _)]
         by_cases hp : 0 < i.val
         · let im : Fin n := ⟨i.val - 1, by omega⟩
           have hpUnique : ∀ x : Fin n, x.val + 1 = i.val ↔ x = im := by
@@ -143,7 +143,7 @@ theorem tridiagonalToeplitz_mul_apply_right
         · have hpNone : ∀ x : Fin n, ¬x.val + 1 = i.val := by
             intro x h
             omega
-          simp_rw [if_neg (hpNone _)]
+          simp_rw [ite_eq_right (hpNone _)]
           simp [hs, hp]
 
 /-- The Green matrix is a right inverse of `Tₙ(-1,2,-1)`. -/
@@ -158,18 +158,18 @@ theorem tridiagonalToeplitz_mul_secondDifferenceInverse (n : ℕ) :
   · by_cases hp : 0 < i.val
     · simp only [hs, hp, ↓reduceDIte, secondDifferenceInverse]
       field_simp
-      simpa [Matrix.one_apply, Fin.ext_iff, hp] using hrecR
+      simpa [Matrix.one_apply, Fin.ext_iff, hp, sub_eq_add_neg] using! hrecR
     · simp only [hs, hp, ↓reduceDIte, secondDifferenceInverse]
       field_simp
-      simpa [Matrix.one_apply, Fin.ext_iff, hp] using hrecR
+      simpa [Matrix.one_apply, Fin.ext_iff, hp, sub_eq_add_neg] using! hrecR
   · have hsz := secondDifferenceGreenNum_succ_zero n i.val j.val i.isLt j.isLt hs
     by_cases hp : 0 < i.val
     · simp only [hs, hp, ↓reduceDIte, secondDifferenceInverse]
       field_simp
-      simpa [Matrix.one_apply, Fin.ext_iff, hp, hsz] using hrecR
+      simpa [Matrix.one_apply, Fin.ext_iff, hp, hsz, sub_eq_add_neg] using! hrecR
     · simp only [hs, hp, ↓reduceDIte, secondDifferenceInverse]
       field_simp
-      simpa [Matrix.one_apply, Fin.ext_iff, hp, hsz] using hrecR
+      simpa [Matrix.one_apply, Fin.ext_iff, hp, hsz, sub_eq_add_neg] using! hrecR
 
 /-- The Green matrix is also a left inverse; finite square matrices over `ℝ`
 are Dedekind-finite. -/

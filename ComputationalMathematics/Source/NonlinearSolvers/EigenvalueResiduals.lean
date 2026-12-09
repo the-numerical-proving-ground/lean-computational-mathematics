@@ -440,7 +440,7 @@ theorem EigenJacobian_kernel_eq_zero_of_algebraically_simple
   have hphi_x : phi x = lambda • x := by
     funext i
     simpa [phi, Matrix.toLin'_apply, Matrix.mulVec, Pi.smul_apply,
-      smul_eq_mul] using hrightEigen i
+      smul_eq_mul] using! hrightEigen i
   have hx_eigenspace : x ∈ phi.eigenspace lambda :=
     Module.End.mem_eigenspace_iff.mpr hphi_x
   have hx_max : x ∈ phi.maxGenEigenspace lambda :=
@@ -472,7 +472,7 @@ theorem EigenJacobian_kernel_eq_zero_of_algebraically_simple
   have hT_dx : T dv.1 = dv.2 • x := by
     funext i
     simpa [T, phi, Matrix.toLin'_apply, Matrix.mulVec, Pi.smul_apply,
-      smul_eq_mul] using hfirst i
+      smul_eq_mul] using! hfirst i
   have hdx_max : dv.1 ∈ phi.maxGenEigenspace lambda := by
     rw [Module.End.mem_maxGenEigenspace]
     refine ⟨2, ?_⟩
@@ -604,7 +604,7 @@ theorem EigenJacobian_lipschitz_two_inf
       have hlambdaM : |lambda - mu| ≤ M := le_max_right _ _
       rw [show -x i + y i = -(x i - y i) by ring, abs_neg]
       linarith
-  · dsimp [M]
+  · have hM : 0 ≤ M := (abs_nonneg _).trans (le_max_right _ _)
     positivity
 
 /-- The source coefficient `2 ‖A‖` is false without a scaling assumption on

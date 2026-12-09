@@ -6,7 +6,7 @@ import Mathlib.Analysis.Calculus.LocalExtr.Basic
 import Mathlib.Analysis.InnerProductSpace.NormPow
 import Mathlib.Analysis.SpecialFunctions.Sqrt
 import Mathlib.Data.Fintype.BigOperators
-import Mathlib.Data.Real.Basic
+import Mathlib.Basic.Real.Basic
 import Mathlib.Order.Fin.Basic
 import Mathlib.Tactic.FieldSimp
 import Mathlib.Tactic.Linarith
@@ -114,7 +114,7 @@ theorem xseq_two_limit_is_stationary_of_continuousAt {n : ℕ} (hn : 0 < n)
     intro h
     subst xbar
     have hzero : vecNorm2 (0 : Fin n → ℝ) = 0 := by
-      simpa using (vecNorm2_zero (n := n))
+      simpa using! (vecNorm2_zero (n := n))
     rw [hzero] at hxbar
     norm_num at hxbar
   have hgrad := directional_two hn A xbar hxbarne hy

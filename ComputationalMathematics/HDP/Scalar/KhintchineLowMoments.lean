@@ -35,12 +35,10 @@ theorem lower_of_extrapolation
       (x ^ (1 / 4 : ℝ)) ^ (4 : ℕ) = x := by
     rw [← Real.rpow_natCast, ← Real.rpow_mul hx]
     norm_num
-    exact Real.rpow_one x
   have hthreequarter (x : ℝ) (hx : 0 ≤ x) :
       (x ^ (3 / 4 : ℝ)) ^ (4 : ℕ) = x ^ (3 : ℕ) := by
     rw [← Real.rpow_natCast, ← Real.rpow_mul hx]
     norm_num
-    exact Real.rpow_natCast x 3
   have hA4 : A ^ 4 ≤ L1 * L3 ^ 3 := by
     calc
       A ^ 4 ≤ (L1 ^ (1 / 4 : ℝ) * L3 ^ (3 / 4 : ℝ)) ^ 4 := hpow
@@ -127,10 +125,10 @@ theorem independentSubGaussianKhintchineLpOne :
       isSubGaussian_memLp_of_one_le (hSub i) (p := 3) (by norm_num)
   have hSTwo : MemLp S 2 μ := by
     dsimp [S]
-    exact memLp_finset_sum Finset.univ fun i _ => (hXTwo i).const_mul (a i)
+    exact memLp_finsetSum Finset.univ fun i _ => (hXTwo i).const_mul (a i)
   have hSThree : MemLp S 3 μ := by
     dsimp [S]
-    exact memLp_finset_sum Finset.univ fun i _ => (hXThree i).const_mul (a i)
+    exact memLp_finsetSum Finset.univ fun i _ => (hXThree i).const_mul (a i)
   have hSOne : MemLp S 1 μ := hSTwo.mono_exponent (by norm_num)
   have hSecond : (∫ ω, S ω ^ 2 ∂μ) = Q := by
     simpa [S, Q] using weightedIndependentCenteredUnitVariance_secondMoment
@@ -144,10 +142,10 @@ theorem independentSubGaussianKhintchineLpOne :
     norm_num [A, Real.sqrt_eq_rpow]
   have hUpperOne : lpNorm S 1 μ ≤ A := by
     have he : eLpNorm S 1 μ ≤ eLpNorm S 2 μ :=
-      eLpNorm_le_eLpNorm_of_exponent_le (by norm_num) hSOne.aestronglyMeasurable
+      eLpNorm_le_eLpNorm_of_exponent_le (by norm_num)
     have hr : lpNorm S 1 μ ≤ lpNorm S 2 μ := by
-      rw [← toReal_eLpNorm hSOne.aestronglyMeasurable,
-        ← toReal_eLpNorm hSTwo.aestronglyMeasurable]
+      rw [← toReal_eLpNorm,
+        ← toReal_eLpNorm]
       exact ENNReal.toReal_mono hSTwo.eLpNorm_ne_top he
     simpa [hNormTwo] using hr
   have hThreeKhin := (hKhin hSub hCenter hVariance hIndep a 3 (by norm_num)).2

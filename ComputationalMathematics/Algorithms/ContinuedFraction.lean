@@ -128,7 +128,7 @@ theorem continuedFraction_running_error_bound
     ∀ k, k ≤ N + 1 → |qhat k - q k| ≤ mu k := by
   intro k hk
   refine Nat.decreasingInduction'
-    (P := fun j => |qhat j - q j| ≤ mu j)
+    (motive := fun j => |qhat j - q j| ≤ mu j)
     (m := k) (n := N + 1) ?step hk hterminal
   intro j hj _hle hj_succ
   have hjN : j ≤ N := Nat.le_of_lt_succ hj

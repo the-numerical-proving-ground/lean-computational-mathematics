@@ -64,16 +64,16 @@ theorem cnWholeLineStructurallyCoupled_all (i j : ℤ) :
     intro offset
     induction offset using Int.induction_on with
     | zero =>
-        simpa using (Relation.ReflTransGen.refl : CNWholeLineStructurallyCoupled i i)
+        simpa using! (Relation.ReflTransGen.refl : CNWholeLineStructurallyCoupled i i)
     | succ n ih =>
         have h := Relation.ReflTransGen.trans ih
           (cnWholeLineStructurallyCoupled_right (i + (n : ℤ)))
-        convert h using 1
+        convert! h using 1
         omega
     | pred n ih =>
         have h := Relation.ReflTransGen.trans ih
           (cnWholeLineStructurallyCoupled_left (i + -(n : ℤ)))
-        convert h using 1
+        convert! h using 1
         omega
   simpa using hreach (j - i)
 

@@ -1,7 +1,7 @@
 import Mathlib.Algebra.BigOperators.Group.Finset.Basic
 import Mathlib.Algebra.Order.BigOperators.Group.Finset
 import Mathlib.Data.Fin.Tuple.Sort
-import Mathlib.Data.Real.Basic
+import Mathlib.Basic.Real.Basic
 import Mathlib.LinearAlgebra.Dual.Lemmas
 import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.Ring
@@ -380,10 +380,6 @@ theorem initialRowMax_sorted_not_imp_sqrt_row_domination_two_by_one :
     have h :=
       hdom 0 (by norm_num) ⟨1, by norm_num⟩ (by norm_num)
     simp [initialRowMax, A] at h
-    have hsqrt2_lt_two : Real.sqrt (2 : ℝ) < 2 := by
-      nlinarith [Real.sq_sqrt (show 0 ≤ (2 : ℝ) by norm_num),
-        Real.sqrt_nonneg (2 : ℝ)]
-    linarith
 /-- QR dependency:
     's packaged original-space pivoted Householder QR backward-error
     result, exposed at the row-wise least-squares boundary.
@@ -924,7 +920,7 @@ theorem signed_stage_stored_panel_row_preservation_of_subtractZeroExact_nat
   intro k hk i hik j
   have hvzero : storedQRSignedStageVector hnm Ahat alpha k i = 0 := by
     unfold storedQRSignedStageVector
-    simp only [dif_pos hk]
+    simp only [dite_eq_left hk]
     exact
       householderTrailingActiveVector_zero_prefix m
         ⟨k, lt_of_lt_of_le hk hnm⟩
@@ -4798,7 +4794,7 @@ theorem LSEFullRowRank.rightInverse_spec {p n : ℕ}
       (Classical.choose_spec
         (hB (fun r : Fin p => idMatrix p r k))) i
   simpa [LSEFullRowRank.rightInverse, lseConstraintLinearMap, rectMatMul]
-    using hcol
+    using! hcol
 /-- support:
     existential form of the rectangular right inverse obtained from source
     full row rank. -/
@@ -5744,7 +5740,7 @@ theorem rectGram_det_ne_zero_of_transpose_rectMatMulVec_injective {m n : ℕ}
     apply hGram_inj
     ext i
     have hi := congrFun hxy i
-    simpa [M, rectMatMulVec, Matrix.mulVec] using hi
+    simpa [M, rectMatMulVec, Matrix.mulVec] using! hi
   have hunitM : IsUnit M := Matrix.mulVec_injective_iff_isUnit.mp hM_inj
   have hdetUnit : IsUnit M.det := (Matrix.isUnit_iff_isUnit_det M).mp hunitM
   have hdetNe : M.det ≠ 0 := isUnit_iff_ne_zero.mp hdetUnit
@@ -8100,7 +8096,7 @@ private theorem isInverse_rectMatMulVec_bijective {n : ℕ}
             exact matMulVec_matMul n Tinv T x i
       _ = matMulVec n Tinv (matMulVec n T y) i := by
             have hxy' : matMulVec n T x = matMulVec n T y := by
-              simpa [rectMatMulVec, matMulVec] using hxy
+              simpa [rectMatMulVec, matMulVec] using! hxy
             rw [hxy']
       _ = matMulVec n (matMul n Tinv T) y i := by
             exact (matMulVec_matMul n Tinv T y i).symm
@@ -8152,7 +8148,7 @@ theorem rectMatMulVec_det_ne_zero_of_injective {n : ℕ}
     apply hinj
     ext i
     have hi := congrFun hxy i
-    simpa [M, rectMatMulVec, Matrix.mulVec] using hi
+    simpa [M, rectMatMulVec, Matrix.mulVec] using! hi
   have hunitM : IsUnit M := Matrix.mulVec_injective_iff_isUnit.mp hM_inj
   have hdetUnit : IsUnit M.det := (Matrix.isUnit_iff_isUnit_det M).mp hunitM
   have hdetNe : M.det ≠ 0 := isUnit_iff_ne_zero.mp hdetUnit
@@ -8301,7 +8297,7 @@ private theorem isRightInverse_of_isLeftInverse_square {n : ℕ}
       (Matrix.of Tinv : Matrix (Fin n) (Fin n) ℝ) *
           (Matrix.of T : Matrix (Fin n) (Fin n) ℝ) = 1 := by
     ext i j
-    simpa [Matrix.mul_apply, Matrix.of_apply, idMatrix] using hLeft i j
+    simpa [Matrix.mul_apply, Matrix.of_apply, idMatrix] using! hLeft i j
   have hmatRight :
       (Matrix.of T : Matrix (Fin n) (Fin n) ℝ) *
           (Matrix.of Tinv : Matrix (Fin n) (Fin n) ℝ) = 1 :=
@@ -8309,7 +8305,7 @@ private theorem isRightInverse_of_isLeftInverse_square {n : ℕ}
   intro i j
   have hentry := congrArg
     (fun M : Matrix (Fin n) (Fin n) ℝ => M i j) hmatRight
-  simpa [Matrix.mul_apply, Matrix.of_apply, idMatrix] using hentry
+  simpa [Matrix.mul_apply, Matrix.of_apply, idMatrix] using! hentry
 private theorem isOrthogonal_of_column_orthonormal {n : ℕ}
     {Q : Fin n → Fin n → ℝ}
     (hcols : ∀ a b : Fin n,
@@ -8474,7 +8470,7 @@ theorem exists_orthogonal_completion_tall_qr_block {p q : ℕ}
               have horth :
                   (∑ i : Fin (p + q), Q1 i row * Q1 i k) =
                     idMatrix p row k := by
-                simpa [GramSchmidtOrthonormalColumns, rectangularGram] using
+                simpa [GramSchmidtOrthonormalColumns, rectangularGram] using!
                   hQ1 row k
               rw [show (∑ i : Fin (p + q), Q i (Fin.castAdd q row) * Q1 i k) =
                   ∑ i : Fin (p + q), Q1 i row * Q1 i k from by

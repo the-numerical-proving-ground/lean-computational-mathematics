@@ -1,6 +1,6 @@
 import Mathlib.Analysis.Complex.Polynomial.Basic
 import Mathlib.Analysis.RCLike.Basic
-import Mathlib.Data.Complex.Basic
+import Mathlib.Basic.Complex.Basic
 import Mathlib.LinearAlgebra.Dimension.Constructions
 import Mathlib.LinearAlgebra.Eigenspace.Triangularizable
 import Mathlib.LinearAlgebra.FiniteDimensional.Defs

@@ -64,7 +64,7 @@ theorem standardGaussianVector_hasGaussianLaw (n : ℕ) :
         (standardGaussianVectorMeasure n) := by
     intro i
     exact (standardGaussianVectorCoordinate_hasLaw n i).hasGaussianLaw
-  simpa only [id_eq] using
+  simpa only [id_eq] using!
     (standardGaussianVectorCoordinates_iIndep n).hasGaussianLaw hcoord
 
 instance standardGaussianVectorMeasure_isGaussian (n : ℕ) :
@@ -96,12 +96,12 @@ theorem standardGaussianVectorCoordinate_covariance (n : ℕ) (i j : Fin n) :
       standardGaussianVectorMeasure n] = if i = j then 1 else 0 := by
   by_cases hij : i = j
   · subst j
-    rw [if_pos rfl, covariance_self]
+    rw [ite_eq_left rfl, covariance_self]
     · rw [(standardGaussianVectorCoordinate_hasLaw n i).variance_eq,
         variance_id_gaussianReal]
       norm_num
     · exact (standardGaussianVectorCoordinate_memLp_two n i).aemeasurable
-  · rw [if_neg hij]
+  · rw [ite_eq_right hij]
     exact (standardGaussianVectorCoordinates_iIndep n).indepFun hij |>.covariance_eq_zero
       (standardGaussianVectorCoordinate_memLp_two n i)
       (standardGaussianVectorCoordinate_memLp_two n j)
@@ -270,7 +270,7 @@ theorem standardGaussianVectorMeasure_map_orthogonalGroup (n : ℕ)
   have h := standardGaussianEuclideanMeasure_map_orthogonalGroup n Q
   rw [standardGaussianEuclideanMeasure,
     Measure.map_map (by fun_prop) (by fun_prop)] at h
-  convert h using 1
+  exact h
 
 /-- Every Euclidean linear isometry equivalence has an orthogonal matrix in
 the standard coordinate basis.  This is the converse of
@@ -292,7 +292,7 @@ noncomputable def orthogonalGroupOfEuclideanLinearIsometryEquiv (n : ℕ)
       LinearMap.adjoint (Matrix.toLpLin 2 2 A) := by
     change Matrix.toEuclideanLin A.transpose =
       LinearMap.adjoint (Matrix.toEuclideanLin A)
-    simpa [Matrix.conjTranspose] using
+    simpa [Matrix.conjTranspose] using!
       Matrix.toEuclideanLin_conjTranspose_eq_adjoint A
   rw [htrans, Matrix.toLpLin_one]
   have hA : Matrix.toLpLin 2 2 A = U.toLinearMap := by

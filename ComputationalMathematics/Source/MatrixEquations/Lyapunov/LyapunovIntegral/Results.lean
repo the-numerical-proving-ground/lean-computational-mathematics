@@ -75,7 +75,7 @@ theorem kernel_hasDerivAt
         sylvesterVectorizationKernel A B C t * B) t := by
   have hA := hasDerivAt_exp_smul_const' A t
   have hB := hasDerivAt_exp_smul_const B t
-  simpa only [sylvesterVectorizationKernel, mul_assoc] using
+  simpa only [sylvesterVectorizationKernel, mul_assoc] using!
     (hA.mul_const C).mul hB
 
 /-- The same differential identity factored through the Sylvester right-hand
@@ -86,7 +86,7 @@ theorem kernel_hasDerivAt_factored
       (exp (t • A) * (A * C + C * B) * exp (t • B)) t := by
   have hA := hasDerivAt_exp_smul_const A t
   have hB := hasDerivAt_exp_smul_const' B t
-  simpa only [sylvesterVectorizationKernel, mul_assoc, mul_add, add_mul] using
+  simpa only [sylvesterVectorizationKernel, mul_assoc, mul_add, add_mul] using!
     (hA.mul_const C).mul hB
 
 
@@ -527,7 +527,7 @@ theorem IsHurwitzMatrix.star {A : LyapunovDataMatrix n}
   intro z hz
   rw [spectrum.map_star] at hz
   have hzA : starRingEnd Complex z ∈ spectrum Complex A := by
-    simpa only [Set.mem_star] using hz
+    simpa only [Set.mem_star] using! hz
   have hre := hA (starRingEnd Complex z) hzA
   simpa using hre
 

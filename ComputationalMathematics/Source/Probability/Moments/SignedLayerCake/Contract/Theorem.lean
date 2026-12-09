@@ -1,3 +1,4 @@
+import Mathlib.Probability.Distributions.Cauchy
 import ComputationalMathematics.HDP.Scalar.Preliminaries.Basic
 
 /-! Stable forwarding module for the corrected form of
@@ -26,9 +27,9 @@ theorem signed_layer_cake
             (∫ t in Set.Iio 0, μ.real {a | X a < t})))
       ∧
         ((∫⁻ t in Set.Ioi 0,
-          Probability.cauchyMeasure 0 1 {x | t < x}) = ⊤) ∧
+          ProbabilityTheory.cauchyMeasure 0 1 {x | t < x}) = ⊤) ∧
         ((∫⁻ t in Set.Iio 0,
-          Probability.cauchyMeasure 0 1 {x | x < t}) = ⊤)
+          ProbabilityTheory.cauchyMeasure 0 1 {x | x < t}) = ⊤)
     ) := by
   exact NumStability.HDP.Scalar.Preliminaries.signedLayerCakeCorrectedWithCauchy hX
 

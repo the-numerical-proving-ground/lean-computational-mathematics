@@ -69,7 +69,7 @@ def shiftedTail {X : ℕ → Type u}
 measurable structures. -/
 lemma measurable_shiftedTail {X : ℕ → Type u} [∀ n, MeasurableSpace (X n)] :
     Measurable (shiftedTail (X := X)) :=
-  measurable_pi_lambda _ fun i ↦ measurable_pi_apply (i + 1)
+  Measurable.of_eval fun i ↦ measurable_pi_apply (i + 1)
 
 /-- The shifted product measure family: a deterministic dummy coordinate at
 time `0`, followed by the original independent coordinate laws. -/
@@ -123,7 +123,7 @@ lemma seqBoundedDifferences_diff_le_sum_of_eq_from {X : ℕ → Type u}
   | zero =>
       have hfun : x = y := by
         funext j
-        exact hxy j (zero_le j)
+        exact hxy j (Nat.zero_le j)
       simp [hfun]
   | succ N ih =>
       let y' := Function.update y N (x N)
@@ -751,7 +751,7 @@ lemma doobM_shifted_ae_eq_traj_integral {X : ℕ → Type u}
           (Preorder.frestrictLe k z) := by
   dsimp [doobM, shiftedIndependentTraj]
   exact ProbabilityTheory.Kernel.condExp_traj (κ := shiftedIndependentKernel (X := X) μ)
-    (a := 0) (b := k) (x₀ := shiftedInitial (X := X)) (f := F) (zero_le k) hFint
+    (a := 0) (b := k) (x₀ := shiftedInitial (X := X)) (f := F) (Nat.zero_le k) hFint
 
 /-- The preceding trajectory-integral formula expressed with `shiftedTrajM`. -/
 lemma doobM_shifted_ae_eq_trajM {X : ℕ → Type u}
@@ -763,9 +763,8 @@ lemma doobM_shifted_ae_eq_trajM {X : ℕ → Type u}
     doobM (shiftedIndependentTraj (X := X) μ)
       (MeasureTheory.Filtration.piLE (X := shiftedSeqType X)) F k
       =ᵐ[shiftedIndependentTraj (X := X) μ]
-      shiftedTrajM μ F k := by
-  simpa [shiftedTrajM] using
-    doobM_shifted_ae_eq_traj_integral (X := X) μ hFint k
+      shiftedTrajM μ F k :=
+  doobM_shifted_ae_eq_traj_integral (X := X) μ hFint k
 
 /-- Doob martingale differences, with the first term centered by the global
 expectation. -/
@@ -812,9 +811,7 @@ lemma doobDiff_shifted_ae_eq_trajDiff {X : ℕ → Type u}
       =ᵐ[shiftedIndependentTraj (X := X) μ]
       shiftedTrajDiff μ F k := by
   cases k with
-  | zero =>
-      simpa [shiftedTrajDiff] using
-        doobDiff_shifted_zero_ae_eq_zero (X := X) μ hFint
+  | zero => exact doobDiff_shifted_zero_ae_eq_zero (X := X) μ hFint
   | succ k =>
       have hM1 := doobM_shifted_ae_eq_trajM (X := X) μ hFint (k + 1)
       have hM0 := doobM_shifted_ae_eq_trajM (X := X) μ hFint k
@@ -1141,7 +1138,12 @@ theorem mcdiarmid_martingale_difference_conditional_range_upper_tail
     have hzero : HasSubgaussianMGF (0 : Ω → ℝ) 0 μ := by simp
     have hY0 : HasSubgaussianMGF (Y 0) 0 μ :=
       hzero.congr h0_zero.symm
-    simpa [boundedDifferencesSubgaussianProxy, hc0] using hY0
+    have hproxy : boundedDifferencesSubgaussianProxy c 0 = 0 := by
+      apply Subtype.ext
+      change c 0 ^ 2 / 4 = (0 : ℝ)
+      simp [hc0]
+    rw [hproxy]
+    exact hY0
   have h_subG : ∀ i < n - 1,
       HasCondSubgaussianMGF (ℱ i) (ℱ.le i) (Y (i + 1))
         (boundedDifferencesSubgaussianProxy c (i + 1)) μ := by
@@ -1198,7 +1200,12 @@ theorem mcdiarmid_martingale_difference_conditional_range_upper_tail_of_measurab
     have hzero : HasSubgaussianMGF (0 : Ω → ℝ) 0 μ := by simp
     have hY0 : HasSubgaussianMGF (Y 0) 0 μ :=
       hzero.congr h0_zero.symm
-    simpa [boundedDifferencesSubgaussianProxy, hc0] using hY0
+    have hproxy : boundedDifferencesSubgaussianProxy c 0 = 0 := by
+      apply Subtype.ext
+      change c 0 ^ 2 / 4 = (0 : ℝ)
+      simp [hc0]
+    rw [hproxy]
+    exact hY0
   have h_subG : ∀ i < n - 1,
       HasCondSubgaussianMGF (ℱ i) (ℱ.le i) (Y (i + 1))
         (boundedDifferencesSubgaussianProxy c (i + 1)) μ := by
@@ -1261,8 +1268,6 @@ theorem mcdiarmid_doob_conditional_range_upper_tail
       =ᵐ[μ] {ω | t ≤ F ω - ∫ ω, F ω ∂μ} := by
     filter_upwards [hsum] with ω hω
     dsimp [Y] at hω ⊢
-    change (t ≤ ∑ i ∈ Finset.range (N + 1), doobDiff μ ℱ F i ω) =
-      (t ≤ F ω - ∫ ω, F ω ∂μ)
     rw [hω]
   rw [← MeasureTheory.measureReal_congr hevent]
   exact htail
@@ -1343,8 +1348,6 @@ theorem mcdiarmid_doob_conditional_range_upper_tail_of_ranges_measurable
       =ᵐ[μ] {ω | t ≤ F ω - ∫ ω, F ω ∂μ} := by
     filter_upwards [hsum] with ω hω
     dsimp [Y] at hω ⊢
-    change (t ≤ ∑ i ∈ Finset.range (N + 1), doobDiff μ ℱ F i ω) =
-      (t ≤ F ω - ∫ ω, F ω ∂μ)
     rw [hω]
   rw [← MeasureTheory.measureReal_congr hevent]
   exact htail

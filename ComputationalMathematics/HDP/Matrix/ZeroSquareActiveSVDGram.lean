@@ -1,5 +1,5 @@
 import Mathlib.Analysis.InnerProductSpace.PiL2
-import Mathlib.Data.Real.Sqrt
+import Mathlib.Analysis.Real.Sqrt
 import Mathlib.LinearAlgebra.Matrix.Rank
 
 /-!
@@ -56,7 +56,7 @@ theorem exists_zero_square_matrix_active_svd_gram_witnesses :
   subst A
   let x : EuclideanSpace ℝ (Fin N) := EuclideanSpace.single ⟨0, hN⟩ 1
   have hx : x ≠ 0 := by
-    simp [x, EuclideanSpace.single_eq_zero_iff]
+    simp [x, EuclideanSpace.single, PiLp.single_eq_zero_iff]
   refine ⟨0, fun _ => 0, fun k => Fin.elim0 k, fun k => Fin.elim0 k,
     Nat.zero_le N, fun _ => 0, fun _ => 0, ?_⟩
   refine ⟨by simp, rfl, by simp, by simp, ?_,

@@ -148,7 +148,7 @@ theorem latentNoiseCoordinateSplitEquiv_measurePreserving {m n : ℕ}
       obsLaw
       (rademacherPMF.toMeasure.prod
         ((gaussianReal 0 1).prod gaussianTailLaw)) := by
-    simpa [obsLaw, latentNoiseObservationMeasure] using
+    simpa [obsLaw, latentNoiseObservationMeasure] using!
       ((MeasurePreserving.id rademacherPMF.toMeasure).prod hnoise)
   letI : SFinite gaussianTailLaw := inferInstance
   letI : SFinite rowTailLaw := inferInstance
@@ -162,7 +162,7 @@ theorem latentNoiseCoordinateSplitEquiv_measurePreserving {m n : ℕ}
       (MeasureTheory.measurePreserving_prodAssoc
         (gaussianReal 0 1) gaussianTailLaw rowTailLaw)).comp h2
   simpa [latentNoiseCoordinateSplitEquiv, latentNoiseCoordinateSideMeasure,
-    gaussianTailLaw, rowTailLaw, obsLaw, Obs] using h3
+    gaussianTailLaw, rowTailLaw, obsLaw, Obs] using! h3
 
 theorem latentNoiseCoordinateSplitEquiv_map {m n : ℕ}
     (i : Fin (m + 1)) (j : Fin (n + 1)) :

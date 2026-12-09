@@ -71,7 +71,7 @@ theorem VaryingBlockLUExistsUnique.one (r : ℕ)
       · exact matrix_fin_zero_rows_eq_zero _
       · trivial
     · rw [hL0one]
-      simpa only using Matrix.one_mul A
+      exact Matrix.one_mul A
   · intro L U hLU
     have hLshape :
         (VaryingToBlocks L).toBlocks₁₁ = 1 ∧
@@ -300,7 +300,7 @@ theorem VaryingBlockLUExistsUnique.first_block_det_ne_zero
   have hdiag : Lb.toBlocks₂₂ i0 i0 = 1 := by
     have hentry := congr_fun (congr_fun htailLshape
       (⟨0, hs⟩ : Fin s)) (⟨0, hs⟩ : Fin s)
-    simpa [i0, Matrix.one_apply] using hentry
+    simpa [i0, Matrix.one_apply] using! hentry
   have hmulEntry : (Lb.toBlocks₂₂ * X) i0 j0 = v j0 := by
     rw [Matrix.mul_apply, Finset.sum_eq_single i0]
     · change Lb.toBlocks₂₂ i0 i0 * v j0 = v j0
@@ -361,7 +361,7 @@ theorem VaryingBlockLUExistsUnique.schurTail_of_det
           ((VaryingToBlocks A).toBlocks₂₁ *
             (VaryingToBlocks A).toBlocks₁₁⁻¹) L' by
       simp [VaryingStepL]] at h22
-    simpa [Ls] using h22
+    simpa [Ls] using! h22
   · have hb := congrArg VaryingToBlocks hU
     have h22 := congrArg Matrix.toBlocks₂₂ hb
     rw [show VaryingToBlocks (VaryingStepU A U') =
@@ -371,7 +371,7 @@ theorem VaryingBlockLUExistsUnique.schurTail_of_det
           (0 : Matrix
             (Fin (List.foldr (fun r n => r + n) 0 rs)) (Fin r) ℝ) U' by
       simp [VaryingStepU]] at h22
-    simpa [Us] using h22
+    simpa [Us] using! h22
 
 /-- Converse direction of the for unequal positive block
 orders. -/

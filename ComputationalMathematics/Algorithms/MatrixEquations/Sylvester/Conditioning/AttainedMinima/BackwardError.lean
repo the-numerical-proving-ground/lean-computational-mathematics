@@ -1990,7 +1990,7 @@ theorem lyapunov_practical_error_bound_of_vecCoeff_det_ne_zero_computed_residual
       |sylvesterResidualRect n n A (fun i j => -matTranspose A i j) C Xhat i j -
           Rhat i j| <= Ru i j := by
     intro i j
-    simpa [lyapunovResidual_eq_sylvesterResidual_special n A C Xhat] using
+    simpa [lyapunovResidual_eq_sylvesterResidual_special n A C Xhat] using!
       hRhat i j
   exact
     sylvester_practical_error_bound_of_vecCoeff_det_ne_zero_computed_residual_budget
@@ -2030,7 +2030,7 @@ theorem lyapunov_practical_error_bound_of_vecCoeff_det_ne_zero_computed_residual
       |sylvesterResidualRect n n A (fun i j => -matTranspose A i j) C Xhat i j -
           Rhat i j| <= Ru i j := by
     intro i j
-    simpa [lyapunovResidual_eq_sylvesterResidual_special n A C Xhat] using
+    simpa [lyapunovResidual_eq_sylvesterResidual_special n A C Xhat] using!
       hRhat i j
   exact
     sylvester_practical_error_bound_of_vecCoeff_det_ne_zero_computed_residual_budget_scalar
@@ -2074,7 +2074,7 @@ theorem lyapunov_practical_error_bound_of_vecCoeff_det_ne_zero_computed_residual
       |sylvesterResidualRect n n A (fun i j => -matTranspose A i j) C Xhat i j -
           Rhat i j| <= Ru i j := by
     intro i j
-    simpa [lyapunovResidual_eq_sylvesterResidual_special n A C Xhat] using
+    simpa [lyapunovResidual_eq_sylvesterResidual_special n A C Xhat] using!
       hRhat_budget i j
   exact
     sylvester_practical_error_bound_of_vecCoeff_det_ne_zero_computed_residual_budget_mono
@@ -2120,7 +2120,7 @@ theorem lyapunov_practical_error_bound_of_vecCoeff_det_ne_zero_computed_residual
       |sylvesterResidualRect n n A (fun i j => -matTranspose A i j) C Xhat i j -
           Rhat i j| <= Ru i j := by
     intro i j
-    simpa [lyapunovResidual_eq_sylvesterResidual_special n A C Xhat] using
+    simpa [lyapunovResidual_eq_sylvesterResidual_special n A C Xhat] using!
       hRhat_budget i j
   exact
     sylvester_practical_error_bound_of_vecCoeff_det_ne_zero_computed_residual_budget_mono_scalar
@@ -2161,7 +2161,7 @@ theorem lyapunov_practical_error_bound_of_vecCoeff_det_ne_zero_computed_residual
         sylvesterResidualRect n n A (fun i j => -matTranspose A i j) C Xhat i j +
           dR i j := by
     intro i j
-    simpa [lyapunovResidual_eq_sylvesterResidual_special n A C Xhat] using
+    simpa [lyapunovResidual_eq_sylvesterResidual_special n A C Xhat] using!
       hRhat i j
   exact
     sylvester_practical_error_bound_of_vecCoeff_det_ne_zero_computed_residual_error_model
@@ -2203,7 +2203,7 @@ theorem lyapunov_practical_error_bound_of_vecCoeff_det_ne_zero_computed_residual
         sylvesterResidualRect n n A (fun i j => -matTranspose A i j) C Xhat i j +
           dR i j := by
     intro i j
-    simpa [lyapunovResidual_eq_sylvesterResidual_special n A C Xhat] using
+    simpa [lyapunovResidual_eq_sylvesterResidual_special n A C Xhat] using!
       hRhat i j
   exact
     sylvester_practical_error_bound_of_vecCoeff_det_ne_zero_computed_residual_error_model_scalar
@@ -2249,7 +2249,7 @@ theorem lyapunov_practical_error_bound_of_vecCoeff_det_ne_zero_computed_residual
         sylvesterResidualRect n n A (fun i j => -matTranspose A i j) C Xhat i j +
           dR i j := by
     intro i j
-    simpa [lyapunovResidual_eq_sylvesterResidual_special n A C Xhat] using
+    simpa [lyapunovResidual_eq_sylvesterResidual_special n A C Xhat] using!
       hRhat_eq i j
   exact
     sylvester_practical_error_bound_of_vecCoeff_det_ne_zero_computed_residual_error_model_mono
@@ -2298,7 +2298,7 @@ theorem lyapunov_practical_error_bound_of_vecCoeff_det_ne_zero_computed_residual
         sylvesterResidualRect n n A (fun i j => -matTranspose A i j) C Xhat i j +
           dR i j := by
     intro i j
-    simpa [lyapunovResidual_eq_sylvesterResidual_special n A C Xhat] using
+    simpa [lyapunovResidual_eq_sylvesterResidual_special n A C Xhat] using!
       hRhat_eq i j
   exact
     sylvester_practical_error_bound_of_vecCoeff_det_ne_zero_computed_residual_error_model_mono_scalar
@@ -5498,7 +5498,7 @@ theorem lyapunov_relative_error_le_of_operator_sigmaMin_computed_residual_budget
       |sylvesterResidualRect n n A (fun i j => -matTranspose A i j) C Xhat i j -
           Rhat i j| <= Ru i j := by
     intro i j
-    simpa [lyapunovResidual_eq_sylvesterResidual_special n A C Xhat] using
+    simpa [lyapunovResidual_eq_sylvesterResidual_special n A C Xhat] using!
       hRhat i j
   exact
     sylvester_relative_error_le_of_operator_sigmaMin_computed_residual_budget
@@ -6351,7 +6351,7 @@ theorem lyapunov_practical_error_bound_of_vecCoeff_left_inverse_finiteOpNorm2Le_
       |sylvesterResidualRect n n A (fun i j => -matTranspose A i j) C Xhat i j -
           Rhat i j| <= Ru i j := by
     intro i j
-    simpa [lyapunovResidual_eq_sylvesterResidual_special n A C Xhat] using
+    simpa [lyapunovResidual_eq_sylvesterResidual_special n A C Xhat] using!
       hRhat i j
   exact
     sylvester_practical_error_bound_of_vecCoeff_left_inverse_finiteOpNorm2Le_computed_residual_budget
@@ -6395,7 +6395,7 @@ theorem lyapunov_practical_error_bound_of_vecCoeff_left_inverse_finiteOpNorm2Le_
       |sylvesterResidualRect n n A (fun i j => -matTranspose A i j) C Xhat i j -
           Rhat i j| <= Ru i j := by
     intro i j
-    simpa [lyapunovResidual_eq_sylvesterResidual_special n A C Xhat] using
+    simpa [lyapunovResidual_eq_sylvesterResidual_special n A C Xhat] using!
       hRhat i j
   exact
     sylvester_practical_error_bound_of_vecCoeff_left_inverse_finiteOpNorm2Le_computed_residual_budget_scalar
@@ -6441,7 +6441,7 @@ theorem lyapunov_practical_error_bound_of_vecCoeff_left_inverse_finiteOpNorm2Le_
       |sylvesterResidualRect n n A (fun i j => -matTranspose A i j) C Xhat i j -
           Rhat i j| <= Ru i j := by
     intro i j
-    simpa [lyapunovResidual_eq_sylvesterResidual_special n A C Xhat] using
+    simpa [lyapunovResidual_eq_sylvesterResidual_special n A C Xhat] using!
       hRhat_budget i j
   exact
     sylvester_practical_error_bound_of_vecCoeff_left_inverse_finiteOpNorm2Le_computed_residual_budget_mono
@@ -6489,7 +6489,7 @@ theorem lyapunov_practical_error_bound_of_vecCoeff_left_inverse_finiteOpNorm2Le_
       |sylvesterResidualRect n n A (fun i j => -matTranspose A i j) C Xhat i j -
           Rhat i j| <= Ru i j := by
     intro i j
-    simpa [lyapunovResidual_eq_sylvesterResidual_special n A C Xhat] using
+    simpa [lyapunovResidual_eq_sylvesterResidual_special n A C Xhat] using!
       hRhat_budget i j
   exact
     sylvester_practical_error_bound_of_vecCoeff_left_inverse_finiteOpNorm2Le_computed_residual_budget_mono_scalar
@@ -6558,7 +6558,7 @@ theorem lyapunov_practical_error_bound_of_vecCoeff_gram_eigenvalues_computed_res
       |sylvesterResidualRect n n A (fun i j => -matTranspose A i j) C Xhat i j -
           Rhat i j| <= Ru i j := by
     intro i j
-    simpa [lyapunovResidual_eq_sylvesterResidual_special n A C Xhat] using
+    simpa [lyapunovResidual_eq_sylvesterResidual_special n A C Xhat] using!
       hRhat i j
   exact
     sylvester_practical_error_bound_of_vecCoeff_gram_eigenvalues_computed_residual_budget
@@ -6603,7 +6603,7 @@ theorem lyapunov_practical_error_bound_of_vecCoeff_gram_eigenvalues_computed_res
       |sylvesterResidualRect n n A (fun i j => -matTranspose A i j) C Xhat i j -
           Rhat i j| <= Ru i j := by
     intro i j
-    simpa [lyapunovResidual_eq_sylvesterResidual_special n A C Xhat] using
+    simpa [lyapunovResidual_eq_sylvesterResidual_special n A C Xhat] using!
       hRhat i j
   exact
     sylvester_practical_error_bound_of_vecCoeff_gram_eigenvalues_computed_residual_budget_scalar
@@ -6651,7 +6651,7 @@ theorem lyapunov_practical_error_bound_of_vecCoeff_gram_eigenvalues_computed_res
       |sylvesterResidualRect n n A (fun i j => -matTranspose A i j) C Xhat i j -
           Rhat i j| <= Ru i j := by
     intro i j
-    simpa [lyapunovResidual_eq_sylvesterResidual_special n A C Xhat] using
+    simpa [lyapunovResidual_eq_sylvesterResidual_special n A C Xhat] using!
       hRhat_budget i j
   exact
     sylvester_practical_error_bound_of_vecCoeff_gram_eigenvalues_computed_residual_budget_mono
@@ -6701,7 +6701,7 @@ theorem lyapunov_practical_error_bound_of_vecCoeff_gram_eigenvalues_computed_res
       |sylvesterResidualRect n n A (fun i j => -matTranspose A i j) C Xhat i j -
           Rhat i j| <= Ru i j := by
     intro i j
-    simpa [lyapunovResidual_eq_sylvesterResidual_special n A C Xhat] using
+    simpa [lyapunovResidual_eq_sylvesterResidual_special n A C Xhat] using!
       hRhat_budget i j
   exact
     sylvester_practical_error_bound_of_vecCoeff_gram_eigenvalues_computed_residual_budget_mono_scalar
@@ -6769,7 +6769,7 @@ theorem lyapunov_practical_error_bound_of_vecCoeff_sigmaMin_computed_residual_bu
       |sylvesterResidualRect n n A (fun i j => -matTranspose A i j) C Xhat i j -
           Rhat i j| <= Ru i j := by
     intro i j
-    simpa [lyapunovResidual_eq_sylvesterResidual_special n A C Xhat] using
+    simpa [lyapunovResidual_eq_sylvesterResidual_special n A C Xhat] using!
       hRhat i j
   exact
     sylvester_practical_error_bound_of_vecCoeff_sigmaMin_computed_residual_budget
@@ -6813,7 +6813,7 @@ theorem lyapunov_practical_error_bound_of_vecCoeff_sigmaMin_computed_residual_bu
       |sylvesterResidualRect n n A (fun i j => -matTranspose A i j) C Xhat i j -
           Rhat i j| <= Ru i j := by
     intro i j
-    simpa [lyapunovResidual_eq_sylvesterResidual_special n A C Xhat] using
+    simpa [lyapunovResidual_eq_sylvesterResidual_special n A C Xhat] using!
       hRhat i j
   exact
     sylvester_practical_error_bound_of_vecCoeff_sigmaMin_computed_residual_budget_scalar
@@ -6860,7 +6860,7 @@ theorem lyapunov_practical_error_bound_of_vecCoeff_sigmaMin_computed_residual_bu
       |sylvesterResidualRect n n A (fun i j => -matTranspose A i j) C Xhat i j -
           Rhat i j| <= Ru i j := by
     intro i j
-    simpa [lyapunovResidual_eq_sylvesterResidual_special n A C Xhat] using
+    simpa [lyapunovResidual_eq_sylvesterResidual_special n A C Xhat] using!
       hRhat_budget i j
   exact
     sylvester_practical_error_bound_of_vecCoeff_sigmaMin_computed_residual_budget_mono
@@ -6909,7 +6909,7 @@ theorem lyapunov_practical_error_bound_of_vecCoeff_sigmaMin_computed_residual_bu
       |sylvesterResidualRect n n A (fun i j => -matTranspose A i j) C Xhat i j -
           Rhat i j| <= Ru i j := by
     intro i j
-    simpa [lyapunovResidual_eq_sylvesterResidual_special n A C Xhat] using
+    simpa [lyapunovResidual_eq_sylvesterResidual_special n A C Xhat] using!
       hRhat_budget i j
   exact
     sylvester_practical_error_bound_of_vecCoeff_sigmaMin_computed_residual_budget_mono_scalar
@@ -6979,7 +6979,7 @@ theorem lyapunov_practical_error_bound_of_vecCoeff_left_inverse_finiteOpNorm2Le_
         sylvesterResidualRect n n A (fun i j => -matTranspose A i j) C Xhat i j +
           dR i j := by
     intro i j
-    simpa [lyapunovResidual_eq_sylvesterResidual_special n A C Xhat] using
+    simpa [lyapunovResidual_eq_sylvesterResidual_special n A C Xhat] using!
       hRhat i j
   exact
     sylvester_practical_error_bound_of_vecCoeff_left_inverse_finiteOpNorm2Le_computed_residual_error_model
@@ -7025,7 +7025,7 @@ theorem lyapunov_practical_error_bound_of_vecCoeff_left_inverse_finiteOpNorm2Le_
         sylvesterResidualRect n n A (fun i j => -matTranspose A i j) C Xhat i j +
           dR i j := by
     intro i j
-    simpa [lyapunovResidual_eq_sylvesterResidual_special n A C Xhat] using
+    simpa [lyapunovResidual_eq_sylvesterResidual_special n A C Xhat] using!
       hRhat i j
   exact
     sylvester_practical_error_bound_of_vecCoeff_left_inverse_finiteOpNorm2Le_computed_residual_error_model_scalar
@@ -7073,7 +7073,7 @@ theorem lyapunov_practical_error_bound_of_vecCoeff_left_inverse_finiteOpNorm2Le_
         sylvesterResidualRect n n A (fun i j => -matTranspose A i j) C Xhat i j +
           dR i j := by
     intro i j
-    simpa [lyapunovResidual_eq_sylvesterResidual_special n A C Xhat] using
+    simpa [lyapunovResidual_eq_sylvesterResidual_special n A C Xhat] using!
       hRhat_eq i j
   exact
     sylvester_practical_error_bound_of_vecCoeff_left_inverse_finiteOpNorm2Le_computed_residual_error_model_mono
@@ -7123,7 +7123,7 @@ theorem lyapunov_practical_error_bound_of_vecCoeff_left_inverse_finiteOpNorm2Le_
         sylvesterResidualRect n n A (fun i j => -matTranspose A i j) C Xhat i j +
           dR i j := by
     intro i j
-    simpa [lyapunovResidual_eq_sylvesterResidual_special n A C Xhat] using
+    simpa [lyapunovResidual_eq_sylvesterResidual_special n A C Xhat] using!
       hRhat_eq i j
   exact
     sylvester_practical_error_bound_of_vecCoeff_left_inverse_finiteOpNorm2Le_computed_residual_error_model_mono_scalar
@@ -7170,7 +7170,7 @@ theorem lyapunov_practical_error_bound_of_vecCoeff_gram_eigenvalues_computed_res
         sylvesterResidualRect n n A (fun i j => -matTranspose A i j) C Xhat i j +
           dR i j := by
     intro i j
-    simpa [lyapunovResidual_eq_sylvesterResidual_special n A C Xhat] using
+    simpa [lyapunovResidual_eq_sylvesterResidual_special n A C Xhat] using!
       hRhat i j
   exact
     sylvester_practical_error_bound_of_vecCoeff_gram_eigenvalues_computed_residual_error_model
@@ -7217,7 +7217,7 @@ theorem lyapunov_practical_error_bound_of_vecCoeff_gram_eigenvalues_computed_res
         sylvesterResidualRect n n A (fun i j => -matTranspose A i j) C Xhat i j +
           dR i j := by
     intro i j
-    simpa [lyapunovResidual_eq_sylvesterResidual_special n A C Xhat] using
+    simpa [lyapunovResidual_eq_sylvesterResidual_special n A C Xhat] using!
       hRhat i j
   exact
     sylvester_practical_error_bound_of_vecCoeff_gram_eigenvalues_computed_residual_error_model_scalar
@@ -7268,7 +7268,7 @@ theorem lyapunov_practical_error_bound_of_vecCoeff_gram_eigenvalues_computed_res
         sylvesterResidualRect n n A (fun i j => -matTranspose A i j) C Xhat i j +
           dR i j := by
     intro i j
-    simpa [lyapunovResidual_eq_sylvesterResidual_special n A C Xhat] using
+    simpa [lyapunovResidual_eq_sylvesterResidual_special n A C Xhat] using!
       hRhat_eq i j
   exact
     sylvester_practical_error_bound_of_vecCoeff_gram_eigenvalues_computed_residual_error_model_mono
@@ -7321,7 +7321,7 @@ theorem lyapunov_practical_error_bound_of_vecCoeff_gram_eigenvalues_computed_res
         sylvesterResidualRect n n A (fun i j => -matTranspose A i j) C Xhat i j +
           dR i j := by
     intro i j
-    simpa [lyapunovResidual_eq_sylvesterResidual_special n A C Xhat] using
+    simpa [lyapunovResidual_eq_sylvesterResidual_special n A C Xhat] using!
       hRhat_eq i j
   exact
     sylvester_practical_error_bound_of_vecCoeff_gram_eigenvalues_computed_residual_error_model_mono_scalar
@@ -7366,7 +7366,7 @@ theorem lyapunov_practical_error_bound_of_vecCoeff_sigmaMin_computed_residual_er
         sylvesterResidualRect n n A (fun i j => -matTranspose A i j) C Xhat i j +
           dR i j := by
     intro i j
-    simpa [lyapunovResidual_eq_sylvesterResidual_special n A C Xhat] using
+    simpa [lyapunovResidual_eq_sylvesterResidual_special n A C Xhat] using!
       hRhat i j
   exact
     sylvester_practical_error_bound_of_vecCoeff_sigmaMin_computed_residual_error_model
@@ -7412,7 +7412,7 @@ theorem lyapunov_practical_error_bound_of_vecCoeff_sigmaMin_computed_residual_er
         sylvesterResidualRect n n A (fun i j => -matTranspose A i j) C Xhat i j +
           dR i j := by
     intro i j
-    simpa [lyapunovResidual_eq_sylvesterResidual_special n A C Xhat] using
+    simpa [lyapunovResidual_eq_sylvesterResidual_special n A C Xhat] using!
       hRhat i j
   exact
     sylvester_practical_error_bound_of_vecCoeff_sigmaMin_computed_residual_error_model_scalar
@@ -7461,7 +7461,7 @@ theorem lyapunov_practical_error_bound_of_vecCoeff_sigmaMin_computed_residual_er
         sylvesterResidualRect n n A (fun i j => -matTranspose A i j) C Xhat i j +
           dR i j := by
     intro i j
-    simpa [lyapunovResidual_eq_sylvesterResidual_special n A C Xhat] using
+    simpa [lyapunovResidual_eq_sylvesterResidual_special n A C Xhat] using!
       hRhat_eq i j
   exact
     sylvester_practical_error_bound_of_vecCoeff_sigmaMin_computed_residual_error_model_mono
@@ -7513,7 +7513,7 @@ theorem lyapunov_practical_error_bound_of_vecCoeff_sigmaMin_computed_residual_er
         sylvesterResidualRect n n A (fun i j => -matTranspose A i j) C Xhat i j +
           dR i j := by
     intro i j
-    simpa [lyapunovResidual_eq_sylvesterResidual_special n A C Xhat] using
+    simpa [lyapunovResidual_eq_sylvesterResidual_special n A C Xhat] using!
       hRhat_eq i j
   exact
     sylvester_practical_error_bound_of_vecCoeff_sigmaMin_computed_residual_error_model_mono_scalar

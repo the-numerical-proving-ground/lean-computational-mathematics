@@ -2,7 +2,7 @@ import ComputationalMathematics.Algorithms.LinearSystems.CramersRule.Core
 import ComputationalMathematics.Analysis.MatrixAlgebra
 import ComputationalMathematics.Analysis.Rounding
 import Mathlib.Algebra.BigOperators.Fin
-import Mathlib.Data.Real.Basic
+import Mathlib.Basic.Real.Basic
 import Mathlib.Tactic.FieldSimp
 import Mathlib.Tactic.FinCases
 import Mathlib.Tactic.Linarith

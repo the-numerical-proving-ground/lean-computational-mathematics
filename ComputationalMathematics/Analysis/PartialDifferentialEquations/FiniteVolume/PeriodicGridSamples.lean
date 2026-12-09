@@ -73,7 +73,7 @@ theorem periodicGridSample_sub_one_of_zero
     simp only [hone, ZMod.val_zero] at this
     omega
   have hval : (-1 : ZMod n).val = n - 1 := by
-    simpa only [hone, if_neg h1ne] using ZMod.neg_val (1 : ZMod n)
+    simpa only [hone, ite_eq_right h1ne] using ZMod.neg_val (1 : ZMod n)
   simp only [periodicGridSample, zero_sub, hval]
 
 /-- A periodic smooth face-error extension with derivative of order `width`

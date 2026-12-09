@@ -1,8 +1,8 @@
 import Mathlib.Algebra.BigOperators.Field
 import Mathlib.Algebra.BigOperators.Group.Finset.Basic
 import Mathlib.Algebra.Order.BigOperators.Group.Finset
-import Mathlib.Data.Real.Basic
-import Mathlib.Data.Real.Sqrt
+import Mathlib.Basic.Real.Basic
+import Mathlib.Analysis.Real.Sqrt
 import Mathlib.LinearAlgebra.Matrix.Block
 import Mathlib.LinearAlgebra.Matrix.NonsingularInverse
 import Mathlib.LinearAlgebra.Matrix.Rank
@@ -168,7 +168,7 @@ theorem psd_cholesky_existence (n : ℕ) (A : Fin n → Fin n → ℝ)
         · subst hi; exact absurd hij (Nat.not_lt_zero _)
         · by_cases hj : j = 0
           · simp [hi, hj]
-          · simp only [dif_neg hi, dif_neg hj]
+          · simp only [dite_eq_right hi, dite_eq_right hj]
             exact hR₁_upper _ _ (by
               have := Fin.val_pred j hj
               have := Fin.val_pred i hi
@@ -223,7 +223,7 @@ theorem psd_cholesky_existence (n : ℕ) (A : Fin n → Fin n → ℝ)
         · subst hi; exact absurd hij (Nat.not_lt_zero _)
         · by_cases hj : j = 0
           · simp [hi, hj]
-          · simp only [dif_neg hi, dif_neg hj]
+          · simp only [dite_eq_right hi, dite_eq_right hj]
             exact hR₁_upper _ _ (by
               have := Fin.val_pred j hj
               have := Fin.val_pred i hi
@@ -319,7 +319,7 @@ theorem psd_pivoted_cholesky_exists (n : ℕ) (A : Fin n → Fin n → ℝ)
         · subst hi; exact absurd hij (Nat.not_lt_zero _)
         · by_cases hj : j = 0
           · simp [hi, hj]
-          · simp only [dif_neg hi, dif_neg hj]
+          · simp only [dite_eq_right hi, dite_eq_right hj]
             exact hspec.R_upper _ _ (by
               have hiv : i.val ≠ 0 := fun h => hi (Fin.ext h)
               have hjv : j.val ≠ 0 := fun h => hj (Fin.ext h)
@@ -329,7 +329,7 @@ theorem psd_pivoted_cholesky_exists (n : ℕ) (A : Fin n → Fin n → ℝ)
       · simp only [hRdef]
         by_cases hi : i = 0
         · subst hi; simp [hsa_pos]
-        · simp only [dif_neg hi]
+        · simp only [dite_eq_right hi]
           exact hspec.R_diag_pos _ (by
             have hiv : i.val ≠ 0 := fun h => hi (Fin.ext h)
             have := Fin.val_pred i hi
@@ -338,10 +338,10 @@ theorem psd_pivoted_cholesky_exists (n : ℕ) (A : Fin n → Fin n → ℝ)
         by_cases hi : i = 0
         · subst hi
           exact absurd hri (by simp)
-        · simp only [dif_neg hi]
+        · simp only [dite_eq_right hi]
           by_cases hj : j = 0
           · simp [hj]
-          · simp only [dif_neg hj]
+          · simp only [dite_eq_right hj]
             exact hspec.R_rank_zero _ _ (by
               have := Fin.val_pred i hi
               omega)
@@ -356,7 +356,7 @@ theorem psd_pivoted_cholesky_exists (n : ℕ) (A : Fin n → Fin n → ℝ)
           simp [hj, mul_div_cancel₀, hsa_ne]
         · subst hj
           simp [hi, hsa_ne, hB_psd.1 (extendPerm σ' i) 0]
-        · simp only [if_neg hi, if_neg hj, dif_neg hi, dif_neg hj]
+        · simp only [ite_eq_right hi, ite_eq_right hj, dite_eq_right hi, dite_eq_right hj]
           have hih := hspec.product_eq (i.pred hi) (j.pred hj)
           rw [hext i hi, hext j hj, hih]
           have h1 : B 0 (σ' (i.pred hi)).succ / sa *
@@ -466,7 +466,7 @@ theorem psd_pivoted_cholesky_exists_cp (n : ℕ) (A : Fin n → Fin n → ℝ)
         · subst hi; exact absurd hij (Nat.not_lt_zero _)
         · by_cases hj : j = 0
           · simp [hi, hj]
-          · simp only [dif_neg hi, dif_neg hj]
+          · simp only [dite_eq_right hi, dite_eq_right hj]
             exact hspec.R_upper _ _ (by
               have hiv : i.val ≠ 0 := fun h => hi (Fin.ext h)
               have hjv : j.val ≠ 0 := fun h => hj (Fin.ext h)
@@ -476,7 +476,7 @@ theorem psd_pivoted_cholesky_exists_cp (n : ℕ) (A : Fin n → Fin n → ℝ)
       · simp only [hRdef]
         by_cases hi : i = 0
         · subst hi; simp [hsa_pos]
-        · simp only [dif_neg hi]
+        · simp only [dite_eq_right hi]
           exact hspec.R_diag_pos _ (by
             have hiv : i.val ≠ 0 := fun h => hi (Fin.ext h)
             have := Fin.val_pred i hi
@@ -485,10 +485,10 @@ theorem psd_pivoted_cholesky_exists_cp (n : ℕ) (A : Fin n → Fin n → ℝ)
         by_cases hi : i = 0
         · subst hi
           exact absurd hri (by simp)
-        · simp only [dif_neg hi]
+        · simp only [dite_eq_right hi]
           by_cases hj : j = 0
           · simp [hj]
-          · simp only [dif_neg hj]
+          · simp only [dite_eq_right hj]
             exact hspec.R_rank_zero _ _ (by
               have := Fin.val_pred i hi
               omega)
@@ -503,7 +503,7 @@ theorem psd_pivoted_cholesky_exists_cp (n : ℕ) (A : Fin n → Fin n → ℝ)
           simp [hj, mul_div_cancel₀, hsa_ne]
         · subst hj
           simp [hi, hsa_ne, hB_psd.1 (extendPerm σ' i) 0]
-        · simp only [if_neg hi, if_neg hj, dif_neg hi, dif_neg hj]
+        · simp only [ite_eq_right hi, ite_eq_right hj, dite_eq_right hi, dite_eq_right hj]
           have hih := hspec.product_eq (i.pred hi) (j.pred hj)
           rw [hext i hi, hext j hj, hih]
           have h1 : B 0 (σ' (i.pred hi)).succ / sa *
@@ -520,7 +520,7 @@ theorem psd_pivoted_cholesky_exists_cp (n : ℕ) (A : Fin n → Fin n → ℝ)
         · subst hk
           by_cases hl : l = 0
           · subst hl; simp
-          · simp only [dif_neg hl]
+          · simp only [dite_eq_right hl]
             exact hR₁_le_sa _
         · have hlk : l ≠ 0 := by
             intro h0
@@ -528,7 +528,7 @@ theorem psd_pivoted_cholesky_exists_cp (n : ℕ) (A : Fin n → Fin n → ℝ)
             apply Fin.ext
             have hl0 : l.val = 0 := by simp [h0]
             omega
-          simp only [dif_neg hk, dif_neg hlk]
+          simp only [dite_eq_right hk, dite_eq_right hlk]
           exact hmono _ _ (by
             have := Fin.val_pred k hk
             have := Fin.val_pred l hlk
@@ -642,7 +642,7 @@ theorem psd_pivoted_cholesky_exists_tail (n : ℕ)
           simp [hj, mul_div_cancel₀, hsa_ne]
         · subst hj
           simp [hi, hsa_ne, hB_psd.1 (extendPerm σ' i) 0]
-        · simp only [if_neg hi, if_neg hj, dif_neg hi, dif_neg hj]
+        · simp only [ite_eq_right hi, ite_eq_right hj, dite_eq_right hi, dite_eq_right hj]
           have hih := hspec.product_eq (i.pred hi) (j.pred hj)
           rw [hext i hi, hext j hj, hih]
           have h1 : B 0 (σ' (i.pred hi)).succ / sa *
@@ -662,7 +662,7 @@ theorem psd_pivoted_cholesky_exists_tail (n : ℕ)
         · subst hi; exact absurd hij (Nat.not_lt_zero _)
         · by_cases hj : j = 0
           · simp [hi, hj]
-          · simp only [dif_neg hi, dif_neg hj]
+          · simp only [dite_eq_right hi, dite_eq_right hj]
             exact hspec.R_upper _ _ (by
               have hiv : i.val ≠ 0 := fun h => hi (Fin.ext h)
               have hjv : j.val ≠ 0 := fun h => hj (Fin.ext h)
@@ -672,7 +672,7 @@ theorem psd_pivoted_cholesky_exists_tail (n : ℕ)
       · simp only [hRdef]
         by_cases hi : i = 0
         · subst hi; simp [hsa_pos]
-        · simp only [dif_neg hi]
+        · simp only [dite_eq_right hi]
           exact hspec.R_diag_pos _ (by
             have hiv : i.val ≠ 0 := fun h => hi (Fin.ext h)
             have := Fin.val_pred i hi
@@ -681,10 +681,10 @@ theorem psd_pivoted_cholesky_exists_tail (n : ℕ)
         by_cases hi : i = 0
         · subst hi
           exact absurd hri (by simp)
-        · simp only [dif_neg hi]
+        · simp only [dite_eq_right hi]
           by_cases hj : j = 0
           · simp [hj]
-          · simp only [dif_neg hj]
+          · simp only [dite_eq_right hj]
             exact hspec.R_rank_zero _ _ (by
               have := Fin.val_pred i hi
               omega)
@@ -728,12 +728,12 @@ theorem psd_pivoted_cholesky_exists_tail (n : ℕ)
           have hterm : ∀ i₀ : Fin m, R i₀.succ j ^ 2 =
               R₁ i₀ (j.pred hj0) ^ 2 := by
             intro i₀
-            rw [hRs i₀ j, dif_neg hj0]
+            rw [hRs i₀ j, dite_eq_right hj0]
           rw [Finset.sum_congr rfl fun i₀ _ => hterm i₀]
           have hkk : R k k = R₁ (k.pred hk) (k.pred hk) := by
             conv_lhs => rw [← Fin.succ_pred k hk]
             rw [hRs (k.pred hk) (k.pred hk).succ,
-              dif_neg (Fin.succ_ne_zero _), Fin.pred_succ]
+              dite_eq_right (Fin.succ_ne_zero _), Fin.pred_succ]
           rw [hkk]
           exact htail (k.pred hk) (j.pred hj0) (by
             have := Fin.val_pred j hj0

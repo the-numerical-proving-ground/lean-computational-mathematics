@@ -314,17 +314,17 @@ theorem CorrectionCertificate.exists_of_source_domain
       hDeltaAcomp
   · simpa [leastSquaresQ, leastSquaresR,
       transformedRhs, forwardBlock,
-      correctionSolution, leastSquaresCorrectionResidual] using
+      correctionSolution, leastSquaresCorrectionResidual] using!
       hDeltaf
   · simpa [leastSquaresQ, leastSquaresR,
       transformedRhs, forwardBlock,
-      correctionSolution, leastSquaresCorrectionResidual] using
+      correctionSolution, leastSquaresCorrectionResidual] using!
       hDeltag
   · simpa [leastSquaresR] using hDeltaR1
   · simpa [leastSquaresR] using hDeltaR2
   · simpa [leastSquaresQ, leastSquaresR,
       transformedRhs, forwardBlock,
-      correctionSolution, leastSquaresCorrectionResidual] using
+      correctionSolution, leastSquaresCorrectionResidual] using!
       hsys
 noncomputable def topComputedResidual {n k : ℕ} (fp : FPModel)
     (A : Fin (n + k) → Fin n → ℝ)

@@ -393,7 +393,7 @@ theorem LSAsymmetricAugmentedSystem.exists_exact_qr_solution_of_fl_householderQR
       hH1norm hH2norm hH3norm
       (by simpa [Q, Rhat, R, c_hat, cBot, h, rhat, m, resCoeff] using
         hDeltafDom)
-      (by simpa [Rhat, m] using hdomain.computedQRNonbreakdown) hgamma with
+      (by simpa [Rhat, m] using! hdomain.computedQRNonbreakdown) hgamma with
     ⟨DeltaA, G0, Deltaf, Deltag, DeltaR1, DeltaR2,
       _hDeltaAnorm, hG0nonneg, hG0norm, hDeltaAraw, hDeltaf, hDeltag,
       hDeltaR1, hDeltaR2, hQRrel, hRhatBlock, hsys⟩

@@ -146,7 +146,7 @@ theorem psiTwoNorm_eq_of_hasLaw
   have hSourceLaw : HasLaw
       (NumStability.HDP.Vector.linearMarginal X u.1)
       (Measure.map L nu) mu := by
-    simpa [L, NumStability.HDP.Vector.linearMarginal, Function.comp_def] using
+    simpa [L, NumStability.HDP.Vector.linearMarginal, Function.comp_def] using!
       hCanonicalLaw.comp hLaw
   exact NumStability.HDP.Scalar.SubGaussian.psiTwoNorm_eq_of_sameLaw
     (measurable_linearMarginal hX u.1) hL hSourceLaw hCanonicalLaw

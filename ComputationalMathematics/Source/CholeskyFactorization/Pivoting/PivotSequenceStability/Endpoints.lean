@@ -2,9 +2,9 @@ import Mathlib.Algebra.BigOperators.Field
 import Mathlib.Algebra.BigOperators.Group.Finset.Basic
 import Mathlib.Algebra.Order.BigOperators.Group.Finset
 import Mathlib.Analysis.SpecialFunctions.Pow.Real
-import Mathlib.Data.Complex.Basic
-import Mathlib.Data.Real.Basic
-import Mathlib.Data.Real.Sqrt
+import Mathlib.Basic.Complex.Basic
+import Mathlib.Basic.Real.Basic
+import Mathlib.Analysis.Real.Sqrt
 import Mathlib.LinearAlgebra.Matrix.Block
 import Mathlib.LinearAlgebra.Matrix.NonsingularInverse
 import Mathlib.LinearAlgebra.Matrix.Rank
@@ -216,8 +216,8 @@ theorem leadingBlockPerturbation_opNorm2 {k m : ℕ} (hk : 0 < k)
       intro i _
       rw [hact x i]
       by_cases hi : (i : ℕ) < k
-      · rw [if_pos hi]; apply le_of_eq; ring
-      · rw [if_neg hi]; nlinarith [mul_nonneg (sq_nonneg γ) (sq_nonneg (x i))]
+      · rw [ite_eq_left hi]; apply le_of_eq; ring
+      · rw [ite_eq_right hi]; nlinarith [mul_nonneg (sq_nonneg γ) (sq_nonneg (x i))]
     calc vecNorm2
           (matMulVec (k + m) (leadingBlockPerturbation k m γ) x)
         = Real.sqrt (vecNorm2Sq
@@ -238,7 +238,7 @@ theorem leadingBlockPerturbation_opNorm2 {k m : ℕ} (hk : 0 < k)
     simp [he]
   have haction0 :
       matMulVec (k + m) (leadingBlockPerturbation k m γ) e i0 = γ := by
-    rw [hact e i0, if_pos hi0k]
+    rw [hact e i0, ite_eq_left hi0k]
     simp [he]
   have henormE : vecNorm2
       (matMulVec (k + m) (leadingBlockPerturbation k m γ) e) = γ := by
@@ -252,8 +252,8 @@ theorem leadingBlockPerturbation_opNorm2 {k m : ℕ} (hk : 0 < k)
       · intro j _ hji
         rw [hact e j]
         by_cases hj : (j : ℕ) < k
-        · rw [if_pos hj]; simp [he, hji]
-        · rw [if_neg hj]; ring
+        · rw [ite_eq_left hj]; simp [he, hji]
+        · rw [ite_eq_right hj]; ring
       · intro h; exact absurd (Finset.mem_univ i0) h
     rw [hsum, Real.sqrt_sq hγ]
   have hlower : γ ≤ opNorm2 (leadingBlockPerturbation k m γ) := by

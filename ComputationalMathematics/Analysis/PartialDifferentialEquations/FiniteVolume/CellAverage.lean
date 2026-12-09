@@ -171,15 +171,16 @@ theorem oneDimensionalCellAverage_hasDerivAt_center
   have hF (y : ℝ) : HasDerivAt F (profile y) y :=
     hprofile.integral_hasStrictDerivAt 0 y |>.hasDerivAt
   have hu : HasDerivAt (fun c : ℝ => c + width / 2) 1 center := by
-    convert (hasDerivAt_id center).add_const (width / 2) using 1
+    simpa only [id_eq] using! (hasDerivAt_id center).add_const (width / 2)
   have hl : HasDerivAt (fun c : ℝ => c - width / 2) 1 center := by
-    convert (hasDerivAt_id center).sub_const (width / 2) using 1
+    simpa only [id_eq] using! (hasDerivAt_id center).sub_const (width / 2)
   have hd : HasDerivAt
       (fun c => (F (c + width / 2) - F (c - width / 2)) / width)
       ((profile (center + width / 2) - profile (center - width / 2)) / width)
       center := by
-    convert (((hF (center + width / 2)).comp center hu).sub
-      ((hF (center - width / 2)).comp center hl)).mul_const width⁻¹ using 1 <;> simp [div_eq_mul_inv]
+    simpa only [div_eq_mul_inv, mul_one] using!
+      (((hF (center + width / 2)).comp_of_eq center hu rfl).sub
+        ((hF (center - width / 2)).comp_of_eq center hl rfl)).mul_const width⁻¹
   have heq : (fun c => oneDimensionalCellAverage profile (c - width / 2) (c + width / 2)) =
       (fun c => (F (c + width / 2) - F (c - width / 2)) / width) := by
     funext c
@@ -218,10 +219,10 @@ theorem oneDimensionalCellAverage_faceSlope_lipschitz
   have hH : ∀ t, HasDerivAt H (f' (x + t) - f' (y + t)) t := by
     intro t
     have hx : HasDerivAt (fun s : ℝ => x + s) 1 t := by
-      convert (hasDerivAt_id t).const_add x using 1
+      simpa only [id_eq] using! (hasDerivAt_id t).const_add x
     have hy : HasDerivAt (fun s : ℝ => y + s) 1 t := by
-      convert (hasDerivAt_id t).const_add y using 1
-    convert ((hf (x + t)).comp t hx).sub ((hf (y + t)).comp t hy) using 1 <;> simp [H]
+      simpa only [id_eq] using! (hasDerivAt_id t).const_add y
+    simpa only [H, mul_one] using! ((hf (x + t)).comp_of_eq t hx rfl).sub ((hf (y + t)).comp_of_eq t hy rfl)
   have hb : ∀ t ∈ Ico (-width / 2) (width / 2),
       ‖f' (x + t) - f' (y + t)‖ ≤ K * |x - y| := by
     intro t _
@@ -256,11 +257,12 @@ theorem oneDimensionalCellAverage_faceSlope_hasDerivAt
       ((f' (center + width / 2) - f' (center - width / 2)) / width)
       center := by
   have hu : HasDerivAt (fun c : ℝ => c + width / 2) 1 center := by
-    convert (hasDerivAt_id center).add_const (width / 2) using 1
+    simpa only [id_eq] using! (hasDerivAt_id center).add_const (width / 2)
   have hl : HasDerivAt (fun c : ℝ => c - width / 2) 1 center := by
-    convert (hasDerivAt_id center).sub_const (width / 2) using 1
-  convert (((hf (center + width / 2)).comp center hu).sub
-    ((hf (center - width / 2)).comp center hl)).div_const width using 1 <;> simp
+    simpa only [id_eq] using! (hasDerivAt_id center).sub_const (width / 2)
+  simpa only [mul_one] using!
+    (((hf (center + width / 2)).comp_of_eq center hu rfl).sub
+      ((hf (center - width / 2)).comp_of_eq center hl rfl)).div_const width
 
 /-- The slope between neighboring exact cell averages approximates the profile derivative at their shared face to quadratic order. -/
 theorem oneDimensionalCellAverage_centeredSlope_error_le
@@ -359,11 +361,11 @@ theorem oneDimensionalCellAverage_centeredSlopeError_hasDerivAt
     exact hface.symm
   intro face
   have hplus : HasDerivAt (fun c : ℝ => c + width / 2) 1 face := by
-    convert (hasDerivAt_id face).add_const (width / 2) using 1
+    simpa only [id_eq] using! (hasDerivAt_id face).add_const (width / 2)
   have hminus : HasDerivAt (fun c : ℝ => c - width / 2) 1 face := by
-    convert (hasDerivAt_id face).sub_const (width / 2) using 1
-  have hraw := (((hAvg (face + width / 2)).comp face hplus).sub
-    ((hAvg (face - width / 2)).comp face hminus)).div_const width |>.sub (hf' face)
+    simpa only [id_eq] using! (hasDerivAt_id face).sub_const (width / 2)
+  have hraw := (((hAvg (face + width / 2)).comp_of_eq face hplus rfl).sub
+    ((hAvg (face - width / 2)).comp_of_eq face hminus rfl)).div_const width |>.sub (hf' face)
   convert hraw using 1
   · funext c
     dsimp [avg]

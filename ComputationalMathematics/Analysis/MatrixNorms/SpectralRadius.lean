@@ -40,7 +40,7 @@ theorem exists_complexMatrixVecMul_blockTriangular_toMatrix
       (complexMatrixVecMul_linear A))
 
 /-- Matrix version of the eigenvalue-modulus set. -/
-def ComplexMatrixEigenvalueModulusSet {n : ℕ}
+noncomputable def ComplexMatrixEigenvalueModulusSet {n : ℕ}
     (A : CMatrix n n) : Set ℝ :=
   ComplexVectorMapEigenvalueModulusSet (complexMatrixVecMul A)
 
@@ -110,21 +110,21 @@ theorem toLin_spectralRadius_eq_of_spectrum_modulusSet_isGreatest
     spectralRadius ℂ
       (Matrix.toLin' (show Matrix (Fin n) (Fin n) ℂ from A)) =
       ENNReal.ofReal ρ := by
-  unfold spectralRadius
+  rw [spectralRadius_eq_of_unital]
   apply le_antisymm
   · apply iSup₂_le
     intro lam hlam
     have hle_real : ‖lam‖ ≤ ρ := by
       exact hgreatest.2 ⟨lam, hlam, rfl⟩
     calc
-      (nnnorm lam : ENNReal) = ENNReal.ofReal (‖lam‖) := by
-        simp [ENNReal.ofReal]
+      (‖lam‖₊ : ENNReal) = ENNReal.ofReal (‖lam‖) := ENNReal.coe_nnreal_eq _
       _ ≤ ENNReal.ofReal ρ := ENNReal.ofReal_le_ofReal hle_real
   · rcases hgreatest.1 with ⟨lam, hlam, hρ⟩
     rw [hρ]
-    rw [show ENNReal.ofReal (‖lam‖) = (nnnorm lam : ENNReal) by
-      simp [ENNReal.ofReal]]
-    exact le_iSup₂ (α := ENNReal) lam hlam
+    rw [show ENNReal.ofReal (‖lam‖) = (‖lam‖₊ : ENNReal) from (ENNReal.coe_nnreal_eq ‖lam‖₊).symm]
+    exact le_iSup₂ (f := fun k : ℂ =>
+      fun _ : k ∈ spectrum ℂ (Matrix.toLin' (show Matrix (Fin n) (Fin n) ℂ from A)) =>
+        (‖k‖₊ : ENNReal)) lam hlam
 
 /-- Real-valued form of
     `toLin_spectralRadius_eq_of_spectrum_modulusSet_isGreatest`. -/

@@ -38,9 +38,11 @@ theorem norm_secondOrderTaylorError_le_of_local_second_deriv_variation
         (fun z : ℝ => f center + (z - center) • f' center +
           ((z - center) ^ 2 / 2) • f'' center)
         (f' center + (y - center) • f'' center) y := by
-      simpa only [one_smul] using
-        ((((hasDerivAt_id y).sub_const center).smul_const (f' center)).const_add
-          (f center)).add (hquad.smul_const (f'' center))
+      have hline : HasDerivAt (fun z : ℝ => f center + (z - center) • f' center)
+          (f' center) y := by
+        simpa only [one_smul, id_eq] using
+          (((hasDerivAt_id y).sub_const center).smul_const (f' center)).const_add (f center)
+      exact hline.fun_add (hquad.smul_const (f'' center))
     exact (hf y hy).sub hpoly
   have hbound (y : ℝ) (hy : y ∈ Set.uIcc center x) :
       ‖f' y - (f' center + (y - center) • f'' center)‖ ≤ K * |x - center| ^ 2 := by

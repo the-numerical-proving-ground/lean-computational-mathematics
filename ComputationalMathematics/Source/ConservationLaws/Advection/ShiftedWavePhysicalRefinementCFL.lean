@@ -116,7 +116,8 @@ private theorem refinementWidthTendsto (T ratio : ℝ) (hratio : 0 < ratio) :
     Tendsto (fixedRatioRefinementCellWidth T ratio) atTop (𝓝 0) := by
   have h : Tendsto (fun n : ℕ => fixedRatioRefinementCellWidth T ratio n / 2)
       atTop (𝓝 0) := by
-    simpa only [Nat.cast_zero, mul_zero, zero_mul, zero_add, zero_div] using
+    simpa only [fixedRatioRefinementCellWidth, Nat.cast_zero, mul_zero, zero_mul, zero_add,
+      zero_div] using
       fixedRatioRefinement_cellConeRadius_tendsto T ratio 0 hratio
   simpa only [div_mul_cancel₀ _ (by norm_num : (2:ℝ) ≠ 0), zero_mul] using h.mul_const 2
 
@@ -181,7 +182,7 @@ private theorem refinementDomainBounds (speed X T courant : ℝ)
     twoLeftPhysicalCellDomain_eq courant (n+1)]
   by_cases h1 : courant = 1
   · subst courant
-    simp only [true_or, if_true, mem_Icc] at *
+    simp only [true_or, ite_true, mem_Icc] at *
     simp only [div_one] at ht
     constructor
     · intro hx
@@ -197,7 +198,7 @@ private theorem refinementDomainBounds (speed X T courant : ℝ)
         linarith
   · by_cases h2 : courant = 2
     · subst courant
-      simp only [if_neg h1, or_true, if_true, mem_Icc]
+      simp only [ite_eq_right h1, or_true, ite_true, mem_Icc]
       constructor
       · intro hx
         have hl := mul_le_mul_of_nonneg_right hx.1 (le_of_lt hw)
@@ -210,7 +211,7 @@ private theorem refinementDomainBounds (speed X T courant : ℝ)
           linarith
         · have h := (div_le_iff₀ hw).2 (show x-X ≤ (1-2*(↑(n+1):ℝ)-1/2)*_ by nlinarith [hx.2])
           linarith
-    · simp only [if_neg h1, if_neg h2, if_neg (not_or.mpr ⟨h1,h2⟩), mem_Icc]
+    · simp only [ite_eq_right h1, ite_eq_right h2, ite_eq_right (not_or.mpr ⟨h1,h2⟩), mem_Icc]
       constructor
       · intro hx
         have hl := mul_le_mul_of_nonneg_right hx.1 (le_of_lt hw)
@@ -266,7 +267,7 @@ private theorem refinementCFLIff (speed X T courant : ℝ)
       obtain ⟨x,hx,hclose⟩ := hN (max N M) (le_max_left _ _)
       have hwidth := hM (max N M) (le_max_right _ _)
       rw [refinementDomainBounds speed X T courant hspeed hT hcourant,
-        if_neg he] at hx
+        ite_eq_right he] at hx
       have hdist := (abs_lt.mp hclose).1
       nlinarith [hx.2]
     have upper : courant ≤ 2 := by
@@ -283,7 +284,7 @@ private theorem refinementCFLIff (speed X T courant : ℝ)
       obtain ⟨x,hx,hclose⟩ := hN (max N M) (le_max_left _ _)
       have hwidth := hM (max N M) (le_max_right _ _)
       rw [refinementDomainBounds speed X T courant hspeed hT hcourant,
-        if_neg he] at hx
+        ite_eq_right he] at hx
       have hdist := (abs_lt.mp hclose).2
       nlinarith [hx.1]
     exact ⟨lower,upper⟩

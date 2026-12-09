@@ -1,6 +1,6 @@
 import Mathlib.Algebra.BigOperators.Group.Finset.Basic
 import Mathlib.Algebra.Order.BigOperators.Group.Finset
-import Mathlib.Data.Real.Basic
+import Mathlib.Basic.Real.Basic
 import Mathlib.Tactic.FieldSimp
 import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.Ring
@@ -106,7 +106,7 @@ theorem vecNorm2Sq_rowSampleSketch_linearCombination_eq_quadratic_rowSampleGram
     vecNorm2Sq
         (fun t : Fin steps => ∑ j : Fin n, rowSampleSketch s A samples t j * y j) =
       ∑ j : Fin n, y j * matMulVec n (rowSampleGram s A samples) y j := by
-  simpa [rowSampleGram] using
+  simpa [rowSampleGram] using!
     vecNorm2Sq_rowSketch_linearCombination_eq_quadratic_rowSketchGram
       (B := rowSampleSketch s A samples) y
 

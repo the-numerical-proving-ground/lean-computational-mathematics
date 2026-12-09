@@ -433,7 +433,7 @@ theorem sylvester_relative_error_le_of_sepLowerBound_schur_transform_residual_bu
         eta * sigma * frobNorm X := by
     rw [<- frobNormRect_eq_frobNormFn]
     simpa [Xhat, sylvesterResidual, sylvesterResidualRect,
-      sylvesterOp, sylvesterOpRect, matMul, matMulRect] using hResidualOrigRect
+      sylvesterOp, sylvesterOpRect, matMul, matMulRect] using! hResidualOrigRect
   exact
     sylvester_relative_error_le_of_sepLowerBound_residual_budget n
       A B C X Xhat sigma eta hSep hExact hX_pos hResidualOrig

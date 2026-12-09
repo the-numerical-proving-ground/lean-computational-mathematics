@@ -47,7 +47,7 @@ theorem cnWholeLineUpdate_perturb (data : ℤ → ℝ)
     · subst j
       simp [cnWholeLinePerturb]
       ring
-    · simp only [cnWholeLinePerturb, Function.update_of_ne hj, if_neg hj, add_zero]
+    · simp only [cnWholeLinePerturb, Function.update_of_ne hj, ite_eq_right hj, add_zero]
   rw [heq, (summable_cnWholeLineStep_integrand data hdata observation).tsum_add
     (hasSum_ite_eq site (amplitude * cnWholeLineStepKernel (observation - site))).summable,
     tsum_ite_eq]

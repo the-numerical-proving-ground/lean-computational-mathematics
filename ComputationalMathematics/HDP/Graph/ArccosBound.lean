@@ -128,10 +128,11 @@ theorem cosine_tenthOrder_lower_bound {x : ℝ} (hx0 : 0 ≤ x) (hxpi : x ≤ Re
       Real.cos x := by
   rcases eq_or_lt_of_le hx0 with rfl | hxpos
   · norm_num
-    exact le_rfl
   · obtain ⟨y, hy, hrem⟩ :=
-      taylor_mean_remainder_lagrange_iteratedDeriv (f := Real.cos) (n := 10) hxpos
+      taylor_mean_remainder_lagrange_iteratedDeriv (f := Real.cos) (n := 10) (ne_of_lt hxpos)
         Real.contDiff_cos.contDiffOn
+    rw [uIoo_of_le hx0] at hy
+    rw [uIcc_of_le hx0] at hrem
     have hsin : 0 ≤ Real.sin y :=
       Real.sin_nonneg_of_nonneg_of_le_pi hy.1.le (hy.2.le.trans hxpi)
     have hderiv : iteratedDeriv 11 Real.cos y = Real.sin y := by
@@ -147,7 +148,7 @@ theorem cosine_tenthOrder_lower_bound {x : ℝ} (hx0 : 0 ≤ x) (hxpi : x ≤ Re
         Real.iteratedDerivWithin_cos_Icc n hxpos ⟨le_rfl, hxpos.le⟩
       norm_num [taylorWithinEval, taylorWithin, taylorCoeffWithin,
         hiter, Real.iteratedDeriv_even_cos, Real.iteratedDeriv_odd_cos,
-        Finset.sum_range_succ]; ring_nf; rfl
+        Finset.sum_range_succ]; ring_nf
     rw [hpoly] at hrem
     have hrem' :
         Real.cos x -

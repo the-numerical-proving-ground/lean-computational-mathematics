@@ -3,7 +3,7 @@ import Mathlib.Algebra.BigOperators.Ring.Finset
 import Mathlib.Algebra.Order.AbsoluteValue.Basic
 import Mathlib.Algebra.Order.BigOperators.Group.Finset
 import Mathlib.Data.Finset.Max
-import Mathlib.Data.Real.Basic
+import Mathlib.Basic.Real.Basic
 import Mathlib.GroupTheory.Perm.Basic
 import Mathlib.Logic.Equiv.Basic
 import Mathlib.Tactic.FieldSimp
@@ -281,7 +281,7 @@ theorem fullReduce_diag_after_step_eq_pivot {n : Nat}
   have hk : (⟨i.val, hi⟩ : Fin n) = i := Fin.ext rfl
   rw [show i.val + 1 = Nat.succ i.val by omega]
   simp only [fullReduce]
-  rw [dif_pos hi, hk]
+  rw [dite_eq_left hi, hk]
   simp [fullStep]
 
 /-- The operational nonzero-pivot success condition implies every final
@@ -400,7 +400,7 @@ theorem gjeSourceDelta_zero_of_inactive {n : Nat}
     rcases h with ⟨hik, hkj⟩
     rcases hinactive with hki | hjk <;> omega
   unfold gjeSourceDelta gjeSourceStepMatrix
-  rw [if_neg hnot, gjeStageMatrix_mul_eq_self_of_inactive U k i j hUpper hinactive]
+  rw [ite_eq_right hnot, gjeStageMatrix_mul_eq_self_of_inactive U k i j hUpper hinactive]
   ring
 
 /-- One source-faithful rounded matrix step preserves upper triangularity. -/
@@ -442,7 +442,7 @@ theorem gjeSource_local_matrix {n : Nat}
     by_cases hactive : gjeSourceActive k i j
     · have h := gjeStepMatrix_hComp fp n U k hpiv h3 i j
       unfold gjeSourceDelta matMul absMatrix
-      rw [gjeSourceStepMatrix, if_pos hactive]
+      rw [gjeSourceStepMatrix, ite_eq_left hactive]
       exact h
     · have hinactive : k.val ≤ i.val ∨ j.val < k.val := by
         unfold gjeSourceActive at hactive
@@ -476,7 +476,7 @@ theorem gjeSourceF_zero_of_inactive {n : Nat}
     gjeSourceF fp n U k x i = 0 := by
   have hnot : ¬ i.val < k.val := by omega
   unfold gjeSourceF gjeSourceStepVec
-  rw [if_neg hnot, gjeStageMatrix_vec_eq_self_of_inactive U k i x hUpper hki]
+  rw [ite_eq_right hnot, gjeStageMatrix_vec_eq_self_of_inactive U k i x hUpper hki]
   ring
 
 /-- literal local RHS equation and support.** -/
@@ -503,7 +503,7 @@ theorem gjeSource_local_rhs {n : Nat}
     by_cases hactive : i.val < k.val
     · have h := gjeStepVec_hComp fp n U k x hpiv h3 i
       unfold gjeSourceF matMulVec absMatrix absVec
-      rw [gjeSourceStepVec, if_pos hactive]
+      rw [gjeSourceStepVec, ite_eq_left hactive]
       exact h
     · have hki : k.val ≤ i.val := by omega
       rw [gjeSourceF_zero_of_inactive fp U k i x hUpper hki, abs_zero]
@@ -784,7 +784,7 @@ theorem gjeSourceDeltaSeq_of_lt (fp : FPModel) (n : Nat)
     gjeSourceDeltaSeq fp n V start t =
       gjeSourceDelta fp n (V (start + t)) ⟨start + t, ht⟩ := by
   unfold gjeSourceDeltaSeq
-  rw [dif_pos ht]
+  rw [dite_eq_left ht]
 
 theorem gjeSourceFSeq_of_lt (fp : FPModel) (n : Nat)
     (V : Nat -> Fin n -> Fin n -> Real) (xseq : Nat -> Fin n -> Real)
@@ -792,7 +792,7 @@ theorem gjeSourceFSeq_of_lt (fp : FPModel) (n : Nat)
     gjeSourceFSeq fp n V xseq start t =
       gjeSourceF fp n (V (start + t)) ⟨start + t, ht⟩ (xseq (start + t)) := by
   unfold gjeSourceFSeq
-  rw [dif_pos ht]
+  rw [dite_eq_left ht]
 
 /-- All iterates of the source-faithful second stage remain upper triangular. -/
 theorem gjeSourceSeq_upper {n : Nat} (fp : FPModel)
@@ -1108,7 +1108,7 @@ theorem gjeSourceTrace_unpropagated_errors {n : Nat}
   have hidx : forall t : Nat, t < n - 1 -> 1 + t < n := by omega
   have hV0 : forall i j : Fin n, j.val < i.val -> V 1 i j = 0 := by
     intro i j hji
-    simpa [V, gjeSourceTraceMatrix] using hUpper i j hji
+    simpa [V, gjeSourceTraceMatrix] using! hUpper i j hji
   have hVrec : forall t : Nat, (ht : t < n - 1) ->
       V (1 + (t + 1)) =
         gjeSourceStepMatrix fp n (V (1 + t)) ⟨1 + t, hidx t ht⟩ := by

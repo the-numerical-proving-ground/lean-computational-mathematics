@@ -1,6 +1,6 @@
 import Mathlib.Algebra.BigOperators.Group.Finset.Basic
 import Mathlib.Algebra.Order.BigOperators.Group.Finset
-import Mathlib.Data.Real.Basic
+import Mathlib.Basic.Real.Basic
 import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.Ring
 import ComputationalMathematics.Algorithms.LU.GaussianElimination
@@ -74,30 +74,30 @@ lemma quadForm_zero_pad_eq {n : ℕ} (M : Fin n → Fin n → ℝ)
     rw [sum_zero_off_lt hk _ (fun i hi => by
       apply Finset.sum_eq_zero
       intro j _
-      rw [dif_neg (Nat.not_lt.mpr hi), zero_mul, zero_mul])]
+      rw [dite_eq_right (Nat.not_lt.mpr hi), zero_mul, zero_mul])]
     apply Finset.sum_congr rfl
     intro i _
     apply Finset.sum_congr rfl
     intro j _
-    rw [dif_pos i.isLt]
+    rw [dite_eq_left i.isLt]
   rw [houter]
   apply Finset.sum_congr rfl
   intro i _
   rw [sum_zero_off_lt hk _ (fun j hj => by
-    rw [dif_neg (Nat.not_lt.mpr hj), mul_zero])]
+    rw [dite_eq_right (Nat.not_lt.mpr hj), mul_zero])]
   apply Finset.sum_congr rfl
   intro j _
-  rw [dif_pos j.isLt]
+  rw [dite_eq_left j.isLt]
 
 /-- Zero-padding preserves the squared Euclidean norm. -/
 lemma sum_sq_zero_pad_eq {n : ℕ} (k : ℕ) (hk : k ≤ n) (y : Fin k → ℝ) :
     ∑ i : Fin n, (if h : i.val < k then y ⟨i.val, h⟩ else 0) ^ 2 =
       ∑ i : Fin k, y i ^ 2 := by
   rw [sum_zero_off_lt hk _ (fun i hi => by
-    rw [dif_neg (Nat.not_lt.mpr hi)]; ring)]
+    rw [dite_eq_right (Nat.not_lt.mpr hi)]; ring)]
   apply Finset.sum_congr rfl
   intro i _
-  rw [dif_pos i.isLt]
+  rw [dite_eq_left i.isLt]
 
 /-- Leading principal submatrices of a nonsymmetric positive definite matrix
     are nonsymmetric positive definite ( prose; zero-pad the

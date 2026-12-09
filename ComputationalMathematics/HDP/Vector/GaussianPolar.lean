@@ -2,6 +2,7 @@ import ComputationalMathematics.Analysis.TestMatrices.Orthogonal.OrthogonalCoord
 import ComputationalMathematics.Analysis.Probability.Haar.HomogeneousSpaceIndependence
 import ComputationalMathematics.HDP.Vector.Gaussian
 import ComputationalMathematics.HDP.Vector.Spherical
+import ComputationalMathematics.Analysis.Probability.MathlibCompatibility
 
 /-!
 # Polar direction of a finite standard Gaussian vector
@@ -34,7 +35,7 @@ theorem standardGaussianDirectionMeasure_eq_uniformUnitSphereMeasure (d : ℕ) :
   · exact NumStability.standardGaussianDirectionMeasure_invariant d
   · intro Q
     simpa [NumStability.HDP.Vector.Spherical.unitSphereMap,
-      NumStability.orthogonalGroupSMulOrthogonalSphere] using
+      NumStability.orthogonalGroupSMulOrthogonalSphere] using!
       (NumStability.HDP.Vector.Spherical.map_uniformUnitSphereMeasure_unitSphereMap
         (NumStability.orthogonalGroupEuclideanLinearIsometryEquiv (d + 1) Q))
 
@@ -121,7 +122,7 @@ theorem indepFun_gaussianRadius_gaussianUnitDirection (d : ℕ) :
       (μ := joint) measurable_fst.aemeasurable measurable_snd.aemeasurable).mp hjoint
   have hleft : Measure.map (fun p : ℝ × NumStability.OrthogonalSphere (d + 1) =>
       (p.1, p.2)) joint = joint := by
-    simpa only [Prod.eta] using (Measure.map_id : Measure.map id joint = joint)
+    exact Measure.map_id
   rw [hleft] at hfactor
   apply (indepFun_iff_map_prod_eq_prod_map_map
     (measurable_gaussianRadius d).aemeasurable

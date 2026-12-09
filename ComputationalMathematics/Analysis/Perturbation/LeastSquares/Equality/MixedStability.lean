@@ -1,7 +1,7 @@
 import Mathlib.Algebra.BigOperators.Group.Finset.Basic
 import Mathlib.Algebra.Order.BigOperators.Group.Finset
 import Mathlib.Data.Fin.Tuple.Sort
-import Mathlib.Data.Real.Basic
+import Mathlib.Basic.Real.Basic
 import Mathlib.LinearAlgebra.Dual.Lemmas
 import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.Ring
@@ -252,7 +252,7 @@ theorem gqr_xhat_triangular_solve_frob_perturbation_bound
       hDeltaSfrob, hDeltaL22frob, ?_, ?_, rfl⟩
   · simpa [gqr_y1hat] using hSeq
   · simpa [gqr_y1hat, gqr_rhs2hat,
-      gqr_y2hat] using hL22eq
+      gqr_y2hat] using! hL22eq
 /-- computed GQR method:
     triangular-solve perturbation witnesses for the supplied-trailing-RHS
     path.
@@ -1379,8 +1379,8 @@ theorem partA_certificate_of_constructed_perturbed_source_blocks_of_transformed_
   have hrank :
       LSEFullRowRank Bpert ∧ LSEStackedFullColumnRank Apert Bpert :=
     (hpert.fullRowRank_stackedFullColumnRank_iff_s_l22_diag_ne_zero).2
-      ⟨fun i => by simpa [hpert, Spert] using hSpert_diag i,
-       fun i => by simpa [hpert, L22pert] using hL22pert_diag i⟩
+      ⟨fun i => by simpa [hpert, Spert] using! hSpert_diag i,
+       fun i => by simpa [hpert, L22pert] using! hL22pert_diag i⟩
   have hBcert :
       LSEFullRowRank (fun i j => B i j + DeltaB_src i j) := by
     rw [hBpert_src]
@@ -1407,8 +1407,8 @@ theorem partA_certificate_of_constructed_perturbed_source_blocks_of_transformed_
            gqr_xhat_of_transformed_tail_zero_deltaX_of_supplied_perturbed_triangular_factors
              fp h hpert beta d (fun i => b i + Deltab i) d DeltaS DeltaL22
              gammaB rfl rfl rfl rfl rfl hb_tail
-             (fun i => by simpa [hpert, Spert] using hSpert_diag i)
-             (fun i => by simpa [hpert, L22pert] using hL22pert_diag i)
+             (fun i => by simpa [hpert, Spert] using! hSpert_diag i)
+             (fun i => by simpa [hpert, L22pert] using! hL22pert_diag i)
              hSeq hL22eq hgammaB_nonneg hx'
        hDeltaA := hDeltaA
        hDeltab := hDeltab
@@ -1690,8 +1690,8 @@ theorem partA_certificate_of_constructed_perturbed_source_blocks
   have hrank :
       LSEFullRowRank Bpert ∧ LSEStackedFullColumnRank Apert Bpert :=
     (hpert.fullRowRank_stackedFullColumnRank_iff_s_l22_diag_ne_zero).2
-      ⟨fun i => by simpa [hpert, Spert] using hSpert_diag i,
-       fun i => by simpa [hpert, L22pert] using hL22pert_diag i⟩
+      ⟨fun i => by simpa [hpert, Spert] using! hSpert_diag i,
+       fun i => by simpa [hpert, L22pert] using! hL22pert_diag i⟩
   have hBcert :
       LSEFullRowRank (fun i j => B i j + DeltaB_src i j) := by
     rw [hBpert_src]
@@ -1717,8 +1717,8 @@ theorem partA_certificate_of_constructed_perturbed_source_blocks
          exact
            hzero hpert (fun i => b i + Deltab i) d gammaB
              rfl rfl rfl rfl rfl hb_tail
-             (fun i => by simpa [hpert, Spert] using hSpert_diag i)
-             (fun i => by simpa [hpert, L22pert] using hL22pert_diag i)
+             (fun i => by simpa [hpert, Spert] using! hSpert_diag i)
+             (fun i => by simpa [hpert, L22pert] using! hL22pert_diag i)
              hgammaB_nonneg x hx'
        hDeltaA := hDeltaA
        hDeltab := hDeltab
@@ -5712,7 +5712,7 @@ theorem householder_constructed_gqr_reversed_rhs_tail_partB_xhat_minimizer_of_fr
         frobNormRect (finiteTranspose DeltaB0) ≤
           householder_gammaB fp r p q * frobNormRect B := by
       simpa [frobNormRect_finiteTranspose] using hDeltaB0
-    simpa [finiteTranspose] using htrans
+    simpa [finiteTranspose] using! htrans
   have hDeltaBOp :
       rectOpNorm2Le
         (fun j : Fin (p + q) => fun i : Fin p => DeltaB0 i j)

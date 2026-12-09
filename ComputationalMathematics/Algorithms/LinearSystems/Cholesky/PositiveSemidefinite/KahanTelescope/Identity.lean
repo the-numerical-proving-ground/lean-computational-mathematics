@@ -1,9 +1,9 @@
 import Mathlib.Algebra.BigOperators.Field
 import Mathlib.Algebra.BigOperators.Group.Finset.Basic
 import Mathlib.Algebra.Order.BigOperators.Group.Finset
-import Mathlib.Data.Complex.Basic
-import Mathlib.Data.Real.Basic
-import Mathlib.Data.Real.Sqrt
+import Mathlib.Basic.Complex.Basic
+import Mathlib.Basic.Real.Basic
+import Mathlib.Analysis.Real.Sqrt
 import Mathlib.LinearAlgebra.Matrix.Block
 import Mathlib.LinearAlgebra.Matrix.NonsingularInverse
 import Mathlib.LinearAlgebra.Matrix.Rank
@@ -70,7 +70,7 @@ theorem kahanR_tail_eq (r n : ℕ) (c s : ℝ)
   -- diagonal value
   have hdiag : kahanR r n c s k ⟨k.val, by omega⟩ = s ^ k.val := by
     unfold kahanR
-    rw [if_pos rfl]
+    rw [ite_eq_left rfl]
   rw [hdiag]
   -- entries in the tail: [k, j) give c²s^{2i}, i = j gives s^{2j}, rest 0
   have hval : ∀ i : Fin r, k.val ≤ i.val →
@@ -80,15 +80,15 @@ theorem kahanR_tail_eq (r n : ℕ) (c s : ℝ)
     intro i hki
     unfold kahanR
     by_cases hij : j.val = i.val
-    · rw [if_pos hij, if_neg (by omega), if_pos hij.symm, ← pow_mul]
+    · rw [ite_eq_left hij, ite_eq_right (by omega), ite_eq_left hij.symm, ← pow_mul]
       congr 1
       omega
-    · rw [if_neg hij]
+    · rw [ite_eq_right hij]
       by_cases hlt : i.val < j.val
-      · rw [if_pos hlt, if_pos hlt]
+      · rw [ite_eq_left hlt, ite_eq_left hlt]
         rw [mul_pow, neg_pow, ← pow_mul]
         ring_nf
-      · rw [if_neg hlt, if_neg hlt, if_neg (fun h => hij h.symm)]
+      · rw [ite_eq_right hlt, ite_eq_right hlt, ite_eq_right (fun h => hij h.symm)]
         norm_num
   rw [Finset.sum_congr rfl fun i hi => hval i
     (by simpa using (Finset.mem_filter.mp hi).2)]
@@ -116,7 +116,7 @@ theorem kahanR_tail_eq (r n : ℕ) (c s : ℝ)
             else if v = j.val then s ^ (2 * j.val) else 0) else 0) =
         0 :=
       Finset.sum_eq_zero fun v hv => by
-        rw [if_neg (by
+        rw [ite_eq_right (by
           simp only [Finset.mem_Ico] at hv
           omega)]
     have hmid : ∑ v ∈ Finset.Ico k.val j.val,
@@ -128,7 +128,7 @@ theorem kahanR_tail_eq (r n : ℕ) (c s : ℝ)
       rw [Finset.sum_Ico_eq_sum_range]
       refine Finset.sum_congr rfl fun t ht => ?_
       simp only [Finset.mem_range] at ht
-      rw [if_pos (by omega), if_pos (by omega)]
+      rw [ite_eq_left (by omega), ite_eq_left (by omega)]
     have htail : ∑ v ∈ Finset.Ico j.val r,
         (if k.val ≤ v then
           (if v < j.val then c ^ 2 * s ^ (2 * v)
@@ -138,10 +138,10 @@ theorem kahanR_tail_eq (r n : ℕ) (c s : ℝ)
         simp only [Finset.mem_Ico]
         omega
       rw [Finset.sum_eq_single_of_mem j.val hjmem]
-      · rw [if_pos hkj, if_neg (lt_irrefl _), if_pos rfl]
+      · rw [ite_eq_left hkj, ite_eq_right (lt_irrefl _), ite_eq_left rfl]
       · intro v hv hvj
         simp only [Finset.mem_Ico] at hv
-        rw [if_pos (by omega), if_neg (by omega), if_neg hvj]
+        rw [ite_eq_left (by omega), ite_eq_right (by omega), ite_eq_right hvj]
     rw [hzero1, hmid, htail, Finset.range_eq_Ico]
     ring
   rw [hsplit, kahan_telescope c s hcs k.val (j.val - k.val)]

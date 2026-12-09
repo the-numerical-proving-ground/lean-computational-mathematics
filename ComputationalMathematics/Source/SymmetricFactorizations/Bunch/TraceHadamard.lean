@@ -136,7 +136,7 @@ private theorem one_selected_det_step {n k : ℕ}
   let C := oneBottomLeft A e
   let D := oneTailMinor A e
   have hPdet : Matrix.det P ≠ 0 := by
-    simpa [P, onePivotBlock_det] using h00
+    simpa [P, onePivotBlock_det] using! h00
   letI : Invertible P :=
     Matrix.invertibleOfIsUnitDet _ (isUnit_iff_ne_zero.mpr hPdet)
   have hPinv : ⅟P = onePivotInv A := by
@@ -354,7 +354,7 @@ private theorem one_source_selected_det_step {n k : ℕ}
       bunchSymmetricPermute] using hrr
   have hstep := one_selected_det_step A' e hA' h00
   simpa [A', oneSourceLift, bunchOneActive,
-    bunchSymmetricPermute, Function.comp_def] using hstep
+    bunchSymmetricPermute, Function.comp_def] using! hstep
 
 private def twoSourceLift {n k : ℕ} (p q : Fin (n + 2))
     (e : Fin k → Fin n) : Fin (2 + k) → Fin (n + 2) :=
@@ -395,7 +395,7 @@ private theorem two_source_selected_det_step {n k : ℕ}
   have hstep := two_selected_det_step A' e hA' hdet'
   rw [h00, h11, h10] at hstep
   simpa [A', twoSourceLift, bunchTwoActive,
-    bunchSymmetricPermute, Function.comp_def] using hstep
+    bunchSymmetricPermute, Function.comp_def] using! hstep
 
 theorem bunchSharpGrowthBound_le_of_le {k n : ℕ}
     (_hk : 2 ≤ k) (hkn : k ≤ n) :
@@ -534,7 +534,7 @@ theorem wholeBlockHadamard_of_isPrefix :
           have hhad := abs_det_principal_submatrix_le_hadamard
             hd A minor.e hentry
           rw [← minor.detProduct_eq] at hhad
-          simpa [WholeBlockHadamard, firstMax] using hhad
+          simpa [WholeBlockHadamard, firstMax] using! hhad
   | _, _, .two A hA p q r hentry hdiag hmaxPos hchoice tail,
       blocks, hnonempty, hprefix => by
       cases blocks with
@@ -555,7 +555,7 @@ theorem wholeBlockHadamard_of_isPrefix :
           have hhad := abs_det_principal_submatrix_le_hadamard
             hd A minor.e hentry
           rw [← minor.detProduct_eq] at hhad
-          simpa [WholeBlockHadamard, firstMax] using hhad
+          simpa [WholeBlockHadamard, firstMax] using! hhad
 
 theorem wholeBlockHadamard_of_isInfix :
     {n : ℕ} → {A : BunchMatrix n} →
@@ -619,7 +619,7 @@ private theorem one_source_full_det_step {n : ℕ}
     (by omega) (Matrix.of A) (oneSourceLift r (fun i : Fin n => i))
     (oneSourceLift_injective r Function.injective_id)
   rw [hleft] at hstep
-  simpa using hstep
+  simpa using! hstep
 
 private theorem two_source_full_det_step {n : ℕ}
     (A : BunchMatrix (n + 2)) (hA : IsSymmetricFiniteMatrix A)
@@ -635,7 +635,7 @@ private theorem two_source_full_det_step {n : ℕ}
     (by omega) (Matrix.of A) (twoSourceLift p q (fun i : Fin n => i))
     (twoSourceLift_injective p q Function.injective_id)
   rw [hleft] at hstep
-  simpa using hstep
+  simpa using! hstep
 
 private theorem exists_diagonal_max {n : ℕ} (hn : 0 < n)
     (A : BunchMatrix n) :
@@ -654,7 +654,7 @@ theorem exists_exactBunchTrace_of_symmetric_det_ne_zero
     (hdet : Matrix.det (Matrix.of A : Matrix (Fin n) (Fin n) ℝ) ≠ 0) :
     Nonempty (ExactBunchPivotTrace A) := by
   induction n using Nat.strong_induction_on with
-  | h n ih =>
+  | ind n ih =>
       cases n with
       | zero =>
           exact ⟨ExactBunchPivotTrace.nil A⟩

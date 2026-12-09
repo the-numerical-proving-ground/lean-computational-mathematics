@@ -59,14 +59,14 @@ theorem secondMomentMatrix_posSemidef
             rw [integral_mul_const, integral_const_mul]
             ring
       _ = ∫ ω, ∑ i, ∑ j, x i * (X i ω * X j ω) * x j ∂μ := by
-            rw [integral_finset_sum]
+            rw [integral_finsetSum]
             · congr 1
               funext i
-              rw [integral_finset_sum]
+              rw [integral_finsetSum]
               intro j _
               exact hscaled i j
             · intro i _
-              exact integrable_finset_sum _ (fun j _ => hscaled i j)
+              exact integrable_finsetSum _ (fun j _ => hscaled i j)
       _ = ∫ ω, (∑ i, x i * X i ω) ^ 2 ∂μ := by
             congr 1
             funext ω

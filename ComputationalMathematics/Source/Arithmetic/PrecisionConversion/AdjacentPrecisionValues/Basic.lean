@@ -106,6 +106,7 @@ theorem precisionConversion_ieeeDouble_minNormalMagnitude_lt_ieeeSingle_normaliz
         (m := m) (e := e) hm)
   exact lt_of_lt_of_le hpow hleft
 
+set_option maxRecDepth 10000 in
 theorem precisionConversion_ieeeSingle_normalized_true_lt_neg_ieeeDouble_minNormalMagnitude
     {m : ℕ} {e : ℤ}
     (hm : ieeeSingleFormat.normalizedMantissa m)
@@ -238,6 +239,7 @@ theorem precisionConversion_exists_subnormalBlock_of_ieeeSingle_subnormalMantiss
     simpa [s] using Nat.log_lt_of_lt_pow hm_ne hm_lt
   exact ⟨s, by omega, hslo, hmhi⟩
 
+set_option maxRecDepth 10000 in
 theorem precisionConversion_ieeeDouble_minNormalMagnitude_lt_ieeeSingle_subnormal_false
     {m : ℕ}
     (hm : ieeeSingleFormat.subnormalMantissa m) :
@@ -258,6 +260,7 @@ theorem precisionConversion_ieeeDouble_minNormalMagnitude_lt_ieeeSingle_subnorma
     ieeeSingleFormat.subnormalValue_false_one_le_of_subnormalMantissa hm
   exact lt_of_lt_of_le hmin_lt_one hone_le
 
+set_option maxRecDepth 10000 in
 theorem precisionConversion_ieeeSingle_subnormal_true_lt_neg_ieeeDouble_minNormalMagnitude
     {m : ℕ}
     (hm : ieeeSingleFormat.subnormalMantissa m) :
@@ -310,6 +313,7 @@ theorem precisionConversion_subnormalBlockInteriorDoubleMantissas_mem_iff
     · exact Nat.succ_le_of_lt h.1
     · omega
 
+set_option maxRecDepth 10000 in
 /--  first positive subnormal branch. Between the first two
 positive IEEE-single subnormal values, the interior IEEE-double values already
 have cardinality `2^52 - 1`, not the normalized `2^29 - 1` count. -/

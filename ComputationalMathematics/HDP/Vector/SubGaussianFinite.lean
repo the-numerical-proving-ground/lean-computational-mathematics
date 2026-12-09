@@ -235,12 +235,10 @@ theorem repeatedCoordinate_counterexample {n : ℕ} (hn : 0 < n) :
         NumStability.HDP.Scalar.SubGaussian.rademacherPsiTwoLaw
         (repeatedCoordinateVector n i) := by
     intro i
-    simpa [repeatedCoordinateVector] using hScalar
+    exact hScalar
   refine ⟨hCoord, coordinates_vectorSubGaussian hCoord, ?_, ?_⟩
   · intro i
-    simpa [repeatedCoordinateVector,
-      NumStability.HDP.Scalar.SubGaussian.PsiTwoNorm] using
-      NumStability.HDP.Scalar.SubGaussian.rademacherPsiTwoGauge_exact
+    exact NumStability.HDP.Scalar.SubGaussian.rademacherPsiTwoGauge_exact
   · simpa [NumStability.HDP.Scalar.SubGaussian.PsiTwoNorm,
       NumStability.HDP.Scalar.SubGaussian.rademacherPsiTwoGauge_exact] using
       repeatedCoordinate_psiTwoNorm_gap hn

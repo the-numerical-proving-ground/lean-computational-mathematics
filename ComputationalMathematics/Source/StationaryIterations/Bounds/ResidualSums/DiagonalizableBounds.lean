@@ -3,7 +3,7 @@ import Mathlib.Algebra.BigOperators.Ring.Finset
 import Mathlib.Algebra.Order.BigOperators.Group.Finset
 import Mathlib.Data.Finset.Max
 import Mathlib.Data.Fintype.BigOperators
-import Mathlib.Data.Real.Basic
+import Mathlib.Basic.Real.Basic
 import Mathlib.Tactic.FieldSimp
 import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.Ring
@@ -279,9 +279,9 @@ private theorem residual_term_entry_abs_le_of_real_diagonalization (n : ℕ)
         (∑ b : Fin n, matPow n J p a b * X_inv b c) =
           J a a ^ p * X_inv a c := by
       rw [Finset.sum_eq_single a]
-      · rw [matPow_diagonal n J hdiag p a a, if_pos rfl]
+      · rw [matPow_diagonal n J hdiag p a a, ite_eq_left rfl]
       · intro b _hb hba
-        rw [matPow_diagonal n J hdiag p a b, if_neg (Ne.symm hba), zero_mul]
+        rw [matPow_diagonal n J hdiag p a b, ite_eq_right (Ne.symm hba), zero_mul]
       · intro hnot
         exact absurd (Finset.mem_univ a) hnot
     exact hinner

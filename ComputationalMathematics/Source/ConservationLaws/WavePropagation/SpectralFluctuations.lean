@@ -28,7 +28,7 @@ private theorem basisMatrix_mulVec_eq_sum
       ((Pi.basisFun ℝ (Fin m)).toMatrix eigenbasis).mulVec coordinates =
         eigenbasis.equivFun.symm coordinates := by
     simpa only [← Module.Basis.equivFun_apply,
-      LinearEquiv.apply_symm_apply, Pi.basisFun_repr] using h
+      LinearEquiv.apply_symm_apply, Pi.basisFun_repr] using! h
   rw [heq, eigenbasis.equivFun_symm_apply]
 
 /-- A diagonal speed operator in characteristic coordinates acts on the

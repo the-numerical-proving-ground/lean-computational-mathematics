@@ -350,7 +350,7 @@ theorem PairBlockSupported_frobNormSq_eq_block {n : ℕ} {p q : Fin n}
             simp [hjp, hjq, hz]
       rw [hr_def]
       simp only
-      rw [if_pos hi]
+      rw [ite_eq_left hi]
       calc
         (∑ j : Fin n, E i j ^ 2)
             = ∑ j : Fin n,
@@ -366,7 +366,7 @@ theorem PairBlockSupported_frobNormSq_eq_block {n : ℕ} {p q : Fin n}
         have : E i j = 0 := hE i j (Or.inl ⟨hip, hiq⟩)
         simp [this]
       rw [hr_def]; simp only
-      rw [if_neg hi]
+      rw [ite_eq_right hi]
       exact Finset.sum_eq_zero (fun j _ => hzero j)
   -- Now sum the row function over i, keeping only i = p and i = q.
   have hrow_final : ∀ i : Fin n,

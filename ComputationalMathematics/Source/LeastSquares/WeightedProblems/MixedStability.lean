@@ -467,7 +467,7 @@ theorem computedR_emptyConstraints_diag_ne_zero
       by_cases hi : i.val < q
       · let iq : Fin q := ⟨i.val, hi⟩
         have hiq := congrFun hxy iq
-        simpa [R, Rhat, HouseholderLeastSquaresBackwardError.computedR, iq, hqm] using hiq
+        simpa [R, Rhat, HouseholderLeastSquaresBackwardError.computedR, iq, hqm] using! hiq
       · have hqi : q ≤ i.val := Nat.le_of_not_gt hi
         unfold rectMatMulVec
         apply Finset.sum_congr rfl
@@ -553,7 +553,7 @@ theorem computedX_emptyConstraints_backward_error
     (fun i j => A i j + DeltaA i j)
     (fun i => b i + Deltab i) B d
     (computedX_emptyConstraints fp A b)).2
-  simpa [computedX_emptyConstraints, hqm] using hmin
+  simpa [computedX_emptyConstraints, hqm] using! hmin
 /-- at the source-permitted
 boundary `p = 0`, `q > 0`.
 
@@ -719,7 +719,7 @@ theorem computedX_fullConstraints_backward_error
   have hBQ : matMulRectRight B0 Q = S := by
     have hBQ' : matMulRectRight B0 Q = gqrBQBlock (q := 0) S := by
       simpa [B0, Q, S, computedS_fullConstraints, matMulRectRight]
-        using hBQraw
+        using! hBQraw
     exact hBQ'.trans (gqrBQBlock_zero_eq S)
   have hgamma0_nonneg : 0 ≤ gamma0 := by
     simpa [gamma0, householder_gammaB] using
@@ -745,7 +745,7 @@ theorem computedX_fullConstraints_backward_error
   have hDeltaB0TransposeFrob :
       frobNormRect (fun j : Fin p => fun i : Fin p => DeltaB0 i j) =
         frobNormRect DeltaB0 := by
-    simpa [finiteTranspose] using frobNormRect_finiteTranspose DeltaB0
+    simpa [finiteTranspose] using! frobNormRect_finiteTranspose DeltaB0
   have hDeltaB0Op :
       rectOpNorm2Le (fun j : Fin p => fun i : Fin p => DeltaB0 i j)
         (frobNormRect DeltaB0) := by
@@ -762,13 +762,13 @@ theorem computedX_fullConstraints_backward_error
     calc
       rectMatMulVec B0 (matMulVec p Q x) =
           rectMatMulVec (matMulRectRight B0 Q) x := by
-            simpa [matMulRectRight] using
+            simpa [matMulRectRight] using!
               (rectMatMulVec_rectMatMul B0 Q x).symm
       _ = rectMatMulVec S x := by rw [hBQ]
       _ = rectMatMulVec S y := hxy
       _ = rectMatMulVec (matMulRectRight B0 Q) y := by rw [hBQ]
       _ = rectMatMulVec B0 (matMulVec p Q y) := by
-            simpa [matMulRectRight] using
+            simpa [matMulRectRight] using!
               rectMatMulVec_rectMatMul B0 Q y
   have hSdiag : ∀ i : Fin p, S i i ≠ 0 :=
     rectMatMulVec_diag_ne_zero_of_lowerTriangular_injective hS hSinj
@@ -852,7 +852,7 @@ theorem computedX_fullConstraints_backward_error
   have hDeltaBTransposeFrob :
       frobNormRect (fun j : Fin p => fun i : Fin p => DeltaB i j) =
         frobNormRect DeltaB := by
-    simpa [finiteTranspose] using frobNormRect_finiteTranspose DeltaB
+    simpa [finiteTranspose] using! frobNormRect_finiteTranspose DeltaB
   have hDeltaBOp :
       rectOpNorm2Le (fun j : Fin p => fun i : Fin p => DeltaB i j)
         (frobNormRect DeltaB) := by
@@ -877,7 +877,7 @@ theorem computedX_fullConstraints_backward_error
     calc
       rectMatMulVec Bpert (matMulVec p Q yhat) i =
           rectMatMulVec (matMulRectRight Bpert Q) yhat i := by
-            simpa [matMulRectRight] using
+            simpa [matMulRectRight] using!
               congrFun (rectMatMulVec_rectMatMul Bpert Q yhat).symm i
       _ = rectMatMulVec Spert yhat i := by rw [hBQpert]
       _ = d i := congrFun hSeqFn i

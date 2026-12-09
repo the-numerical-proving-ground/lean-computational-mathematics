@@ -133,7 +133,7 @@ theorem threeWaveEvolution_open_regions
       by linarith [hx.2]
     have hd0 : ¬ uniformInterface origin width i + speeds 0 * time < x :=
       not_lt.mpr (by linarith [hx.2])
-    simpa only [if_pos hc1, if_pos hc2, if_neg hd0, add_zero] using hformula
+    simpa only [ite_eq_left hc1, ite_eq_left hc2, ite_eq_right hd0, add_zero] using hformula
   · intro x hx
     have hcell : x ∈ finiteVolumeCell (uniformInterface origin width) i :=
       ⟨by linarith [hx.1], by linarith [hx.2]⟩
@@ -145,7 +145,7 @@ theorem threeWaveEvolution_open_regions
       hx.2.le
     have hd0 : ¬ uniformInterface origin width i + speeds 0 * time < x :=
       not_lt.mpr (by linarith [hx.2])
-    simpa only [if_neg hc1, if_pos hc2, if_neg hd0, sub_zero, add_zero] using hformula
+    simpa only [ite_eq_right hc1, ite_eq_left hc2, ite_eq_right hd0, sub_zero, add_zero] using hformula
   · intro x hx
     have hcell : x ∈ finiteVolumeCell (uniformInterface origin width) i :=
       ⟨by linarith [hx.1], by linarith [hx.2]⟩
@@ -157,7 +157,7 @@ theorem threeWaveEvolution_open_regions
       not_le.mpr hx.1
     have hd0 : ¬ uniformInterface origin width i + speeds 0 * time < x :=
       not_lt.mpr hx.2.le
-    simpa only [if_neg hc1, if_neg hc2, if_neg hd0, sub_zero, add_zero] using hformula
+    simpa only [ite_eq_right hc1, ite_eq_right hc2, ite_eq_right hd0, sub_zero, add_zero] using hformula
   · intro x hx
     have hcell : x ∈ finiteVolumeCell (uniformInterface origin width) i :=
       ⟨by linarith [hx.1], hx.2⟩
@@ -168,6 +168,6 @@ theorem threeWaveEvolution_open_regions
     have hc2 : ¬ x ≤ uniformInterface origin width (i - 1) + speeds 2 * time :=
       not_le.mpr (by linarith [hx.1])
     have hd0 : uniformInterface origin width i + speeds 0 * time < x := hx.1
-    simpa only [if_neg hc1, if_neg hc2, if_pos hd0, sub_zero] using hformula
+    simpa only [ite_eq_right hc1, ite_eq_right hc2, ite_eq_left hd0, sub_zero] using hformula
 
 end NumStability

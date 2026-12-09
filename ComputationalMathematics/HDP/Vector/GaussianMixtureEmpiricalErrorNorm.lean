@@ -67,7 +67,7 @@ theorem canonicalSampleCovariance_error_norm_le_ae {m n : ℕ}
   have hs : ∀ i, canonicalLabel ω i ^ 2 = 1 := by
     intro i
     rcases hω i with hi | hi <;> rw [hi] <;> norm_num
-  simpa only [canonicalPoint, mixtureMap, canonicalLabel, canonicalNoise] using
+  simpa only [canonicalPoint, mixtureMap, canonicalLabel, canonicalNoise] using!
     sampleCovariance_affine_sign_error_norm_le hm (canonicalLabel ω) hs mean (canonicalNoise ω)
 
 end NumStability.HDP.Vector.GaussianMixture

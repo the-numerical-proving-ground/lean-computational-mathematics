@@ -11,11 +11,11 @@ open scoped BigOperators Matrix.Norms.L2Operator
 
 private theorem vecNorm2_module_smul {n : ℕ} (a : ℝ) (x : RVec n) :
     vecNorm2 (a • x) = |a| * vecNorm2 x := by
-  simpa only [Pi.smul_apply, smul_eq_mul] using vecNorm2_smul a x
+  simpa only [Pi.smul_apply, smul_eq_mul] using! vecNorm2_smul a x
 
 private theorem vecNorm2_module_neg {n : ℕ} (x : RVec n) :
     vecNorm2 (-x) = vecNorm2 x := by
-  simpa only [Pi.neg_apply] using vecNorm2_neg x
+  simpa only [Pi.neg_apply] using! vecNorm2_neg x
 
 /-- The smallest Pascal eigenvalue gives the exact inverse operator norm. -/
 theorem opNorm2_pascalInverseMatrix_eq_inv_smallestEigenvalue (n : ℕ) :

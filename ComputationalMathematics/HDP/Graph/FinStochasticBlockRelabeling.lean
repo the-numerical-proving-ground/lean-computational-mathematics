@@ -1,6 +1,6 @@
 import ComputationalMathematics.HDP.Graph.FinStochasticBlock
 import Mathlib.Data.Sym.Basic
-import Mathlib.Data.Sym.Sym2.Order
+import Mathlib.Order.Sym2
 import Mathlib.MeasureTheory.Constructions.Pi
 
 /-!

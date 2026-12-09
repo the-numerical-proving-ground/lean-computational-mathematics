@@ -2,8 +2,8 @@ import Mathlib.Algebra.BigOperators.Group.Finset.Basic
 import Mathlib.Algebra.BigOperators.Ring.Finset
 import Mathlib.Algebra.Order.BigOperators.Group.Finset
 import Mathlib.Analysis.Asymptotics.Lemmas
-import Mathlib.Data.Real.Basic
-import Mathlib.Data.Real.Sqrt
+import Mathlib.Basic.Real.Basic
+import Mathlib.Analysis.Real.Sqrt
 import Mathlib.LinearAlgebra.Matrix.SchurComplement
 import Mathlib.Logic.Equiv.Fin.Basic
 import Mathlib.Tactic.Abel
@@ -939,7 +939,7 @@ theorem
         invDiagBound := by
     simpa [block_norm_eq_maxEntryNorm hr] using hDom
   have hpivot : pivotInv 0 = ⅟(blockMatrixFirstSplitA11 Ablk) := by
-    simpa using
+    simpa using!
       initial_pivot_eq_invOf_blockMatrixFirstSplitA11_of_pivotInv_eq_nonsingInv_all_leadingBlockPrefixes_blockDiagDomCol_diagBound_nonpos
         (fun i j a b => Ablk i j a b) pivotInv invDiagBound
         hPrefix hDomPi hBound hPivot0
@@ -1176,7 +1176,7 @@ theorem
     simpa using blockDiagDomCol_piNorm_of_infNorm
       hr Ablk invDiagBound hDomInf
   have hpivot : pivotInv 0 = ⅟(blockMatrixFirstSplitA11 Ablk) := by
-    simpa using
+    simpa using!
       initial_pivot_eq_invOf_blockMatrixFirstSplitA11_of_pivotInv_eq_nonsingInv_all_leadingBlockPrefixes_blockDiagDomCol_diagBound_nonpos
         (fun i j a b => Ablk i j a b) pivotInv invDiagBound
         hPrefix hDomPi hBound hPivot0
@@ -1982,7 +1982,7 @@ theorem
         invDiagBound := by
     simpa [block_norm_eq_maxEntryNorm hr] using hDom
   have hpivot : pivotInv 0 = ⅟(blockMatrixFirstSplitA11 Ablk) := by
-    simpa using
+    simpa using!
       initial_pivot_eq_invOf_blockMatrixFirstSplitA11_of_pivotInv_eq_nonsingInv_all_leadingBlockPrefixes_blockDiagDomCol_diagBound_nonpos
         (fun i j a b => Ablk i j a b) pivotInv invDiagBound
         hPrefix hDomPi hBound hPivot0
@@ -3140,7 +3140,7 @@ theorem
         invDiagBound := by
     simpa [block_norm_eq_maxEntryNorm hr] using hDom
   have hpivot : pivotInv 0 = ⅟(blockMatrixFirstSplitA11 Ablk) := by
-    simpa using
+    simpa using!
       initial_pivot_eq_invOf_blockMatrixFirstSplitA11_of_pivotInv_eq_nonsingInv_all_leadingBlockPrefixes_blockDiagDomCol_diagBound_nonpos
         (fun i j a b => Ablk i j a b) pivotInv invDiagBound
         hPrefix hDomPi hBound hPivot0
@@ -3407,7 +3407,7 @@ theorem
     blockDiagDomCol_piNorm_of_infNorm
       hr Ablk invDiagBound hDomInf
   have hpivot : pivotInv 0 = ⅟(blockMatrixFirstSplitA11 Ablk) := by
-    simpa using
+    simpa using!
       initial_pivot_eq_invOf_blockMatrixFirstSplitA11_of_pivotInv_eq_nonsingInv_all_leadingBlockPrefixes_blockDiagDomCol_diagBound_nonpos
         (fun i j a b => Ablk i j a b) pivotInv invDiagBound
         hPrefix hDomPi hBound hPivot0

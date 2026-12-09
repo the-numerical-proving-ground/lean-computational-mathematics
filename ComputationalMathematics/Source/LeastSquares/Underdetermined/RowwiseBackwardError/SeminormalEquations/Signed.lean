@@ -1,6 +1,6 @@
 import Mathlib.Algebra.BigOperators.Group.Finset.Basic
 import Mathlib.Algebra.Order.BigOperators.Group.Finset
-import Mathlib.Data.Real.Basic
+import Mathlib.Basic.Real.Basic
 import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.Ring
 import ComputationalMathematics.Algorithms.LinearSystems.Cholesky.Factorization.Spec
@@ -1148,7 +1148,7 @@ theorem dh1993_signed_output_bound
         _ <= (vecNorm2 (rectMatMulVec Q lead) +
               vecNorm2 (rectTransposeMulVec F ybar)) + vecNorm2 g := by
               gcongr
-              simpa [vecNorm2_neg] using htri1
+              simpa [vecNorm2_neg] using! htri1
         _ = vecNorm2 (rectMatMulVec Q lead) +
               vecNorm2 (rectTransposeMulVec F ybar) + vecNorm2 g := rfl
     calc

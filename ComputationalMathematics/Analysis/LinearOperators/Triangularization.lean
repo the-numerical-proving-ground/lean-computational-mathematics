@@ -76,7 +76,7 @@ theorem sumQuotFinBasis_blockTriangular_toMatrix
       simp [sumQuotFinBasis, LinearMap.toMatrix_apply, Module.Basis.coe_reindex,
         Module.Basis.repr_reindex, Finsupp.mapDomain_equiv_apply]
       rw [Module.Basis.sumQuot_repr_inl_of_mem bW bQ]
-      simpa [LinearMap.toMatrix_apply] using hTW (i := iW) (j := jW) hsmall
+      simpa [LinearMap.toMatrix_apply] using! hTW (i := iW) (j := jW) hsmall
     · intro jQ hjQ
       exfalso
       have hv : m + jQ.val < iW.val := by

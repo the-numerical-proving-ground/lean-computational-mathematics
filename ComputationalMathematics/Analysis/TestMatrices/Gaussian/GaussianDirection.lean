@@ -45,7 +45,7 @@ theorem gaussianUnitDirectionValue_mem (d : ℕ)
     gaussianUnitDirectionValue d x ∈
       Metric.sphere (0 : EuclideanSpace ℝ (Fin (d + 1))) 1 := by
   by_cases hx : x = 0
-  · simpa only [gaussianUnitDirectionValue, hx, if_pos] using
+  · simpa only [gaussianUnitDirectionValue, hx, ite_eq_left] using
       (orthogonalSphereBase d).property
   · simp only [gaussianUnitDirectionValue, hx, if_false]
     rw [Metric.mem_sphere, dist_zero_right, norm_smul, norm_inv, norm_norm,
@@ -88,8 +88,8 @@ theorem standardGaussianVectorMeasure_singleton_zero (d : ℕ) :
     rw [← Measure.map_apply (measurable_pi_apply i)
       (measurableSet_singleton 0)]
     rw [(standardGaussianVectorCoordinate_hasLaw (d + 1) i).map_eq]
-    letI : NoAtoms (gaussianReal 0 1) :=
-      noAtoms_gaussianReal one_ne_zero
+    let _ : NullSingletonClass (gaussianReal 0 1) :=
+      nullSingletonClass_gaussianReal one_ne_zero
     exact (measure_singleton (μ := gaussianReal 0 1) 0).le
   · exact bot_le
 
@@ -157,7 +157,7 @@ theorem standardGaussianDirectionMeasure_invariant (d : ℕ)
   have hT : Measurable T := by fun_prop
   have hsmul : Measurable
       (fun x : OrthogonalSphere (d + 1) => Q • x) :=
-    (continuous_const.smul continuous_id).measurable
+    (continuous_id.const_smul Q).measurable
   rw [standardGaussianDirectionMeasure,
     Measure.map_map hsmul (measurable_gaussianUnitDirection d)]
   have hne : ∀ᵐ x ∂standardGaussianVectorMeasure (d + 1), x ≠ 0 := by

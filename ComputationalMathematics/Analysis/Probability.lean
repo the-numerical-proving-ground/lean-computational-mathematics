@@ -1,5 +1,6 @@
 import ComputationalMathematics.Analysis.Probability.Gaussian
 import ComputationalMathematics.Analysis.Probability.Haar
+import ComputationalMathematics.Analysis.Probability.MathlibCompatibility
 
 /-!
 # Probability analysis

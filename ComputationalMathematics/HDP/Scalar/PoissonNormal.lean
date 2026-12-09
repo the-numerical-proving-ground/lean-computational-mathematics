@@ -1,6 +1,7 @@
 import ComputationalMathematics.HDP.Scalar.IndependentSums.PoissonChernoff
 import ComputationalMathematics.HDP.Scalar.PoissonLimit
 import Mathlib.Probability.HasLawExists
+import ComputationalMathematics.Analysis.Probability.MathlibCompatibility
 
 /-!
 # Poisson moment foundations for normal approximation
@@ -78,24 +79,16 @@ theorem integrable_sq_nat_poisson (rate : ℝ≥0) :
 mass. -/
 lemma poissonPMF_toReal (rate : ℝ≥0) (n : ℕ) :
     ((poissonPMF rate) n).toReal = poissonPMFReal rate n := by
-  rw [poissonPMF]
+  rw [poissonPMF_apply]
   exact ENNReal.toReal_ofReal poissonPMFReal_nonneg
 
 /-- The mean of the real-valued Poisson law equals its rate. -/
 theorem integral_id_poissonRealLaw (rate : ℝ≥0) :
     ∫ x : ℝ, x ∂NumStability.HDP.Scalar.LimitTheorems.poissonRealLaw rate =
       (rate : ℝ) := by
-  rw [NumStability.HDP.Scalar.LimitTheorems.poissonRealLaw,
-    integral_map (φ := fun n : ℕ => (n : ℝ)) (f := fun x : ℝ => x)
-      (measurable_of_countable _).aemeasurable
-      continuous_id.aestronglyMeasurable,
-      NumStability.HDP.Scalar.LimitTheorems.poissonLaw]
-  rw [ProbabilityTheory.poissonMeasure]
-  rw [PMF.integral_eq_tsum]
-  · simp_rw [poissonPMF_toReal]
-    simpa [smul_eq_mul, mul_comm] using
-      (poissonPMFReal_firstMoment_hasSum rate).tsum_eq
-  · apply (integrable_exp_nat_poisson rate 1).mono'
+  have hInt : Integrable (fun n : ℕ => (n : ℝ)) (poissonPMF rate).toMeasure := by
+    rw [← poissonMeasure_eq_toMeasure]
+    refine (integrable_exp_nat_poisson rate 1).mono' ?_ ?_
     · fun_prop
     · filter_upwards with n
       simp only [one_mul]
@@ -103,19 +96,32 @@ theorem integral_id_poissonRealLaw (rate : ℝ≥0) :
       rw [Real.norm_eq_abs, abs_of_nonneg (Nat.cast_nonneg n)]
       have h := Real.quadratic_le_exp_of_nonneg (Nat.cast_nonneg n)
       nlinarith [sq_nonneg (n : ℝ)]
+  rw [NumStability.HDP.Scalar.LimitTheorems.poissonRealLaw,
+    integral_map (φ := fun n : ℕ => (n : ℝ)) (f := fun x : ℝ => x)
+      (measurable_of_countable _).aemeasurable
+      continuous_id.aestronglyMeasurable,
+    NumStability.HDP.Scalar.LimitTheorems.poissonLaw,
+    poissonMeasure_eq_toMeasure,
+    PMF.integral_eq_tsum (poissonPMF rate) (fun n : ℕ => (n : ℝ)) hInt]
+  simp_rw [poissonPMF_toReal]
+  simpa [smul_eq_mul, mul_comm] using
+    (poissonPMFReal_firstMoment_hasSum rate).tsum_eq
 
 /-- The raw second moment of the real-valued Poisson law is
 `rate ^ 2 + rate`. -/
 theorem integral_sq_poissonRealLaw (rate : ℝ≥0) :
     ∫ x : ℝ, x ^ 2 ∂NumStability.HDP.Scalar.LimitTheorems.poissonRealLaw rate =
       (rate : ℝ) ^ 2 + (rate : ℝ) := by
+  have hInt : Integrable (fun n : ℕ => (n : ℝ) ^ 2) (poissonPMF rate).toMeasure := by
+    rw [← poissonMeasure_eq_toMeasure]
+    exact integrable_sq_nat_poisson rate
   rw [NumStability.HDP.Scalar.LimitTheorems.poissonRealLaw,
     integral_map (φ := fun n : ℕ => (n : ℝ)) (f := fun x : ℝ => x ^ 2)
       (measurable_of_countable _).aemeasurable
       (continuous_id.pow 2).aestronglyMeasurable,
       NumStability.HDP.Scalar.LimitTheorems.poissonLaw]
-  rw [ProbabilityTheory.poissonMeasure]
-  rw [PMF.integral_eq_tsum _ _ (integrable_sq_nat_poisson rate)]
+  rw [ProbabilityTheory.poissonMeasure_eq_toMeasure]
+  rw [PMF.integral_eq_tsum (poissonPMF rate) (fun n : ℕ => (n : ℝ) ^ 2) hInt]
   simp_rw [poissonPMF_toReal]
   simpa [smul_eq_mul, mul_comm] using
     (poissonPMFReal_secondMoment_hasSum rate).tsum_eq
@@ -268,10 +274,7 @@ normalizing map is identically zero; that endpoint is irrelevant to the
 `atTop` limit. -/
 noncomputable def standardizedPoissonLaw (rate : ℝ≥0) : ProbabilityMeasure ℝ :=
   (NumStability.HDP.Scalar.LimitTheorems.poissonRealProbabilityMeasure
-    rate).map (by fun_prop : AEMeasurable
-      (fun x : ℝ => (Real.sqrt (rate : ℝ))⁻¹ * (x - (rate : ℝ)))
-      (NumStability.HDP.Scalar.LimitTheorems.poissonRealLaw
-        rate))
+    rate).map (fun x : ℝ => (Real.sqrt (rate : ℝ))⁻¹ * (x - (rate : ℝ)))
 
 /-- Exact characteristic function of the standardized real Poisson law. -/
 theorem standardizedPoissonLaw_charFun (rate : ℝ≥0) (t : ℝ) :
@@ -397,7 +400,7 @@ theorem tendsto_standardizedPoissonLaw_charFun (t : ℝ) :
           (Complex.exp (((u rate : ℝ) : ℂ) * Complex.I) - 1 -
             ((u rate : ℝ) : ℂ) * Complex.I) / ((u rate : ℝ) : ℂ) ^ 2)
         atTop (𝓝 (-(1 : ℂ) / 2)) := by
-      simpa using
+      simpa only [Function.comp_def, mul_one, one_pow, Complex.ofReal_one] using
         (NumStability.HDP.Scalar.LimitTheorems.tendsto_cexp_scaled_remainder_div_sq
           1).comp huWithin
     have hscale : Tendsto
@@ -436,7 +439,7 @@ theorem tendsto_standardizedPoissonLaw_charFun (t : ℝ) :
       field_simp [huratec]
     have hexp :=
       (Complex.continuous_exp.tendsto (-((t : ℂ) ^ 2) / 2)).comp hexponent
-    simpa only [standardizedPoissonLaw_charFun] using hexp
+    simpa only [standardizedPoissonLaw_charFun, Function.comp_def, u] using hexp
 
 /-- **Poisson normal approximation.** As the real Poisson rate tends to
 infinity, the centered and variance-normalized laws converge weakly to the

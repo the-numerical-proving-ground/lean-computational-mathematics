@@ -63,7 +63,7 @@ theorem model (fp : FPModel) (mode : TwoDotMode) (x y : ℝ) :
       exact ⟨δ, hδ, by simpa [rounded, sign] using heq⟩
   | sub =>
       obtain ⟨δ, hδ, heq⟩ := fp.model_sub x y
-      exact ⟨δ, hδ, by simpa [rounded, sign] using heq⟩
+      exact ⟨δ, hδ, by simpa [rounded, sign] using! heq⟩
 
 end TwoDotMode
 
@@ -216,7 +216,7 @@ theorem conventional_real_error (fp : FPModel) {n : ℕ}
       gamma fp (n + 1) *
         ∑ k : Fin n, (|A1 k| * |B1 k| + |A2 k| * |B2 k|) := by
   simpa [FlConventionalReal, TwoDotMode.sign,
-    Finset.sum_sub_distrib] using
+    Finset.sum_sub_distrib] using!
     flTwoDot_error fp .sub A1 B1 A2 B2 hvalid
 
 /--  with its first-order term and explicit `O(u²)`

@@ -23,7 +23,7 @@ theorem characteristicVariables : characteristicVariablesTarget := by
   have hInv : R⁻¹ = S := Matrix.inv_eq_left_inv hSR
   have hcoord (v : Fin m → ℝ) : (R⁻¹).mulVec v = eigenbasis.equivFun v := by
     have hrepr : R.mulVec (eigenbasis.equivFun v) = v := by
-      simpa only [R, Module.Basis.equivFun_apply, Pi.basisFun_repr] using
+      simpa only [R, Module.Basis.equivFun_apply] using!
         (Module.Basis.toMatrix_mulVec_repr eigenbasis
           (Pi.basisFun ℝ (Fin m)) v)
     have h := congrArg (fun z => (R⁻¹).mulVec z) hrepr

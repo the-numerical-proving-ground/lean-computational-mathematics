@@ -262,7 +262,7 @@ theorem actualMiddleSolve_backward_error
         | succ k =>
             cases k using Fin.cases with
             | zero =>
-                simpa [flatD, B, middleBlockDiagConsTwo, middleVecConsTwo] using
+                simpa [flatD, B, middleBlockDiagConsTwo, middleVecConsTwo] using!
                   heq (Fin.succ (0 : Fin (n + 1)))
             | succ i =>
                 simpa [flatD, B, middleBlockDiagConsTwo, middleVecConsTwo] using

@@ -343,7 +343,7 @@ theorem one_schur_entry_bound {n : ℕ}
     one_active_entry_bound A p q r hentry
   have hpivot : symmetricFactorBunchParlettAlpha * |A p q| ≤ |B 0 0| := by
     simpa [B, bunchOneActive,
-      bunchSymmetricPermute] using hchoice
+      bunchSymmetricPermute] using! hchoice
   have hα : 0 < symmetricFactorBunchParlettAlpha := by
     simpa [symmetricFactorBunchParlettAlpha] using bunch_parlett_alpha_pos
   intro i j

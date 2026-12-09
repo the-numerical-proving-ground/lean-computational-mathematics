@@ -28,7 +28,7 @@ theorem hasLaw_polarBallVector (n : ℕ) (hn : 0 < n) :
       (NumStability.HDP.Convex.uniformConvexBodyMeasure
         (functionSqrtDimensionBall n))
       (polarBallMeasure n) := by
-  exact ⟨(measurable_pi_lambda _ (measurable_polarBallVector n)).aemeasurable,
+  exact ⟨(Measurable.of_eval (measurable_polarBallVector n)).aemeasurable,
     map_polarBallVector n hn⟩
 
 /-- Uniform normalized Lebesgue volume on the Euclidean ball of radius

@@ -102,7 +102,7 @@ theorem matPrefixProd_error_bound_from_local_errors
             frobNormRect (matMulRectLeft Err (A k)) ≤ alpha k * frobNorm Err :=
           frobNormRect_matMulRectLeft_le_of_transpose_rectOpNorm2Le
             Err (A k) (halpha_nonneg k) (hAop k)
-        simpa [PropErr, matMulRectLeft, frobNormRect_eq_frobNorm] using hrect
+        simpa [PropErr, matMulRectLeft, frobNormRect_eq_frobNorm] using! hrect
       have herr_eq :
           matPrefixProdError n A Phat (k + 1) =
             fun i j => PropErr i j + E k i j := by

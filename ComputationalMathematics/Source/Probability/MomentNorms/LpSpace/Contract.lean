@@ -1,4 +1,4 @@
-import ComputationalMathematics.HDP.Scalar.Preliminaries
+import ComputationalMathematics.HDP.Scalar.Preliminaries.Basic
 
 /-!
 Lp Space specification interface.
@@ -19,10 +19,9 @@ theorem lp_space_spec
     {Ω : Type*} [MeasurableSpace Ω]
     (μ : Measure Ω) [IsProbabilityMeasure μ]
     (p : ENNReal) (_hp : p ≠ 0)
-    (X : Ω → ℝ) (hX : AEStronglyMeasurable X μ) :
+    (X : Ω → ℝ) (_hX : AEStronglyMeasurable X μ) :
     (NumStability.HDP.Scalar.Preliminaries.lpNormSpaceModel μ p).representativeMember X ↔
-      eLpNorm X p μ < ⊤ := by
-  change MemLp X p μ ↔ eLpNorm X p μ < ⊤
-  exact ⟨fun h => h.eLpNorm_lt_top, fun h => ⟨hX, h⟩⟩
+      eLpNorm X p μ < ⊤ :=
+  memLp_iff
 
 end NumStability.HDP.Contract

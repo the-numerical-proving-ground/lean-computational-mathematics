@@ -33,7 +33,7 @@ theorem psiTwoNorm_eq_of_identDistrib
       dsimp [projection]
       fun_prop
     simpa [projection, Function.comp_def,
-      NumStability.HDP.Vector.linearMarginal] using hXY.comp hprojection
+      NumStability.HDP.Vector.linearMarginal] using! hXY.comp hprojection
   have hscalar (u : Fin n → ℝ) :
       NumStability.HDP.Scalar.SubGaussian.PsiTwoNorm μ
           (NumStability.HDP.Vector.linearMarginal X u) =

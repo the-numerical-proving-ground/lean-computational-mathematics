@@ -29,7 +29,7 @@ theorem planeWaveDecoupling : planeWaveDecouplingTarget := by
     · simp [elasticPlaneWaveStress, elasticPlaneWaveStrain,
         Matrix.one_apply]
   · intro X W lameLambda shearModulus density x t _ _ _
-    simpa [elasticPlaneWaveState, elasticPlaneWaveCoefficientMatrix] using
+    simpa [elasticPlaneWaveState, elasticPlaneWaveCoefficientMatrix] using!
       (NumStability.isConstantCoefficientLinearSystemSolutionAt_fromBlocks_iff
         (pWaveStrainVelocityState X) (shearWaveStrainVelocityState W)
         (pWaveCoefficientMatrix lameLambda shearModulus density)

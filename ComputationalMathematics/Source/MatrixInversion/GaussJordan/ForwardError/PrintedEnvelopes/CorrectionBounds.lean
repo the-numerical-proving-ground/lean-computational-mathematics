@@ -391,7 +391,7 @@ theorem gjePrintedEnvelopeCorrection_isBigOOne
         matMul n (F.Q_error t) (F.P_error t) i j)
         =O[l] (fun _ : ι => (1 : ℝ)) := by
     simpa only [one_mul] using hc31.mul (hQP i j)
-  simpa only [gjePrintedEnvelopeCorrection] using
+  simpa only [gjePrintedEnvelopeCorrection] using!
     ((hQU i j).add (hUP i j)).add hthird
 
 /-- The product replacement remains valid after multiplication by any
@@ -483,7 +483,7 @@ theorem gje1430bPrintedRemainder_isBigO_unit_sq
   have haction := matrixFamily_mul_family_isBigOOne
     (gjePrintedEnvelopeCorrection_isBigOOne F)
     (matrixFamily_abs_isBigOOne F.U_hat_isBigO_one)
-  simpa only [gje1430bPrintedRemainder, mul_one] using
+  simpa only [gje1430bPrintedRemainder, mul_one] using!
     hc3sq.mul (haction i j)
 
 theorem gje1430cPrintedRemainder_isBigO_unit_sq
@@ -500,7 +500,7 @@ theorem gje1430cPrintedRemainder_isBigO_unit_sq
   have haction := matrixFamily_mul_vectorFamily_isBigOOne
     (gjePrintedEnvelopeCorrection_isBigOOne F)
     (vectorFamily_abs_isBigOOne hy)
-  simpa only [gje1430cPrintedRemainder, mul_one] using
+  simpa only [gje1430cPrintedRemainder, mul_one] using!
     hc3sq.mul (haction i)
 
 /-- (14.30a-c), actual rounded GJE, envelopes.**
@@ -756,7 +756,7 @@ theorem gje1431EnvelopeCorrectionAction_isBigOOne
     (gjePrintedEnvelopeCorrection_isBigOOne F) hUx
   have hLCorrectionUx := matrixFamily_mul_vectorFamily_isBigOOne
     (matrixFamily_abs_isBigOOne hL) hCorrectionUx
-  simpa only [gje1431EnvelopeCorrectionAction] using
+  simpa only [gje1431EnvelopeCorrectionAction] using!
     hLCorrectionUx i
 
 theorem gje1431PrintedRemainder_isBigO_unit_sq

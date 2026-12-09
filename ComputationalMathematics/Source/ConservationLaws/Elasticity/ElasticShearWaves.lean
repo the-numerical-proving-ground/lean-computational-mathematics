@@ -3,6 +3,7 @@ SPDX-License-Identifier: MIT
 -/
 
 import ComputationalMathematics.Source.ConservationLaws.Elasticity.ElasticShearWavesTarget
+import Mathlib.Analysis.Calculus.Deriv.Comp
 import Mathlib.Tactic
 
 /-!
@@ -21,7 +22,8 @@ theorem elasticShearWavesSWave : sWaveTarget := by
       simpa using (hasDerivAt_id x).sub_const (shearSpeed * t)
     have hprofile : HasDerivAt
         (fun ξ : ℝ => waveform (ξ - shearSpeed * t)) slope x := by
-      simpa using hw.comp x hinner
+      simpa only [Function.comp_def, mul_one] using
+        (HasDerivAt.comp (x := x) (h := fun ξ : ℝ => ξ - shearSpeed * t) hw hinner)
     have hderiv : deriv (fun ξ : ℝ => waveform (ξ - shearSpeed * t)) x = slope :=
       hprofile.deriv
     have hgrad : displacementGradient
@@ -33,7 +35,6 @@ theorem elasticShearWavesSWave : sWaveTarget := by
     rw [hgrad]
     ext i j
     fin_cases i <;> fin_cases j <;>
-      simp [infinitesimalStrain, Matrix.smul_apply,
-        Matrix.transpose_apply, Matrix.vecHead, Matrix.vecTail] <;> ring
+      simp [infinitesimalStrain, Matrix.smul_apply, Matrix.vecHead, Matrix.vecTail] <;> ring
 
 end NumStability.ConservationLaws

@@ -113,17 +113,25 @@ LINUX_GNU_PLATFORMS = frozenset(
 #      warning (Lean emits these without a linter note).
 #   3. Otherwise, a message of the shape "Try this: intro ..." is the
 #      intro/binder suggestion emitted when a binder list can be spelled out.
-#   4. Anything else is unclassifiable and fails loudly; the classification
+#   4. Lean's semireducible class-valued definition warning has a dedicated kind.
+#   5. Anything else is unclassifiable and fails loudly; the classification
 #      table must be extended by review rather than silently widened.
 DEPRECATION_KIND = "deprecation"
 INTRO_BINDER_KIND = "intro/binder suggestion"
 DEPRECATION_OPTIONS = {"deprecated", "linter.deprecated"}
 INTRO_BINDER_RE = re.compile(r"^Try this: intro\b")
 DEPRECATION_MARKER = "has been deprecated"
+CLASS_DEF_REDUCIBILITY_KIND = "warn.classDefReducibility"
+CLASS_DEF_REDUCIBILITY_RE = re.compile(r"^Definition `[^\n]+` of class type is semireducible\.")
 
 KNOWN_KINDS = (
     DEPRECATION_KIND,
     INTRO_BINDER_KIND,
+    CLASS_DEF_REDUCIBILITY_KIND,
+    "linter.ambiguousOpen",
+    "linter.auxLemma",
+    "linter.defProp",
+    "linter.style.haveILetI",
     "linter.style.nameCheck",
     "linter.unnecessarySeqFocus",
     "linter.unnecessarySimpa",
@@ -156,6 +164,16 @@ KIND_RATIONALE: dict[str, str] = {
     INTRO_BINDER_KIND: (
         "Pre-existing binder list that Lean can spell out; rewriting it touches "
         "proof text without changing the statement."
+    ),
+    CLASS_DEF_REDUCIBILITY_KIND: (
+        "Lean 4.36 flags a class-valued definition with semireducible transparency. "
+        "Changing transparency requires checking use sites and instance search."
+    ),
+    "linter.ambiguousOpen": "Lean found more than one interpretation of an open command.",
+    "linter.auxLemma": "A proof refers to a compiler-generated auxiliary declaration.",
+    "linter.defProp": "A proposition-valued definition needs an interface review.",
+    "linter.style.haveILetI": (
+        "An instance binder in a proof can be simplified after checking elaboration."
     ),
     "linter.style.nameCheck": (
         "Pre-existing declaration name rejected by the current style linter; "
@@ -221,7 +239,8 @@ KIND_RECONSIDERATION_TRIGGER: dict[str, str] = {
 }
 
 SUPPRESSION_RE = re.compile(
-    r"set_option\s+(?P<option>linter\.[A-Za-z0-9_.]+|deprecated)\s+false\b"
+    r"set_option\s+(?P<option>linter\.[A-Za-z0-9_.]+|deprecated|warn\.classDefReducibility)"
+    r"\s+false\b"
 )
 
 BASELINE_DEBT = "baseline_debt"
@@ -416,6 +435,8 @@ def classify(message: str, option: str | None) -> str | None:
         return DEPRECATION_KIND
     if INTRO_BINDER_RE.match(message):
         return INTRO_BINDER_KIND
+    if CLASS_DEF_REDUCIBILITY_RE.match(message):
+        return CLASS_DEF_REDUCIBILITY_KIND
     return None
 
 
@@ -1865,6 +1886,14 @@ def expect_failure(argv: Sequence[str], needle: str, label: str) -> bool:
 
 
 def run_self_test() -> int:
+    if classify(
+        "Definition `Example.structure` of class type is semireducible. "
+        "Most type class instances should be instance-reducible.",
+        None,
+    ) != CLASS_DEF_REDUCIBILITY_KIND:
+        print("self-test failure: unrecognized class-valued definition warning", file=sys.stderr)
+        return 1
+
     accepted: list[str] = []
     entries = self_test_diagnostics()
     with tempfile.TemporaryDirectory(prefix="numstability-warnings-selftest-") as tmp:

@@ -85,7 +85,7 @@ theorem finiteRiemannChain_rectangleReferenceOn_of_flux_eq_ae_time
           (fun j hj => (hspace j hj τ hτ).sub (intervalIntegrable_const (c := states j)))
       rw [intervalIntegral.integral_add intervalIntegrable_const hsum,
         intervalIntegral.integral_const,
-        intervalIntegral.integral_finset_sum (fun j hj => (hspace j hj τ hτ).sub intervalIntegrable_const)]
+        intervalIntegral.integral_finsetSum (fun j hj => (hspace j hj τ hτ).sub intervalIntegrable_const)]
       congr 1
       apply Finset.sum_congr rfl
       intro j hj
@@ -118,7 +118,7 @@ theorem finiteRiemannChain_rectangleReferenceOn_of_flux_eq_ae_time
           (hfields j (Finset.mem_range.mp hj)).2.2 a ha b hb s hs t ht)
       _ = ∫ τ in s..t, ∑ j ∈ Finset.range count,
           (flux (fields j a τ) - flux (fields j b τ)) :=
-        (intervalIntegral.integral_finset_sum
+        (intervalIntegral.integral_finsetSum
           (fun j hj => (htime j hj a ha).sub (htime j hj b hb))).symm
       _ = _ := by
         apply intervalIntegral.integral_congr_ae

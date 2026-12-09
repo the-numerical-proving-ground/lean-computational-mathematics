@@ -35,10 +35,10 @@ theorem integral_bilinear_sum_eq_sum_l2_inner
     (U : Fin m → Lp ℝ 2 μ) (V : Fin n → Lp ℝ 2 μ) :
     (∫ ω, ∑ i, ∑ j, A i j * U i ω * V j ω ∂μ) =
       ∑ i, ∑ j, A i j * ⟪U i, V j⟫_ℝ := by
-  rw [integral_finset_sum]
+  rw [integral_finsetSum]
   · apply Finset.sum_congr rfl
     intro i _
-    rw [integral_finset_sum]
+    rw [integral_finsetSum]
     · apply Finset.sum_congr rfl
       intro j _
       have hinter :
@@ -56,7 +56,7 @@ theorem integral_bilinear_sum_eq_sum_l2_inner
         simpa only [inner_real_eq_mul] using h
       simpa only [mul_assoc] using hmul.const_mul (A i j)
   · intro i _
-    exact integrable_finset_sum _ fun j _ => by
+    exact integrable_finsetSum _ fun j _ => by
       have h := MeasureTheory.L2.integrable_inner (𝕜 := ℝ) (U i) (V j)
       have hmul : Integrable (fun ω => U i ω * V j ω) μ := by
         simpa only [inner_real_eq_mul] using h

@@ -105,9 +105,9 @@ theorem integrable_realMatrixOperatorNorm_of_entries
     ((continuous_realMatrixOperatorNorm m n).measurable.comp_aemeasurable
       hAmeas).aestronglyMeasurable
   have hSum : Integrable (fun ω => ∑ i, ∑ j, |A ω i j|) μ := by
-    apply integrable_finset_sum
+    apply integrable_finsetSum
     intro i _hi
-    apply integrable_finset_sum
+    apply integrable_finsetSum
     intro j _hj
     exact (hInt (i, j)).abs
   apply hSum.mono' hMeas

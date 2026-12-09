@@ -50,8 +50,8 @@ theorem meanVector_affineTransform
   funext i
   change (∫ ω, m i + ∑ j, A i j * X j ω ∂μ) =
     m i + ∑ j, A i j * ∫ ω, X j ω ∂μ
-  rw [integral_add (integrable_const _) (integrable_finset_sum _ fun j _ =>
-    (hX j).const_mul _), integral_const, integral_finset_sum]
+  rw [integral_add (integrable_const _) (integrable_finsetSum _ fun j _ =>
+    (hX j).const_mul _), integral_const, integral_finsetSum]
   · simp_rw [integral_const_mul]
     simp
   · intro j _
@@ -68,14 +68,10 @@ theorem covarianceMatrix_affineTransform
       A * Covariance.covarianceMatrix μ X * A.transpose := by
   funext i j
   rw [Covariance.covarianceMatrix_apply]
-  have hi : MemLp (fun ω => ∑ k, A i k * X k ω) 2 μ := by
-    convert memLp_finset_sum' Finset.univ fun k _ => (hX k).const_mul (A i k) using 1
-    ext ω
-    simp
-  have hj : MemLp (fun ω => ∑ k, A j k * X k ω) 2 μ := by
-    convert memLp_finset_sum' Finset.univ fun k _ => (hX k).const_mul (A j k) using 1
-    ext ω
-    simp
+  have hi : MemLp (fun ω => ∑ k, A i k * X k ω) 2 μ :=
+    memLp_finsetSum Finset.univ fun k _ => (hX k).const_mul (A i k)
+  have hj : MemLp (fun ω => ∑ k, A j k * X k ω) 2 μ :=
+    memLp_finsetSum Finset.univ fun k _ => (hX k).const_mul (A j k)
   change cov[fun ω => m i + ∑ k, A i k * X k ω,
     fun ω => m j + ∑ k, A j k * X k ω; μ] = _
   rw [covariance_const_add_left (hi.integrable (by norm_num)) (m i),
@@ -127,9 +123,7 @@ theorem centeredLinearTransform_memLp
   have hY : ∀ j, MemLp (fun ω => A i j * (X j ω - m j)) 2 μ := by
     intro j
     exact ((hX j).sub (memLp_const _)).const_mul _
-  convert memLp_finset_sum' Finset.univ (fun j _ => hY j) using 1
-  ext ω
-  simp
+  exact memLp_finsetSum Finset.univ fun j _ => hY j
 
 /-- An affine image of a centered isotropic vector has the prescribed affine
 mean and covariance factor. -/
@@ -149,8 +143,7 @@ theorem mean_covariance_affineTransform_of_centered_isotropic
   · rw [covarianceMatrix_affineTransform m A X hX,
       Covariance.covarianceMatrix_eq_secondMomentMatrix X hX hMean, hIso,
       Matrix.mul_one]
-    have hAT : A.transpose = A := by
-      simpa [Matrix.conjTranspose_eq_transpose_of_trivial] using hA.1
+    have hAT : A.transpose = A := hA.1.isSymm.eq
     rw [hAT]
 
 /-- Whitening by the inverse of a positive-semidefinite covariance factor
@@ -165,15 +158,14 @@ theorem centered_isotropic_centeredLinearTransform_inverse
     (hB : B.PosSemidef) (hBunit : IsUnit B) :
     Covariance.meanVector μ (centeredLinearTransform m B⁻¹ X) = 0 ∧
       Isotropy.IsIsotropic μ (centeredLinearTransform m B⁻¹ X) := by
-  letI := hBunit.invertible
+  let := hBunit.invertible
   have hMoments := mean_covariance_centeredLinearTransform m B⁻¹ X hX
   have hMeanWhite :
       Covariance.meanVector μ (centeredLinearTransform m B⁻¹ X) = 0 := by
     rw [hMoments.1, hMean]
     simp
   refine ⟨hMeanWhite, ?_⟩
-  have hBT : B.transpose = B := by
-    simpa [Matrix.conjTranspose_eq_transpose_of_trivial] using hB.1
+  have hBT : B.transpose = B := hB.1.isSymm.eq
   have hCovWhite :
       Covariance.covarianceMatrix μ (centeredLinearTransform m B⁻¹ X) = 1 := by
     rw [hMoments.2, hCov, Matrix.transpose_nonsing_inv, hBT]

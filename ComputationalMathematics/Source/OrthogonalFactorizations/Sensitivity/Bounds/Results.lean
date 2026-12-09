@@ -511,7 +511,7 @@ theorem economyQR_scaledRVariation_gram_identity {m n : ℕ}
       rectangularGram (add Q D) =
         rectMatMul (finiteTranspose S) S := by
     rw [hfac]
-    simpa [matMulRect_eq_rectMatMul] using
+    simpa [matMulRect_eq_rectMatMul] using!
       (rectangularGram_matMulRect_of_orthonormal_left
         hpert.orthonormal S)
   have hleft :
@@ -600,7 +600,7 @@ theorem economyQR_scaledRVariation_frob_quadratic_majorant {m n : ℕ}
     let RinvM : Matrix (Fin n) (Fin n) ℝ := Rinv
     have hmul : RM * RinvM = 1 := by
       ext i j
-      simpa [RM, RinvM, Matrix.mul_apply, rectMatMul, idMatrix] using
+      simpa [RM, RinvM, Matrix.mul_apply, rectMatMul, idMatrix] using!
         hInv.2 i j
     letI : Invertible RM := invertibleOfRightInverse RM RinvM hmul
     have hRblock : Matrix.BlockTriangular RM id := by
@@ -670,7 +670,7 @@ theorem economyQR_scaledRVariation_frob_quadratic_majorant {m n : ℕ}
             rectMatMul (finiteTranspose Q) D i j +
               rectMatMul (finiteTranspose D) Q i j) +
             frobNormRect (rectMatMul (finiteTranspose D) D) := by
-        simpa [E, normalizedGramForcing] using h123
+        simpa [E, normalizedGramForcing] using! h123
       _ ≤
           (frobNormRect (rectMatMul (finiteTranspose Q) D) +
             frobNormRect (rectMatMul (finiteTranspose D) Q)) +
@@ -818,7 +818,7 @@ theorem upper_inverse_of_isInverse {n : ℕ}
   let RinvM : Matrix (Fin n) (Fin n) ℝ := Rinv
   have hmul : RM * RinvM = 1 := by
     ext i j
-    simpa [RM, RinvM, Matrix.mul_apply, rectMatMul, idMatrix] using hInv.2 i j
+    simpa [RM, RinvM, Matrix.mul_apply, rectMatMul, idMatrix] using! hInv.2 i j
   letI : Invertible RM := invertibleOfRightInverse RM RinvM hmul
   have hRblock : Matrix.BlockTriangular RM id := by
     intro i j hji

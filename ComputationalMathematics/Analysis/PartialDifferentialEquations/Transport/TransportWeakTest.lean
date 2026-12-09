@@ -59,8 +59,7 @@ private theorem transport_integrable_bounded_mul_compact
 private theorem transport_test_direction_continuous
     (test : ℝ × ℝ → ℝ) (htest : ContDiff ℝ 1 test) (v : ℝ × ℝ) :
     Continuous (fun z => fderiv ℝ test z v) := by
-  exact (htest.continuous_fderiv_apply one_ne_zero).comp
-    (continuous_id.prodMk continuous_const)
+  exact (htest.continuous_fderiv one_ne_zero).clm_apply continuous_const
 
 private theorem transport_test_curve_hasDerivAt
     (test : ℝ × ℝ → ℝ) (htest : ContDiff ℝ 1 test)
@@ -68,7 +67,7 @@ private theorem transport_test_curve_hasDerivAt
     HasDerivAt (fun τ => test (y + speed * τ, τ))
       (fderiv ℝ test (y + speed * t, t) (speed, 1)) t := by
   have hcurve : HasDerivAt (fun τ : ℝ => (y + speed * τ, τ)) (speed, 1) t := by
-    simpa only [mul_one] using
+    simpa only [mul_one] using!
       (((hasDerivAt_id t).const_mul speed).const_add y).prodMk (hasDerivAt_id t)
   exact HasFDerivAt.comp_hasDerivAt (f := fun τ : ℝ => (y + speed * τ, τ)) t
     (htest.differentiable one_ne_zero (y + speed * t, t)).hasFDerivAt hcurve

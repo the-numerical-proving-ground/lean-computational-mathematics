@@ -1,4 +1,4 @@
-import Mathlib.Data.Real.Basic
+import Mathlib.Basic.Real.Basic
 import Mathlib.Algebra.BigOperators.Group.Finset.Basic
 import Mathlib.Algebra.Order.BigOperators.Group.Finset
 import Mathlib.Algebra.BigOperators.Ring.Finset
@@ -94,7 +94,7 @@ theorem residualRankOnePerturbation_solves (n : ℕ)
       ∑ j : Fin n,
         residualRankOnePerturbation n (fun i => b i - ∑ j, A i j * y j) y i j *
           y j = residualVec n A y b i := by
-    simpa [residualVec] using hmul
+    simpa [residualVec] using! hmul
   unfold ΔA
   calc
     (∑ j : Fin n,

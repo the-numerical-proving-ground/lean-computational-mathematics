@@ -132,7 +132,7 @@ theorem fl_householderQR_R_diag_nonzero_of_source_left_inverse_small
     fl_householderQRPanel_R_columnwise_backward_error_gammaPanelGrowth_of_global_gammaValid
       fp n n A (by simpa using hn) (by simpa [K] using hvalid)
   obtain ⟨dA, hR, hdAfrob0, _hdAcol⟩ := hQR.result
-  have hQ : IsOrthogonal n Q := by simpa [Q] using hQR.orth
+  have hQ : IsOrthogonal n Q := by simpa [Q] using! hQR.orth
   have hG0 : 0 <= G := by
     simpa [G, K] using gamma_nonneg fp hvalid
   have hnormA0 : 0 <= normA := complexMatrixOp2_nonneg _
@@ -195,7 +195,7 @@ theorem fl_householderQR_R_diag_nonzero_of_source_left_inverse_small
       congrArg (rectMatMulVec Aplus) hxy
   have hRmat : R = rectMatMul (matTranspose Q) Apert := by
     ext i j
-    simpa [R, Q, Apert, rectMatMul, matMulRect] using hR i j
+    simpa [R, Q, Apert, rectMatMul, matMulRect] using! hR i j
   have hQQT : rectMatMul Q (matTranspose Q) = idMatrix n := by
     ext i j
     exact hQ.right_inv i j
@@ -223,7 +223,7 @@ theorem fl_householderQR_R_diag_nonzero_of_source_left_inverse_small
   let RM : Matrix (Fin n) (Fin n) Real := fun i j => R i j
   have hLRmat : LM * RM = 1 := by
     ext i j
-    simpa [LM, RM, Matrix.mul_apply, idMatrix] using hLR i j
+    simpa [LM, RM, Matrix.mul_apply, idMatrix] using! hLR i j
   have hdet : Matrix.det (R : Matrix (Fin n) (Fin n) Real) ≠ 0 := by
     have hunit : IsUnit RM.det := Matrix.isUnit_det_of_left_inverse hLRmat
     simpa [RM] using (isUnit_iff_ne_zero.mp hunit)

@@ -82,8 +82,7 @@ and the separately conditional full characteristic-CFL physical realization. -/
 theorem burgersGodunovAlgorithm : BurgersGodunovAlgorithmSpecification := by
   refine ⟨?_, ?_, burgersOleinikBound, burgersPhysicalFluctuations, ?_, ?_⟩
   · have hderiv (state : ℝ) : HasDerivAt (fun q : ℝ => q ^ 2 / 2) state state := by
-      convert ((hasDerivAt_id state).pow 2).div_const 2 using 1
-      norm_num
+      convert ((hasDerivAt_id state).pow 2).div_const 2 using 1 <;> norm_num [id]
     intro state
     refine ⟨hderiv state, ?_⟩
     have heq : deriv (fun q : ℝ => q ^ 2 / 2) = fun q => q :=
@@ -97,10 +96,10 @@ theorem burgersGodunovAlgorithm : BurgersGodunovAlgorithmSpecification := by
       burgersSelectedField_localL1_initialTrace left right, ?_, ?_⟩
     · intro x time htime
       by_cases horder : left ≤ right
-      · simp only [burgersSelectedField, if_pos horder,
+      · simp only [burgersSelectedField, ite_eq_left horder,
           burgersRarefactionGlobalCandidate_positive left right x time htime,
           burgersRarefactionForward, burgersRarefactionProfile]
-      · simp only [burgersSelectedField, if_neg horder, travelingWave,
+      · simp only [burgersSelectedField, ite_eq_right horder, travelingWave,
           riemannData, ite_self, sub_neg]
     · rintro rfl x time _
       exact burgersSelectedField_constant left x time

@@ -2,6 +2,7 @@
 SPDX-License-Identifier: MIT
 -/
 
+import Mathlib.Analysis.Calculus.Deriv.Mul
 import ComputationalMathematics.Source.ConservationLaws.WavePropagation.ShearWaveMotionSystemTarget
 import ComputationalMathematics.Source.ConservationLaws.Models.LongitudinalMixedPartials
 import Mathlib.Tactic

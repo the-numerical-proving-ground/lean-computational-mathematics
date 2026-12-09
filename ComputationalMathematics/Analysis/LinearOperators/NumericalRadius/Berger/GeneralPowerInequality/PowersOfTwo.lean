@@ -2,7 +2,7 @@ import Mathlib.Analysis.CStarAlgebra.Matrix
 import Mathlib.Analysis.Complex.Polynomial.Basic
 import Mathlib.Analysis.InnerProductSpace.LinearMap
 import Mathlib.Analysis.InnerProductSpace.Rayleigh
-import Mathlib.Data.Real.Pointwise
+import Mathlib.Basic.Real.Pointwise
 import Mathlib.FieldTheory.IsAlgClosed.Basic
 import ComputationalMathematics.Analysis.LinearOperators.NumericalRadius.Berger.PowerTwo
 import ComputationalMathematics.Analysis.LinearOperators.NumericalRadius.Core.Basic

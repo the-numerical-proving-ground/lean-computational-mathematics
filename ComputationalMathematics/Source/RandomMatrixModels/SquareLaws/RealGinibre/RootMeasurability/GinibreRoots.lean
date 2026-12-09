@@ -213,7 +213,7 @@ theorem realEigenvalueCount_eq_complexTupleRealCount_of_relation
       complexMatrixCharpoly A by rfl, hroots, Multiset.filter_map,
       Multiset.card_map, Multiset.card_map] at hc
   simp only [Function.comp_apply] at hc
-  simpa only [mem_range_complexOfReal_iff] using hc.symm
+  simpa only [mem_range_complexOfReal_iff] using! hc.symm
 
 theorem mem_complexRootTupleCountProjection_iff
     (n k : ℕ) (A : GinibreRawMatrix n) :
@@ -300,7 +300,7 @@ theorem realEigenvalueBelowCount_eq_complexTupleRealBelowCount_of_relation
   simp only [Multiset.filter_filter, Multiset.filter_map,
     Multiset.card_map, Function.comp_apply] at hft
   simpa only [mem_range_complexOfReal_iff, Complex.ofRealHom_eq_coe,
-    Complex.ofReal_re, and_comm] using hft.symm
+    Complex.ofReal_re, and_comm] using! hft.symm
 
 theorem mem_complexRootTupleBelowCountProjection_iff
     (n k : ℕ) (p : GinibreRawMatrix n × ℝ) :

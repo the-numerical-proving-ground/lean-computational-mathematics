@@ -113,8 +113,8 @@ theorem hilbertCentralDelannoy_log_rate :
     have hpow : 0 < b ^ (2 * n) := pow_pos hb _
     have hbase : b ^ (2 * n) ≤ (n + 1 : ℝ) * hilbertCentralDelannoy n := by
       simpa [b] using hilbertCentralDelannoy_lower n
-    have hlog := Real.strictMonoOn_log.monotoneOn hpow
-      (mul_pos hs hD) hbase
+    have hlog : Real.log (b ^ (2 * n)) ≤ Real.log ((n + 1 : ℝ) * hilbertCentralDelannoy n) :=
+      Real.strictMonoOn_log.monotoneOn hpow (mul_pos hs hD) hbase
     rw [Real.log_pow, Real.log_mul hs.ne' hD.ne'] at hlog
     rw [show 2 * Real.log b - Real.log (n + 1 : ℝ) / (n : ℝ) =
       ((n : ℝ) * (2 * Real.log b) - Real.log (n + 1 : ℝ)) / (n : ℝ) by
@@ -129,7 +129,8 @@ theorem hilbertCentralDelannoy_log_rate :
     have hpow : 0 < b ^ (2 * n) := pow_pos hb _
     have hbase : hilbertCentralDelannoy n ≤ b ^ (2 * n) := by
       simpa [b] using hilbertCentralDelannoy_upper n
-    have hlog := Real.strictMonoOn_log.monotoneOn hD hpow hbase
+    have hlog : Real.log (hilbertCentralDelannoy n) ≤ Real.log (b ^ (2 * n)) :=
+      Real.strictMonoOn_log.monotoneOn hD hpow hbase
     rw [Real.log_pow] at hlog
     apply (div_le_iff₀ hnR).2
     push_cast at hlog
@@ -211,8 +212,9 @@ theorem opNorm2_hilbertInverseFormula_log_rate :
       linarith
     have hsqpos : 0 < hilbertCentralDelannoy n ^ 2 := sq_pos_of_pos hDpos
     have hfacpos : (0 : ℝ) < (n + 1) ^ 2 := by positivity
-    have hlog := Real.strictMonoOn_log.monotoneOn hsqpos
-      (mul_pos hfacpos hoppos) hbase'
+    have hlog : Real.log (hilbertCentralDelannoy n ^ 2) ≤
+        Real.log ((n + 1 : ℝ) ^ 2 * opNorm2 (hilbertInverseFormula (n + 1))) :=
+      Real.strictMonoOn_log.monotoneOn hsqpos (mul_pos hfacpos hoppos) hbase'
     rw [Real.log_pow, Real.log_mul hfacpos.ne' hoppos.ne', Real.log_pow] at hlog
     rw [show
       2 * (Real.log (hilbertCentralDelannoy n) / (n : ℝ)) -
@@ -250,7 +252,9 @@ theorem opNorm2_hilbertInverseFormula_log_rate :
           opNorm2 (hilbertInverseFormula (n + 1)) ≤ 0 :=
         mul_nonpos_of_nonneg_of_nonpos hfacpos.le hople
       linarith
-    have hlog := Real.strictMonoOn_log.monotoneOn hoppos hrhspos hupper'
+    have hlog : Real.log (opNorm2 (hilbertInverseFormula (n + 1))) ≤
+        Real.log ((n + 1 : ℝ) ^ 3 * hilbertCentralDelannoy (n + 1) ^ 2) :=
+      Real.strictMonoOn_log.monotoneOn hoppos hrhspos hupper'
     rw [Real.log_mul (show ((n + 1 : ℝ) ^ 3) ≠ 0 by positivity)
       (show hilbertCentralDelannoy (n + 1) ^ 2 ≠ 0 by positivity),
       Real.log_pow, Real.log_pow] at hlog

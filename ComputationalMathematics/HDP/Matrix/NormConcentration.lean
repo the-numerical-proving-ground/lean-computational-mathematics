@@ -206,7 +206,7 @@ theorem exists_uniformNormDeviation_quarterNet_tail :
       simpa using hN.1 x hxN
     have htail := hfixed A hK hMeas hLp hIso hPsi hIndep (fun j => x j) hx hu
     simpa [E, p, ← NumStability.HDP.Vector.Spherical.norm_toLp_eq_vecNorm2]
-      using htail
+      using! htail
   have hsubset :
       {ω | ∃ x : EuclideanSpace ℝ (Fin n), ‖x‖ = 1 ∧
         6 * u < |‖Matrix.toEuclideanLin (A ω) x‖ - Real.sqrt (m : ℝ)|} ⊆

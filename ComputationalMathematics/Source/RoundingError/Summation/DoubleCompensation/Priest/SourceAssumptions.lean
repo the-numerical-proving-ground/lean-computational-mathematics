@@ -614,7 +614,7 @@ theorem priestFinite_stepDefect_abs_le_combine
         (priestFinite_stepTrace fmt x state).upsilon = _
     exact priestFinite_add_agrees_safe fmt hops.z
   rw [hz]
-  simpa [sub_sub] using priestDB_add_defect_bound
+  simpa [sub_sub] using! priestDB_add_defect_bound
     (kahanFF_model fmt)
     (priestFinite_stepTrace fmt x state).u
     (priestFinite_stepTrace fmt x state).upsilon

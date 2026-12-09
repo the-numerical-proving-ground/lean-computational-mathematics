@@ -155,14 +155,14 @@ theorem exists_diag_infNorm_conj_lt_one_of_quasiUpperTriangular
         simp
       · -- same block: factor is 1
         have hne : δ ^ (p i) ≠ 0 := (pow_pos hδpos _).ne'
-        rw [if_pos heq]
+        rw [ite_eq_left heq]
         have hval : (δ ^ (p i))⁻¹ * C i j * δ ^ (p j) = C i j := by
           rw [heq, mul_comm ((δ ^ (p i))⁻¹) (C i j), mul_assoc, inv_mul_cancel₀ hne, mul_one]
         rw [hval]
         have h1 : 0 ≤ δ * |C i j| := by positivity
         linarith
       · -- later block: factor δ^{p j - p i} ≤ δ
-        rw [if_neg (by omega : ¬ p j = p i), add_zero]
+        rw [ite_eq_right (by omega : ¬ p j = p i), add_zero]
         have hne : δ ^ (p i) ≠ 0 := (pow_pos hδpos _).ne'
         have hfac : (δ ^ (p i))⁻¹ * C i j * δ ^ (p j)
             = δ ^ (p j - p i) * C i j := by
@@ -219,11 +219,11 @@ theorem compBlock_quasiLower (n r : ℕ) (C : Fin n → Fin n → ℝ) (pblk : F
   unfold compBlock
   by_cases hi : (i : ℕ) < r
   · -- row masked, but then LHS of `hlt` has RHS `0`, impossible since nothing `< 0`
-    rw [if_pos hi] at hlt; exact absurd hlt (Nat.not_lt_zero _)
+    rw [ite_eq_left hi] at hlt; exact absurd hlt (Nat.not_lt_zero _)
   · by_cases hj : (j : ℕ) < r
-    · rw [if_pos (Or.inr hj)]
-    · rw [if_neg (not_or.mpr ⟨hi, hj⟩)]
-      rw [if_neg hj, if_neg hi] at hlt
+    · rw [ite_eq_left (Or.inr hj)]
+    · rw [ite_eq_right (not_or.mpr ⟨hi, hj⟩)]
+      rw [ite_eq_right hj, ite_eq_right hi] at hlt
       exact hClower i j hi hj hlt
 
 /-- The masked complement block `compBlock n r C` is block-contractive for the
@@ -247,11 +247,11 @@ theorem compBlock_blockContractive (n r : ℕ) (C : Fin n → Fin n → ℝ) (pb
     refine le_trans (le_of_eq ?_) hρ0
     refine Finset.sum_eq_zero ?_
     intro j _
-    have : compBlock n r C i j = 0 := by unfold compBlock; rw [if_pos (Or.inl hi)]
+    have : compBlock n r C i j = 0 := by unfold compBlock; rw [ite_eq_left (Or.inl hi)]
     rw [this, abs_zero]
   · -- complement row: block sum of |compBlock| = complement block sum of |C|
     refine le_trans (le_of_eq ?_) (hCblock i hi)
-    rw [if_neg hi]
+    rw [ite_eq_right hi]
     -- restrict the LHS sum to the complement columns (masked columns contribute 0),
     -- then match with the complement block filter of `C`.
     rw [← Finset.sum_filter_add_sum_filter_not
@@ -264,7 +264,7 @@ theorem compBlock_blockContractive (n r : ℕ) (C : Fin n → Fin n → ℝ) (pb
       intro j hj
       rw [Finset.mem_filter] at hj
       have hjr : (j : ℕ) < r := not_not.mp hj.2
-      have : compBlock n r C i j = 0 := by unfold compBlock; rw [if_pos (Or.inr hjr)]
+      have : compBlock n r C i j = 0 := by unfold compBlock; rw [ite_eq_left (Or.inr hjr)]
       rw [this, abs_zero]
     rw [hzero, add_zero]
     -- now both are sums over complement columns with pblk j = pblk i
@@ -273,10 +273,10 @@ theorem compBlock_blockContractive (n r : ℕ) (C : Fin n → Fin n → ℝ) (pb
       simp only [Finset.mem_filter, Finset.mem_univ, true_and]
       constructor
       · rintro ⟨heq, hjr⟩
-        rw [if_neg hjr] at heq
+        rw [ite_eq_right hjr] at heq
         exact ⟨hjr, heq⟩
       · rintro ⟨hjr, hpj⟩
-        exact ⟨by rw [if_neg hjr]; exact hpj, hjr⟩
+        exact ⟨by rw [ite_eq_right hjr]; exact hpj, hjr⟩
     · intro j hj
       rw [Finset.mem_filter] at hj
       have hjr : ¬(j : ℕ) < r := hj.2.1

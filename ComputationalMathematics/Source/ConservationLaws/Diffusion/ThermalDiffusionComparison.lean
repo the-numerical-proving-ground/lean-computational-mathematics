@@ -33,7 +33,7 @@ theorem thermalDiffusionComparison : thermalDiffusionComparisonTarget := by
   · intro temperature capacity conductivity capacityGradient temperatureGradient x t S
       _hx _hunique hcapacity htemperature
     constructor
-    · simpa only [thermalEnergyDensity] using hcapacity.mul htemperature
+    · simpa only [thermalEnergyDensity] using! hcapacity.mul htemperature
     · simp only [fourierHeatFlux, fickFlux]
       constructor <;> intro h <;> nlinarith [h]
   · refine ⟨fun x => x + 2, fun _ _ => 1, ?_, ?_, ?_, ?_, ?_, ?_⟩
@@ -43,7 +43,7 @@ theorem thermalDiffusionComparison : thermalDiffusionComparisonTarget := by
     · intro x t
       norm_num
     · exact hasDerivAt_const 0 1
-    · simpa only [thermalEnergyDensity, mul_one] using
+    · simpa only [thermalEnergyDensity, mul_one] using!
         (hasDerivAt_id (0 : ℝ)).add_const 2
     · unfold fourierHeatFlux fickFlux
       intro h

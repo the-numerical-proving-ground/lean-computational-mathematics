@@ -1,5 +1,6 @@
 import Mathlib.Probability.Distributions.Gaussian.Real
 import Mathlib.MeasureTheory.Constructions.Pi
+import ComputationalMathematics.Analysis.Probability.MathlibCompatibility
 
 /-!
 # Translation of finite product Gaussian measures

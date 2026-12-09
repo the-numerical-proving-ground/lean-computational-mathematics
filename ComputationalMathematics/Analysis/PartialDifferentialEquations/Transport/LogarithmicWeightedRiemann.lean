@@ -29,7 +29,7 @@ import Mathlib.Analysis.ODE.Gronwall
 import Mathlib.Analysis.SpecialFunctions.ExpDeriv
 import Mathlib.Analysis.SpecialFunctions.Log.Deriv
 import Mathlib.Data.Matrix.Mul
-import Mathlib.Data.Real.Basic
+import Mathlib.Basic.Real.Basic
 import Mathlib.MeasureTheory.Function.JacobianOneDim
 import Mathlib.MeasureTheory.Integral.IntervalIntegral.AbsolutelyContinuousFun
 import Mathlib.MeasureTheory.Measure.Lebesgue.EqHaar
@@ -74,7 +74,7 @@ theorem positive_log_weighted_intervalIntegral {m : ℕ}
     ((Real.hasDerivAt_exp y).sub_const 1).hasDerivWithinAt
   have himage : f '' domain = Set.Icc a b := by
     have h := ((Real.continuous_exp.sub continuous_const).continuousOn).image_Icc_of_monotoneOn hlog hm
-    simpa only [f,domain,Real.exp_log ha,Real.exp_log hb,add_sub_cancel_right] using h
+    simpa only [f,domain,Pi.sub_apply,Real.exp_log ha,Real.exp_log hb,add_sub_cancel_right] using! h
   have hcomp : (fun y => Real.exp y • g (f y)) = profile := by
     funext y
     simp only [g,f,sub_add_cancel,Real.log_exp,smul_smul,
@@ -226,7 +226,7 @@ theorem positive_speed_weighted_classical_residual {m : ℕ}
     filter_upwards [hnear] with ξ hξ
     rw [smul_smul,mul_inv_cancel₀ hξ.ne',one_smul]
   refine ⟨?_,hqx.congr_of_eventuallyEq heq,?_⟩
-  · simpa only [Pi.smul_apply] using hqt.const_smul ((x+1)⁻¹)
+  · simpa only [Pi.smul_apply] using! hqt.const_smul ((x+1)⁻¹)
   · constructor
     · intro h
       have hs := congrArg (fun v => (x+1) • v) h

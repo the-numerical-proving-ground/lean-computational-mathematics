@@ -52,6 +52,7 @@ def OperationalCanonicalGaussianModelCertificate (m n : ℕ) : Prop :=
     Integrable (fun ω ↦ canonicalNoise ω i j) μ ∧
       (∫ ω, canonicalNoise ω i j ∂μ) = 0
 
+set_option maxHeartbeats 700000 in
 /-- Exact producer assembly, with no new Gaussian probability argument. -/
 theorem operationalCanonicalGaussianModelCertificate (m n : ℕ) :
     OperationalCanonicalGaussianModelCertificate m n := by

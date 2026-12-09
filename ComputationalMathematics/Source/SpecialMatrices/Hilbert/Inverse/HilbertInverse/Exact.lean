@@ -74,7 +74,7 @@ theorem hilbert_inverse_abs_term_eq_telescoper_sub
   by_cases hkj : k = j
   · subst k
     simp only [hilbertInverseTelescoper, show j < j + 1 by omega,
-      show ¬j < j by omega, if_pos]
+      show ¬j < j by omega, ite_eq_left]
     rw [show j + 1 + i = (i + j) + 1 by omega, Nat.factorial_succ]
     rw [show j + 1 + j = (2 * j) + 1 by omega, Nat.factorial_succ]
     simp only [Nat.add_sub_cancel_left, Nat.sub_self, Nat.factorial_zero,

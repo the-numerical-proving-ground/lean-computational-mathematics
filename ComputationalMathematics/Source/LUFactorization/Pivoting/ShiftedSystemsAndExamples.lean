@@ -332,7 +332,7 @@ theorem totalNonnegative_det_nonneg {n : ℕ}
     intro i j hij
     simpa [rows] using hij
   have h := hTN n rows rows hrows hrows
-  simpa [rows] using h
+  simpa [rows] using! h
 
 /-- a nonsingular totally nonnegative matrix has positive
 determinant.  This adapts the source hypothesis "A is nonsingular" to the
@@ -388,15 +388,7 @@ theorem principalBlock_determinantal_inequality_full
       Matrix.det (leadingPrincipalBlock (Matrix.of A) n) *
         Matrix.det (trailingPrincipalBlock (Matrix.of A) n) := by
   simp [leadingPrincipalBlock, trailingPrincipalBlock]
-  have htrail :
-      Matrix.det (fun i j : Fin (n - n) => A ⟨n + ↑i, by omega⟩ ⟨n + ↑j, by omega⟩) =
-        1 := by
-    haveI : IsEmpty (Fin (n - n)) := by
-      rw [Nat.sub_self]
-      infer_instance
-    exact Matrix.det_isEmpty
-  rw [htrail, mul_one]
-  change Matrix.det (fun i j : Fin n => A i j) ≤ Matrix.det (fun i j : Fin n => A i j)
+  change (Matrix.of A).det ≤ (Matrix.of A).det
   exact le_rfl
 
 /-- appendix determinant-inequality step. Once the
@@ -543,7 +535,7 @@ theorem totalNonnegative_twoByTwoSubmatrix_det_nonneg {n : ℕ}
     fin_cases a <;> fin_cases b <;> simp [cols] at hab ⊢
     exact hj
   have h := hTN 2 rows cols hrow hcol
-  convert h using 1
+  convert h using 1 <;> rfl
 
 /-- in the `3 by 3` case a totally nonnegative matrix with
 positive determinant has a positive middle diagonal entry.  This is the local
@@ -1379,7 +1371,7 @@ theorem adjacentOffdiag01Natural_det_nonneg {m : ℕ}
     simp [cols]
     omega
   have h := hTN (m + 1) rows cols hrows hcols
-  simpa [adjacentOffdiag01Natural, rows, cols] using h
+  simpa [adjacentOffdiag01Natural, rows, cols] using! h
 
 /-- support**, total nonnegativity gives nonnegativity of the
 natural-order `[1, ..., m+1]` by `[0, ..., m]` off-diagonal bordered minor. -/
@@ -1399,7 +1391,7 @@ theorem adjacentOffdiag10Natural_det_nonneg {m : ℕ}
     intro i j hij
     simpa [cols] using hij
   have h := hTN (m + 1) rows cols hrows hcols
-  simpa [adjacentOffdiag10Natural, rows, cols] using h
+  simpa [adjacentOffdiag10Natural, rows, cols] using! h
 
 /-- support**, the reordered Desnanot block matrix is the
 natural source matrix reindexed by `[1, ..., m, 0, m+1]`. -/
@@ -1979,7 +1971,7 @@ theorem adjacent_desnanot_inequality_of_offdiag_product_nonneg
         Matrix.det (Matrix.of A : Matrix (Fin (m + 2)) (Fin (m + 2)) ℝ) := by
     simpa [M, B, C, D, adjacentMiddleBlock,
       adjacentEndpointCols, adjacentEndpointRows,
-      adjacentEndpointBlock] using
+      adjacentEndpointBlock] using!
       det_middleEndpoints_fromBlocks_eq_source A
   have hlead :
       Matrix.det
@@ -1992,7 +1984,7 @@ theorem adjacent_desnanot_inequality_of_offdiag_product_nonneg
             (Matrix.of A : Matrix (Fin (m + 2)) (Fin (m + 2)) ℝ) (m + 1)) := by
     simpa [M, B, C, D, adjacentMiddleBlock,
       adjacentEndpointCols, adjacentEndpointRows,
-      adjacentEndpointBlock, endpointIndex] using
+      adjacentEndpointBlock, endpointIndex] using!
       det_middleEndpoint0_fromBlocks_eq_leadingPrincipalBlock A
   have htrail :
       Matrix.det
@@ -2005,7 +1997,7 @@ theorem adjacent_desnanot_inequality_of_offdiag_product_nonneg
             (Matrix.of A : Matrix (Fin (m + 2)) (Fin (m + 2)) ℝ) 1) := by
     simpa [M, B, C, D, adjacentMiddleBlock,
       adjacentEndpointCols, adjacentEndpointRows,
-      adjacentEndpointBlock, endpointIndex] using
+      adjacentEndpointBlock, endpointIndex] using!
       det_middleEndpoint1_fromBlocks_eq_trailingPrincipalBlock A
   rw [hfull, hlead, htrail] at hineq
   simpa [M] using hineq
@@ -2094,7 +2086,7 @@ theorem colDiagDominant_firstSchurComplement_det_ne_zero {m : ℕ}
       Matrix.det
         (fun r c : Fin m => firstSchurUpdate A 0 (rows r) (rows c)) ≠ 0 :=
     (mul_ne_zero_iff.mp hmul_ne).2
-  simpa [hschurMatrix] using hschur_ne
+  simpa [hschurMatrix] using! hschur_ne
 
 /-- / upper-Hessenberg GEPP trace support**, nonsingularity is
 preserved by the first partial-pivot row swap and Schur-complement reduction. -/
@@ -3274,7 +3266,7 @@ theorem CompletePivotGECPUTrace_exists_CompletePermutedLUFactSpec_maxEntryNorm_l
           htauExt
       have hpivotB : B 0 0 ≠ 0 := by
         simpa [B, Aperm, sigmaExt, tauExt, rowColPermutedMatrix,
-          rowPermutedMatrix, colPermutedMatrix] using hpivot
+          rowPermutedMatrix, colPermutedMatrix] using! hpivot
       have hschur :
           luFirstSchurComplement B =
             rowColPermutedMatrix S sigma₁ tau₁ := by
@@ -3436,7 +3428,7 @@ theorem CompletePivotGECPUTrace_exists_CompletePermutedLUFactSpec_L_bound_maxEnt
           htauExt
       have hpivotB : B 0 0 ≠ 0 := by
         simpa [B, Aperm, sigmaExt, tauExt, rowColPermutedMatrix,
-          rowPermutedMatrix, colPermutedMatrix] using hpivot
+          rowPermutedMatrix, colPermutedMatrix] using! hpivot
       have hschur :
           luFirstSchurComplement B =
             rowColPermutedMatrix S sigma₁ tau₁ := by
@@ -8130,7 +8122,7 @@ theorem RookPivotGEUTrace_exists_CompletePermutedLUFactSpec_L_bound_maxEntryNorm
           htauExt
       have hpivotB : B 0 0 ≠ 0 := by
         simpa [B, Aperm, sigmaExt, tauExt, rowColPermutedMatrix,
-          rowPermutedMatrix, colPermutedMatrix] using hpivot
+          rowPermutedMatrix, colPermutedMatrix] using! hpivot
       have hschur :
           luFirstSchurComplement B =
             rowColPermutedMatrix S sigma₁ tau₁ := by
@@ -11393,7 +11385,7 @@ theorem PartialPivotGEPPUTrace_exists_PermutedLUFactSpec_L_bound_maxEntryNorm_le
           hsigmaExt
       have hpivotB : B 0 0 ≠ 0 := by
         simpa [B, Aperm, sigmaExt, rowPermutedMatrix,
-          firstPivotRowSwap] using hpivot
+          firstPivotRowSwap] using! hpivot
       have hschur :
           luFirstSchurComplement B =
             rowPermutedMatrix S sigma₁ := by
@@ -11644,7 +11636,7 @@ theorem wilkinson_source_bound_exists_of_PartialPivotGEPPUTrace
     have hdet_col :=
       rowColPermutedMatrix_det_ne_zero A hLU.perm hid hdet
     simpa [idp, rowColPermutedMatrix, colPermutedMatrix]
-      using hdet_col
+      using! hdet_col
   have hU_diag : ∀ i : Fin n, U_hat i i ≠ 0 :=
     (permutedLUFactSpec_det_ne_zero_iff_pivots_ne_zero hLU).mp hdet_row
   refine ⟨L_hat, U_hat, sigma, hLU, hL_bound, ?_⟩
@@ -11799,7 +11791,7 @@ theorem exists_PermutedLUFactSpec_L_bound_growth_le_pow_two_of_det_ne_zero
     have hdet_col :=
       rowColPermutedMatrix_det_ne_zero A hLU.perm hid hdet
     simpa [idp, rowColPermutedMatrix, colPermutedMatrix]
-      using hdet_col
+      using! hdet_col
   have hU_diag : ∀ i : Fin n, U_hat i i ≠ 0 :=
     (permutedLUFactSpec_det_ne_zero_iff_pivots_ne_zero hLU).mp hdet_row
   exact ⟨L_hat, U_hat, sigma, hLU, hL_bound, hU_diag, hBmax, hgrowth⟩
@@ -12229,7 +12221,7 @@ theorem pivotingGrowthSup_partial_le_pow_two
     pivotingGrowthSup
         PivotingGrowthKind.partialPivoting n ≤
       (2 : ℝ) ^ (n - 1) := by
-  simpa [pivotingGrowthSup, pivotingGrowthValues] using
+  simpa [pivotingGrowthSup, pivotingGrowthValues] using!
     partialPivotingUTraceGrowthSup_le_pow_two hn
 
 /-- **Growth-factor source family / **, indexed
@@ -12240,7 +12232,7 @@ theorem pivotingGrowthSup_complete_le_wilkinsonBound_of_le_two
     pivotingGrowthSup
         PivotingGrowthKind.completePivoting n ≤
       completePivotWilkinsonBound n := by
-  simpa [pivotingGrowthSup, pivotingGrowthValues] using
+  simpa [pivotingGrowthSup, pivotingGrowthValues] using!
     completePivotingUTraceGrowthSup_le_wilkinsonBound_of_le_two
       hn hle
 
@@ -12252,7 +12244,7 @@ theorem pivotingGrowthSup_complete_le_wilkinsonBound_of_eq_one
     pivotingGrowthSup
         PivotingGrowthKind.completePivoting n ≤
       completePivotWilkinsonBound n := by
-  simpa [pivotingGrowthSup, pivotingGrowthValues] using
+  simpa [pivotingGrowthSup, pivotingGrowthValues] using!
     completePivotingUTraceGrowthSup_le_wilkinsonBound_of_eq_one
       hn hone
 
@@ -12269,7 +12261,7 @@ theorem pivotingGrowthSup_complete_le_wilkinsonBound_of_trace_bound
     pivotingGrowthSup
         PivotingGrowthKind.completePivoting n ≤
       completePivotWilkinsonBound n := by
-  simpa [pivotingGrowthSup, pivotingGrowthValues] using
+  simpa [pivotingGrowthSup, pivotingGrowthValues] using!
     completePivotingUTraceGrowthSup_le_wilkinsonBound_of_trace_bound
       hn hsharp
 
@@ -12280,7 +12272,7 @@ theorem pivotingGrowthSup_rook_le_fosterBound_of_le_two
     pivotingGrowthSup
         PivotingGrowthKind.rookPivoting n ≤
       rookPivotFosterBound n := by
-  simpa [pivotingGrowthSup, pivotingGrowthValues] using
+  simpa [pivotingGrowthSup, pivotingGrowthValues] using!
     rookPivotingUTraceGrowthSup_le_fosterBound_of_le_two hn hle
 
 /-- **Growth-factor source family / **, indexed rook-pivoting
@@ -12290,7 +12282,7 @@ theorem pivotingGrowthSup_rook_le_fosterBound_of_eq_one
     pivotingGrowthSup
         PivotingGrowthKind.rookPivoting n ≤
       rookPivotFosterBound n := by
-  simpa [pivotingGrowthSup, pivotingGrowthValues] using
+  simpa [pivotingGrowthSup, pivotingGrowthValues] using!
     rookPivotingUTraceGrowthSup_le_fosterBound_of_eq_one hn hone
 
 /-- **Growth-factor source family / **, indexed source-family
@@ -12306,7 +12298,7 @@ theorem pivotingGrowthSup_rook_le_fosterBound_of_trace_bound
     pivotingGrowthSup
         PivotingGrowthKind.rookPivoting n ≤
       rookPivotFosterBound n := by
-  simpa [pivotingGrowthSup, pivotingGrowthValues] using
+  simpa [pivotingGrowthSup, pivotingGrowthValues] using!
     rookPivotingUTraceGrowthSup_le_fosterBound_of_trace_bound
       hn hsharp
 
@@ -12604,7 +12596,7 @@ theorem tracePivotingGrowthSup_complete_le_wilkinsonBound_of_le_two
     tracePivotingGrowthSup
         TracePivotingGrowthKind.completePivoting n ≤
       completePivotWilkinsonBound n := by
-  simpa [tracePivotingGrowthSup, tracePivotingGrowthValues] using
+  simpa [tracePivotingGrowthSup, tracePivotingGrowthValues] using!
     completePivotingUTraceGrowthSup_le_wilkinsonBound_of_le_two
       hn hle
 
@@ -12616,7 +12608,7 @@ theorem tracePivotingGrowthSup_complete_le_wilkinsonBound_of_eq_one
     tracePivotingGrowthSup
         TracePivotingGrowthKind.completePivoting n ≤
       completePivotWilkinsonBound n := by
-  simpa [tracePivotingGrowthSup, tracePivotingGrowthValues] using
+  simpa [tracePivotingGrowthSup, tracePivotingGrowthValues] using!
     completePivotingUTraceGrowthSup_le_wilkinsonBound_of_eq_one
       hn hone
 
@@ -12633,7 +12625,7 @@ theorem tracePivotingGrowthSup_complete_le_wilkinsonBound_of_trace_bound
     tracePivotingGrowthSup
         TracePivotingGrowthKind.completePivoting n ≤
       completePivotWilkinsonBound n := by
-  simpa [tracePivotingGrowthSup, tracePivotingGrowthValues] using
+  simpa [tracePivotingGrowthSup, tracePivotingGrowthValues] using!
     completePivotingUTraceGrowthSup_le_wilkinsonBound_of_trace_bound
       hn hsharp
 
@@ -12649,7 +12641,7 @@ theorem tracePivotingGrowthSup_rook_le_fosterBound_of_le_two
     tracePivotingGrowthSup
         TracePivotingGrowthKind.rookPivoting n ≤
       rookPivotFosterBound n := by
-  simpa [tracePivotingGrowthSup, tracePivotingGrowthValues] using
+  simpa [tracePivotingGrowthSup, tracePivotingGrowthValues] using!
     rookPivotingUTraceGrowthSup_le_fosterBound_of_le_two hn hle
 
 /-- **Growth-factor source family / **, generic trace-family
@@ -12659,7 +12651,7 @@ theorem tracePivotingGrowthSup_rook_le_fosterBound_of_eq_one
     tracePivotingGrowthSup
         TracePivotingGrowthKind.rookPivoting n ≤
       rookPivotFosterBound n := by
-  simpa [tracePivotingGrowthSup, tracePivotingGrowthValues] using
+  simpa [tracePivotingGrowthSup, tracePivotingGrowthValues] using!
     rookPivotingUTraceGrowthSup_le_fosterBound_of_eq_one hn hone
 
 /-- **Growth-factor source family / **, generic trace-family
@@ -12675,7 +12667,7 @@ theorem tracePivotingGrowthSup_rook_le_fosterBound_of_trace_bound
     tracePivotingGrowthSup
         TracePivotingGrowthKind.rookPivoting n ≤
       rookPivotFosterBound n := by
-  simpa [tracePivotingGrowthSup, tracePivotingGrowthValues] using
+  simpa [tracePivotingGrowthSup, tracePivotingGrowthValues] using!
     rookPivotingUTraceGrowthSup_le_fosterBound_of_trace_bound
       hn hsharp
 
@@ -13275,7 +13267,7 @@ theorem HessenbergGEPPUTrace_exists_PermutedLUFactSpec_L_bound_growth_le
     have hdet_col :=
       rowColPermutedMatrix_det_ne_zero A hLU.perm hid hdet
     simpa [idp, rowColPermutedMatrix, colPermutedMatrix]
-      using hdet_col
+      using! hdet_col
   have hU_diag : ∀ i : Fin n, U_hat i i ≠ 0 :=
     (permutedLUFactSpec_det_ne_zero_iff_pivots_ne_zero hLU).mp hdet_row
   exact ⟨L_hat, U_hat, sigma, hLU, hL_bound, hU_diag, hBmax, hgrowth⟩
@@ -13514,7 +13506,7 @@ theorem hessenbergGEPPUTraceGrowthSup_le_pivotingGrowthSup_partial
     hessenbergGEPPUTraceGrowthSup n ≤
       pivotingGrowthSup
         PivotingGrowthKind.partialPivoting n := by
-  simpa [pivotingGrowthSup, pivotingGrowthValues] using
+  simpa [pivotingGrowthSup, pivotingGrowthValues] using!
     hessenbergGEPPUTraceGrowthSup_le_partialPivotingUTraceGrowthSup hn
 
 /-- / growth-factor source family**, trace-only supremum
@@ -13525,7 +13517,7 @@ theorem hessenbergGEPPUTraceGrowthSup_le_tracePivotingGrowthSup_partial
     hessenbergGEPPUTraceGrowthSup n ≤
       tracePivotingGrowthSup
         TracePivotingGrowthKind.partialPivoting n := by
-  simpa [tracePivotingGrowthSup, tracePivotingGrowthValues] using
+  simpa [tracePivotingGrowthSup, tracePivotingGrowthValues] using!
     hessenbergGEPPUTraceGrowthSup_le_partialPivotingUTraceGrowthSup hn
 
 /-- column diagonally dominant nonsingular matrices have an
@@ -14382,7 +14374,7 @@ theorem matrix_colDiagDom_exists_LUFactSpec_growth_bound_3
         ∑ k : Fin n, |L i k| * |U k j| ≤ 3 * |A i j|) := by
   obtain ⟨L, U, hLU, hL_bound, hGrowth⟩ :=
     colDiagDom_exists_LUFactSpec_growth_bound_3
-      A (by simpa using hdetA) hA_tridiag hColDom
+      A (by simpa using! hdetA) hA_tridiag hColDom
   exact ⟨L, U, hLU, hL_bound, hGrowth⟩
 
 /-- native Matrix form of the column-dominant
@@ -14402,7 +14394,7 @@ theorem matrix_colDiagDom_exists_LUFactSpec_growthFactorEntry_le_three
       growthFactorEntry hn A U hAmax ≤ 3 := by
   obtain ⟨L, U, hLU, hL_bound, hGrowth, hρ⟩ :=
     colDiagDom_exists_LUFactSpec_growthFactorEntry_le_three
-      hn A (by simpa using hdetA) hA_tridiag hColDom hAmax
+      hn A (by simpa using! hdetA) hA_tridiag hColDom hAmax
   exact ⟨L, U, hLU, hL_bound, hGrowth, hρ⟩
 
 /-- native Matrix form of the column-dominant
@@ -14423,7 +14415,7 @@ theorem matrix_colDiagDom_exists_LUFactSpec_growthFactorEntry_le_three_exists_hA
       growthFactorEntry hn A U hAmax ≤ 3 := by
   obtain ⟨hAmax, L, U, hLU, hL_bound, hGrowth, hρ⟩ :=
     colDiagDom_exists_LUFactSpec_growthFactorEntry_le_three_exists_hAmax
-      hn A (by simpa using hdetA) hA_tridiag hColDom
+      hn A (by simpa using! hdetA) hA_tridiag hColDom
   exact ⟨hAmax, L, U, hLU, hL_bound, hGrowth, hρ⟩
 
 /-- native Matrix form of the row-dominant tridiagonal
@@ -14440,7 +14432,7 @@ theorem matrix_rowDiagDom_exists_LUFactSpec_growth_bound_3
         ∑ k : Fin n, |L i k| * |U k j| ≤ 3 * |A i j|) := by
   obtain ⟨L, U, hLU, hGrowth⟩ :=
     rowDiagDom_exists_LUFactSpec_growth_bound_3
-      A (by simpa using hdetA) hA_tridiag hRowDom
+      A (by simpa using! hdetA) hA_tridiag hRowDom
   exact ⟨L, U, hLU, hGrowth⟩
 
 /-- native Matrix form of the row-dominant tridiagonal
@@ -14459,7 +14451,7 @@ theorem matrix_rowDiagDom_exists_LUFactSpec_growthFactorEntry_le_three
       growthFactorEntry hn A U hAmax ≤ 3 := by
   obtain ⟨L, U, hLU, hGrowth, hρ⟩ :=
     rowDiagDom_exists_LUFactSpec_growthFactorEntry_le_three
-      hn A (by simpa using hdetA) hA_tridiag hRowDom hAmax
+      hn A (by simpa using! hdetA) hA_tridiag hRowDom hAmax
   exact ⟨L, U, hLU, hGrowth, hρ⟩
 
 /-- native Matrix form of the row-dominant tridiagonal
@@ -14478,7 +14470,7 @@ theorem matrix_rowDiagDom_exists_LUFactSpec_growthFactorEntry_le_three_exists_hA
       growthFactorEntry hn A U hAmax ≤ 3 := by
   obtain ⟨hAmax, L, U, hLU, hGrowth, hρ⟩ :=
     rowDiagDom_exists_LUFactSpec_growthFactorEntry_le_three_exists_hAmax
-      hn A (by simpa using hdetA) hA_tridiag hRowDom
+      hn A (by simpa using! hdetA) hA_tridiag hRowDom
   exact ⟨hAmax, L, U, hLU, hGrowth, hρ⟩
 
 /-- source-data column-dominant exact-LU componentwise
@@ -15961,7 +15953,7 @@ theorem lu_unique_of_leadingPrincipalBlock_det_ne_zero {n : ℕ}
       exact Fin.elim0 k
     · have hdet : Matrix.det (Matrix.of A : Matrix (Fin n) (Fin n) ℝ) ≠ 0 := by
         have hlead_full := hlead n le_rfl hn0
-        simpa using hlead_full
+        simpa using! hlead_full
       exact hLU₁.det_ne_zero_iff_U_diag_ne_zero.mp hdet
   exact lu_unique_of_pivots_ne_zero hLU₁ hLU₂ hUdiag
 
@@ -16607,7 +16599,7 @@ private theorem quadraticForm_embedded_leading_kernel_eq_zero
         _ = ∑ j : Fin k,
             (A (Fin.castLE (Nat.le_of_lt hk) i)
               (Fin.castLE (Nat.le_of_lt hk) j) : ℂ) * (v j : ℂ) := by
-              simpa [kk, z] using hprefix
+              simpa [kk, z] using! hprefix
     have hcast_sum :
         ((∑ j : Fin k,
             A (Fin.castLE (Nat.le_of_lt hk) i) (Fin.castLE (Nat.le_of_lt hk) j) *
@@ -16640,7 +16632,7 @@ private theorem quadraticForm_embedded_leading_kernel_eq_zero
         star ((v i : ℂ)) *
           complexMatrixVecMul (complexOfReal A) z
             (Fin.castLE (Nat.le_of_lt hk) i) := by
-          simpa [kk, z] using hprefix_outer
+          simpa [kk, z] using! hprefix_outer
     _ = 0 := by
           simp [hinner]
 
@@ -16711,7 +16703,7 @@ theorem totalNonnegative_threeByThreeSubmatrix_det_nonneg {n : ℕ}
     · exact lt_trans hj₁ hj₂
     · exact hj₂
   have h := hTN 3 rows cols hrow hcol
-  convert h using 1
+  convert h using 1 <;> rfl
 
 /-- source total nonnegativity and a positive pivot imply
 nonnegativity of every `2 by 2` minor of the first Schur update whose rows and
@@ -17146,7 +17138,7 @@ theorem principalBlock_determinantal_inequality_one_of_totalNonnegative :
           have hlead_pos :=
             leadingPrincipalBlock_det_pos_of_totalNonnegative_det_ne_zero
               (Nat.succ m + 2) A hTN hdet (m + 2) (by omega) (by omega)
-          simpa [L, leadingPrincipalBlock] using hlead_pos
+          simpa [L, leadingPrincipalBlock] using! hlead_pos
         have hL_trailing_middle :
             Matrix.det
                 (trailingPrincipalBlock
@@ -17273,7 +17265,7 @@ theorem tailBlock_totalNonnegative {m : ℕ}
   have hrows : StrictMono (fun i : Fin m => (Fin.succ i : Fin (m + 1)).val) := by
     intro i j hij
     simpa using hij
-  simpa [tailBlock] using
+  simpa [tailBlock] using!
     totalNonnegative_submatrix
       (A := A) hTN (rows := fun i : Fin m => Fin.succ i)
       (cols := fun i : Fin m => Fin.succ i) hrows hrows
@@ -17544,7 +17536,7 @@ theorem principalBlock_determinantal_inequality_of_totalNonnegative :
                 (leadingPrincipalBlock
                   (Matrix.of T : Matrix (Fin m) (Fin m) ℝ) k) := by
           intro k hk hk0
-          simpa [leadingPrincipalBlock, hk] using
+          simpa [leadingPrincipalBlock, hk] using!
             leadingPrincipalBlock_det_pos_of_totalNonnegative_det_ne_zero
               m T hT_TN hTdet_ne k hk hk0
         have htail_ineq :
@@ -17594,7 +17586,7 @@ theorem principalBlock_determinantal_inequality_of_totalNonnegative :
                   (leadingPrincipalBlock
                     (Matrix.of A : Matrix (Fin (m + 1)) (Fin (m + 1)) ℝ) (q + 1)) *
                 Matrix.det (Matrix.of T : Matrix (Fin m) (Fin m) ℝ) := by
-          simpa [a, b, T, leadingPrincipalBlock] using hchain
+          simpa [a, b, T, leadingPrincipalBlock] using! hchain
         have hlead_nonneg :
             0 ≤ Matrix.det
               (leadingPrincipalBlock
@@ -17852,7 +17844,7 @@ theorem lu_exists_nonnegative_of_totalNonnegative_and_leadingPrincipalBlock_pos 
         have hnonneg :
             0 ≤ Matrix.det
               (fun i j : Fin k => S (Fin.castLE hk i) (Fin.castLE hk j)) := by
-          simpa [leadingPrincipalBlock, hk, S] using hnonneg_block
+          simpa [leadingPrincipalBlock, hk, S] using! hnonneg_block
         have hne :
             Matrix.det
               (fun i j : Fin k => S (Fin.castLE hk i) (Fin.castLE hk j)) ≠ 0 := by
@@ -17890,9 +17882,9 @@ theorem lu_exists_nonnegative_of_totalNonnegative_and_properLeadingPrincipalBloc
   intro k hk hk0
   by_cases hkn : k = n
   · subst k
-    simpa using hdetA
+    simpa using! hdetA
   · have hklt : k < n := lt_of_le_of_ne hk hkn
-    simpa [leadingPrincipalBlock, Nat.le_of_lt hklt] using
+    simpa [leadingPrincipalBlock, Nat.le_of_lt hklt] using!
       hlead k hklt hk0
 
 /-- nonsingular totally nonnegative matrices have exact
@@ -18474,7 +18466,7 @@ theorem matrix_totalNonnegative_source_f_bound_of_RectDoolittleRoundedStageTrace
   matrix_nonnegative_lu_source_f_bound_of_RectDoolittleRoundedStageTrace_square_fl_triangular_solves_gamma_le
     fp n A L_hat U_hat b u hu hn hT
     (hasNonnegLUFactors_of_totalNonnegative_LUFactSpec_det_ne_zero
-      hTN (by simpa using hdetA) hLU)
+      hTN (by simpa using! hdetA) hLU)
     hdetA hU_budget_le hL_budget_le hγ_le_u
 
 /-- Matrix-facing total-nonnegative rounded-stage final
@@ -18505,7 +18497,7 @@ theorem matrix_totalNonnegative_source_h_bound_of_RectDoolittleRoundedStageTrace
   matrix_nonnegative_lu_source_h_bound_of_RectDoolittleRoundedStageTrace_square_fl_triangular_solves_gamma_le
     fp n A L_hat U_hat b u hu hu_lt_one hn hT
     (hasNonnegLUFactors_of_totalNonnegative_LUFactSpec_det_ne_zero
-      hTN (by simpa using hdetA) hLU)
+      hTN (by simpa using! hdetA) hLU)
     hdetA hU_budget_le hL_budget_le hγ_le_u
 
 /-- Matrix-facing total-nonnegative rounded-stage source
@@ -18602,7 +18594,7 @@ theorem matrix_totalNonnegative_source_f_bound_of_rectRoundedLoop_square_fl_tria
   matrix_nonnegative_lu_source_f_bound_of_rectRoundedLoop_square_fl_triangular_solves_gamma_le
     fp n A b u hu hn
     (hasNonnegLUFactors_of_totalNonnegative_LUFactSpec_det_ne_zero
-      hTN (by simpa using hdetA) hLU)
+      hTN (by simpa using! hdetA) hLU)
     hdetA hU_budget_le hL_budget_le hγ_le_u
 
 /-- Matrix-facing total-nonnegative executable rounded-loop
@@ -18642,7 +18634,7 @@ theorem matrix_totalNonnegative_source_h_bound_of_rectRoundedLoop_square_fl_tria
   matrix_nonnegative_lu_source_h_bound_of_rectRoundedLoop_square_fl_triangular_solves_gamma_le
     fp n A b u hu hu_lt_one hn
     (hasNonnegLUFactors_of_totalNonnegative_LUFactSpec_det_ne_zero
-      hTN (by simpa using hdetA) hLU)
+      hTN (by simpa using! hdetA) hLU)
     hdetA hU_budget_le hL_budget_le hγ_le_u
 
 /-- Matrix-facing total-nonnegative executable rounded-loop
@@ -19031,7 +19023,7 @@ theorem matrix_totalNonnegative_exists_source_h_bound_of_models
               Matrix.mulVec (fun i j => A i j + DeltaA i j) x_hat = b) := by
   obtain ⟨L_hat, U_hat, hLU, hL_nn, hU_nn, hOpt⟩ :=
     totalNonnegative_exists_LUFactSpec_optimal_growth
-      A hTN (by simpa using hdetA)
+      A hTN (by simpa using! hdetA)
   refine ⟨L_hat, U_hat, hLU, hL_nn, hU_nn, hOpt, ?_⟩
   intro y_hat x_hat b u hu hu_lt_one DeltaA_LU DeltaL DeltaU h20 h21
   exact matrix_source_h_bound_of_absLU_le_absA_and_matrix_models
@@ -19069,7 +19061,7 @@ theorem matrix_totalNonnegative_exists_source_f_bound_of_models
               Matrix.mulVec (fun i j => A i j + DeltaA i j) x_hat = b) := by
   obtain ⟨L_hat, U_hat, hLU, hL_nn, hU_nn, hOpt⟩ :=
     totalNonnegative_exists_LUFactSpec_optimal_growth
-      A hTN (by simpa using hdetA)
+      A hTN (by simpa using! hdetA)
   refine ⟨L_hat, U_hat, hLU, hL_nn, hU_nn, hOpt, ?_⟩
   intro y_hat x_hat b u hu DeltaA_LU DeltaL DeltaU h20 h21
   exact matrix_source_f_bound_of_absLU_le_absA_and_matrix_models
@@ -19309,7 +19301,7 @@ theorem matrix_totalNonnegative_exists_source_f_bound_actual_triangular_solves
             Matrix.mulVec (fun i j => A i j + DeltaA i j) x_hat = b) := by
   obtain ⟨L_hat, U_hat, hLU, hL_nn, hU_nn, hOpt⟩ :=
     totalNonnegative_exists_LUFactSpec_optimal_growth
-      A hTN (by simpa using hdetA)
+      A hTN (by simpa using! hdetA)
   refine ⟨L_hat, U_hat, hLU, hL_nn, hU_nn, hOpt, ?_⟩
   intro fp b u hu hn hγ_le_u
   simpa [one_mul] using
@@ -19340,7 +19332,7 @@ theorem matrix_totalNonnegative_exists_source_h_bound_actual_triangular_solves
             Matrix.mulVec (fun i j => A i j + DeltaA i j) x_hat = b) := by
   obtain ⟨L_hat, U_hat, hLU, hL_nn, hU_nn, hOpt⟩ :=
     totalNonnegative_exists_LUFactSpec_optimal_growth
-      A hTN (by simpa using hdetA)
+      A hTN (by simpa using! hdetA)
   refine ⟨L_hat, U_hat, hLU, hL_nn, hU_nn, hOpt, ?_⟩
   intro fp b u hu hu_lt_one hn hγ_le_u
   exact matrix_source_h_bound_of_LUFactSpec_fl_triangular_solves_gamma_le
@@ -20729,7 +20721,7 @@ theorem det_inv_selected_eq_det_complement_mul_inv_det_reindexed
     ((Matrix.isUnit_iff_isUnit_det M).mp hM_unit_mat).ne_zero
   have hD :
       Matrix.det M.toBlocks₂₂ ≠ 0 := by
-    simpa [M, eRows, eCols] using hcomp
+    simpa [M, eRows, eCols] using! hcomp
   have hblock :=
     det_inv_topLeft_fromBlocks_eq_det_D_mul_inv_det
       M.toBlocks₁₁ M.toBlocks₁₂ M.toBlocks₂₁ M.toBlocks₂₂
@@ -20893,7 +20885,7 @@ theorem checkerboardConjugate_minor_det_scale {n k : ℕ}
         ring
     _ = (∏ r : Fin k, sr r) *
         Matrix.det (fun r c : Fin k => M r c * sc c) := by
-          simpa using
+          simpa using!
             (Matrix.det_mul_column (R := ℝ) sr
               (A := fun r c : Fin k => M r c * sc c))
     _ = (∏ r : Fin k, sr r) *
@@ -20904,7 +20896,7 @@ theorem checkerboardConjugate_minor_det_scale {n k : ℕ}
           ring
     _ = (∏ r : Fin k, sr r) *
         ((∏ c : Fin k, sc c) * Matrix.det M) := by
-          simpa using (congrArg (fun x => (∏ r : Fin k, sr r) * x)
+          simpa using! (congrArg (fun x => (∏ r : Fin k, sr r) * x)
             (Matrix.det_mul_row (R := ℝ) sc M))
     _ = (∏ r : Fin k, alternatingSign (rows r)) *
         Matrix.det (fun r c : Fin k => A (rows r) (cols c)) *
@@ -21108,7 +21100,7 @@ theorem checkerboardConjugate_nonsingInv_minor_nonneg_of_complement_det_ne_zero_
             (fun r c : Fin k =>
               (Matrix.of A : Matrix (Fin n) (Fin n) ℝ)⁻¹ (rows r) (cols c)) *
           sc := by
-    simpa [nonsingInv, sr, sc] using hscale
+    simpa [nonsingInv, sr, sc] using! hscale
   have hsr_sq : sr * sr = 1 := by
     dsimp [sr]
     rw [← Finset.prod_mul_distrib]
@@ -21272,7 +21264,7 @@ theorem checkerboardConjugate_nonsingInv_minor_nonneg
             (fun r c : Fin k =>
               (Matrix.of A : Matrix (Fin n) (Fin n) ℝ)⁻¹ (rows r) (cols c)) *
           sc := by
-    simpa [dJ, nonsingInv, sr, sc] using hscale
+    simpa [dJ, nonsingInv, sr, sc] using! hscale
   have hdet_reindex_raw :=
     det_selectionComplementEquiv_reindex_eq_perm_sign
       A hrows hcols
@@ -21507,7 +21499,7 @@ theorem checkerboardConjugate_nonsingInv_entry_nonneg_of_det_pos
   have hminor_nonneg :
       0 ≤ Matrix.det (M.submatrix j.succAbove i.succAbove) := by
     have h := hTN n rows cols hrows hcols
-    simpa [M, rows, cols] using h
+    simpa [M, rows, cols] using! h
   have hunit_pos : 0 < (↑hdet_unit.unit : ℝ) := by
     rw [hdet_unit.unit_spec]
     exact hdet_pos
@@ -21866,7 +21858,7 @@ theorem checkerboardConjugate_nonsingInv_codimOne_minor_nonneg
           (fun r c : Fin n =>
             nonsingInv (n + 1) A (p.succAbove r) (q.succAbove c)) =
         s * (Matrix.det B * A q p) := by
-    simpa [B] using hminor_B
+    simpa [B] using! hminor_B
   have hdet_checker :
       Matrix.det
           (fun r c : Fin n =>
@@ -22320,9 +22312,9 @@ theorem matrix_abs_lu_product_eq_abs_of_checkerboard_totalNonnegative_and_pos
   refine
     abs_lu_product_eq_abs_of_checkerboard_totalNonnegative_and_pos
       A hTNJ ?_ ?_
-  · simpa using hdetJ
+  · simpa using! hdetJ
   · intro k hk hk0
-    simpa using hleadJ k hk hk0
+    simpa using! hleadJ k hk hk0
 
 /-- Matrix-facing checkerboard route with the
 principal-block determinant inequality exposed. -/
@@ -22351,9 +22343,9 @@ theorem matrix_abs_lu_product_eq_abs_of_checkerboard_principalBlock_inequalities
   refine
     abs_lu_product_eq_abs_of_checkerboard_principalBlock_inequalities
       A hTNJ ?_ ?_
-  · simpa using hdetJ
+  · simpa using! hdetJ
   · intro k hk hk0
-    simpa using hineqJ k hk hk0
+    simpa using! hineqJ k hk hk0
 
 /-- / **, Matrix-facing uniqueness-upgraded
 checkerboard route with positive leading principal blocks. -/
@@ -22373,9 +22365,9 @@ theorem matrix_checkerboard_totalNonnegative_LUFactSpec_abs_product_eq_abs_of_po
   refine
     checkerboard_totalNonnegative_LUFactSpec_abs_product_eq_abs_of_pos
       A L_hat U_hat hTNJ ?_ ?_ hLU
-  · simpa using hdetJ
+  · simpa using! hdetJ
   · intro k hk hk0
-    simpa using hleadJ k hk hk0
+    simpa using! hleadJ k hk hk0
 
 /-- / **, Matrix-facing uniqueness-upgraded
 checkerboard route with the determinant inequality exposed. -/
@@ -22399,9 +22391,9 @@ theorem matrix_checkerboard_totalNonnegative_LUFactSpec_abs_product_eq_abs_of_pr
   refine
     checkerboard_totalNonnegative_LUFactSpec_abs_product_eq_abs_of_principalBlock_inequalities
       A L_hat U_hat hTNJ ?_ ?_ hLU
-  · simpa using hdetJ
+  · simpa using! hdetJ
   · intro k hk hk0
-    simpa using hineqJ k hk hk0
+    simpa using! hineqJ k hk hk0
 
 /-- / **, checkerboard total-nonnegative
 exact-certificate growth consequence: every exact no-pivot LU certificate of
@@ -22550,9 +22542,9 @@ theorem matrix_checkerboard_totalNonnegative_LUFactSpec_growthFactorEntry_le_one
   refine
     checkerboard_totalNonnegative_LUFactSpec_growthFactorEntry_le_one_of_principalBlock_inequalities
       hn A L_hat U_hat hAmax hTNJ ?_ ?_ hLU
-  · simpa using hdetJ
+  · simpa using! hdetJ
   · intro k hk hk0
-    simpa using hineqJ k hk hk0
+    simpa using! hineqJ k hk hk0
 
 /-- / **, Matrix-facing checkerboard growth package
 with a supplied positive max-entry denominator. -/
@@ -22579,9 +22571,9 @@ theorem matrix_checkerboard_totalNonnegative_exists_LUFactSpec_growthFactorEntry
   refine
     checkerboard_totalNonnegative_exists_LUFactSpec_growthFactorEntry_le_one_of_principalBlock_inequalities
       hn A hTNJ ?_ ?_ hAmax
-  · simpa using hdetJ
+  · simpa using! hdetJ
   · intro k hk hk0
-    simpa using hineqJ k hk hk0
+    simpa using! hineqJ k hk hk0
 
 /-- / **, Matrix-facing checkerboard growth package
 with the positive max-entry denominator derived from `det(J A J) > 0`. -/
@@ -22608,9 +22600,9 @@ theorem matrix_checkerboard_totalNonnegative_exists_LUFactSpec_growthFactorEntry
   refine
     checkerboard_totalNonnegative_exists_LUFactSpec_growthFactorEntry_le_one_exists_hAmax
       hn A hTNJ ?_ ?_
-  · simpa using hdetJ
+  · simpa using! hdetJ
   · intro k hk hk0
-    simpa using hineqJ k hk hk0
+    simpa using! hineqJ k hk hk0
 
 /-- / **, checkerboard total-nonnegative
 rounded-stage source `f(u)` bound from an exact supplied stage certificate. -/
@@ -23577,8 +23569,8 @@ theorem matrix_checkerboard_totalNonnegative_exists_source_h_bound_of_models
               Matrix.mulVec (fun i j => A i j + DeltaA i j) x_hat = b) := by
   obtain ⟨L, U, hLU, hOpt⟩ :=
     abs_lu_product_eq_abs_of_checkerboard_principalBlock_inequalities
-      A hTNJ (by simpa using hdetJ)
-      (fun k hk hk0 => by simpa using hineqJ k hk hk0)
+      A hTNJ (by simpa using! hdetJ)
+      (fun k hk hk0 => by simpa using! hineqJ k hk hk0)
   let L_hat : Matrix (Fin n) (Fin n) ℝ := luFactorCheckerboardConjugate L
   let U_hat : Matrix (Fin n) (Fin n) ℝ := luFactorCheckerboardConjugate U
   have hLU_hat : LUFactSpec n A L_hat U_hat := hLU
@@ -23630,8 +23622,8 @@ theorem matrix_checkerboard_totalNonnegative_exists_source_f_bound_of_models
               Matrix.mulVec (fun i j => A i j + DeltaA i j) x_hat = b) := by
   obtain ⟨L, U, hLU, hOpt⟩ :=
     abs_lu_product_eq_abs_of_checkerboard_principalBlock_inequalities
-      A hTNJ (by simpa using hdetJ)
-      (fun k hk hk0 => by simpa using hineqJ k hk hk0)
+      A hTNJ (by simpa using! hdetJ)
+      (fun k hk hk0 => by simpa using! hineqJ k hk hk0)
   let L_hat : Matrix (Fin n) (Fin n) ℝ := luFactorCheckerboardConjugate L
   let U_hat : Matrix (Fin n) (Fin n) ℝ := luFactorCheckerboardConjugate U
   have hLU_hat : LUFactSpec n A L_hat U_hat := hLU
@@ -23776,8 +23768,8 @@ theorem matrix_checkerboard_totalNonnegative_exists_source_f_bound_actual_triang
         0 < Matrix.det
           (Matrix.of (luFactorCheckerboardConjugate A) :
             Matrix (Fin n) (Fin n) ℝ) := by
-      simpa using hdetJ
-    simpa [checkerboardConjugate_det_eq A] using hdetJ_of
+      simpa using! hdetJ
+    simpa [checkerboardConjugate_det_eq A] using! hdetJ_of
   refine ⟨L_hat, U_hat, hLU, hOpt, ?_⟩
   intro fp b u hu hn hγ_le_u
   simpa [one_mul] using
@@ -23822,8 +23814,8 @@ theorem matrix_checkerboard_totalNonnegative_exists_source_h_bound_actual_triang
         0 < Matrix.det
           (Matrix.of (luFactorCheckerboardConjugate A) :
             Matrix (Fin n) (Fin n) ℝ) := by
-      simpa using hdetJ
-    simpa [checkerboardConjugate_det_eq A] using hdetJ_of
+      simpa using! hdetJ
+    simpa [checkerboardConjugate_det_eq A] using! hdetJ_of
   refine ⟨L_hat, U_hat, hLU, hOpt, ?_⟩
   intro fp b u hu hu_lt_one hn hγ_le_u
   exact matrix_source_h_bound_of_LUFactSpec_fl_triangular_solves_gamma_le
@@ -24253,9 +24245,9 @@ theorem matrix_abs_lu_product_eq_abs_of_nonsingInv_checkerboard_pos
   refine
     abs_lu_product_eq_abs_of_nonsingInv_checkerboard_pos
       A hTN ?_ ?_
-  · simpa using hdet
+  · simpa using! hdet
   · intro k hk hk0
-    simpa using hleadJ k hk hk0
+    simpa using! hleadJ k hk hk0
 
 /-- Matrix-facing nonsingular-inverse route with the
 principal-block determinant inequalities exposed. -/
@@ -24284,9 +24276,9 @@ theorem matrix_abs_lu_product_eq_abs_of_nonsingInv_principalBlock_inequalities
   refine
     abs_lu_product_eq_abs_of_nonsingInv_principalBlock_inequalities
       A hTN ?_ ?_
-  · simpa using hdet
+  · simpa using! hdet
   · intro k hk hk0
-    simpa using hineqJ k hk hk0
+    simpa using! hineqJ k hk hk0
 
 /-- Matrix-facing fully nonsingular-inverse
 total-nonnegative route. -/
@@ -24306,7 +24298,7 @@ theorem matrix_abs_lu_product_eq_abs_of_nonsingInv_totalNonnegative
   refine
     abs_lu_product_eq_abs_of_nonsingInv_totalNonnegative
       A hTN ?_
-  simpa using hdet
+  simpa using! hdet
 
 /-- / **, Matrix-facing uniqueness-upgraded
 nonsingular-inverse total-nonnegative route. -/
@@ -24321,7 +24313,7 @@ theorem matrix_nonsingInv_totalNonnegative_LUFactSpec_abs_product_eq_abs
   refine
     nonsingInv_totalNonnegative_LUFactSpec_abs_product_eq_abs
       A L_hat U_hat hTN ?_ hLU
-  simpa using hdet
+  simpa using! hdet
 
 /-- / **, nonsingular-inverse total-nonnegative
 rounded-stage source `f(u)` bound from an exact supplied stage certificate. -/
@@ -25048,7 +25040,7 @@ theorem matrix_nonsingInv_totalNonnegative_exists_source_h_bound_of_models
                 (fun i j => nonsingInv n A i j + DeltaA i j) x_hat = b) := by
   obtain ⟨L, U, hLU, hOpt⟩ :=
     abs_lu_product_eq_abs_of_nonsingInv_totalNonnegative
-      A hTN (by simpa using hdet)
+      A hTN (by simpa using! hdet)
   let L_hat : Matrix (Fin n) (Fin n) ℝ := luFactorCheckerboardConjugate L
   let U_hat : Matrix (Fin n) (Fin n) ℝ := luFactorCheckerboardConjugate U
   have hLU_hat : LUFactSpec n (nonsingInv n A) L_hat U_hat := hLU
@@ -25095,7 +25087,7 @@ theorem matrix_nonsingInv_totalNonnegative_exists_source_f_bound_of_models
                 (fun i j => nonsingInv n A i j + DeltaA i j) x_hat = b) := by
   obtain ⟨L, U, hLU, hOpt⟩ :=
     abs_lu_product_eq_abs_of_nonsingInv_totalNonnegative
-      A hTN (by simpa using hdet)
+      A hTN (by simpa using! hdet)
   let L_hat : Matrix (Fin n) (Fin n) ℝ := luFactorCheckerboardConjugate L
   let U_hat : Matrix (Fin n) (Fin n) ℝ := luFactorCheckerboardConjugate U
   have hLU_hat : LUFactSpec n (nonsingInv n A) L_hat U_hat := hLU
@@ -25217,8 +25209,8 @@ theorem matrix_nonsingInv_totalNonnegative_exists_source_f_bound_actual_triangul
     matrix_nonsingInv_totalNonnegative_exists_source_f_bound_of_models
       A hTN hdet
   have hdetInv : Matrix.det (nonsingInv n A) ≠ 0 := by
-    simpa using
-      (nonsingInv_det_ne_zero_of_det_ne_zero A (by simpa using hdet))
+    simpa using!
+      (nonsingInv_det_ne_zero_of_det_ne_zero A (by simpa using! hdet))
   refine ⟨L_hat, U_hat, hLU, hOpt, ?_⟩
   intro fp b u hu hn hγ_le_u
   simpa [one_mul] using
@@ -25253,8 +25245,8 @@ theorem matrix_nonsingInv_totalNonnegative_exists_source_h_bound_actual_triangul
     matrix_nonsingInv_totalNonnegative_exists_source_h_bound_of_models
       A hTN hdet
   have hdetInv : Matrix.det (nonsingInv n A) ≠ 0 := by
-    simpa using
-      (nonsingInv_det_ne_zero_of_det_ne_zero A (by simpa using hdet))
+    simpa using!
+      (nonsingInv_det_ne_zero_of_det_ne_zero A (by simpa using! hdet))
   refine ⟨L_hat, U_hat, hLU, hOpt, ?_⟩
   intro fp b u hu hu_lt_one hn hγ_le_u
   exact matrix_source_h_bound_of_LUFactSpec_fl_triangular_solves_gamma_le
@@ -26173,7 +26165,7 @@ lemma fosterS_spec {k : ℕ} (hk : 1 ≤ k) :
       luFactorFosterStage k (fosterS k) =
         fosterStageConst k := by
   unfold fosterS
-  rw [dif_pos hk]
+  rw [dite_eq_left hk]
   exact (existsUnique_fosterStage_root k hk).choose_spec.1
 
 lemma fosterS_nonneg {k : ℕ} (hk : 1 ≤ k) :
@@ -26193,7 +26185,7 @@ lemma fosterS_unique {k : ℕ} (hk : 1 ≤ k) {t : ℝ}
     t = fosterS k := by
   have hspec := fosterS_spec hk
   unfold fosterS at hspec ⊢
-  rw [dif_pos hk] at hspec ⊢
+  rw [dite_eq_left hk] at hspec ⊢
   exact (existsUnique_fosterStage_root k hk).choose_spec.2 t
     ⟨ht0, ht⟩
 
@@ -26691,7 +26683,7 @@ lemma fosterQ_spec {k r : ℕ} (hr : 1 ≤ r) {C : ℝ} (hC : 0 < C) :
     0 ≤ luFactorFosterQ k r C ∧
       fosterQStage k r (luFactorFosterQ k r C) = C := by
   unfold luFactorFosterQ
-  rw [dif_pos ⟨hr, hC⟩]
+  rw [dite_eq_left ⟨hr, hC⟩]
   exact (existsUnique_fosterQ_root k r hr hC).choose_spec.1
 
 lemma fosterQ_nonneg {k r : ℕ} (hr : 1 ≤ r) {C : ℝ}
@@ -26709,7 +26701,7 @@ lemma fosterQ_unique {k r : ℕ} (hr : 1 ≤ r) {C : ℝ} (hC : 0 < C)
     (ht : fosterQStage k r t = C) :
     t = luFactorFosterQ k r C := by
   unfold luFactorFosterQ
-  rw [dif_pos ⟨hr, hC⟩]
+  rw [dite_eq_left ⟨hr, hC⟩]
   exact (existsUnique_fosterQ_root k r hr hC).choose_spec.2 t
     ⟨ht0, ht⟩
 
@@ -26969,7 +26961,7 @@ lemma lead_prod_split {k h : ℕ} (hh : h ≤ k)
   have hlast : ¬ ((Fin.last k).val < h) := by
     simp [Fin.last]
     omega
-  rw [if_neg hlast, mul_one]
+  rw [ite_eq_right hlast, mul_one]
   apply Finset.prod_congr rfl
   intro i _
   congr 1
@@ -26987,7 +26979,7 @@ lemma tail_sum_split {k h : ℕ} (hh : h ≤ k)
   have hlast : ¬ ((Fin.last k).val < h) := by
     simp [Fin.last]
     omega
-  rw [if_pos hlast, add_comm]
+  rw [ite_eq_left hlast, add_comm]
   congr 1
 
 /-- Full-product splitting over `Fin (k+1)`. -/
@@ -27197,7 +27189,7 @@ lemma fosterPStar_spec {m : ℕ} {a C : ℝ} (ha : 0 ≤ a)
     0 ≤ fosterPStar m a C ∧
       fosterQShift m a (fosterPStar m a C) = C := by
   unfold fosterPStar
-  rw [dif_pos ⟨ha, hC⟩]
+  rw [dite_eq_left ⟨ha, hC⟩]
   exact (existsUnique_fosterQShift_root m ha hC).choose_spec.1
 
 lemma fosterPStar_unique {m : ℕ} {a C : ℝ} (ha : 0 ≤ a)
@@ -27205,7 +27197,7 @@ lemma fosterPStar_unique {m : ℕ} {a C : ℝ} (ha : 0 ≤ a)
     (ht : fosterQShift m a t = C) :
     t = fosterPStar m a C := by
   unfold fosterPStar
-  rw [dif_pos ⟨ha, hC⟩]
+  rw [dite_eq_left ⟨ha, hC⟩]
   exact (existsUnique_fosterQShift_root m ha hC).choose_spec.2 t
     ⟨ht0, ht⟩
 
@@ -27327,7 +27319,7 @@ lemma fosterBandValue_of_idx_zero {k : ℕ} (hk : 2 ≤ k) {C P : ℝ}
     fosterBandValue k C P = fosterV k C := by
   unfold fosterBandValue
   rw [hidx]
-  rw [if_pos (by omega : 0 + 2 ≤ k)]
+  rw [ite_eq_left (by omega : 0 + 2 ≤ k)]
   simp only [Nat.cast_zero, zero_mul, add_zero, pow_zero, Nat.sub_zero,
     div_one]
   unfold fosterV
@@ -27674,7 +27666,7 @@ theorem fosterQ_lt_succ :
 lemma fosterBandValue_one (C P : ℝ) :
     fosterBandValue 1 C P = C := by
   unfold fosterBandValue
-  rw [if_neg (by omega : ¬ (fosterBandIdx 1 C P + 2 ≤ 1))]
+  rw [ite_eq_right (by omega : ¬ (fosterBandIdx 1 C P + 2 ≤ 1))]
   simp
 
 /-- With Lemma A.3, the first band root is the least band root. -/
@@ -27792,7 +27784,7 @@ lemma fosterBandIdx_hat {k : ℕ} {C t : ℝ} (hC : 0 < C)
     ext r
     simp only [Finset.mem_insert, Finset.mem_Icc]
     omega
-  rw [hsplit, Finset.filter_insert, if_pos htQ]
+  rw [hsplit, Finset.filter_insert, ite_eq_left htQ]
   rw [Finset.card_insert_of_notMem (by
     intro hmem
     have := (Finset.mem_filter.mp hmem).1
@@ -27900,7 +27892,7 @@ lemma fosterBandValue_hat_compose {k : ℕ} (hk : 1 ≤ k)
   rw [hidx, ← hjhat]
   by_cases hband : jhat + 2 ≤ k
   · -- both if-branches
-    rw [if_pos hband, if_pos (by omega : jhat + 1 + 2 ≤ k + 1)]
+    rw [ite_eq_left hband, ite_eq_left (by omega : jhat + 1 + 2 ≤ k + 1)]
     have hpre : k + 1 - (jhat + 1) - 1 = k - jhat - 1 := by omega
     rw [hpre]
     have hscale := fosterPStar_scale (k - jhat - 1) (jhat + 1)
@@ -27918,7 +27910,7 @@ lemma fosterBandValue_hat_compose {k : ℕ} (hk : 1 ≤ k)
     rw [← hscale, hcast, hshift]
     ring
   · -- both else-branches: `(1+t)·Ĉ/t̂^(k-1) = C/t^k`
-    rw [if_neg hband, if_neg (by omega : ¬ (jhat + 1 + 2 ≤ k + 1))]
+    rw [ite_eq_right hband, ite_eq_right (by omega : ¬ (jhat + 1 + 2 ≤ k + 1))]
     rw [show k + 1 - 1 = k from by omega]
     have hth_pow : (t / (1 + t)) ^ (k - 1) =
         t ^ (k - 1) / (1 + t) ^ (k - 1) := div_pow t (1 + t) (k - 1)
@@ -28587,7 +28579,7 @@ lemma luFactorFosterBandValue_at_root {K j : ℕ} (hK : 2 ≤ K)
     exact fosterBandIdx_at_root hK (by omega) hC hCle
   unfold fosterBandValue
   rw [hidx_e]
-  rw [if_pos hjK]
+  rw [ite_eq_left hjK]
   have heq := fosterPStar_eq_at_edge (K := K) (j := j)
     (by omega) hC
   rw [← hedef] at heq
@@ -28632,7 +28624,7 @@ theorem fosterBandValue_antitone {K : ℕ} (hK : 2 ≤ K)
         unfold fosterBandValue
         rw [hidx, heq]
         by_cases hband : n + 2 ≤ K
-        · rw [if_pos hband, if_pos hband]
+        · rw [ite_eq_left hband, ite_eq_left hband]
           rcases eq_or_lt_of_le hPt with rfl | hPt'
           · exact le_refl _
           · apply mul_le_mul_of_nonneg_left ?_
@@ -28643,7 +28635,7 @@ theorem fosterBandValue_antitone {K : ℕ} (hK : 2 ≤ K)
                 hP_pos).mpr (hhighP (by omega)))
               ((fosterPStar_ge_tail_iff (by omega) hC
                 ht).mpr (hhigh (by omega)))
-        · rw [if_neg hband, if_neg hband]
+        · rw [ite_eq_right hband, ite_eq_right hband]
           apply div_le_div_of_nonneg_left (le_of_lt hC) (by positivity)
           exact pow_le_pow_left₀ (le_of_lt hP_pos) hPt (K - 1)
       · -- strictly lower band: descend through the left edge `e = q^(n)`
@@ -28672,7 +28664,7 @@ theorem fosterBandValue_antitone {K : ℕ} (hK : 2 ≤ K)
                   (1 + (n : ℝ) * t + fosterPStar (K - n - 1)
                     (1 + (n : ℝ) * t) (C / t ^ n)) := by
               unfold fosterBandValue
-              rw [hidx, if_pos hband]
+              rw [hidx, ite_eq_left hband]
             have hval_e := luFactorFosterBandValue_at_root (K := K)
               (j := n - 1) hK (by omega) hC hCle
             rw [show (n - 1) + 1 = n from by omega, ← hedef] at hval_e
@@ -28712,7 +28704,7 @@ theorem fosterBandValue_antitone {K : ℕ} (hK : 2 ≤ K)
             have hval_t : fosterBandValue K C t =
                 C / t ^ (K - 1) := by
               unfold fosterBandValue
-              rw [hidx, if_neg hband]
+              rw [hidx, ite_eq_right hband]
             -- the edge value in band-`n` shape equals `C/e^(K-1)`:
             -- for `n = K-1` this is `glue_last`; for `n ≥ K` the band
             -- index of `t` cannot exceed `K`, and `n ≤ K` forces `n = K`;
@@ -28746,7 +28738,7 @@ theorem fosterBandValue_antitone {K : ℕ} (hK : 2 ≤ K)
               have hval_e' : fosterBandValue K C e =
                   C / e ^ (K - 1) := by
                 unfold fosterBandValue
-                rw [hidx_e, if_neg (by omega)]
+                rw [hidx_e, ite_eq_right (by omega)]
               rw [hval_t, hval_e']
               apply div_le_div_of_nonneg_left (le_of_lt hC) (by positivity)
               exact pow_le_pow_left₀ (le_of_lt he_pos) (le_of_lt hQt)
@@ -29036,7 +29028,7 @@ theorem RookPivotGEUTrace_exists_spec_rook :
           htauExt
       have hpivotB : B 0 0 ≠ 0 := by
         simpa [B, Aperm, sigmaExt, tauExt, rowColPermutedMatrix,
-          rowPermutedMatrix, colPermutedMatrix] using
+          rowPermutedMatrix, colPermutedMatrix] using!
           hpivot
       have hschur :
           luFirstSchurComplement B =
@@ -31222,44 +31214,44 @@ lemma t3_head_30 :
           nlinarith [hl, hlog0]
         linarith [Real.exp_le_exp.mpr hsq]
 
+set_option maxHeartbeats 800000 in
 /-- **Foster (exponential form)**: `t_n ≤ (3/2)·e^{(3/4)ln²n}`
 for all `n ≥ 1`. -/
 theorem fosterT_le_exp {n : ℕ} (hn : 1 ≤ n) :
     luFactorFosterT n ≤
       3 / 2 * Real.exp (3 / 4 * Real.log (n : ℝ) ^ 2) := by
   by_cases h30 : n ≤ 30
-  · interval_cases n <;> push_cast <;>
-      first
-        | exact t3_head_1
-        | exact t3_head_2
-        | exact t3_head_3
-        | exact t3_head_4
-        | exact t3_head_5
-        | exact t3_head_6
-        | exact t3_head_7
-        | exact t3_head_8
-        | exact t3_head_9
-        | exact t3_head_10
-        | exact t3_head_11
-        | exact t3_head_12
-        | exact t3_head_13
-        | exact t3_head_14
-        | exact t3_head_15
-        | exact t3_head_16
-        | exact t3_head_17
-        | exact t3_head_18
-        | exact t3_head_19
-        | exact t3_head_20
-        | exact t3_head_21
-        | exact t3_head_22
-        | exact t3_head_23
-        | exact t3_head_24
-        | exact t3_head_25
-        | exact t3_head_26
-        | exact t3_head_27
-        | exact t3_head_28
-        | exact t3_head_29
-        | exact t3_head_30
+  · interval_cases n <;> push_cast
+    · exact t3_head_1
+    · exact t3_head_2
+    · exact t3_head_3
+    · exact t3_head_4
+    · exact t3_head_5
+    · exact t3_head_6
+    · exact t3_head_7
+    · exact t3_head_8
+    · exact t3_head_9
+    · exact t3_head_10
+    · exact t3_head_11
+    · exact t3_head_12
+    · exact t3_head_13
+    · exact t3_head_14
+    · exact t3_head_15
+    · exact t3_head_16
+    · exact t3_head_17
+    · exact t3_head_18
+    · exact t3_head_19
+    · exact t3_head_20
+    · exact t3_head_21
+    · exact t3_head_22
+    · exact t3_head_23
+    · exact t3_head_24
+    · exact t3_head_25
+    · exact t3_head_26
+    · exact t3_head_27
+    · exact t3_head_28
+    · exact t3_head_29
+    · exact t3_head_30
   · have hbase : luFactorFosterT 30 ≤
         3 / 2 * Real.exp (3 / 4 * Real.log ((30 : ℕ) : ℝ) ^ 2) := by
       push_cast
@@ -31891,6 +31883,8 @@ lemma bohteExStage8_pivot :
     bohteExStage8 ⟨0, by norm_num⟩ 0 ≠ 0 := by
   norm_num [bohteExStage8]
 
+set_option maxHeartbeats 1800000 in
+set_option backward.isDefEq.respectTransparency.types true in
 lemma bohteExStage1_schur :
     luFirstSchurComplement (rowPermutedMatrix bohteExample
       (firstPivotRowSwap ⟨4, by norm_num⟩)) =
@@ -31900,6 +31894,8 @@ lemma bohteExStage1_schur :
     (norm_num [luFirstSchurComplement, rowPermutedMatrix,
       firstPivotRowSwap, bohteExample, bohteExStage1, Fin.ext_iff])
 
+set_option maxHeartbeats 1800000 in
+set_option backward.isDefEq.respectTransparency.types true in
 lemma bohteExStage2_schur :
     luFirstSchurComplement (rowPermutedMatrix bohteExStage1
       (firstPivotRowSwap ⟨0, by norm_num⟩)) =
@@ -31909,6 +31905,8 @@ lemma bohteExStage2_schur :
     (norm_num [luFirstSchurComplement, rowPermutedMatrix,
       firstPivotRowSwap, bohteExStage1, bohteExStage2, Fin.ext_iff])
 
+set_option maxHeartbeats 1800000 in
+set_option backward.isDefEq.respectTransparency.types true in
 lemma bohteExStage3_schur :
     luFirstSchurComplement (rowPermutedMatrix bohteExStage2
       (firstPivotRowSwap ⟨0, by norm_num⟩)) =
@@ -32035,6 +32033,8 @@ theorem growthFactorEntry_ge_of_entry_ge {n : ℕ} (hn : 0 < n)
   rw [le_div_iff₀ hA]
   exact le_trans h (entry_le_maxEntryNorm hn U i j)
 
+set_option maxHeartbeats 1800000 in
+set_option backward.isDefEq.respectTransparency.types true in
 /-- example support**, the Bohte example max-entry norm is at
 most the perturbed pivot `1 + eps = 1025/1024`. -/
 lemma bohteExample_maxEntryNorm_le (hn : 0 < 9) :
@@ -32091,7 +32091,7 @@ lemma bohteBaux_succ {p d i : ℕ} (hi : i ≤ p) :
     luFactorBohteBaux p (d + 1) i =
       luFactorBohteBaux p d (i + 1) + luFactorBohteBaux p d 1 := by
   conv_lhs => rw [luFactorBohteBaux]
-  rw [if_neg (by omega)]
+  rw [ite_eq_right (by omega)]
 
 /-- **Bohte support**, rows below the window are ones. -/
 lemma bohteBaux_high {p d i : ℕ} (hi : p + 1 ≤ i) :
@@ -32100,7 +32100,7 @@ lemma bohteBaux_high {p d i : ℕ} (hi : p + 1 ≤ i) :
   | zero => rfl
   | succ d =>
       conv_lhs => rw [luFactorBohteBaux]
-      rw [if_pos hi]
+      rw [ite_eq_left hi]
 
 /-- **Bohte (a)**: all entries of `B` are at least `1`. -/
 lemma bohteBaux_one_le (p : ℕ) :
@@ -32301,7 +32301,8 @@ lemma bohteBaux_row_one_regime2 {p : ℕ} (hp : 1 ≤ p) :
               ∑ t ∈ Finset.Ico u (p - 1),
                 luFactorBohteBaux p (p + u - 1 - t) 1 := by
             rw [Finset.range_eq_Ico,
-              ← Finset.sum_Ico_consecutive _ (Nat.zero_le u) (by omega)]
+              ← Finset.sum_Ico_consecutive _ (Nat.zero_le u) (by omega),
+              ← Finset.range_eq_Ico]
           -- regime-2 part: indices `t < u` have `p + u - 1 - t >= p`
           have hpart1 : ∑ t ∈ Finset.range u,
               luFactorBohteBaux p (p + u - 1 - t) 1 =

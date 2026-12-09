@@ -27,7 +27,7 @@ theorem closedFluidSystem : closedFluidSystemTarget := by
     (fun x => momentumFluxSpace x t) L R c d t
     hLR ht hmc hmct hmdt hdf hcf hbf
   refine ⟨hddt t ht x hx, hdm x hx, hmass x hx, ?_, ?_, hmomentum x hx⟩
-  · simpa only [fluidMomentumDensity] using hmdt t ht x hx
+  · simpa only [fluidMomentumDensity] using! hmdt t ht x hx
   · simpa only [fluidMomentumFlux, fluidMomentumDensity, barotropicPressure,
       pow_two, mul_assoc] using hdf x hx
 

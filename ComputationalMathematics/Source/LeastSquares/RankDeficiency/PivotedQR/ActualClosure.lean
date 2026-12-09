@@ -88,14 +88,14 @@ theorem sourceConstructedPivotedStoredQRRoundedAlpha_error
         -fl_householderScale fp hm x := by
     by_cases hx : x = 0
     · unfold sourceConstructedPivotedStoredQRRoundedAlpha
-      rw [dif_pos hk]
+      rw [dite_eq_left hk]
       dsimp only
-      rw [if_pos hx, hflzero hx]
+      rw [ite_eq_left hx, hflzero hx]
       simp
     · unfold sourceConstructedPivotedStoredQRRoundedAlpha
-      rw [dif_pos hk]
+      rw [dite_eq_left hk]
       dsimp only
-      rw [if_neg hx]
+      rw [ite_eq_right hx]
       rfl
   rw [halphaHat]
   simp only [householderAlpha]
@@ -183,7 +183,7 @@ theorem sourceConstructedPivotedStoredQRExactRawVector_abs_le_three_printedAlpha
       sourceConstructedRowSwap, hk]
   have hxPull : ∀ q, x (S q) = if q.val < k then 0 else As q col := by
     intro q
-    simp only [x, sourceConstructedPivotedStoredQRActiveInput, dif_pos hk,
+    simp only [x, sourceConstructedPivotedStoredQRActiveInput, dite_eq_left hk,
       sourceConstructedActiveInput, sourceConstructedActivePanelPerm]
     change (if (S (S q)).val < k then 0 else As (S (S q)) col) =
       (if q.val < k then 0 else As q col)
@@ -207,7 +207,7 @@ theorem sourceConstructedPivotedStoredQRExactRawVector_abs_le_three_printedAlpha
     have hrowval : row.val = k := by simp [row, pivotedQRActiveRow]
     have hxFirst : x first = As row col := by
       have hpull := hxPull row
-      rw [if_neg (by omega)] at hpull
+      rw [ite_eq_right (by omega)] at hpull
       have hSrow : S row = first := by
         simp [S, first, row, sourceConstructedPivotedStoredQRRowSwap,
           sourceConstructedRowSwap, hk]
@@ -229,9 +229,9 @@ theorem sourceConstructedPivotedStoredQRExactRawVector_abs_le_three_printedAlpha
       _ = 3 * scale row := by ring
   · rw [hv, householderVector_tail hm x (S i) hfirst, hxPull]
     by_cases hi : i.val < k
-    · rw [if_pos hi, abs_zero]
+    · rw [ite_eq_left hi, abs_zero]
       exact mul_nonneg (by norm_num) (hscale0 i)
-    · rw [if_neg hi]
+    · rw [ite_eq_right hi]
       have hentry : |As i col| ≤ scale i :=
         sourceConstructedPivotedStoredQRSwappedPanel_abs_le_printedAlphaScale
           fp hn hmn A k hk i col
@@ -374,7 +374,7 @@ theorem sourceConstructedPivotedStoredQRPseq_pivot_eq_exactAlpha
     have hApx : (fun q => Ap q col) = x := by
       funext q
       dsimp [Ap, x]
-      rw [sourceConstructedPivotedStoredQRActiveInput, dif_pos hk]
+      rw [sourceConstructedPivotedStoredQRActiveInput, dite_eq_left hk]
       rfl
     have hbeta0 : 0 ≤ householderBetaFromScale hm x :=
       le_of_lt (householderBetaFromScale_pos_of_ne_zero hm x hx)
@@ -439,7 +439,7 @@ theorem sourceConstructedPivotedStoredQRPseq_pivot_tail_zero
     have hApx : (fun q => Ap q col) = x := by
       funext q
       dsimp [Ap, x]
-      rw [sourceConstructedPivotedStoredQRActiveInput, dif_pos hk]
+      rw [sourceConstructedPivotedStoredQRActiveInput, dite_eq_left hk]
       rfl
     have hbeta0 : 0 ≤ householderBetaFromScale hm x :=
       le_of_lt (householderBetaFromScale_pos_of_ne_zero hm x hx)
@@ -629,11 +629,11 @@ theorem sourceConstructedPivotedStoredQRComponentBudget_le_printedAlphaScale
   have hcoeff0 : 0 ≤ sourceConstructedPivotedStoredQRLocalCoeff fp m :=
     sourceConstructedPivotedStoredQRLocalCoeff_nonneg fp m hvalid
   by_cases hjPrev : j.val < k
-  · rw [sourceConstructedPivotedStoredQRComponentBudget, if_pos hjPrev]
+  · rw [sourceConstructedPivotedStoredQRComponentBudget, ite_eq_left hjPrev]
     exact mul_nonneg hcoeff0 (by simpa [scale] using hscale0 i)
   by_cases hiPrev : i.val < k
   · rw [sourceConstructedPivotedStoredQRComponentBudget,
-      if_neg hjPrev, if_pos hiPrev]
+      ite_eq_right hjPrev, ite_eq_left hiPrev]
     exact mul_nonneg hcoeff0 (by simpa [scale] using hscale0 i)
   by_cases hjPivot : j.val = k
   · by_cases hiPivot : i.val = k
@@ -651,7 +651,7 @@ theorem sourceConstructedPivotedStoredQRComponentBudget_le_printedAlphaScale
         subst i
         simpa [householderAlpha, scale] using halpha
       rw [sourceConstructedPivotedStoredQRComponentBudget,
-        if_neg hjPrev, if_neg hiPrev, if_pos hjPivot, if_pos hiPivot]
+        ite_eq_right hjPrev, ite_eq_right hiPrev, ite_eq_left hjPivot, ite_eq_left hiPivot]
       calc
         gamma fp (m + 1) *
             |householderScale (lt_of_lt_of_le hn hmn)
@@ -670,7 +670,7 @@ theorem sourceConstructedPivotedStoredQRComponentBudget_le_printedAlphaScale
               (2 * gamma fp (m + 1)) * scale i by ring]
           exact mul_le_mul_of_nonneg_right hcoef (hscale0 i)
     · rw [sourceConstructedPivotedStoredQRComponentBudget,
-        if_neg hjPrev, if_neg hiPrev, if_pos hjPivot, if_neg hiPivot]
+        ite_eq_right hjPrev, ite_eq_right hiPrev, ite_eq_left hjPivot, ite_eq_right hiPivot]
       exact mul_nonneg hcoeff0 (hscale0 i)
   · have hAs :=
       sourceConstructedPivotedStoredQRSwappedPanel_abs_le_printedAlphaScale
@@ -680,7 +680,7 @@ theorem sourceConstructedPivotedStoredQRComponentBudget_le_printedAlphaScale
         fp hn hmn A k hk (gammaValid_mono fp (by omega) hvalid)
           hgammaHalf i
     rw [sourceConstructedPivotedStoredQRComponentBudget,
-      if_neg hjPrev, if_neg hiPrev, if_neg hjPivot]
+      ite_eq_right hjPrev, ite_eq_right hiPrev, ite_eq_right hjPivot]
     calc
       fp.u * |sourceConstructedPivotedStoredQRSwappedPanel
           fp hn hmn A k i j| +

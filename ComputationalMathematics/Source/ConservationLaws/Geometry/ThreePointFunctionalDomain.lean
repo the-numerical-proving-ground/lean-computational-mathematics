@@ -124,7 +124,6 @@ theorem threeModeGodunov_each_neighbor_essential (j : ℤ) :
     have hright := threeModeGodunov_iterate
       (fun k _ => if k=j+threeModeShiftOffsets p then 1 else 0) 1 j p
     simp only [Function.iterate_one,Nat.cast_one,one_mul] at hleft hright
-    dsimp only at hc
     rw [hleft,hright] at hc
     simp at hc
 

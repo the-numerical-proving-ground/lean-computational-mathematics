@@ -1,6 +1,6 @@
 import Mathlib.Algebra.BigOperators.Group.Finset.Basic
 import Mathlib.Algebra.Order.BigOperators.Group.Finset
-import Mathlib.Data.Real.Basic
+import Mathlib.Basic.Real.Basic
 import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.Ring
 import ComputationalMathematics.Algorithms.LinearSystems.Cholesky.Factorization.Spec
@@ -135,7 +135,7 @@ theorem sne_exact_transpose_error_of_componentwise
         |rectTransposeMulVec A (fun i => y_hat i - y i) j| := by
           rw [hsub]
     _ <= ∑ i : Fin m, |A i j| * |y_hat i - y i| := by
-      simpa [rectTransposeMulVec, finiteTranspose] using
+      simpa [rectTransposeMulVec, finiteTranspose] using!
         (abs_rectMatMulVec_le (finiteTranspose A)
           (fun i => y_hat i - y i) j)
     _ <= ∑ i : Fin m, |A i j| * envelope i := by
@@ -166,7 +166,7 @@ theorem sne_dual_majorant_le_cond2
       yabs i <= rectMatMulVec (finiteTranspose P) xabs i := by
     intro i
     simpa [yabs, xabs, P, rectTransposeMulVec, finiteTranspose,
-      absMatrixRect] using
+      absMatrixRect] using!
       (abs_rectMatMulVec_le (finiteTranspose Aplus) x i)
   have hleft_nonneg : forall j : Fin n, 0 <= left j := by
     intro j
@@ -255,10 +255,10 @@ theorem sne_fl_transpose_forward_error_of_componentwise
         A Aplus hRight y).symm
   have hbase : vecNorm2 base <=
       underdeterminedCond2With A Aplus * vecNorm2 x := by
-    simpa [base, hdual, rectTransposeMulVec] using
+    simpa [base, hdual, rectTransposeMulVec] using!
       (sne_dual_majorant_le_cond2 A Aplus x)
   have hnormal : vecNorm2 normalError <= vecNorm2 transferred := by
-    simpa [normalError, exact_hat, x, transferred, rectTransposeMulVec] using
+    simpa [normalError, exact_hat, x, transferred, rectTransposeMulVec] using!
       (sne_exact_transpose_error_of_componentwise
         A y y_hat envelope hcomponentwise)
   have hyhat_abs : forall i : Fin m, |y_hat i| <= |y i| + envelope i := by
@@ -331,7 +331,7 @@ theorem sne_fl_transpose_forward_error_of_componentwise
         add_le_add hformation_cond hnormal
       _ = gamma fp m * underdeterminedCond2With A Aplus * vecNorm2 x +
           (1 + gamma fp m) * vecNorm2 transferred := by ring
-  simpa [x, transferred, rectTransposeMulVec] using hfinal
+  simpa [x, transferred, rectTransposeMulVec] using! hfinal
 
 /-- The existing SNE solve theorem, transferred to the exact final `A^T`
     action and normalized by the exact solution norm. -/

@@ -2,6 +2,7 @@ import ComputationalMathematics.Analysis.FirstOrder.AsymptoticFamilies
 import ComputationalMathematics.Analysis.TestMatrices.Orthogonal.HaarFiberMeasure
 import ComputationalMathematics.Analysis.TestMatrices.RandomSVD.StewartRecursion
 import ComputationalMathematics.Upstream.Lindemann.MonoidAlgebraCompat
+import ComputationalMathematics.Analysis.Probability.MathlibCompatibility
 
 /-!
 Relocated from the historical wave owners the related development under the R09/R10 completion waves; reusable-tier destination per the reviewed route ledger.
@@ -31,7 +32,7 @@ theorem measurable_stewartTailRotateVector (d : ℕ) :
       (((stewartTailRotation d p.1)⁻¹ : RealOrthogonalGroup (d + 1)) :
         Matrix (Fin (d + 1)) (Fin (d + 1)) ℝ) :=
     continuous_subtype_val.measurable.comp hQ
-  refine measurable_pi_lambda _ fun i => ?_
+  refine Measurable.of_eval fun i => ?_
   exact Finset.measurable_fun_sum Finset.univ fun j _ =>
     ((measurable_pi_apply j).comp ((measurable_pi_apply i).comp hM)).mul
       ((measurable_pi_apply j).comp measurable_snd)
@@ -50,7 +51,7 @@ theorem stewartTailRotate_measurePreserving (d : ℕ) :
   letI : SFinite (stewartGaussianInputMeasure d) := inferInstance
   refine (MeasurePreserving.id (stewartGaussianInputMeasure d)).skew_product
     (g := fun t x => stewartTailRotateVector d (t, x)) ?_ ?_
-  · simpa [Function.uncurry] using measurable_stewartTailRotateVector d
+  · simpa [Function.uncurry] using! measurable_stewartTailRotateVector d
   filter_upwards [] with t
   simpa [stewartTailRotateVector] using
     standardGaussianVectorMeasure_map_orthogonalGroup (d + 1)
@@ -75,7 +76,10 @@ theorem stewartOrthogonalGroupLaw_zero :
     apply Subtype.ext
     ext i
     exact Fin.elim0 i
-  exact measure_eq_of_subsingleton_probability _ _
+  exact @measure_eq_of_subsingleton_probability (RealOrthogonalGroup 0) _ _
+    (stewartOrthogonalGroupLaw 0) (normalizedOrthogonalHaar 0)
+    (stewartOrthogonalGroupLaw_isProbabilityMeasure 0)
+    (normalizedOrthogonalHaar_isProbabilityMeasure 0)
 
 theorem stewartOrthogonalGroupLaw_succ
     (d : ℕ)
@@ -96,21 +100,21 @@ theorem stewartOrthogonalGroupLaw_succ
     (stewartInputSplitEquiv_measurePreserving d)
   have hsplit : MeasurePreserving (stewartSplitTailFirst d)
       (stewartGaussianInputMeasure (d + 1)) (μ.prod γ) := by
-    simpa [stewartSplitTailFirst, Function.comp_def, γ, μ] using hsplit0
+    simpa [stewartSplitTailFirst, Function.comp_def, γ, μ] using! hsplit0
   have hrotate : MeasurePreserving (stewartTailRotateMap d)
       (μ.prod γ) (μ.prod γ) := by
-    simpa [stewartTailRotateMap, γ, μ] using
+    simpa [stewartTailRotateMap, γ, μ] using!
       stewartTailRotate_measurePreserving d
   have hout0 :=
     (measurable_stewartOrthogonalGroupOutput.measurePreserving μ).prod
       (MeasurePreserving.id γ)
   have hmap : Measure.map (stewartOrthogonalGroupOutput (n := d)) μ =
       normalizedOrthogonalHaar d := by
-    simpa [stewartOrthogonalGroupLaw, μ] using hd
-  rw [hmap] at hout0
+    simpa [stewartOrthogonalGroupLaw, μ] using! hd
   have hout : MeasurePreserving (stewartTailOutputMap d)
       (μ.prod γ) ((normalizedOrthogonalHaar d).prod γ) := by
-    simpa [stewartTailOutputMap, γ, μ, Prod.map] using hout0
+    rw [← hmap]
+    exact hout0
   have hproducer : MeasurePreserving (stewartGaussianFiberProducer d)
       ((normalizedOrthogonalHaar d).prod γ)
       (normalizedOrthogonalHaar (d + 1)) :=
@@ -119,8 +123,8 @@ theorem stewartOrthogonalGroupLaw_succ
   have hcomp' : MeasurePreserving (stewartSuccessorComposite d)
       (stewartGaussianInputMeasure (d + 1))
       (normalizedOrthogonalHaar (d + 1)) := by
-    simpa [stewartSuccessorComposite, Function.comp_def] using hcomp
+    simpa [stewartSuccessorComposite, Function.comp_def] using! hcomp
   rw [stewartSuccessorComposite_eq] at hcomp'
-  simpa [stewartOrthogonalGroupLaw] using hcomp'.map_eq
+  simpa [stewartOrthogonalGroupLaw] using! hcomp'.map_eq
 
 end NumStability

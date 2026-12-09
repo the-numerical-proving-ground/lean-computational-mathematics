@@ -5,7 +5,7 @@ import Mathlib.Analysis.Calculus.Deriv.Add
 import Mathlib.Analysis.Calculus.LocalExtr.Basic
 import Mathlib.Analysis.SpecialFunctions.Sqrt
 import Mathlib.Data.Fintype.BigOperators
-import Mathlib.Data.Real.Basic
+import Mathlib.Basic.Real.Basic
 import Mathlib.Tactic.FieldSimp
 import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.Ring
@@ -67,7 +67,8 @@ theorem oneNormPowerIterationDirectional (x : Fin n → ℝ)
     (fun t : ℝ => S.oneNormPowerIterationF (fun i => x i + t * h i))
     (∑ i : Fin n, S.oneNormPowerIterationGradient x i * h i) 0
   convert hquot using 1
-  simp only [zero_mul, add_zero]
+  try rfl
+  try simp only [zero_mul, add_zero]
   unfold oneNormPowerIterationGradient
   simp_rw [sub_mul]
   rw [Finset.sum_sub_distrib]
@@ -166,7 +167,8 @@ theorem directional_two {n : ℕ} (hn : 0 < n)
     (fun t : ℝ => oneNormPowerIterationF_two hn A (fun i => x i + t * h i))
     (∑ i : Fin n, gradient_two hn A x i * h i) 0
   convert hquot using 1
-  simp only [zero_mul, add_zero]
+  try rfl
+  try simp only [zero_mul, add_zero]
   have hz : (∑ i : Fin n, normalize2 hn (P.yof x) i * P.yof h i) =
         ∑ i : Fin n, P.zof x i * h i := by
     change (∑ i : Fin n, P.dp (P.yof x) i *

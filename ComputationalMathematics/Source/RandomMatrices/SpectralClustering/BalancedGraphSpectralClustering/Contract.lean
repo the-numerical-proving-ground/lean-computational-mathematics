@@ -32,7 +32,7 @@ theorem spectral_clustering {n : ℕ}
       (∀ j, j ∈ first ↔ 0 < b ⟨1, hn⟩ j) ∧
       (∀ j, j ∈ second ↔ b ⟨1, hn⟩ j ≤ 0) := by
   let G : SimpleGraph (Fin n) :=
-    { Adj := adj, symm := hsym, loopless := ⟨hloop⟩ }
+    { Adj := adj, symm := ⟨hsym⟩, loopless := ⟨hloop⟩ }
   let A : Matrix (Fin n) (Fin n) ℝ := G.adjMatrix ℝ
   have hA : A.IsHermitian := by
     ext i j

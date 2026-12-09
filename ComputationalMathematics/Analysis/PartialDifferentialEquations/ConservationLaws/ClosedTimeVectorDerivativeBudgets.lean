@@ -47,10 +47,10 @@ theorem closedTime_vector_temporalSlope_budget
   let strip := Ioo L R ×ˢ Icc start finish
   let box := Icc a b ×ˢ Icc start finish
   have hX : ContDiffOn ℝ 2 (Function.uncurry qX) strip := by
-    simpa only [qX, Function.uncurry_apply_pair] using
+    simpa only [qX, Function.uncurry_apply_pair] using!
       contDiffOn_closedTimeStrip_spatial_derivative 2 q L R start finish htime hq
   have hXT : ContDiffOn ℝ 1 (Function.uncurry qXT) strip := by
-    simpa only [qXT, Function.uncurry_apply_pair] using
+    simpa only [qXT, Function.uncurry_apply_pair] using!
       contDiffOn_closedTimeStrip_temporal_derivativeWithin 1 qX L R start finish htime hX
   have hsub : box ⊆ strip := prod_mono hspace (Subset.refl _)
   obtain ⟨K, hK⟩ := (hXT.mono hsub).exists_lipschitzOnWith (by norm_num)

@@ -59,9 +59,9 @@ import Mathlib.Data.Nat.Choose.Cast
 import Mathlib.Data.Nat.Choose.Sum
 import Mathlib.Data.Nat.Choose.Vandermonde
 import Mathlib.Data.Nat.Digits.Lemmas
-import Mathlib.Data.Real.Basic
-import Mathlib.Data.Real.Sqrt
-import Mathlib.Data.Sign.Basic
+import Mathlib.Basic.Real.Basic
+import Mathlib.Analysis.Real.Sqrt
+import Mathlib.Basic.Sign.Basic
 import Mathlib.LinearAlgebra.Basis.Flag
 import Mathlib.LinearAlgebra.Basis.VectorSpace
 import Mathlib.LinearAlgebra.Charpoly.ToMatrix
@@ -531,7 +531,7 @@ theorem pascalOscillation2_alternatingCofactor_relation
     simp [A]
   have hexp := Matrix.det_succ_column A (Fin.last k)
   rw [hdet0] at hexp
-  simpa [A, Matrix.submatrix] using hexp.symm
+  simpa [A, Matrix.submatrix] using! hexp.symm
 
 theorem pascalOscillation_leftKernel_orients_maximal_minors {l : ℕ}
     (B : Fin (l + 1) → Fin l → ℝ)
@@ -848,7 +848,7 @@ theorem pascalOscillation_checkerTrailing_local_orientation {q l : ℕ}
     have heq := Matrix.det_mul_column vrow M
     have heq' : Matrix.det (fun a b : Fin l => B (Fin.succ a) b) =
         (∏ a : Fin l, vrow a) * Matrix.det M := by
-      simpa [B, vrow, M] using heq
+      simpa [B, vrow, M] using! heq
     rw [heq']
     apply mul_ne_zero
     · apply Finset.prod_ne_zero_iff.mpr

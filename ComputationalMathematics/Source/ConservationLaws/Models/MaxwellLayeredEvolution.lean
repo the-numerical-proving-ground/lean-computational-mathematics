@@ -2,6 +2,7 @@
 SPDX-License-Identifier: MIT
 -/
 
+import Mathlib.Analysis.Calculus.Deriv.Mul
 import ComputationalMathematics.Source.ConservationLaws.Models.MaxwellLayeredEvolutionTarget
 import Mathlib.Tactic
 
@@ -20,7 +21,7 @@ theorem maxwellLayeredEvolution : maxwellLayeredEvolutionTarget := by
     constructor
     · have h := hE 1
       simpa [maxwellTimePartial, maxwellSpatialPartial, maxwellCurl,
-        maxwellPlaneElectric, maxwellPlaneMagnetic, deriv_const_mul_field] using h
+        maxwellPlaneElectric, maxwellPlaneMagnetic, deriv_const_mul_field] using! h
     · have h := hB 2
       simpa [maxwellTimePartial, maxwellSpatialPartial, maxwellCurl,
         maxwellPlaneElectric, maxwellPlaneMagnetic] using h
@@ -31,7 +32,7 @@ theorem maxwellLayeredEvolution : maxwellLayeredEvolutionTarget := by
       · simp [maxwellTimePartial, maxwellSpatialPartial, maxwellCurl,
           maxwellPlaneElectric, maxwellPlaneMagnetic]
       · simpa [maxwellTimePartial, maxwellSpatialPartial, maxwellCurl,
-          maxwellPlaneElectric, maxwellPlaneMagnetic, deriv_const_mul_field] using hE
+          maxwellPlaneElectric, maxwellPlaneMagnetic, deriv_const_mul_field] using! hE
       · simp [maxwellTimePartial, maxwellSpatialPartial, maxwellCurl,
           maxwellPlaneElectric, maxwellPlaneMagnetic]
     · intro component

@@ -155,7 +155,7 @@ private theorem centeredTruncated_iterate_coordinate
     simp only [Finset.mem_Icc]
     rcases hi with rfl | rfl <;> simp only [Set.mem_Icc] at hj <;>
       constructor <;> omega
-  simp only [centeredTruncatedQuarterWave_apply, if_pos hwindow]
+  simp only [centeredTruncatedQuarterWave_apply, ite_eq_left hwindow]
 
 /-- The two observed coordinates already contain the exponentially growing
 mode energy. The full evolved sequence remains an actual ℓ² element. -/

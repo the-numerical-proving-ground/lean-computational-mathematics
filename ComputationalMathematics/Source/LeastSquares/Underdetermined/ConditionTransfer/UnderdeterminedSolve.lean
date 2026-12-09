@@ -1,6 +1,6 @@
 import Mathlib.Algebra.BigOperators.Group.Finset.Basic
 import Mathlib.Algebra.Order.BigOperators.Group.Finset
-import Mathlib.Data.Real.Basic
+import Mathlib.Basic.Real.Basic
 import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.Ring
 import ComputationalMathematics.Algorithms.LinearSystems.Cholesky.Factorization.Spec
@@ -1376,7 +1376,7 @@ theorem inverseQuadraticRemainder_frobNorm_le_fixed_radius
     simpa [abs_of_nonneg (hSnonneg i j)] using hRentry i j
   have hAbsG : frobNorm (absMatrix m G_t_inv) = frobNorm G_t_inv := by
     rw [← frobNormRect_eq_frobNormFn, ← frobNormRect_eq_frobNormFn]
-    simpa [absMatrix] using (frobNormRect_abs G_t_inv)
+    simpa [absMatrix] using! (frobNormRect_abs G_t_inv)
   have hinner :
       frobNorm (matMul m P (absMatrix m G_t_inv)) <=
         frobNorm P * frobNorm G_t_inv := by

@@ -2,7 +2,7 @@ import Mathlib.Algebra.BigOperators.Fin
 import Mathlib.Algebra.BigOperators.Group.Finset.Basic
 import Mathlib.Algebra.BigOperators.Ring.Finset
 import Mathlib.Algebra.Order.BigOperators.Group.Finset
-import Mathlib.Data.Real.Basic
+import Mathlib.Basic.Real.Basic
 import Mathlib.LinearAlgebra.Matrix.Orthogonal
 import Mathlib.Tactic.FieldSimp
 import Mathlib.Tactic.Linarith
@@ -72,7 +72,7 @@ theorem firstOrder_mul_right {m n p : ℕ}
       maxEntryNormRect hm hp (E * B)
           ≤ (n : ℝ) * maxEntryNormRect hm hn E *
               maxEntryNormRect hn hp B := by
-            simpa [rectMatMul, Matrix.mul_apply] using
+            simpa [rectMatMul, Matrix.mul_apply] using!
               maxEntryNormRect_rectMatMul_le hm hn hp E B
       _ = maxEntryNormRect hm hn E *
           ((n : ℝ) * maxEntryNormRect hn hp B) := by ring
@@ -92,7 +92,7 @@ theorem firstOrder_mul_left {m n p : ℕ}
       maxEntryNormRect hm hp (A * E)
           ≤ (n : ℝ) * maxEntryNormRect hm hn A *
               maxEntryNormRect hn hp E := by
-            simpa [rectMatMul, Matrix.mul_apply] using
+            simpa [rectMatMul, Matrix.mul_apply] using!
               maxEntryNormRect_rectMatMul_le hm hn hp A E
       _ = maxEntryNormRect hn hp E *
           ((n : ℝ) * maxEntryNormRect hm hn A) := by ring
@@ -246,14 +246,14 @@ theorem Method2BStepSpec.updateDelta_source_firstOrder
   have hdFirst : 0 ≤ dFirst := maxEntryNormRect_nonneg hm hr DeltaFirst
   have hdSecond : 0 ≤ dSecond := maxEntryNormRect_nonneg hm hr DeltaSecond
   have hFirst : FirstOrderLe u (cFirst * u * a * b) dFirst := by
-    simpa [a, b, dFirst] using h.first_product.norm_bound
+    simpa [a, b, dFirst] using! h.first_product.norm_bound
   have hSecond : FirstOrderLe u (cSecond * u * t * x) dSecond := by
-    simpa [t, x, dSecond] using h.second_product.norm_bound
+    simpa [t, x, dSecond] using! h.second_product.norm_bound
   rcases hFirst with ⟨KFirst, hKFirst, hFirstBound⟩
   rcases hSecond with ⟨KSecond, hKSecond, hSecondBound⟩
   have hProduct :
       maxEntryNormRect hm hr (X22 * L21) ≤ (m : ℝ) * a * b := by
-    simpa [a, b, rectMatMul, Matrix.mul_apply] using
+    simpa [a, b, rectMatMul, Matrix.mul_apply] using!
       maxEntryNormRect_rectMatMul_le hm hm hr X22 L21
   have hThat : t ≤ (m : ℝ) * a * b + dFirst := by
     rw [show t = maxEntryNormRect hm hr That by rfl,
@@ -261,7 +261,7 @@ theorem Method2BStepSpec.updateDelta_source_firstOrder
     calc
       maxEntryNormRect hm hr (X22 * L21 + DeltaFirst) ≤
           maxEntryNormRect hm hr (X22 * L21) + dFirst := by
-        simpa [dFirst] using
+        simpa [dFirst] using!
           maxEntryNormRect_add_le hm hr
             (X22 * L21) DeltaFirst
       _ ≤ (m : ℝ) * a * b + dFirst := add_le_add hProduct le_rfl
@@ -269,7 +269,7 @@ theorem Method2BStepSpec.updateDelta_source_firstOrder
     have hMul :
         maxEntryNormRect hm hr (DeltaFirst * X11) ≤
           (r : ℝ) * dFirst * x := by
-      simpa [dFirst, x, rectMatMul, Matrix.mul_apply] using
+      simpa [dFirst, x, rectMatMul, Matrix.mul_apply] using!
         maxEntryNormRect_rectMatMul_le hm hr hr DeltaFirst X11
     calc
       dUpdate = maxEntryNormRect hm hr
@@ -278,7 +278,7 @@ theorem Method2BStepSpec.updateDelta_source_firstOrder
       _ = maxEntryNormRect hm hr (DeltaFirst * X11 + DeltaSecond) :=
         maxEntryNormRect_neg hm hr _
       _ ≤ maxEntryNormRect hm hr (DeltaFirst * X11) + dSecond := by
-        simpa [dSecond] using
+        simpa [dSecond] using!
           maxEntryNormRect_add_le hm hr
             (DeltaFirst * X11) DeltaSecond
       _ ≤ (r : ℝ) * dFirst * x + dSecond := add_le_add hMul le_rfl
@@ -415,7 +415,7 @@ theorem Method2BStepSpec.offdiag_residual_firstOrder
       maxEntryNormRect hm hr (X22 * L21) ≤
         (m : ℝ) * maxEntryNormRect hm hm X22 *
           maxEntryNormRect hm hr L21 := by
-    simpa [rectMatMul, Matrix.mul_apply] using
+    simpa [rectMatMul, Matrix.mul_apply] using!
       maxEntryNormRect_rectMatMul_le hm hm hr X22 L21
   have hDiagLeadingNonneg :
       0 ≤ cDiag * u * maxEntryNormRect hr hr L11 *

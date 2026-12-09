@@ -1,5 +1,5 @@
 import ComputationalMathematics.HDP.Tensor.AnalyticFeature
-import Mathlib.Data.Sign.Basic
+import Mathlib.Basic.Sign.Basic
 
 /-!
 # Signed analytic tensor-power features

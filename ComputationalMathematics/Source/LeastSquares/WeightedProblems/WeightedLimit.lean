@@ -223,7 +223,7 @@ theorem canonical_weighted_branch_tendsto_unique_lse
     simpa [div_eq_mul_inv] using hInvSq.const_mul C
   have hsqrt :
       Filter.Tendsto (fun i => Real.sqrt (C / mu i ^ 2)) l (nhds 0) := by
-    simpa using (Real.continuous_sqrt.tendsto 0).comp hinside
+    simpa using! (Real.continuous_sqrt.tendsto 0).comp hinside
   have hboundlim :
       Filter.Tendsto
         (fun i => Real.sqrt (C / mu i ^ 2) / margin) l (nhds 0) := by

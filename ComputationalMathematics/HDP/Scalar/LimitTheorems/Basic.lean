@@ -1,10 +1,11 @@
 import Mathlib.Probability.ProbabilityMassFunction.Binomial
 import Mathlib.Probability.ProbabilityMassFunction.Integrals
 import Mathlib.Probability.Distributions.Gaussian.Real
-import Mathlib.Probability.Distributions.Poisson
+import Mathlib.Probability.Distributions.Poisson.Basic
 import Mathlib.MeasureTheory.Function.ConvergenceInDistribution
 import Mathlib.Probability.StrongLaw
 import Mathlib.Tactic
+import ComputationalMathematics.Analysis.Probability.MathlibCompatibility
 
 /-!
 # Bernoulli and binomial laws
@@ -159,10 +160,10 @@ theorem iidSampleMeanExpectedAbsDeviation
   let M : Ω → ℝ := fun ω => (N : ℝ)⁻¹ * ∑ i, X i ω
   have hM : MemLp M 2 μ := by
     dsimp [M]
-    exact (memLp_finset_sum Finset.univ (fun i _ => hX i)).const_mul (N : ℝ)⁻¹
+    exact (memLp_finsetSum Finset.univ (fun i _ => hX i)).const_mul (N : ℝ)⁻¹
   have hMean : (∫ ω, M ω ∂μ) = ∫ ω, X ⟨0, hN⟩ ω ∂μ := by
     dsimp [M]
-    rw [integral_const_mul, integral_finset_sum]
+    rw [integral_const_mul, integral_finsetSum]
     · simp_rw [fun i => (hIdent i).integral_eq]
       rw [Finset.sum_const, Finset.card_fin]
       field_simp
@@ -209,11 +210,7 @@ theorem standardNormalLaw_pdf :
     ProbabilityTheory.gaussianPDFReal 0 1 =
       fun x : ℝ => (Real.sqrt (2 * Real.pi))⁻¹ * Real.exp (-(x ^ 2) / 2) := by
   funext x
-  simp only [ProbabilityTheory.gaussianPDFReal, NNReal.coe_one, sub_zero]
-  congr 1
-  · congr 1
-    ring
-  · ring
+  simp only [ProbabilityTheory.gaussianPDFReal_def, NNReal.coe_one, sub_zero, mul_one]
 
 /-! ## The Poisson law -/
 
@@ -240,9 +237,7 @@ instance poissonLaw.isProbabilityMeasure (rate : ℝ≥0) :
 theorem poissonLaw_mass (rate : ℝ≥0) (k : ℕ) :
     poissonLaw rate {k} =
       ENNReal.ofReal (Real.exp (-(rate : ℝ)) * (rate : ℝ) ^ k / Nat.factorial k) := by
-  rw [poissonLaw, ProbabilityTheory.poissonMeasure,
-    PMF.toMeasure_apply_singleton _ k (measurableSet_singleton k)]
-  rfl
+  exact ProbabilityTheory.poissonMeasure_singleton rate k
 
 /-! ## Canonical laws -/
 
@@ -488,6 +483,7 @@ theorem bernoulliTrialVectorPMF_map_successCountFin_eq_binomial
             (N.choose (i : ℕ) : ℝ≥0∞) := by
     rw [hcard]
     simp [nsmul_eq_mul, mul_comm, mul_left_comm]
+  rw [Fin.val_last]
   convert hsum.trans htarget using 1
   refine Finset.sum_congr ?_ fun _ _ => rfl
   ext x

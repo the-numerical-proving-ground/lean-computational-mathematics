@@ -541,7 +541,7 @@ theorem exactPrintedPhi_nonneg {m n : ℕ}
             (exactBSeq hn hmn A b k0.val)) /
         exactPivotTailNorm hn hmn A k0.val :=
     div_nonneg (vecNorm2_nonneg _) (by
-      simp only [exactPivotTailNorm, dif_pos k0.isLt]
+      simp only [exactPivotTailNorm, dite_eq_left k0.isLt]
       exact vecNorm2_nonneg _)
   exact h0.trans (le_ciSup
     (Finite.bddAbove_range (fun k : Fin n =>
@@ -1136,7 +1136,7 @@ theorem rectMatMulVec_rowSortedMatrix_injective {m n : ℕ}
   have hperm :
       vecPermute (rowSortPerm hn A) (rectMatMulVec A x) =
         vecPermute (rowSortPerm hn A) (rectMatMulVec A y) := by
-    simpa [rowSortedMatrix] using hxy
+    simpa [rowSortedMatrix] using! hxy
   have hrecover := congrArg (vecPermute (rowSortPerm hn A).symm) hperm
   simpa [vecPermute_symm_vecPermute] using hrecover
 /-- The completed exact rectangular `R` has an injective matrix-vector action
@@ -1155,7 +1155,7 @@ theorem exactR_rectMatMulVec_injective_of_source_injective {m n : ℕ}
       (rectMatMulVec (rectPermuteCols pi As)) :=
     rectMatMulVec_injective_rectPermuteCols pi hAs
   have hfactor : rectPermuteCols pi As = matMulRect m m n Q R := by
-    simpa [pi, As, Q, R, rectPermuteCols, Wave13.columnPermuteMatrix] using
+    simpa [pi, As, Q, R, rectPermuteCols, Wave13.columnPermuteMatrix] using!
       exactQR_factorization hn hmn A
   intro x y hxy
   apply hApi
@@ -1163,11 +1163,11 @@ theorem exactR_rectMatMulVec_injective_of_source_injective {m n : ℕ}
     rectMatMulVec (rectPermuteCols pi As) x =
         rectMatMulVec (matMulRect m m n Q R) x := by rw [hfactor]
     _ = matMulVec m Q (rectMatMulVec R x) := by
-      simpa [matMulRect, matMulRectLeft] using
+      simpa [matMulRect, matMulRectLeft] using!
         rectMatMulVec_matMulRectLeft Q R x
     _ = matMulVec m Q (rectMatMulVec R y) := by rw [hxy]
     _ = rectMatMulVec (matMulRect m m n Q R) y := by
-      simpa [matMulRect, matMulRectLeft] using
+      simpa [matMulRect, matMulRectLeft] using!
         (rectMatMulVec_matMulRectLeft Q R y).symm
     _ = rectMatMulVec (rectPermuteCols pi As) y := by rw [hfactor]
 /-- The leading square block of the completed exact trapezoidal factor. -/
@@ -1201,14 +1201,14 @@ theorem exactR_diag_ne_zero_of_source_injective {m n : ℕ}
     by_cases hi : i.val < n
     · let ii : Fin n := ⟨i.val, hi⟩
       have hii := congrFun hxy ii
-      simpa [Rt, exactRTop, ii] using hii
+      simpa [Rt, exactRTop, ii] using! hii
     · have hni : n ≤ i.val := Nat.le_of_not_gt hi
       unfold rectMatMulVec
       simp [hbottom i hni]
   have hdet : Matrix.det (Rt : Matrix (Fin n) (Fin n) ℝ) ≠ 0 :=
     rectMatMulVec_det_ne_zero_of_injective hRtopInj
   have hdiag := diag_ne_zero_of_upper_triangular_det_ne_zero n Rt hupper hdet k
-  simpa [Rt, exactRTop] using hdiag
+  simpa [Rt, exactRTop] using! hdiag
 private theorem daAcc_zero {m p : ℕ}
     (Pseq : ℕ → Fin m → Fin m → ℝ) :
     ∀ r (i : Fin m) (j : Fin p),
@@ -1357,7 +1357,7 @@ theorem exactPivotTailNorm_eq_abs_exactR_diag {m n : ℕ}
       m p raw x beta hprefix horth
   have hzero : ∀ i : Fin m, p.val < i.val → y i = 0 := by
     intro i hi
-    simpa [y, x, p, q] using
+    simpa [y, x, p, q] using!
       (RoundedRowPivotedLeastSquares.exactPivotedQRPseq_pivot_column_zero_below
         hmn (le_refl n) (rowSortedMatrix hn A) k hk i (by simpa [p] using hi))
   have hsingle : vecNorm2 (householderTrailingPart m p y) = |y p| :=

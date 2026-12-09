@@ -1,4 +1,5 @@
 import ComputationalMathematics.HDP.Graph.StochasticBlockEdges
+import ComputationalMathematics.Analysis.Probability.MathlibCompatibility
 import Mathlib.MeasureTheory.Integral.Pi
 import Mathlib.Probability.ProbabilityMassFunction.Integrals
 
@@ -146,7 +147,7 @@ theorem expected_adjacency_decomposition {k : ℕ} (hk : 0 < k)
             (stochasticBlockAdjacency ω) θ.p θ.q =
         stochasticBlockAdjacency ω) := by
   have _ := hk
-  have hpNN : 0 < θ.p := lt_of_le_of_lt (zero_le θ.q) hpq
+  have hpNN : 0 < θ.p := lt_of_le_of_lt (zero_le : 0 ≤ θ.q) hpq
   have hpR : (0 : ℝ) < (θ.p : ℝ) := by exact_mod_cast hpNN
   exact ⟨fun _ _ ↦ rfl, stochasticBlockAdjacency_expectation θ,
     stochasticBlockAdjacency_symmetric, fun i ↦ by

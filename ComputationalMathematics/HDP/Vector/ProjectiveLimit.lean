@@ -1,6 +1,7 @@
 import ComputationalMathematics.HDP.Vector.SphericalProjective
 import Mathlib.MeasureTheory.Function.ConvergenceInDistribution
 import Mathlib.Probability.HasLawExists
+import ComputationalMathematics.Analysis.Probability.MathlibCompatibility
 
 /-!
 # Gaussian realization of spherical projective limits
@@ -94,7 +95,7 @@ theorem integrable_coordinate_sq :
     (show HasLaw (fun x : ℝ => x) (gaussianReal 0 1) (gaussianReal 0 1) from HasLaw.id)
   have hSq := hIdent.comp (measurable_id.pow_const 2)
   apply hSq.integrable_iff.mpr
-  simpa using
+  simpa using!
     (ProbabilityTheory.memLp_id_gaussianReal
       (μ := (0 : ℝ)) (v := (1 : NNReal)) 2).integrable_sq
 
@@ -178,12 +179,13 @@ theorem gaussianProjectiveNumeratorOnSequence_hasStandardNormalLaw
       d (u d)
   have hVector := firstGaussianVector_isStandardNormal d
   simpa [gaussianProjectiveNumeratorOnSequence, firstGaussianVector,
-    Function.comp_def] using hNumerator.fun_comp hVector
+    Function.comp_def] using! hNumerator.fun_comp hVector
 
 theorem gaussianProjectiveNumeratorOnSequence_tendstoInDistribution
     (u : ∀ d, NumStability.HDP.Vector.SubGaussian.UnitDirection (d + 1)) :
     TendstoInDistribution (gaussianProjectiveNumeratorOnSequence u) atTop
-      (fun ω : ℕ → ℝ => ω 0) infiniteStandardGaussianMeasure := by
+      (fun ω : ℕ → ℝ => ω 0) (fun _ => infiniteStandardGaussianMeasure)
+      infiniteStandardGaussianMeasure := by
   refine ⟨fun d =>
     (measurable_gaussianProjectiveNumeratorOnSequence u d).aemeasurable,
     (measurable_pi_apply 0).aemeasurable, ?_⟩
@@ -223,13 +225,14 @@ theorem measurable_commonGaussianProjectiveRatio
 theorem commonGaussianProjectiveRatio_tendstoInDistribution
     (u : ∀ d, NumStability.HDP.Vector.SubGaussian.UnitDirection (d + 1)) :
     TendstoInDistribution (commonGaussianProjectiveRatio u) atTop
-      (fun ω : ℕ → ℝ => ω 0) infiniteStandardGaussianMeasure := by
+      (fun ω : ℕ → ℝ => ω 0) (fun _ => infiniteStandardGaussianMeasure)
+      infiniteStandardGaussianMeasure := by
   have h :=
     (gaussianProjectiveNumeratorOnSequence_tendstoInDistribution u).continuous_comp_prodMk_of_tendstoInMeasure_const
       (g := fun p : ℝ × ℝ => p.1 * p.2) (by fun_prop)
       gaussianRadiusScale_tendstoInMeasure_one
       (fun d => (measurable_gaussianRadiusScale d).aemeasurable)
-  simpa [commonGaussianProjectiveRatio] using h
+  simpa [commonGaussianProjectiveRatio] using! h
 
 theorem commonGaussianProjectiveRatio_hasLaw_sphericalMarginal
     (u : ∀ d, NumStability.HDP.Vector.SubGaussian.UnitDirection (d + 1))

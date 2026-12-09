@@ -218,15 +218,15 @@ theorem companionOfMatrix_charpoly
   rw [companionCharacteristicFormula_coeff]
   by_cases hkn : k = n
   · subst k
-    simp only [if_pos]
+    simp only [ite_eq_left]
     rw [show M.charpoly.coeff n = M.charpoly.coeff M.charpoly.natDegree by
       rw [Matrix.charpoly_natDegree_eq_dim]
       simp]
     exact (Matrix.charpoly_monic M).coeff_natDegree.symm
-  · rw [if_neg hkn]
+  · rw [ite_eq_right hkn]
     by_cases hk : k < n
     · simp [hk]
-    · rw [if_neg hk]
+    · rw [ite_eq_right hk]
       symm
       apply Polynomial.coeff_eq_zero_of_natDegree_lt
       rw [Matrix.charpoly_natDegree_eq_dim]

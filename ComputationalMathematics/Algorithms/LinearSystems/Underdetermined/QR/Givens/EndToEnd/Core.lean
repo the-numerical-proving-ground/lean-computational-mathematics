@@ -1044,7 +1044,7 @@ theorem givens_actual_rounded_rowwise_backward_stable
           (0 : Fin k → Real)) := by
     simpa [GivensActualRoundedOutput,
       GivensStoredRoundedOutput, GivensRoundedY1,
-      GivensRoundedRTop] using happ.replay_eq
+      GivensRoundedRTop] using! happ.replay_eq
   simpa [GivensActualRoundedRowwiseCoefficient] using
     (q_method_fixed_accumulation_rowwise_backward_stable
       fp A

@@ -20,7 +20,7 @@ theorem sum_hermitianOrderedEigenvalue_eq_trace {n : ℕ}
     (A : Matrix (Fin n) (Fin n) ℝ) (hA : A.IsHermitian) :
     ∑ i : Fin n, hermitianOrderedEigenvalue hA i = A.trace := by
   let hT : (Matrix.toEuclideanLin A).IsSymmetric :=
-    Matrix.isHermitian_iff_isSymmetric.mp hA
+    Matrix.isSymmetric_toEuclideanLin_iff.mpr hA
   calc
     ∑ i : Fin n, hermitianOrderedEigenvalue hA i =
         LinearMap.trace ℝ (EuclideanSpace ℝ (Fin n))

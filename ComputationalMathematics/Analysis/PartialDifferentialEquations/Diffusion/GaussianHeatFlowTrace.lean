@@ -35,7 +35,7 @@ theorem gaussianHeatFlow_eq_gaussianReal_integral (diffusion space time : ℝ)
         (Real.toNNReal (2 * diffusion * time)) := by
   have hvariance : Real.toNNReal (2 * diffusion * time) ≠ 0 :=
     ne_of_gt (Real.toNNReal_pos.mpr (by positivity))
-  rw [gaussianHeatFlow, if_pos htime, integral_gaussianReal_eq_integral_smul hvariance]
+  rw [gaussianHeatFlow, ite_eq_left htime, integral_gaussianReal_eq_integral_smul hvariance]
   apply integral_congr_ae
   apply ae_of_all
   intro location
@@ -56,7 +56,8 @@ theorem gaussianReal_map_heat_affine (diffusion space time : ℝ)
     ((fun z : ℝ => space + z) ∘ (fun z : ℝ => Real.sqrt (2 * diffusion * time) * z)) = _
   rw [← Measure.map_map (by fun_prop) (by fun_prop), gaussianReal_map_const_mul,
     gaussianReal_map_const_add]
-  simp only [mul_zero, mul_one, zero_add, hvariance]
+  simp only [mul_zero, mul_one, zero_add]
+  exact congrArg (gaussianReal space) hvariance
 
 theorem gaussianHeatFlow_eq_standardGaussian_integral (diffusion space time : ℝ)
     (initial : BoundedContinuousFunction ℝ ℝ)

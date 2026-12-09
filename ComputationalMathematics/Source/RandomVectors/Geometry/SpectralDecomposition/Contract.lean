@@ -6,6 +6,7 @@ noncomputable section
 
 namespace NumStability.HDP.Contract
 
+set_option maxRecDepth 1024 in
 /-- a real symmetric positive-semidefinite matrix
 has an orthonormal diagonalization and nonnegative eigenvalues. -/
 theorem spectral_decomposition :

@@ -6,7 +6,7 @@ import Mathlib.Analysis.Calculus.LocalExtr.Basic
 import Mathlib.Analysis.InnerProductSpace.NormPow
 import Mathlib.Analysis.SpecialFunctions.Sqrt
 import Mathlib.Data.Fintype.BigOperators
-import Mathlib.Data.Real.Basic
+import Mathlib.Basic.Real.Basic
 import Mathlib.Tactic.FieldSimp
 import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.Ring
@@ -132,7 +132,7 @@ theorem gammaSeq_le_opP (x0 : Fin n → ℝ) (hx0 : P.pIn x0 = 1) (k : ℕ) :
   have hk := P.xseq_punit x0 hx0 k
   have h := P.op_bound (P.xseq x0 k)
   rw [hk, mul_one] at h
-  simpa [gammaSeq, yof] using h
+  simpa [gammaSeq, yof] using! h
 
 /-- Exact induced rectangular real matrix `l^p` norm used by the concrete
 general-`p` instance below. -/
@@ -176,7 +176,7 @@ noncomputable def general {m n : ℕ} (hn : 0 < n)
       (m := m) (n := n) hn p (le_of_lt hpq.lt) (realRectToCMatrix A)
     have hbound := hval.1 (fun j : Fin n => (v j : ℂ))
     simpa [realRectMatrixLpNorm, realVecLpNorm, complexMatrixVecMul,
-      realRectToCMatrix] using hbound
+      realRectToCMatrix] using! hbound
 
 end RectPNormPair
 end NumStability

@@ -1,6 +1,7 @@
 import ComputationalMathematics.HDP.Vector.Isotropy
 import Mathlib.Probability.HasLaw
 import Mathlib.Probability.UniformOn
+import ComputationalMathematics.Analysis.Probability.MathlibCompatibility
 
 /-!
 # The coordinate distribution

@@ -1,6 +1,6 @@
 -- Algorithms/MatVec.lean
 
-import Mathlib.Data.Real.Basic
+import Mathlib.Basic.Real.Basic
 import Mathlib.Algebra.BigOperators.Group.Finset.Basic
 import Mathlib.Algebra.Order.BigOperators.Group.Finset
 import ComputationalMathematics.FloatingPoint.Model
@@ -74,7 +74,7 @@ theorem fl_matVecSaxpyInit_apply (fp : FPModel) (m n : ℕ)
           (fun acc j => fp.fl_add acc (fp.fl_mul (A i j) (x j)))
           (y0 i)
       rw [Fin.foldl_succ]
-      simpa using
+      simpa using!
         ih (fun i j => A i j.succ) (fun j => x j.succ)
           (fun i => fp.fl_add (y0 i) (fp.fl_mul (A i 0) (x 0)))
 

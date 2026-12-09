@@ -69,10 +69,11 @@ private lemma mobius_hasDerivWithin (u : ℝ) (hu : u ∈ Ioo (0 : ℝ) 1) :
   have hne : 1 - u ≠ 0 := by linarith [hu.2]
   have h := (hasDerivAt_id u).div
     ((hasDerivAt_const u 1).sub (hasDerivAt_id u)) hne
+  change HasDerivAt (fun x : ℝ => x / (1 - x))
+    ((1 * (1 - u) - u * (0 - 1)) / (1 - u) ^ 2) u at h
   convert h.hasDerivWithinAt using 1
-  all_goals simp only [Function.id_def, Pi.sub_apply]
-  all_goals field_simp [hne]
-  all_goals ring
+  field_simp [hne]
+  ring
 
 private lemma mobius_injOn :
     Set.InjOn (fun u : ℝ => u / (1 - u)) (Ioo 0 1) := by

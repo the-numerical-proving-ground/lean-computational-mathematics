@@ -43,9 +43,9 @@ private theorem physical_scalarAffine :
   have hflux : (if a < 0 then a * right + b else a * left + b) =
       a * left + b + min a 0 * (right - left) := by
     by_cases ha : a < 0
-    · rw [if_pos ha, min_eq_left ha.le]
+    · rw [ite_eq_left ha, min_eq_left ha.le]
       ring
-    · rw [if_neg ha, min_eq_right (le_of_not_gt ha)]
+    · rw [ite_eq_right ha, min_eq_right (le_of_not_gt ha)]
       ring
   refine ⟨?_, hflux, ?_, ?_⟩
   · intro time htime

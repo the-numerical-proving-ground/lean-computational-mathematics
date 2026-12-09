@@ -119,7 +119,6 @@ theorem decimalOneDigitTwoExponent_midpoint_one_two_rounds_to_two :
     · have hmax : fmt.maxFiniteMagnitude = 90 := by
         norm_num [fmt, decimalOneDigitTwoExponentFormat,
           maxFiniteMagnitude, betaR]
-        rfl
       simpa [x, hmax] using (by norm_num : (3 / 2 : ℝ) ≤ 90)
   have hpolicy :
       fmt.sourceRoundToEvenEvidence x (fmt.finiteRoundToEven x) :=
@@ -176,7 +175,6 @@ theorem decimalOneDigitThreeExponent_midpoint_one_two_rounds_to_two :
     · have hmax : fmt.maxFiniteMagnitude = 90 := by
         norm_num [fmt, decimalOneDigitThreeExponentFormat,
           maxFiniteMagnitude, betaR]
-        rfl
       simpa [x, hmax] using (by norm_num : (3 / 2 : ℝ) ≤ 90)
   have hpolicy :
       fmt.sourceRoundToEvenEvidence x (fmt.finiteRoundToEven x) :=

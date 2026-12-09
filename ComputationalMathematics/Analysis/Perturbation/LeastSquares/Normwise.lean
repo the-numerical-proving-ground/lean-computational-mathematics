@@ -1,7 +1,7 @@
 import Mathlib.Algebra.BigOperators.Group.Finset.Basic
 import Mathlib.Algebra.Order.BigOperators.Group.Finset
 import Mathlib.Analysis.Matrix.Spectrum
-import Mathlib.Data.Real.Basic
+import Mathlib.Basic.Real.Basic
 import Mathlib.LinearAlgebra.Matrix.Rank
 import Mathlib.Tactic.FieldSimp
 import Mathlib.Tactic.Linarith
@@ -345,7 +345,7 @@ theorem lsNormwiseBackwardErrorPhi_eq_zero_of_residual_eq_zero {m n : ℕ}
   subst r
   unfold lsNormwiseBackwardErrorPhi
   have hzero : vecNorm2 (0 : Fin m → ℝ) = 0 := by
-    simpa using (vecNorm2_zero (n := m))
+    simpa using! (vecNorm2_zero (n := m))
   rw [hzero]
   ring
 /-- The Frobenius cost in the relation is nonnegative. -/
@@ -1671,7 +1671,7 @@ theorem lsNormwiseBackwardErrorEtaF_tendsto_nonneg_iSup_atTop {m n : ℕ}
         Filter.atTop
         (nhds (⨆ theta : {theta : ℝ // 0 ≤ theta},
           lsNormwiseBackwardErrorEtaF theta.1 A b y)) := by
-    simpa [clamp, Function.comp_def] using
+    simpa [clamp, Function.comp_def] using!
       (lsNormwiseBackwardErrorEtaF_nonneg_tendsto_iSup A b y).comp hclamp
   exact Filter.Tendsto.congr'
     (f₁ := fun theta : ℝ =>

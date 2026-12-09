@@ -27,8 +27,7 @@ theorem basis_coordinate_abs_le_opNorm
   calc
     |basis.equivFun v p| = ‖basis.equivFun v p‖ := (Real.norm_eq_abs _).symm
     _ ≤ ‖basis.equivFun v‖ := norm_le_pi_norm _ p
-    _ ≤ ‖L‖ * ‖v‖ := by
-      simpa only [L, LinearEquiv.coe_toContinuousLinearEquiv] using L.le_opNorm v
+    _ ≤ ‖L‖ * ‖v‖ := L.le_opNorm v
 
 /-- Each characteristic coordinate follows its own translated initial datum. -/
 theorem linearCharacteristicEvolution_coordinate

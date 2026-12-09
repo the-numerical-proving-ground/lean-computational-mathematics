@@ -4,7 +4,7 @@ import Mathlib.Algebra.Order.AbsoluteValue.Basic
 import Mathlib.Algebra.Order.BigOperators.Group.Finset
 import Mathlib.Analysis.Asymptotics.Lemmas
 import Mathlib.Data.Finset.Max
-import Mathlib.Data.Real.Basic
+import Mathlib.Basic.Real.Basic
 import Mathlib.GroupTheory.Perm.Basic
 import Mathlib.LinearAlgebra.Matrix.Orthogonal
 import Mathlib.Logic.Equiv.Basic
@@ -354,7 +354,7 @@ theorem gjeFinalizedSourceTrace_overall_forward
   have hDeltaA : forall a j : Fin n, |DeltaA a j| <= g *
       Finset.univ.sum (fun k : Fin n => |L_hat a k| * |s.matrix k j|) := by
     intro a j
-    simpa [g] using hLU.backward_bound a j
+    simpa [g] using! hLU.backward_bound a j
   have hFactor : forall a j : Fin n,
       A a j + DeltaA a j = matMul n L_hat s.matrix a j := by
     intro a j
@@ -924,10 +924,6 @@ theorem gjePositiveDefiniteFinalized_forward_absolute_source_literal
       (F.gje.valid_three t) (F.gamma_small t)
       (F.gje.diagonal_nonzero t) (F.gje.forward_start t) F.exact_solution
       (F.gje.upper_solve t) (F.gje.pivots_nonzero t)
-  have hAhat : gjePositiveDefiniteClosureAhat n A F.gje.L_hat
-      (fun s => (F.gje.initial s).matrix) t =
-      (fun i j => A i j + gjePositiveDefinite_symmetricGEDelta n A
-        (F.gje.L_hat t) (F.gje.initial t).matrix i j) := rfl
   have hkap1 := gjePositiveDefinite_one_le_kappa2_of_isInverse
     n A A_inv F.gje.dimension_pos F.uniform_inverse.source_inverse
   have hkap0 : 0 <= kap := by
@@ -983,13 +979,15 @@ theorem gjePositiveDefiniteFinalized_forward_absolute_source_literal
   have hbase' :
       vecNorm2 (fun i : Fin n => x i - xhat i) <=
         raw * ((F.gje.model t).u * vecNorm2 xhat) + rho := by
-    convert hbase using 1
-    simp [raw, a, d, factor, khat, kap, rho, xhat,
-      gjePositiveDefiniteFinalizedForwardTerminal,
-      gjeFinalizedFamilyOutput,
-      gjeFinalizedFamilyNormalizedPabs,
-      gjePositiveDefiniteClosureSqrtKappa, hAhat]
-    ring
+    have hcoeff : raw * ((F.gje.model t).u * vecNorm2 xhat) =
+        2 * (n : ℝ) * (F.gje.model t).u *
+          ((n : ℝ) * Real.sqrt n * factor * kap + 3 * (n : ℝ) * khat) *
+          vecNorm2 xhat := by
+      change (2 * (n : ℝ) ^ 2 * Real.sqrt n * kap * factor +
+        6 * (n : ℝ) ^ 2 * khat) * ((F.gje.model t).u * vecNorm2 xhat) = _
+      ring
+    rw [hcoeff]
+    exact hbase
   have hmult0 : 0 <= (F.gje.model t).u * vecNorm2 xhat :=
     mul_nonneg (F.gje.model t).u_nonneg (vecNorm2_nonneg xhat)
   calc

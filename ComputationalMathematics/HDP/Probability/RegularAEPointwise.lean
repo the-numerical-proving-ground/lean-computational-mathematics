@@ -28,7 +28,6 @@ theorem exists_measurable_subset_pointwise_conditional_of_ae
   let conditional : Set Ω := {ω | ω ∈ qualifying → ω ∈ success}
   have hsame : (good ∩ conditional : Set Ω) =ᵐ[μ] good := by
     filter_upwards [hsuccess] with ω hω
-    apply propext
     change (ω ∈ good ∧ (ω ∈ qualifying → ω ∈ success)) ↔ ω ∈ good
     exact ⟨And.left, fun hgood ↦ ⟨hgood, hω hgood⟩⟩
   have hvalid : NullMeasurableSet (good ∩ conditional) μ :=

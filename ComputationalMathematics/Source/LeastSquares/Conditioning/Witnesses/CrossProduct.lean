@@ -68,13 +68,13 @@ noncomputable def CrossProductExampleFP
           _ ≤ u := hepsilon_sq.le
       change (if x = 1 ∧ y = epsilon ^ 2 then 1 else x + y) =
         (x + y) * (1 + (-(epsilon ^ 2) / (1 + epsilon ^ 2)))
-      rw [if_pos h, h.1, h.2]
+      rw [ite_eq_left h, h.1, h.2]
       field_simp [ne_of_gt hden_pos]
       ring
     · refine ⟨0, by simpa using hu, ?_⟩
       change (if x = 1 ∧ y = epsilon ^ 2 then 1 else x + y) =
         (x + y) * (1 + 0)
-      rw [if_neg h]
+      rw [ite_eq_right h]
       ring
   model_sub := by
     intro x y

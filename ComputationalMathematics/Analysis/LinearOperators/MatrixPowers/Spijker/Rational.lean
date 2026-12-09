@@ -193,7 +193,7 @@ lemma eval_spijkerResolventNumeratorPolynomial
     change ((Polynomial.evalRingHom z).mapMatrix
       (Matrix.charmatrix M).adjugate) i j = _
     rw [RingHom.map_adjugate, hevalCharmatrix]
-  simp only [spijkerResolventNumeratorPolynomial, Polynomial.eval_finset_sum,
+  simp only [spijkerResolventNumeratorPolynomial, Polynomial.eval_finsetSum,
     Polynomial.eval_mul, Polynomial.eval_C]
   simp_rw [show Matrix.charmatrix (cstarMatrixEntries A) = Matrix.charmatrix M from rfl,
     hevalAdjugate]
@@ -259,12 +259,12 @@ lemma spijkerResolventCoefficient_certificate_denominator_ne_on_exteriorCircle
   have hzout : 1 < ‖z‖ := by simpa [hnorm] using hR
   have hcs : IsUnit
       (CStarMatrix.ofMatrix (Matrix.scalar (Fin n) z - M)) := by
-    simpa [M, cstarMatrixEntries, Algebra.algebraMap_eq_smul_one] using (hK z hzout).1
+    simpa [M, cstarMatrixEntries, Algebra.algebraMap_eq_smul_one] using! (hK z hzout).1
   have hplain : IsUnit (Matrix.scalar (Fin n) z - M) := by
     have hmapped := hcs.map
       (CStarMatrix.ofMatrixRingEquiv :
         Matrix (Fin n) (Fin n) ℂ ≃+* CStarMatrix (Fin n) (Fin n) ℂ).symm.toMonoidHom
-    simpa using hmapped
+    simpa using! hmapped
   exact ((Matrix.isUnit_iff_isUnit_det
     (Matrix.scalar (Fin n) z - M)).mp hplain).ne_zero
 

@@ -116,7 +116,7 @@ theorem exists_principal_lawWhitening_family {ι : Type u} [Fintype ι] {n : ℕ
       have hProd := (hZIdent i).comp
         ((measurable_pi_apply j).mul (measurable_pi_apply k))
       simpa only [Covariance.secondMomentMatrix, Function.comp_def, Z]
-        using hProd.integral_eq
+        using! hProd.integral_eq
     exact hMoments.trans hZBaseIso
   have hZSG : ∀ i, SubGaussian.IsSubGaussian μ (fun j ω ↦ Z i ω j) := by
     intro i u
@@ -132,7 +132,7 @@ theorem exists_principal_lawWhitening_family {ι : Type u} [Fintype ι] {n : ℕ
       change Measurable (fun ω ↦ ∑ j, lawWhitenedVector T Q ω j * u j)
       fun_prop
     exact scalar_subGaussian_of_identDistrib_family hMargMeas hBaseMargMeas
-      (by simpa only [g, linearMarginal, Function.comp_def, Z] using hMargLaw)
+      (by simpa only [g, linearMarginal, Function.comp_def, Z] using! hMargLaw)
       (hZBaseSG u)
   exact ⟨T, P, Q, hData, Ω, inferInstance, μ, inferInstance, F, Z,
     hMeas, hCoordLp, hFLaw, hFIndep, hZIndep, hPairIndep,

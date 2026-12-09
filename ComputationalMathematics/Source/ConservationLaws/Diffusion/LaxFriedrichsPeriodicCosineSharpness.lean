@@ -36,7 +36,7 @@ theorem stationaryCosine_rectangleSolution :
         (fun x (_ : ℝ) => fun (_ : Fin 1) => Real.cos x) := by
     funext x t k
     simp [travelingWave]
-  simpa only [hfield, zero_smul] using
+  simpa only [hfield, zero_smul] using!
     travelingWave_isRectangleConservationLawSolution
       (fun x : ℝ => fun (_ : Fin 1) => Real.cos x) hint 0
 

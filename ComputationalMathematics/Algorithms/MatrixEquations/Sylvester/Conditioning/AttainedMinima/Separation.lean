@@ -70,8 +70,8 @@ lemma continuous_matEntry {m n : ℕ} (i : Fin m) (j : Fin n) :
 lemma continuous_frobNormSq {m n : ℕ} :
     Continuous fun M : RMatFn m n => frobNormSq M := by
   unfold frobNormSq
-  refine continuous_finset_sum _ fun i _ => ?_
-  refine continuous_finset_sum _ fun j _ => ?_
+  refine continuous_finsetSum _ fun i _ => ?_
+  refine continuous_finsetSum _ fun j _ => ?_
   exact (continuous_matEntry i j).pow 2
 
 /-- The Frobenius norm is continuous for the product topology on the
@@ -123,12 +123,13 @@ lemma continuous_frobNorm_sylvesterOp (n : ℕ) (A B : Fin n → Fin n → ℝ) 
     Continuous fun X : Fin n → Fin n → ℝ => frobNorm (sylvesterOp n A B X) := by
   have hOp : Continuous fun X : Fin n → Fin n → ℝ => sylvesterOp n A B X := by
     refine continuous_pi fun i => continuous_pi fun j => ?_
-    simp only [sylvesterOp, matMul]
+    change Continuous fun X : Fin n → Fin n → ℝ =>
+      (∑ k : Fin n, A i k * X k j) - (∑ k : Fin n, X i k * B k j)
     refine Continuous.sub ?_ ?_
-    · refine continuous_finset_sum _ fun k _ => ?_
-      exact continuous_const.mul (continuous_matEntry k j)
-    · refine continuous_finset_sum _ fun k _ => ?_
-      exact (continuous_matEntry i k).mul continuous_const
+    · exact continuous_finsetSum Finset.univ fun k _ =>
+        continuous_const.mul (continuous_matEntry k j)
+    · exact continuous_finsetSum Finset.univ fun k _ =>
+        (continuous_matEntry i k).mul continuous_const
   exact continuous_frobNorm.comp hOp
 
 -- ============================================================

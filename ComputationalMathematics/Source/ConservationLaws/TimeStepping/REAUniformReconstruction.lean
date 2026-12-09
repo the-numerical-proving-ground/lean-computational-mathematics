@@ -8,7 +8,7 @@ import ComputationalMathematics.Analysis.PartialDifferentialEquations.FiniteVolu
 import ComputationalMathematics.Analysis.PartialDifferentialEquations.FiniteVolume.LinearRectangleRiemannInterface
 import ComputationalMathematics.Analysis.PartialDifferentialEquations.FiniteVolume.CellAverageLipschitzTrace
 import Mathlib.Algebra.Order.Floor.Ring
-import Mathlib.Data.Real.Archimedean
+import Mathlib.Algebra.Order.Archimedean.Real.Basic
 import Mathlib.MeasureTheory.Function.Floor
 
 /-!

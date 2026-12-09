@@ -32,9 +32,8 @@ theorem oneDimensionalCellAverage_linearEquiv
   have hcomm :
       (∫ x in left..right, coordinates (field x)) =
         coordinates (∫ x in left..right, field x) := by
-    simpa only [LinearEquiv.coe_toContinuousLinearEquiv'] using
-      (ContinuousLinearMap.intervalIntegral_comp_comm
-        coordinates.toContinuousLinearEquiv.toContinuousLinearMap hfield)
+    exact ContinuousLinearMap.intervalIntegral_comp_comm
+      coordinates.toContinuousLinearEquiv.toContinuousLinearMap hfield
   rw [hcomm]
   exact (map_smul coordinates _ _).symm
 

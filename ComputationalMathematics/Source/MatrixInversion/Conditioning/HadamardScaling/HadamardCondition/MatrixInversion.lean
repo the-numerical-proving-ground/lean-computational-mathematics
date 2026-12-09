@@ -1,7 +1,7 @@
 import Mathlib.Algebra.BigOperators.Group.Finset.Basic
 import Mathlib.Algebra.BigOperators.Ring.Finset
 import Mathlib.Algebra.Order.BigOperators.Group.Finset
-import Mathlib.Data.Real.Basic
+import Mathlib.Basic.Real.Basic
 import Mathlib.LinearAlgebra.Matrix.Orthogonal
 import Mathlib.Tactic.FieldSimp
 import Mathlib.Tactic.Linarith
@@ -469,7 +469,6 @@ theorem abs_det_eq_prod_rowNorm2_of_hadamardConditionNumber_eq_one
     congrArg
       (fun x : ℝ =>
         x * |Matrix.det (A : Matrix (Fin n) (Fin n) ℝ)|) hpsi
-  dsimp only at hmul
   rw [div_mul_cancel₀ _ hden_ne] at hmul
   simpa [one_mul] using hmul.symm
 

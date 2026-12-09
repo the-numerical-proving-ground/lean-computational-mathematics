@@ -9,7 +9,7 @@ import Mathlib.Analysis.InnerProductSpace.NormPow
 import Mathlib.Analysis.MeanInequalitiesPow
 import Mathlib.Analysis.SpecialFunctions.Sqrt
 import Mathlib.Data.Fintype.BigOperators
-import Mathlib.Data.Real.Basic
+import Mathlib.Basic.Real.Basic
 import Mathlib.LinearAlgebra.Matrix.Irreducible.Defs
 import Mathlib.Order.Fin.Basic
 import Mathlib.Tactic.FieldSimp
@@ -222,7 +222,7 @@ theorem rect_general_zof_eq_scale_mul_boydRawAdjoint
     exact Finset.sum_nonneg fun k _ => mul_nonneg (hA i k) (hx k)
   have hpower : realLpPowerSum p y = boydRawPowerObjective p A x := by
     symm
-    simpa [P, y, RectPNormPair.general, RectPNormPair.yof] using
+    simpa [P, y, RectPNormPair.general, RectPNormPair.yof] using!
       boydRawPowerObjective_eq_realLpPowerSum (p := p) hA hx
   change (∑ i : Fin m, A i j * realLpDual hpq y i) = _
   rw [realLpDual_eq_realLpGradient hpq y hyne]

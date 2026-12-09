@@ -1,4 +1,4 @@
-import Mathlib.Data.Prod.Lex
+import Mathlib.Order.Prod.Lex.Basic
 import Mathlib.LinearAlgebra.Matrix.NonsingularInverse
 import Mathlib.LinearAlgebra.Matrix.ToLinearEquiv
 import Mathlib.LinearAlgebra.Matrix.Vec
@@ -680,7 +680,6 @@ theorem isComplexSylvesterSolution_conj_iff {m n : ℕ}
     rw [hconj] at h
     -- Uᴴ (U (RY-YS) Vᴴ) V = RY - YS ; Uᴴ C V is RHS
     have := congrArg (fun M => Uᴴ * M * V) h
-    simp only at this
     rw [← this]
     have lhs :
         Uᴴ * (U * complexSylvesterOp R S Y * Vᴴ) * V =

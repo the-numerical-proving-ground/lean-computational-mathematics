@@ -450,7 +450,7 @@ theorem entrywiseStage_of_stageData (fp : FPModel) :
               · intro i j
                 have := hrep i j
                 rw [hTPeq] at this
-                simpa [hQt, hRtail] using this
+                simpa [hQt, hRtail] using! this
               · exact hΔ
             exact entrywiseStage_cons A (stageStoredPanel fp A)
               (stageReflectorVector A) E Qt Rtail α γtil

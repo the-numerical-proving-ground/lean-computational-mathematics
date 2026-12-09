@@ -36,8 +36,9 @@ theorem richtmyerScalarPredictor_hasDerivAt
   have hsum := (hleft.add hright).const_mul (1 / 2 : ℝ)
   have hdiff := (hR.sub hL).const_mul (timeStep / (2 * width))
   have h := hsum.sub hdiff
-  convert h using 1
-  ring
+  have hhalf : (left' x + right' x) / 2 = 1 / 2 * (left' x + right' x) := by ring
+  rw [hhalf]
+  exact h
 
 /-- The actual scalar Richtmyer numerical flux has the derivative
 obtained by evaluating the physical-flux derivative at the predictor. -/
@@ -61,7 +62,7 @@ theorem richtmyerScalarFlux_hasDerivAt
   have hp := richtmyerScalarPredictor_hasDerivAt
     flux flux' left right left' right' timeStep width x
     hleft hright (hflux _) (hflux _)
-  simpa only [richtmyerFlux] using
+  simpa only [richtmyerFlux] using!
     (hflux _).comp x hp
 
 end NumStability

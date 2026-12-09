@@ -2,8 +2,8 @@ import Mathlib.Algebra.BigOperators.Group.Finset.Basic
 import Mathlib.Algebra.BigOperators.Ring.Finset
 import Mathlib.Algebra.Order.BigOperators.Group.Finset
 import Mathlib.Analysis.Asymptotics.Lemmas
-import Mathlib.Data.Real.Basic
-import Mathlib.Data.Real.Sqrt
+import Mathlib.Basic.Real.Basic
+import Mathlib.Analysis.Real.Sqrt
 import Mathlib.LinearAlgebra.Matrix.SchurComplement
 import Mathlib.Logic.Equiv.Fin.Basic
 import Mathlib.Tactic.Abel
@@ -192,7 +192,7 @@ theorem GlobalTableauSourceChain.head_schur_condition_exact_kappa
         have hentry := congrArg
           (fun M : Matrix (Fin ((m + 1) * r)) (Fin ((m + 1) * r)) ℝ => M i j)
           hmul
-        simpa [Matrix.mul_apply] using hentry
+        simpa [Matrix.mul_apply] using! hentry
       have hSinvEq :
           nonsingInv ((m + 1) * r) S = Sinv := by
         rw [hSeq]
@@ -363,7 +363,7 @@ theorem
     have h :=
       schurStageMatrixTailBlock_succ_active_eq_blockSchur
         A pivotInv hkM tailFull tailSucc h0 hsucc hactive
-    simpa [Ablk, A11_inv, hpivot] using h.symm
+    simpa [Ablk, A11_inv, hpivot] using! h.symm
   have hAblk_le_G :
       blockMaxNorm hmFull hr Ablk ≤ maxEntryNorm hN G := by
     rw [← maxEntryNorm_blockMatrixFlatFin_eq_blockMaxNorm hmFull hr Ablk]
@@ -528,7 +528,7 @@ theorem
     have h :=
       schurStageMatrixTailBlock_succ_active_eq_blockSchur
         A pivotInv hkM tailFull tailSucc h0 hsucc hactive
-    simpa [Aparent, Atail, A11_inv, hpivot] using h.symm
+    simpa [Aparent, Atail, A11_inv, hpivot] using! h.symm
   letI : Invertible (Matrix.fromBlocks
       (blockMatrixFirstSplitA11 Atail)
       (blockMatrixFirstSplitA12 Atail)
@@ -1640,7 +1640,7 @@ theorem
     have h :=
       schurStageMatrixTailBlock_succ_active_eq_blockSchur
         A pivotInv hkM tailFull tailMid h0 hsucc hactive
-    simpa [Aparent, Atail, A11_inv, hpivot] using h.symm
+    simpa [Aparent, Atail, A11_inv, hpivot] using! h.symm
   letI : Invertible (Matrix.fromBlocks
       (blockMatrixFirstSplitA11 Atail)
       (blockMatrixFirstSplitA12 Atail)

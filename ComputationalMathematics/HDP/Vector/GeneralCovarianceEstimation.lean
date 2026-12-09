@@ -53,7 +53,7 @@ theorem eLpNorm_linearMarginal_le_sqrt_secondMoment_operatorNorm
     NumStability.HDP.Vector.linearMarginal Z (fun j => x j)
   have hf : MemLp f 2 μ := by
     dsimp [f, NumStability.HDP.Vector.linearMarginal]
-    exact memLp_finset_sum Finset.univ (fun j _ => (hZ j).mul_const (x j))
+    exact memLp_finsetSum Finset.univ (fun j _ => (hZ j).mul_const (x j))
   have hprod : ∀ a b, Integrable (fun ω => Z a ω * Z b ω) μ := by
     intro a b
     exact (hZ a).integrable_mul (hZ b)
@@ -73,7 +73,7 @@ theorem eLpNorm_linearMarginal_le_sqrt_secondMoment_operatorNorm
       intro b _hb
       ring
     simpa [f, Sigma,
-      NumStability.HDP.Vector.Isotropy.marginalSecondMoment] using
+      NumStability.HDP.Vector.Isotropy.marginalSecondMoment] using!
         hmoment.trans hq
   have hq0 : 0 ≤ q := by
     rw [← hqint]
@@ -335,7 +335,7 @@ theorem exists_fixedDirection_sampleCovariance_tail :
       apply Finset.sum_congr rfl
       intro b _hb
       ring
-    simpa [V, NumStability.HDP.Vector.Isotropy.marginalSecondMoment] using
+    simpa [V, NumStability.HDP.Vector.Isotropy.marginalSecondMoment] using!
       hmoment.trans hq
   have hVIndep : iIndepFun V μ := by
     have hcomp := hIndep.comp
@@ -686,11 +686,11 @@ theorem exists_expected_sampleCovariance_error_bound :
     intro ij
     have hsum : Integrable
         (fun ω => ∑ i, X i ω ij.1 * X i ω ij.2) μ := by
-      apply integrable_finset_sum
+      apply integrable_finsetSum
       intro i _hi
       exact (hLp i ij.1).integrable_mul (hLp i ij.2)
     have hentry := (hsum.const_mul (m : ℝ)⁻¹).sub (integrable_const (Sigma ij.1 ij.2))
-    simpa [randomSampleCovariance, sampleCovariance, Matrix.sub_apply] using hentry
+    simpa [randomSampleCovariance, sampleCovariance, Matrix.sub_apply] using! hentry
   have hExpected :=
     NumStability.HDP.Probability.expectation_le_add_two_mul_of_exponential_upper_tail
       hYInt hB0 htail'
@@ -792,7 +792,7 @@ theorem exists_expected_sampleCovariance_error_bound_of_iid :
         (NumStability.HDP.Vector.linearMarginal
           (fun j ω => Z ω j) v.1) μ μ := by
       simpa [F, Function.comp_def,
-        NumStability.HDP.Vector.linearMarginal] using (hIdent i).comp hF
+        NumStability.HDP.Vector.linearMarginal] using! (hIdent i).comp hF
     have hSampleMeas : Measurable
         (NumStability.HDP.Vector.linearMarginal
           (fun j ω => X i ω j) v.1) := by
@@ -830,7 +830,7 @@ theorem exists_expected_sampleCovariance_error_bound_of_iid :
       rw [ae_all_iff]
       intro j
       have hsqInt : Integrable (fun ω => X i ω j ^ 2) μ := by
-        simpa [pow_two] using (hXLp i j).integrable_mul (hXLp i j)
+        simpa [pow_two] using! (hXLp i j).integrable_mul (hXLp i j)
       have hsqIntegral : (∫ ω, X i ω j ^ 2 ∂μ) = 0 := by
         have hentry := congrArg (fun M : Matrix (Fin n) (Fin n) ℝ => M j j)
           (hSecond i)
@@ -898,8 +898,8 @@ theorem integrable_sampleCovariance_error_of_iid
   apply NumStability.HDP.Matrix.integrable_realMatrixOperatorNorm_of_entries
   intro ij
   have hsum : Integrable (fun ω ↦ ∑ i, X i ω ij.1 * X i ω ij.2) μ :=
-    integrable_finset_sum _ (fun i _ ↦ (hXLp i ij.1).integrable_mul (hXLp i ij.2))
-  simpa only [randomSampleCovariance, sampleCovariance, Matrix.sub_apply] using
+    integrable_finsetSum _ (fun i _ ↦ (hXLp i ij.1).integrable_mul (hXLp i ij.2))
+  simpa only [randomSampleCovariance, sampleCovariance, Matrix.sub_apply] using!
     (hsum.const_mul (m : ℝ)⁻¹).sub
       (integrable_const (secondMomentMatrix μ (fun j ω ↦ Z ω j) ij.1 ij.2))
 
@@ -929,7 +929,7 @@ theorem sampleCovariance_error_zero_dimension
       NumStability.realMatrixOperatorNorm A = 0 :=
     ContinuousLinearMap.opNorm_subsingleton _
   exact ⟨hSigma, hSample, hNorm _, fun _ ↦ hNorm _,
-    by simpa only [hNorm] using (integrable_zero Ω ℝ μ),
+    by simpa only [hNorm] using! (integrable_zero Ω ℝ μ),
     by simp only [hNorm, integral_zero]⟩
 
 /-- The iid covariance estimate in every dimension, with the same uniform

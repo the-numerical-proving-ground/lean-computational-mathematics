@@ -2,8 +2,8 @@ import Mathlib.Algebra.BigOperators.Group.Finset.Basic
 import Mathlib.Algebra.BigOperators.Ring.Finset
 import Mathlib.Algebra.Order.BigOperators.Group.Finset
 import Mathlib.Analysis.Asymptotics.Lemmas
-import Mathlib.Data.Real.Basic
-import Mathlib.Data.Real.Sqrt
+import Mathlib.Basic.Real.Basic
+import Mathlib.Analysis.Real.Sqrt
 import Mathlib.LinearAlgebra.Matrix.SchurComplement
 import Mathlib.Logic.Equiv.Fin.Basic
 import Mathlib.Tactic.Abel
@@ -56,7 +56,7 @@ theorem spd_leadingBlock_posDef {r s : Type*}
     (A11 : Matrix r r ℝ) (A12 : Matrix r s ℝ) (A22 : Matrix s s ℝ)
     (hFull : (Matrix.fromBlocks A11 A12 A12ᴴ A22).PosDef) :
     A11.PosDef := by
-  simpa [Matrix.fromBlocks] using
+  simpa [Matrix.fromBlocks] using!
     matrix_posDef_submatrix_of_injective hFull Sum.inl
       (fun _ _ h => Sum.inl.inj h)
 

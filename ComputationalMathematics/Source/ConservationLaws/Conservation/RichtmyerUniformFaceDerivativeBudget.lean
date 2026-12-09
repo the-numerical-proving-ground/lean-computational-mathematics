@@ -68,7 +68,7 @@ theorem richtmyer_uniform_automatic_closedTime_nonlinearFaceDerivative_error
     q flux L R finish anchor hfinish hanchor hq hflux hcompact hpde
   let qX : ℝ → ℝ → Fin m → ℝ := fun x τ => deriv (fun ξ => q ξ τ) x
   have hX : ContDiffOn ℝ 2 (Function.uncurry qX) (Ioo L R ×ˢ Icc 0 finish) := by
-    simpa only [qX,Function.uncurry_apply_pair] using
+    simpa only [qX,Function.uncurry_apply_pair] using!
       contDiffOn_closedTimeStrip_spatial_derivative 2 q L R 0 finish hfinish hq
   let radius := min (anchor-L) (R-anchor)/2
   have hradius : 0 < radius := half_pos (lt_min (sub_pos.mpr hanchor.1) (sub_pos.mpr hanchor.2))

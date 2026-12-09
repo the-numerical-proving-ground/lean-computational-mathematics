@@ -1,12 +1,13 @@
 module
 
 public import Mathlib.Probability.Distributions.Poisson.Basic
-public import Mathlib.Probability.ProbabilityMassFunction.Basic
+public import Mathlib.Probability.ProbabilityMassFunction.Integrals
 
 /-! # Probability compatibility for Mathlib 4.36
 
 The project uses both the Poisson probability measure and its discrete mass
-function. Derive the mass function from Mathlib's probability measure.
+function. Derive the mass function from Mathlib's probability measure and
+retain the expectation formula for the Boolean Bernoulli mass function.
 -/
 
 @[expose] public section
@@ -41,6 +42,16 @@ theorem poissonMeasure_eq_toMeasure (rate : ℝ≥0) :
   (Measure.toPMF_toMeasure (poissonMeasure rate)).symm
 
 end ProbabilityTheory
+
+namespace PMF
+
+/-- The real expectation of a Bernoulli indicator is its success probability. -/
+theorem bernoulli_expectation {p : ℝ≥0} (hp : p ≤ 1) :
+    ∫ value, cond value (1 : ℝ) 0 ∂(bernoulli p hp).toMeasure = p.toReal := by
+  rw [integral_eq_sum]
+  simp [Fintype.sum_bool, bernoulli_apply]
+
+end PMF
 
 namespace MeasureTheory.Measure
 

@@ -86,10 +86,10 @@ theorem varianceEuclideanNorm_le_fourthMoment
         (fun i => (hLpSq i).integrable (by norm_num)) hSecond
   have hLpS : MemLp S 2 μ := by
     simpa [S, NumStability.vecNorm2Sq] using
-      (memLp_finset_sum (μ := μ) Finset.univ (fun i _hi => hLpSq i))
+      (memLp_finsetSum (μ := μ) Finset.univ (fun i _hi => hLpSq i))
   have hSSubSqInt : Integrable (fun ω => (S ω - (n : ℝ)) ^ 2) μ := by
     have hSub : MemLp (fun ω => S ω - (n : ℝ)) 2 μ := by
-      simpa only [Pi.sub_apply] using hLpS.sub (memLp_const (n : ℝ))
+      exact hLpS.sub (memLp_const (n : ℝ))
     exact hSub.integrable_sq
   have hPoint : ∀ ω, Z ω ^ 2 ≤ (S ω - (n : ℝ)) ^ 2 / (n : ℝ) := by
     intro ω

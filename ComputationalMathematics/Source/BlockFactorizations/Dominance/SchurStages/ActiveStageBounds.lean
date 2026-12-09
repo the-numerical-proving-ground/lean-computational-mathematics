@@ -2,8 +2,8 @@ import Mathlib.Algebra.BigOperators.Group.Finset.Basic
 import Mathlib.Algebra.BigOperators.Ring.Finset
 import Mathlib.Algebra.Order.BigOperators.Group.Finset
 import Mathlib.Analysis.Asymptotics.Lemmas
-import Mathlib.Data.Real.Basic
-import Mathlib.Data.Real.Sqrt
+import Mathlib.Basic.Real.Basic
+import Mathlib.Analysis.Real.Sqrt
 import Mathlib.LinearAlgebra.Matrix.SchurComplement
 import Mathlib.Logic.Equiv.Fin.Basic
 import Mathlib.Tactic.Abel
@@ -416,7 +416,7 @@ theorem matrix_infNorm_active_local_schur_bound
   letI := Matrix.linftyOpNormedRing (n := Fin r) (α := ℝ)
   simpa [schurStageNorm,
     blockLUSchurStepPivotInvNorm,
-    schurStageMatrixBlock, infNorm] using
+    schurStageMatrixBlock, infNorm] using!
     (schurStage_local_schur_bound A pivotInv)
 
 /--
@@ -463,7 +463,7 @@ theorem matrix_opNorm2_active_local_schur_bound
         opNorm2 (fun s t => stage k i p s t) *
           opNorm2 (fun s t => pivotInv k s t) *
             opNorm2 (fun s t => stage k p j s t) := by
-    simpa [matMul, Matrix.mul_apply] using
+    simpa [matMul, Matrix.mul_apply] using!
       (opNorm2_matMul_triple_le
         (fun s t => stage k i p s t)
         (fun s t => pivotInv k s t)
@@ -699,7 +699,7 @@ theorem matrix_infNorm_active_column_dominance_of_pivot_bound
       (hInitInv := hInitInv)
       (hPivotBound := hPivotBound')
       (hDiagUpdate := hDiagUpdate')
-  simpa [hStageNorm] using h
+  simpa [hStageNorm] using! h
 
 /-- and:
     matrix-`∞` active column dominance from the concrete CLM source-table
@@ -754,7 +754,7 @@ theorem
       (fun k => infNorm (pivotInv k)) := by
     simpa [schurStageNorm,
       blockLUSchurStepPivotInvNorm,
-      schurStageMatrixBlock, infNorm] using
+      schurStageMatrixBlock, infNorm] using!
       (diagLowerCertGeneric_update invDiagBound A pivotInv)
   exact
     matrix_infNorm_active_column_dominance_of_pivot_bound
@@ -812,7 +812,7 @@ theorem
       (fun k => infNorm (pivotInv k)) := by
     simpa [schurStageNorm,
       blockLUSchurStepPivotInvNorm,
-      schurStageMatrixBlock, infNorm] using
+      schurStageMatrixBlock, infNorm] using!
       (diagLowerCertGeneric_update invDiagBound A pivotInv)
   exact
     matrix_infNorm_active_column_dominance_of_pivot_bound
@@ -963,7 +963,7 @@ theorem
       (fun k => infNorm (pivotInv k)) := by
     simpa [schurStageNorm,
       blockLUSchurStepPivotInvNorm,
-      schurStageMatrixBlock, infNorm] using
+      schurStageMatrixBlock, infNorm] using!
       (diagLowerCertGeneric_update invDiagBound A pivotInv)
   exact
     matrix_infNorm_active_column_dominance_of_pivot_bound
@@ -1483,7 +1483,7 @@ theorem
       (fun k => infNorm (pivotInv k)) := by
     simpa [schurStageNorm,
       blockLUSchurStepPivotInvNorm,
-      schurStageMatrixBlock, infNorm] using
+      schurStageMatrixBlock, infNorm] using!
       (diagLowerCertGeneric_update invDiagBound A pivotInv)
   exact
     matrix_infNorm_active_stage_bound_of_pivot_bound
@@ -1541,7 +1541,7 @@ theorem
       (fun k => infNorm (pivotInv k)) := by
     simpa [schurStageNorm,
       blockLUSchurStepPivotInvNorm,
-      schurStageMatrixBlock, infNorm] using
+      schurStageMatrixBlock, infNorm] using!
       (diagLowerCertGeneric_update invDiagBound A pivotInv)
   exact
     matrix_infNorm_active_stage_bound_of_pivot_bound

@@ -47,13 +47,13 @@ theorem marginalSecondMoment_eq_quadraticForm
           intro j _
           ring
     _ = ∑ i, ∫ ω, ∑ j, x i * (X i ω * X j ω) * x j ∂μ := by
-          rw [integral_finset_sum]
+          rw [integral_finsetSum]
           intro i _
-          exact integrable_finset_sum _ (fun j _ => hterm i j)
+          exact integrable_finsetSum _ (fun j _ => hterm i j)
     _ = ∑ i, ∑ j, ∫ ω, x i * (X i ω * X j ω) * x j ∂μ := by
           apply Finset.sum_congr rfl
           intro i _
-          rw [integral_finset_sum]
+          rw [integral_finsetSum]
           intro j _
           exact hterm i j
     _ = ∑ i, ∑ j, x i *
@@ -113,7 +113,7 @@ theorem integral_vecNorm2Sq_eq_card
     (∫ ω, NumStability.vecNorm2Sq (fun i => X i ω) ∂μ) = n := by
   apply NumStability.HDP.Vector.Moments.expectation_vecNorm2Sq_eq_card μ X
   · intro i
-    simpa [pow_two] using (hLp i).integrable_mul (hLp i)
+    simpa only [pow_two] using! (hLp i).integrable_mul (hLp i)
   · exact integral_sq_coordinate hX
 
 

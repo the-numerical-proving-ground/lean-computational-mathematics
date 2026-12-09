@@ -58,7 +58,7 @@ theorem conservationLaw_iff_quasilinearAt
       HasDerivAt (fun ξ => flux (q ξ t))
         (fluxDerivative (q x t) qx) x := by
     simpa only [Function.comp_apply, ContinuousLinearMap.comp_apply,
-      ContinuousLinearMap.toSpanSingleton_apply, one_smul] using
+      ContinuousLinearMap.toSpanSingleton_apply, one_smul] using!
       (hflux.comp x hqx.hasFDerivAt).hasDerivAt
   constructor
   · rintro ⟨qt, fluxx, hqt, hfluxx, hresidual⟩
@@ -71,7 +71,7 @@ theorem conservationLaw_iff_quasilinearAt
         HasDerivAt (fun ξ => flux (q ξ t))
           (fluxDerivative (q x t) qx') x := by
       simpa only [Function.comp_apply, ContinuousLinearMap.comp_apply,
-        ContinuousLinearMap.toSpanSingleton_apply, one_smul] using
+        ContinuousLinearMap.toSpanSingleton_apply, one_smul] using!
         (hflux.comp x hqx'.hasFDerivAt).hasDerivAt
     exact ⟨qt, fluxDerivative (q x t) qx', hqt, hchain', hresidual⟩
 

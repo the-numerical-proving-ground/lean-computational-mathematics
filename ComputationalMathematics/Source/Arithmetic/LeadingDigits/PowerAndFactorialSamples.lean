@@ -3,7 +3,7 @@ SPDX-License-Identifier: MIT
 -/
 
 import Mathlib.Data.Nat.Factorial.Basic
-import Mathlib.Data.Real.Basic
+import Mathlib.Basic.Real.Basic
 import ComputationalMathematics.Analysis.LeadingDigits.Decimal
 import ComputationalMathematics.Analysis.LeadingDigits.Empirical
 import ComputationalMathematics.Analysis.LeadingDigits.LogarithmicDistribution

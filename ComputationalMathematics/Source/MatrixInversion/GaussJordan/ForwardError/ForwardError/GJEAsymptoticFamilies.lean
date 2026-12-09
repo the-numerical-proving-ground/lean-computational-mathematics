@@ -2,7 +2,7 @@ import Mathlib.Algebra.BigOperators.Group.Finset.Basic
 import Mathlib.Algebra.BigOperators.Ring.Finset
 import Mathlib.Algebra.Order.BigOperators.Group.Finset
 import Mathlib.Analysis.Asymptotics.Lemmas
-import Mathlib.Data.Real.Basic
+import Mathlib.Basic.Real.Basic
 import Mathlib.LinearAlgebra.Matrix.Orthogonal
 import Mathlib.Tactic.FieldSimp
 import Mathlib.Tactic.Linarith
@@ -63,7 +63,7 @@ theorem matrixFamily_mul_family_isBigOOne {ι : Type*}
     (hM : MatrixFamilyIsBigOOne l M) (hN : MatrixFamilyIsBigOOne l N) :
     MatrixFamilyIsBigOOne l (fun t => matMul n (M t) (N t)) := by
   intro i j
-  simpa only [matMul, one_mul] using
+  simpa only [matMul, Finset.sum_fn, one_mul] using!
     (Asymptotics.IsBigO.sum (s := Finset.univ) (fun k _ =>
       (hM i k).mul (hN k j)))
 
@@ -75,7 +75,7 @@ theorem matrixFamily_mul_vectorFamily_isBigOOne {ι : Type*}
     (hM : MatrixFamilyIsBigOOne l M) (hv : VectorFamilyIsBigOOne l v) :
     VectorFamilyIsBigOOne l (fun t => matMulVec n (M t) (v t)) := by
   intro i
-  simpa only [matMulVec, one_mul] using
+  simpa only [matMulVec, Finset.sum_fn, one_mul] using!
     (Asymptotics.IsBigO.sum (s := Finset.univ) (fun k _ =>
       (hM i k).mul (hv k)))
 

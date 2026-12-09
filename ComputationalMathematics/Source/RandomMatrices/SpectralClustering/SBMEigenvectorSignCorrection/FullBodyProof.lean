@@ -39,7 +39,7 @@ private theorem population_signal
   let canonical := BalancedFinSBM.community k
   let D := BalancedFinSBM.population k θ.p θ.q
   let hD := BalancedFinSBM.population_hermitian k θ.p θ.q
-  let b := NumStability.hermitianOrderedEigenbasis hD ⟨1, hn⟩
+  let b := SpectralClustering.secondEigenvector D hD hn
   have hb : SpectralClustering.IsSecondOrderedEigenvector D hn b :=
     SpectralClustering.secondEigenvector_completeOrderedCertificate D hD hn
   obtain ⟨ρ, hρ, hscale⟩ :=
@@ -65,7 +65,7 @@ private theorem population_signal
       have hi := congrFun hscale i
       change Real.sqrt ((2 * k : ℕ) : ℝ) * b i =
         1 * BalancedFinSBM.communitySign k i at hi
-      simpa only [one_mul] using hi
+      simpa only [one_mul] using! hi
   obtain ⟨u₀, hu₀, hsignal₀⟩ := hcanonical
   let L := LinearIsometryEquiv.piLpCongrLeft 2 ℝ ℝ e.symm
   let u := L u₀
@@ -74,7 +74,7 @@ private theorem population_signal
     have hrev : ∀ i, community (e.symm i) = canonical i := by
       intro i
       have hi := he (e.symm i)
-      simpa only [Equiv.apply_symm_apply] using hi.symm
+      simpa only [Equiv.apply_symm_apply] using! hi.symm
     simpa only [D, ← BalancedFinSBM.expectedAdjacency_eq_population] using
       (FinStochasticBlock.expectedAdjacency_reindex canonical community
         e.symm hrev θ.p θ.q).symm

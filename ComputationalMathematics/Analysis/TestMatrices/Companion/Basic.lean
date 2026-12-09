@@ -45,7 +45,7 @@ theorem companionMatrix_mulVec_companionEigenvector
   funext i
   by_cases hi : i.val = 0
   · simp only [Matrix.mulVec, dotProduct, companionMatrix, companionEigenvector,
-      hi, if_pos]
+      hi, ite_eq_left]
     rw [hroot]
     have hn : 0 < n := Nat.zero_lt_of_lt i.isLt
     change z ^ n = z * z ^ (n - 1 - i.val)

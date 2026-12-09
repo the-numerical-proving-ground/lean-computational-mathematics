@@ -592,7 +592,7 @@ theorem schulzIter_tendsto_inverse_of_leftResidual_infNorm_lt_one
         (schulzLeftResidual n A (schulzIter n A X0 k)) i j)
       Filter.atTop (nhds 0) := by
     simpa [matMul] using
-      tendsto_finset_sum (Finset.univ : Finset (Fin n))
+      tendsto_finsetSum (Finset.univ : Finset (Fin n))
         (fun l _ =>
           (schulzLeftResidual_tendsto_zero_of_infNorm_lt_one
             hn A X0 hcontract l j).const_mul (A_inv i l))

@@ -32,7 +32,6 @@ theorem reciprocalProduct_ieeeDouble_one_normalized :
   · norm_num [ieeeDoubleFormat, exponentInRange]
   · norm_num [ieeeDoubleFormat, normalizedValue, signValue, betaR,
       minNormalMantissa, zpow_neg]
-    rfl
 
 theorem reciprocalProduct_ieeeDouble_predecessor_finiteSystem :
     ieeeDoubleFormat.finiteSystem ((1 : ℝ) - (2 : ℝ) ^ (-53 : ℤ)) :=
@@ -82,7 +81,6 @@ theorem reciprocalProduct_ieeeDouble_rounds_to_predecessor_of_mem_lower_half_cel
   have hb_value : b = (1 : ℝ) := by
     norm_num [b, fmt, ieeeDoubleFormat, normalizedValue, signValue, betaR,
       minNormalMantissa, zpow_neg]
-    rfl
   have hpre_lt_z : (1 : ℝ) - (2 : ℝ) ^ (-53 : ℤ) < z :=
     lt_of_le_of_ne hlo (Ne.symm hzpre)
   have hz_lt_one : z < (1 : ℝ) := by
@@ -135,7 +133,6 @@ theorem reciprocalProduct_ieeeDouble_rounds_to_one_of_mem_lower_middle_half_cell
   have hb_value : b = (1 : ℝ) := by
     norm_num [b, fmt, ieeeDoubleFormat, normalizedValue, signValue, betaR,
       minNormalMantissa, zpow_neg]
-    rfl
   have hmid_lt_z : (1 : ℝ) - (2 : ℝ) ^ (-54 : ℤ) < z :=
     lt_of_le_of_ne hlo (Ne.symm hzmid)
   have hpre_lt_mid :

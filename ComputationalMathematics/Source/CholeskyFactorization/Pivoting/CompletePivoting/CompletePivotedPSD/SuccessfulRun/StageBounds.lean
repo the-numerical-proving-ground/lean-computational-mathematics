@@ -1,9 +1,9 @@
 import Mathlib.Algebra.BigOperators.Field
 import Mathlib.Algebra.BigOperators.Group.Finset.Basic
 import Mathlib.Algebra.Order.BigOperators.Group.Finset
-import Mathlib.Data.Complex.Basic
-import Mathlib.Data.Real.Basic
-import Mathlib.Data.Real.Sqrt
+import Mathlib.Basic.Complex.Basic
+import Mathlib.Basic.Real.Basic
+import Mathlib.Analysis.Real.Sqrt
 import Mathlib.LinearAlgebra.Matrix.Block
 import Mathlib.LinearAlgebra.Matrix.NonsingularInverse
 import Mathlib.LinearAlgebra.Matrix.Rank
@@ -322,7 +322,7 @@ theorem stage_border_mass (fp : FPModel) {n : ℕ}
           (∑ p : Fin j.val, fl_cholesky fp n A ⟨p.val, by omega⟩ j ^ 2) /
           (1 - gamma fp (j.val + 1)) := by
       intro i
-      rw [if_neg (hAdiag _).ne']
+      rw [ite_eq_right (hAdiag _).ne']
       have hDsq0 : (0:ℝ) ≤ ∑ p : Fin j.val,
           fl_cholesky fp n A ⟨p.val, by omega⟩ ⟨i.val, by omega⟩ ^ 2 :=
         Finset.sum_nonneg fun p _ => sq_nonneg _

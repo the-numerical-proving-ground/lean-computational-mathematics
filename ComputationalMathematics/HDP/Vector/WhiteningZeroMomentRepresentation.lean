@@ -44,7 +44,7 @@ theorem exists_zero_secondMoment_without_pointwise_squareRoot_factorization :
           (Measure.dirac false) (fun j ω ↦ X ω j))).mulVec (Z ω) := by
   let X : Bool → Fin 1 → ℝ := fun ω _ ↦ if ω then 1 else 0
   have hAE : X =ᵐ[Measure.dirac false] 0 := by
-    simpa [X, Function.const] using (ae_eq_dirac (a := false) X)
+    simpa [X, Function.const] using! (ae_eq_dirac (a := false) X)
   have hLp : ∀ j, MemLp (fun ω ↦ X ω j) 2 (Measure.dirac false) := by
     intro j
     have hcoord : (fun ω ↦ X ω j) =ᵐ[Measure.dirac false] (fun _ ↦ (0 : ℝ)) :=

@@ -13,7 +13,7 @@ namespace NumStability.HDP.Optimization
 open scoped BigOperators InnerProductSpace
 
 /-- A unit vector in the `n`-dimensional real Euclidean space. -/
-abbrev UnitEuclideanVector (n : ℕ) :=
+noncomputable abbrev UnitEuclideanVector (n : ℕ) :=
   Metric.sphere (0 : EuclideanSpace ℝ (Fin n)) 1
 
 /-- An `n`-tuple of unit vectors in `ℝⁿ`. -/

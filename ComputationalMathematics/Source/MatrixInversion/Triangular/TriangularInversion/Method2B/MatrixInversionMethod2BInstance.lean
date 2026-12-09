@@ -1,7 +1,7 @@
 import Mathlib.Algebra.BigOperators.Group.Finset.Basic
 import Mathlib.Algebra.BigOperators.Ring.Finset
 import Mathlib.Algebra.Order.BigOperators.Group.Finset
-import Mathlib.Data.Real.Basic
+import Mathlib.Basic.Real.Basic
 import Mathlib.LinearAlgebra.Matrix.Orthogonal
 import Mathlib.Tactic.FieldSimp
 import Mathlib.Tactic.Linarith
@@ -147,7 +147,7 @@ theorem method2B_flFirstProduct_firstOrderSpec (fp : FPModel) {m r : ℕ}
       X22 L21 (method2B_flFirstProduct fp X22 L21)
       (method2B_flFirstDelta fp X22 L21) := by
   simpa [method2B_flFirstProduct, method2B_flFirstDelta,
-    rectMatMul] using
+    rectMatMul] using!
     conventional_matmul_spec_c1_maxEntry
       fp hr0 hr0 hm0 X22 L21 hr
 
@@ -181,7 +181,7 @@ theorem method2B_flSecondProduct_firstOrderSpec (fp : FPModel) {m r : ℕ}
       (method2B_flSecondProduct fp X22 L21 X11)
       (method2B_flSecondDelta fp X22 L21 X11) := by
   simpa [method2B_flSecondProduct, method2B_flSecondDelta,
-    rectMatMul] using
+    rectMatMul] using!
     conventional_matmul_spec_c1_maxEntry
       fp hr0 hm0 hm0 (method2B_flFirstProduct fp X22 L21) X11 hm
 

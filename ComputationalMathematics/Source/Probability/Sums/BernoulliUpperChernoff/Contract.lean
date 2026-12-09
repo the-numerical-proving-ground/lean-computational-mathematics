@@ -97,7 +97,7 @@ theorem bernoulli_upper_chernoff_source
     have hevent : {ω | t ≤ ∑ i, (if B i ω then 1 else 0)} =ᵐ[μ] (∅ : Set Ω) := by
       filter_upwards [hall] with ω hω
       have hs : (∑ i, (if B i ω then (1 : ℝ) else 0)) = 0 := by simp [hω]
-      change (t ≤ ∑ i, (if B i ω then (1 : ℝ) else 0)) = False
+      change (t ≤ ∑ i, (if B i ω then (1 : ℝ) else 0)) ↔ False
       rw [hs]
       simp [ht0]
     rw [measureReal_congr hevent]

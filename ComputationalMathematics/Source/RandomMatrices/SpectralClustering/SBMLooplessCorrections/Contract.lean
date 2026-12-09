@@ -279,7 +279,7 @@ theorem norm_looplessExpectedAdjacency {k : ℕ} (hk : 0 < k)
   · have hlampos : 0 < lam := lt_of_le_of_ne hlam0 (Ne.symm hlam)
     let N : Matrix (SBMVertex k) (SBMVertex k) ℝ :=
       lam⁻¹ • looplessExpectedAdjacency k p q
-    letI : Nonempty (SBMVertex k) := ⟨i₀⟩
+    let : Nonempty (SBMVertex k) := ⟨i₀⟩
     have hN : N ∈ doublyStochastic ℝ (SBMVertex k) := by
       simpa [N, lam] using
         normalizedLooplessExpectedAdjacency_mem_doublyStochastic hp hq hlampos
@@ -336,8 +336,9 @@ theorem sbm_signal_norm_counterexample :
     NumStability.HDP.Graph.StochasticBlock.norm_expectedAdjacency (k := 1)
       (by omega) (q := 0) (p := 1) (by norm_num) (by norm_num)
   have hloop' : ‖looplessExpectedAdjacency 1 (1 : ℝ) 0‖ = 0 := by
-    norm_num at hloop
-    exact hloop
+    calc
+      ‖looplessExpectedAdjacency 1 (1 : ℝ) 0‖ = _ := hloop
+      _ = 0 := by norm_num
   have hdisplay' :
       ‖NumStability.HDP.Graph.StochasticBlock.expectedAdjacency 1 (1 : ℝ) 0‖ = 1 := by
     norm_num at hdisplay

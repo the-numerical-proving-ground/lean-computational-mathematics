@@ -4,7 +4,7 @@ SPDX-License-Identifier: MIT
 
 import ComputationalMathematics.Analysis.PartialDifferentialEquations.LinearAcoustics
 import ComputationalMathematics.Source.ConservationLaws.Advection.OneWayWave
-import Mathlib.Data.Real.Sqrt
+import Mathlib.Analysis.Real.Sqrt
 
 /-!
 # Right acoustic mode on the positive-ratio domain

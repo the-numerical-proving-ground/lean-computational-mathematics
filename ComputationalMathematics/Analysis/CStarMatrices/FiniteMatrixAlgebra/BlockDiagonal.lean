@@ -278,7 +278,7 @@ theorem cstarMatrixBlockDiagonalStarAlgHom_continuous
     | inl i =>
         cases col with
         | inl j =>
-            simpa using
+            simpa using!
               ((continuous_apply j).comp
                 ((continuous_apply i).comp continuous_fst))
         | inr j => exact continuous_const
@@ -286,10 +286,10 @@ theorem cstarMatrixBlockDiagonalStarAlgHom_continuous
         cases col with
         | inl j => exact continuous_const
         | inr j =>
-            simpa using
+            simpa using!
               ((continuous_apply j).comp
                 ((continuous_apply i).comp continuous_snd))
-  simpa [cstarMatrixBlockDiagonalStarAlgHom, cstarMatrixBlockDiagonal] using
+  simpa [cstarMatrixBlockDiagonalStarAlgHom, cstarMatrixBlockDiagonal] using!
     ((CStarMatrix.ofMatrixL
       (m := ι ⊕ ι) (n := ι ⊕ ι) (A := ℂ)).continuous.comp hmat)
 

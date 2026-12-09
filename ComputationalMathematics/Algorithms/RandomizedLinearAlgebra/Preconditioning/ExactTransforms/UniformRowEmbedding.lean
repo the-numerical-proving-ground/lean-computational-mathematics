@@ -1,7 +1,7 @@
 import Mathlib.Algebra.BigOperators.Group.Finset.Basic
 import Mathlib.Algebra.Order.BigOperators.Group.Finset
-import Mathlib.Data.Real.Basic
-import Mathlib.Data.Real.Sqrt
+import Mathlib.Basic.Real.Basic
+import Mathlib.Analysis.Real.Sqrt
 import Mathlib.Tactic.FieldSimp
 import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.Ring
@@ -921,7 +921,7 @@ theorem countSketchUniformRowTraceProbability_eventProb_uniformRowSampleGram_row
     fun x =>
       uniformRowSampleGramRowGramFrobErrorEvent (s := s) (V x) ηRow
   have hPre : 1 - δCS ≤ P.eventProb Epre := by
-    simpa [P, Epre, δCS] using
+    simpa [P, Epre, δCS] using!
       countSketchProbability_eventProb_rowGram_frob_error_le_ge_one_sub
         (r := r) (m := m) hr A hηCS
   have hδRow_nonneg : 0 ≤ δRow := by
@@ -937,7 +937,7 @@ theorem countSketchUniformRowTraceProbability_eventProb_uniformRowSampleGram_row
         1 -
             (((r : ℝ) / (s : ℝ)) * frobNormSqRect (V x) ^ 2) / ηRow ^ 2 ≤
           Q.eventProb (Fsample x) := by
-      simpa [Q, Fsample] using
+      simpa [Q, Fsample] using!
         uniformRowTraceProbability_eventProb_uniformRowSampleGram_frob_error_le_ge_one_sub_frobNorm
           (m := r) (s := s) (U := V x) hr hs ηRow hηRow
     have hsign_abs : ∀ k : Fin m, |rademacherSignVector x.2 k| ≤ 1 := by

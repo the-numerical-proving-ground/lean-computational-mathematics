@@ -1,7 +1,7 @@
 import Mathlib.Algebra.BigOperators.Group.Finset.Basic
 import Mathlib.Algebra.BigOperators.Ring.Finset
 import Mathlib.Algebra.Order.BigOperators.Group.Finset
-import Mathlib.Data.Real.Basic
+import Mathlib.Basic.Real.Basic
 import Mathlib.Tactic.FieldSimp
 import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.Ring
@@ -296,7 +296,7 @@ theorem gje_cumulative_product_nonneg (n : ℕ)
       0 ≤ gje_cumulative_product n N_hat start finish_ i j := by
   intro start finish_
   induction finish_ using Nat.strong_induction_on generalizing start with
-  | h finish_ ih =>
+  | ind finish_ ih =>
       intro i j
       by_cases hfinish : finish_ ≤ start
       · rw [gje_cumulative_product_base n N_hat hfinish]
@@ -405,7 +405,7 @@ theorem gje_cumulative_product_componentwise_perturbation_bound (n : Nat)
   have habs := gje_cumulative_product_eq_matSeqProd_rev n
     (fun k i j => |N_hat k i j|) start steps hidx
   rw [hpert, hbase, habs]
-  simpa [X, DX, absMatrix] using hbound
+  simpa [X, DX, absMatrix] using! hbound
 
 /-- Constant per-stage scalar product for the GJE product-error envelope. -/
 theorem gje_scalarSeqProd_const (steps : Nat) (eta : Real) :

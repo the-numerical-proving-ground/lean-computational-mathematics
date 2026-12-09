@@ -49,7 +49,7 @@ theorem canonicalNoiseNormExceptionalIndicators_iIndep (m n : ℕ) (radius : ℝ
     (measurableSet_lt measurable_const hNorm)
   have h := (canonicalNoises_iIndep m n).comp (fun _ => f) (fun _ => hf)
   simpa [canonicalNoiseNormExceptionalIndicator, f, Function.comp_def, Set.indicator]
-    using h
+    using! h
 
 /-- The canonical row indicator's expectation is exactly the corresponding
 exceptional-noise event probability. -/

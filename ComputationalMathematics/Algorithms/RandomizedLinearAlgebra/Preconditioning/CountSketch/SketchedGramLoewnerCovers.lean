@@ -568,7 +568,7 @@ theorem countSketchProbability_eventProb_rowGram_twoSidedLoewner_productGrid_ge_
       vecNorm2Sq (rectMatMulVec U (fun j : Fin n => grid (a j))) =
         vecNorm2Sq (fun j : Fin n => grid (a j)) := by
     intro a
-    simpa [rectMatMulVec] using
+    simpa [rectMatMulVec] using!
       hasOrthonormalColumns_vecNorm2Sq_mul_vec_eq U hU
         (fun j : Fin n => grid (a j))
   have hfrob : frobNormSqRect U = (n : ℝ) :=
@@ -1194,7 +1194,7 @@ theorem countSketchProbability_eventProb_flSparseGramDot_rowGram_twoSidedLoewner
       vecNorm2Sq (rectMatMulVec U (fun j : Fin n => grid (a j))) =
         vecNorm2Sq (fun j : Fin n => grid (a j)) := by
     intro a
-    simpa [rectMatMulVec] using
+    simpa [rectMatMulVec] using!
       hasOrthonormalColumns_vecNorm2Sq_mul_vec_eq U hU
         (fun j : Fin n => grid (a j))
   have hfrob : frobNormSqRect U = (n : ℝ) :=
@@ -1484,7 +1484,7 @@ theorem countSketchProbability_eventProb_flSparseGramDotWithStoredSign_rowGram_t
       vecNorm2Sq (rectMatMulVec U (fun j : Fin n => grid (a j))) =
         vecNorm2Sq (fun j : Fin n => grid (a j)) := by
     intro a
-    simpa [rectMatMulVec] using
+    simpa [rectMatMulVec] using!
       hasOrthonormalColumns_vecNorm2Sq_mul_vec_eq U hU
         (fun j : Fin n => grid (a j))
   have hfrob : frobNormSqRect U = (n : ℝ) :=

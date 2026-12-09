@@ -2,8 +2,8 @@ import Mathlib.Algebra.BigOperators.Group.Finset.Basic
 import Mathlib.Algebra.BigOperators.Ring.Finset
 import Mathlib.Algebra.Order.BigOperators.Group.Finset
 import Mathlib.Analysis.Asymptotics.Lemmas
-import Mathlib.Data.Real.Basic
-import Mathlib.Data.Real.Sqrt
+import Mathlib.Basic.Real.Basic
+import Mathlib.Analysis.Real.Sqrt
 import Mathlib.LinearAlgebra.Matrix.SchurComplement
 import Mathlib.Logic.Equiv.Fin.Basic
 import Mathlib.Tactic.Abel
@@ -170,7 +170,7 @@ theorem BlockLUBudgetChain.exists_blockLUFact_norms {r : ℕ} (hr : 0 < r)
           rw [hA11_inv]
           exact congr_fun
             (congr_fun (invOf_mul_self (blockMatrixFirstSplitA11 A0)) s) t
-        simpa [Matrix.mul_apply, blockMatrixFirstSplitA11] using hmul
+        simpa [Matrix.mul_apply, blockMatrixFirstSplitA11] using! hmul
       let L := blockLUOneStepL A0 (pivotInv 0) L_S
       let U := blockLUOneStepU A0 U_S
       have hLU : BlockLUFactSpec _ r A0 L U := by

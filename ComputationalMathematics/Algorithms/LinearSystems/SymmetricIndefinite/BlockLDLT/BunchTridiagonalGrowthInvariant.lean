@@ -456,8 +456,8 @@ theorem TriGrowthData_bunchTridiagonalSchedule (fp : FPModel) (M0 : ℝ)
   | n + 2, A, hA, hnb => by
       by_cases htest :
           M0 * |A 0 0| ≥ bunchTridiagonalAlpha * (A (oneIdx n) 0) ^ 2
-      · rw [bunchTridiagonalSchedule, if_pos htest]
-        rw [bunchTridiagonalSchedule, if_pos htest] at hnb
+      · rw [bunchTridiagonalSchedule, ite_eq_left htest]
+        rw [bunchTridiagonalSchedule, ite_eq_left htest] at hnb
         refine ⟨hA, hnb.1, ?_, ?_⟩
         · intro i
           by_cases hi : i.val = 0
@@ -476,8 +476,8 @@ theorem TriGrowthData_bunchTridiagonalSchedule (fp : FPModel) (M0 : ℝ)
         · exact TriGrowthData_bunchTridiagonalSchedule fp M0 hM0
             (flSchurCompl (n + 1) fp A)
             (flSchurCompl_isSymTridiagonal fp A hA hnb.1) hnb.2
-      · rw [bunchTridiagonalSchedule, if_neg htest]
-        rw [bunchTridiagonalSchedule, if_neg htest] at hnb
+      · rw [bunchTridiagonalSchedule, ite_eq_right htest]
+        rw [bunchTridiagonalSchedule, ite_eq_right htest] at hnb
         refine ⟨hA, ?_, ?_⟩
         · exact bunch_tridiagonal_pivot_choice_two_of_threshold M0 (A 0 0)
             (A (oneIdx n) 0) (lt_of_not_ge htest)

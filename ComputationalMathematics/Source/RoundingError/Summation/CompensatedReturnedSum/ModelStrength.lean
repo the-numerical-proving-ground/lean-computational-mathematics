@@ -230,7 +230,7 @@ theorem fl_kahanSum_biasedSmallCounterexample_twoStep_of_pos_lt_one
     KahanState.zero, kahanBiasedSmallCounterexampleFPModel,
     kahanBiasedTwoStepInput, h_one_ne, h_one_add_ne, hsub_ne,
     h_e_add_branch]
-  rw [if_neg h_e_add_branch']
+  rw [ite_eq_right h_e_add_branch']
   ring_nf
 
 /-- Generic version of the biased small-`u` returned-cap obstruction.

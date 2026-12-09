@@ -1,7 +1,7 @@
 import Mathlib.Algebra.BigOperators.Group.Finset.Basic
 import Mathlib.Algebra.BigOperators.Ring.Finset
 import Mathlib.Algebra.Order.BigOperators.Group.Finset
-import Mathlib.Data.Real.Basic
+import Mathlib.Basic.Real.Basic
 import Mathlib.LinearAlgebra.Matrix.Orthogonal
 import Mathlib.Tactic.FieldSimp
 import Mathlib.Tactic.Linarith
@@ -335,7 +335,7 @@ theorem triInv_method2_offdiag_trailing_update_identity (n : ℕ) (fp : FPModel)
       (∑ k : Fin n, X_hat row k * L k j) =
         X_hat row j * L j j + tail := by
     simpa [tail] using lowerTri_column_sum_eq_diag_add_tail n L X_hat hLT row j
-  rw [if_neg hne, sub_zero, hsplit]
+  rw [ite_eq_right hne, sub_zero, hsplit]
   calc
     X_hat row j * L j j + tail
         = (-X_hat j j * tail + Δ) * L j j + tail := by
@@ -386,7 +386,7 @@ theorem triInv_method2_offdiag_trailing_update_bound (n : ℕ) (fp : FPModel)
       (∑ k : Fin n, X_hat row k * L k j) -
           (if row = j then 1 else 0) =
         Δ * L j j - δ * tail := by
-    rw [if_neg hne, sub_zero, hsplit]
+    rw [ite_eq_right hne, sub_zero, hsplit]
     calc
       X_hat row j * L j j + tail
           = (-X_hat j j * tail + Δ) * L j j + tail := by

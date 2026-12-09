@@ -94,7 +94,7 @@ theorem burgersFiniteActionPotential_time_lipschitzOn {N : ℕ}
       (fun time => burgersFiniteActionPotential old origin width x time) (Ioi 0) := by
   apply LipschitzOnWith.of_dist_le_mul
   intro s hs t ht
-  simpa only [Real.dist_eq, NNReal.coe_mk] using
+  simpa only [Real.dist_eq, NNReal.coe_mk] using!
     burgersFiniteActionPotential_time_abs_sub_le old origin width x s t hwidth hs ht
 
 end NumStability

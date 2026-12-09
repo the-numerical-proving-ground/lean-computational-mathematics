@@ -1,7 +1,7 @@
 import Mathlib.Algebra.BigOperators.Group.Finset.Basic
 import Mathlib.Algebra.BigOperators.Ring.Finset
 import Mathlib.Algebra.Order.BigOperators.Group.Finset
-import Mathlib.Data.Real.Basic
+import Mathlib.Basic.Real.Basic
 import Mathlib.Tactic.FieldSimp
 import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.Ring
@@ -270,7 +270,7 @@ theorem gjePositiveDefinite_concrete_residual_norm2
           opNorm2 M * vecNorm2 (absVec n x_hat) := opNorm2Le_opNorm2 M _
       _ = opNorm2 M * vecNorm2 x_hat := by
         rw [show vecNorm2 (absVec n x_hat) = vecNorm2 x_hat by
-          simpa [absVec] using vecNorm2_abs x_hat]
+          simpa [absVec] using! vecNorm2_abs x_hat]
   have hc : 0 ≤ c :=
     mul_nonneg (mul_nonneg (by norm_num) (Nat.cast_nonneg n)) fp.u_nonneg
   calc

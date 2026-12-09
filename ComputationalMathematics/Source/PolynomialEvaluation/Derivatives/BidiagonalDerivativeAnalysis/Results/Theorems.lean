@@ -110,7 +110,7 @@ theorem derivativeBidiagonalUInv_rightInverse (alpha : ℝ) (n : ℕ) :
         derivativeBidiagonalUInv alpha n i j -
           alpha * derivativeBidiagonalUInv alpha n ⟨i.val + 1, h⟩ j
       else derivativeBidiagonalUInv alpha n i j := by
-    simpa [derivativeBidiagonalU, Fin.ext_iff] using hrow
+    simpa [derivativeBidiagonalU, Fin.ext_iff] using! hrow
   rw [hsum]
   by_cases hs : i.val + 1 < n
   · simp only [hs, dite_true]
@@ -538,7 +538,7 @@ theorem flDerivativeBidiagonalSolve_backward_perturbation
         by_cases hi : i.val + 1 < n
         · have hdelta := Classical.choose_spec
             (fp.model_mul alpha (qhat ⟨i.val + 1, hi⟩))
-          simp only [delta, hi, dif_pos, abs_mul]
+          simp only [delta, hi, dite_eq_left, abs_mul]
           rw [abs_neg]
           simpa [mul_comm] using
             mul_le_mul_of_nonneg_left hdelta.1 (abs_nonneg alpha)

@@ -40,13 +40,13 @@ theorem burgersInitialPrimitive_hasDerivAt_of_no_jump {N : ℕ}
         sub_eq_zero.mpr (hzero ⟨j, Finset.mem_range.mp hj⟩ heq)
       simpa only [hz, zero_mul] using hasDerivAt_const label (0 : ℝ)
     · by_cases hlt : label < burgersActionFace origin width j
-      · rw [if_pos hlt, mul_zero]
+      · rw [ite_eq_left hlt, mul_zero]
         apply (hasDerivAt_const label (0 : ℝ)).congr_of_eventuallyEq
         filter_upwards [eventually_lt_nhds hlt] with y hy
         rw [max_eq_right (sub_nonpos.mpr hy.le), mul_zero]
       · have hgt : burgersActionFace origin width j < label :=
           lt_of_le_of_ne (le_of_not_gt hlt) (Ne.symm heq)
-        rw [if_neg hlt, mul_one]
+        rw [ite_eq_right hlt, mul_one]
         have hd := ((hasDerivAt_id label).sub_const
           (burgersActionFace origin width j)).const_mul
             (burgersActionState old (j + 1) - burgersActionState old j)
@@ -89,7 +89,8 @@ theorem burgersFiniteAction_minimizingLabel_observation_eq {N : ℕ}
       (slope - (x - label) / time) label := by
     convert hslope.add
       ((((hasDerivAt_const label x).sub (hasDerivAt_id label)).pow 2).div_const (2 * time)) using 1
-    simp only [Pi.sub_apply, id_eq]
+    try rfl
+    try simp only [Pi.sub_apply, id_eq]
     field_simp [htime.ne']
     ring
   have hlocal : IsLocalMin (burgersAction old origin width x time) label :=

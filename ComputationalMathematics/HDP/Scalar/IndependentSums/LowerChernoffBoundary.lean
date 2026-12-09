@@ -69,7 +69,7 @@ theorem poissonBinomial_zeroThresholdBound
   simp_rw [← Measure.real_def, hcoord]
   calc
     ∏ i, (1 - (p i : ℝ)) ≤ ∏ i, Real.exp (-(p i : ℝ)) := by
-      exact Finset.prod_le_prod
+      exact Finset.prod_le_prod₀
         (fun i _ => sub_nonneg.mpr (by exact_mod_cast hp i))
         (fun i _ => by simpa [sub_eq_add_neg, add_comm] using Real.add_one_le_exp (-(p i : ℝ)))
     _ = Real.exp (-(∑ i, (p i : ℝ))) := by

@@ -2,6 +2,7 @@
 SPDX-License-Identifier: MIT
 -/
 
+import Mathlib.Analysis.Calculus.Deriv.Add
 import ComputationalMathematics.Source.ConservationLaws.GasDynamics.EulerianLagrangianCoordinatesTarget
 import ComputationalMathematics.Source.ConservationLaws.Conservation.LagrangianMassLabelInjective
 import Mathlib.Tactic
@@ -48,7 +49,7 @@ theorem movingParticleLeavesFixedSite :
   · intro h
     have hcoordinate := congrArg EulerianSite.coordinate h
     norm_num [particleSite] at hcoordinate
-  · simpa [particleVelocityAt, lagrangianParticleVelocity] using
+  · simpa [particleVelocityAt, lagrangianParticleVelocity] using!
       (hasDerivAt_id (1 : ℝ))
 
 /-- A mass-labeled particle can move through a fixed Eulerian site in a

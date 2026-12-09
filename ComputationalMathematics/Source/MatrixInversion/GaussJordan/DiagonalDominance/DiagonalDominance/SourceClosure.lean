@@ -4,7 +4,7 @@ import Mathlib.Algebra.Order.AbsoluteValue.Basic
 import Mathlib.Algebra.Order.BigOperators.Group.Finset
 import Mathlib.Analysis.Asymptotics.Lemmas
 import Mathlib.Data.Finset.Max
-import Mathlib.Data.Real.Basic
+import Mathlib.Basic.Real.Basic
 import Mathlib.GroupTheory.Perm.Basic
 import Mathlib.LinearAlgebra.Matrix.Orthogonal
 import Mathlib.Logic.Equiv.Basic
@@ -693,7 +693,7 @@ theorem luPrefix_difference_isBigO
       (fun t => ∑ s : Fin n,
         ((if s.val < k.val then L_hat t i s * U_hat t s j else 0) -
           (if s.val < k.val then L i s * U s j else 0))) =O[l] u := by
-    apply Asymptotics.IsBigO.sum
+    apply Asymptotics.IsBigO.fun_sum
     intro s _
     by_cases hs : s.val < k.val
     · have h1 : (fun t => (L_hat t i s - L i s) * U_hat t s j) =O[l] u := by
@@ -701,12 +701,12 @@ theorem luPrefix_difference_isBigO
       have h2 : (fun t => L i s * (U_hat t s j - U s j)) =O[l] u :=
         (hUprev s hs).const_mul_left (L i s)
       have h := h1.add h2
-      simpa only [if_pos hs] using (show
+      simpa only [ite_eq_left hs] using (show
         (fun t => L_hat t i s * U_hat t s j - L i s * U s j) =O[l] u by
           convert h using 1
           funext t
           ring)
-    · simp only [if_neg hs, sub_self]
+    · simp only [ite_eq_right hs, sub_self]
       exact Asymptotics.isBigO_zero _ _
   simpa only [rectPrefixDot, ← Finset.sum_sub_distrib] using hsum
 
@@ -829,7 +829,7 @@ theorem gjeFinalDivision_Xabs_le_printed_add_correction
   have hPcompare : forall a b : Fin n,
       P a b <= AUi a b + c * matMul n (matMul n P AU) AUi a b := by
     intro a b
-    simpa [P, AU, AUi, c] using
+    simpa [P, AU, AUi, c] using!
       gjeFinalDivision_Pabs_le_abs_Uinv_add F t (F.U_hat_inv t)
         (F.computed_upper_inverse t).2 a b
   have hQcompare : forall a b : Fin n,
@@ -842,7 +842,7 @@ theorem gjeFinalDivision_Xabs_le_printed_add_correction
             (Q a b - (F.initial t).matrix a b)| := by congr 1; ring
         _ <= _ := abs_add_le _ _
     have hq := gjeFinalDivision_Q_sub_U_bound F t a b
-    simpa [Q, X, AU, c] using
+    simpa [Q, X, AU, c] using!
       le_trans htri (add_le_add (le_refl |(F.initial t).matrix a b|) hq)
   have hXfirst : X i j <= matMul n AU P i j +
       c * matMul n (matMul n X AU) P i j := by
@@ -894,11 +894,11 @@ theorem gjeRowDominantSourceXCorrection_isBigOOne
     (F : GJERowDominantSourceFamily ι l n A b) :
     MatrixFamilyIsBigOOne l (gjeRowDominantSourceXCorrection F) := by
   have hP : MatrixFamilyIsBigOOne l (gjeRowDominantSourcePabs F) := by
-    simpa [gjeRowDominantSourcePabs, gjeRowDominantSourceV] using
+    simpa [gjeRowDominantSourcePabs, gjeRowDominantSourceV] using!
       F.P_abs_isBigO_one
   have hX : MatrixFamilyIsBigOOne l (gjeRowDominantSourceXabs F) := by
     simpa [gjeRowDominantSourceXabs, gjeRowDominantSourceQ,
-      gjeRowDominantSourceV] using F.X_abs_isBigO_one
+      gjeRowDominantSourceV] using! F.X_abs_isBigO_one
   have hAU := matrixFamily_abs_isBigOOne F.U_hat_isBigO_one
   have hAUi := matrixFamily_abs_isBigOOne F.U_hat_inv_isBigO_one
   have hfirst := matrixFamily_mul_family_isBigOOne hAU
@@ -907,7 +907,7 @@ theorem gjeRowDominantSourceXCorrection_isBigOOne
   have hsecond := matrixFamily_mul_family_isBigOOne
     (matrixFamily_mul_family_isBigOOne hX hAU) hP
   intro i j
-  simpa only [gjeRowDominantSourceXCorrection] using (hfirst i j).add (hsecond i j)
+  simpa only [gjeRowDominantSourceXCorrection] using! (hfirst i j).add (hsecond i j)
 
 /-- Action of the retained `Xabs` replacement correction on the residual
 leading vector. -/
@@ -932,7 +932,7 @@ theorem gjeRowDominantSourceResidualEnvelopeCorrection_isBigOOne
   have hCorr := matrixFamily_mul_vectorFamily_isBigOOne
     (gjeRowDominantSourceXCorrection_isBigOOne F) hUx
   have hfinal := matrixFamily_mul_vectorFamily_isBigOOne hL hCorr
-  simpa only [gjeRowDominantSourceResidualEnvelopeCorrection] using hfinal
+  simpa only [gjeRowDominantSourceResidualEnvelopeCorrection] using! hfinal
 
 /-- One-sided replacement of the source residual leading object by the
 computed printed inverse product. -/

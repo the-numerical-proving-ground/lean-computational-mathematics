@@ -39,7 +39,6 @@ def unitRoundoffProbeExact : ℝ :=
 theorem unitRoundoffProbeExact_eq_zero :
     unitRoundoffProbeExact = 0 := by
   norm_num [unitRoundoffProbeExact]
-  rfl
 
 /-- The first five odd terms of the alternating Taylor polynomial for sine:
 `x - x^3/3! + x^5/5! - x^7/7! + x^9/9!`. -/
@@ -52,7 +51,6 @@ theorem sineTaylorOdd5_eq (x : ℝ) :
       x - x ^ 3 / 6 + x ^ 5 / 120 - x ^ 7 / 5040 + x ^ 9 / 362880 := by
   norm_num [sineTaylorOdd5, Finset.sum_range_succ]
   ring_nf
-  ac_rfl
 
 /-- The exponential sensitivity identity expresses how
 an absolute error `deltaW` in `w` produces relative error

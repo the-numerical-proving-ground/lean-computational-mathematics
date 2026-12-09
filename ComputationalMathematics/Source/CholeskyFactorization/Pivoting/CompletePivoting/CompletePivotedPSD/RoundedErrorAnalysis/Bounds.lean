@@ -1,9 +1,9 @@
 import Mathlib.Algebra.BigOperators.Field
 import Mathlib.Algebra.BigOperators.Group.Finset.Basic
 import Mathlib.Algebra.Order.BigOperators.Group.Finset
-import Mathlib.Data.Complex.Basic
-import Mathlib.Data.Real.Basic
-import Mathlib.Data.Real.Sqrt
+import Mathlib.Basic.Complex.Basic
+import Mathlib.Basic.Real.Basic
+import Mathlib.Analysis.Real.Sqrt
 import Mathlib.LinearAlgebra.Matrix.Block
 import Mathlib.LinearAlgebra.Matrix.NonsingularInverse
 import Mathlib.LinearAlgebra.Matrix.Rank
@@ -408,7 +408,7 @@ theorem as_run_backward_error (fp : FPModel) {n : ℕ}
     unfold fl_cpRowOf
     rw [hp]
     by_cases hip : i = cpPivot hn A t
-    · rw [if_pos hip]
+    · rw [ite_eq_left hip]
       refine hpivot_cap.trans ?_
       have hge1 : (1:ℝ) ≤ 2 * (1 + fp.u) / (1 - fp.u) ^ 2 := by
         rw [le_div_iff₀ (by positivity)]
@@ -420,7 +420,7 @@ theorem as_run_backward_error (fp : FPModel) {n : ℕ}
               (Real.sqrt_nonneg (c + δ / 2)), hge1]
         _ = 2 * (1 + fp.u) ^ 2 / (1 - fp.u) ^ 2 *
             Real.sqrt (c + δ / 2) := by ring
-    · rw [if_neg hip]
+    · rw [ite_eq_right hip]
       refine (hdom).trans ?_
       calc (1 + 4 * h t / ρ) * ((1 + fp.u) / (1 - fp.u) ^ 2) *
             |fp.fl_sqrt (fl_cpStateFactor fp hn A t

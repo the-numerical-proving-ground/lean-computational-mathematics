@@ -13,17 +13,17 @@ namespace NumStability
 private theorem rectMatMul_add_left_pi {m n p : ℕ}
     (A B : Fin m → Fin n → ℝ) (C : Fin n → Fin p → ℝ) :
     rectMatMul (A + B) C = rectMatMul A C + rectMatMul B C := by
-  simpa only [Pi.add_apply] using rectMatMul_add_left A B C
+  simpa only [Pi.add_apply] using! rectMatMul_add_left A B C
 
 private theorem rectMatMul_sub_left_pi {m n p : ℕ}
     (A B : Fin m → Fin n → ℝ) (C : Fin n → Fin p → ℝ) :
     rectMatMul (A - B) C = rectMatMul A C - rectMatMul B C := by
-  simpa only [Pi.sub_apply] using rectMatMul_sub_left A B C
+  simpa only [Pi.sub_apply] using! rectMatMul_sub_left A B C
 
 private theorem rectMatMul_sub_right_pi {m n p : ℕ}
     (A : Fin m → Fin n → ℝ) (B C : Fin n → Fin p → ℝ) :
     rectMatMul A (B - C) = rectMatMul A B - rectMatMul A C := by
-  simpa only [Pi.sub_apply] using rectMatMul_sub_right A B C
+  simpa only [Pi.sub_apply] using! rectMatMul_sub_right A B C
 
 /-- Algebraic interpolation error for a rectangular sketch. -/
 theorem columnSketch_interpolation_error

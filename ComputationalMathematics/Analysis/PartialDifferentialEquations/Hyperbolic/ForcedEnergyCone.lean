@@ -67,9 +67,9 @@ theorem compact_finite_matrix_exists_uniform_operator_bound
   classical
   have hf : ContinuousOn (fun p => finiteFrobNormSq (B p)) S := by
     unfold finiteFrobNormSq
-    apply continuousOn_finset_sum
+    apply continuousOn_finsetSum
     intro i _
-    apply continuousOn_finset_sum
+    apply continuousOn_finsetSum
     intro j _
     exact (hc i j).pow 2
   obtain ⟨M,hM⟩ := hS.bddAbove_image hf
@@ -91,7 +91,7 @@ theorem compact_finite_family_exists_uniform_abs_bound
     ∃ C : ℝ, 0 ≤ C ∧ ∀ p ∈ S, ∀ i, |f p i| ≤ C := by
   classical
   have hf : ContinuousOn (fun p => ∑ i : ι, |f p i|) S := by
-    apply continuousOn_finset_sum
+    apply continuousOn_finsetSum
     intro i _; exact (hc i).abs
   obtain ⟨M,hM⟩ := hS.bddAbove_image hf
   refine ⟨max M 0,le_max_right _ _,?_⟩
@@ -135,7 +135,7 @@ theorem actual_c1_coordinates_exist_compact_coefficient_bounds
       rw [Matrix.mul_apply]
       simp only [Matrix.add_apply,Matrix.diagonal_mul]
     rw [heq]
-    exact continuousOn_finset_sum _ (fun k _ => ((hLtC i k).add ((hs i).continuousOn.mul (hLxC i k))).mul (hR k j))
+    exact continuousOn_finsetSum _ (fun k _ => ((hLtC i k).add ((hs i).continuousOn.mul (hLxC i k))).mul (hR k j))
   have hd (i : ι) : ContinuousOn (fun p : ℝ × ℝ => speedDerivative p.1 p.2 i) (X ×ˢ U) := by
     have h := (contDiffOn_one_actual_coordinate_partials (fun x t => speed x t i) X U hX hU (hs i)).2.1
     have heq : (fun p : ℝ × ℝ => speedDerivative p.1 p.2 i) = Function.uncurry (LocalLinearAdvection.qx (fun x t => speed x t i)) := funext (fun p => hactualSpeedDerivative p.1 p.2 i)
@@ -305,7 +305,6 @@ theorem firstOrderEquation_actual_forced_local_cone_zero
   have he := hzero τ hτ x hx; rw [henergy x τ] at he
   have hw := actualCoordinate_zero_of_zero_energy ((L x τ).mulVec (q x τ)) he
   have hq := congrArg (fun w => (R x τ).mulVec w) hw
-  dsimp only at hq
   rw [Matrix.mulVec_mulVec,hinverse τ hτ x hx,Matrix.one_mulVec,Matrix.mulVec_zero] at hq
   exact hq
 

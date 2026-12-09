@@ -24,7 +24,7 @@ theorem measurable_stewartEmbeddedHouseholder
 
 theorem measurable_stewartSignDiagonal {n : ℕ} :
     Measurable (stewartSignDiagonal : StewartGaussianInputs n → RSqMat n) := by
-  refine measurable_pi_lambda _ fun i => measurable_pi_lambda _ fun j => ?_
+  refine Measurable.of_eval fun i => Measurable.of_eval fun j => ?_
   by_cases hij : i = j
   · subst j
     simp only [stewartSignDiagonal, diagMatrix, ↓reduceIte]
@@ -35,7 +35,7 @@ theorem measurable_matMul_of_measurable
     {α : Type*} [MeasurableSpace α] {n : ℕ}
     {A B : α → RSqMat n} (hA : Measurable A) (hB : Measurable B) :
     Measurable fun x => matMul n (A x) (B x) := by
-  refine measurable_pi_lambda _ fun i => measurable_pi_lambda _ fun j => ?_
+  refine Measurable.of_eval fun i => Measurable.of_eval fun j => ?_
   exact Finset.measurable_fun_sum Finset.univ fun k _ =>
     ((measurable_pi_apply k).comp ((measurable_pi_apply i).comp hA)).mul
       ((measurable_pi_apply j).comp ((measurable_pi_apply k).comp hB))

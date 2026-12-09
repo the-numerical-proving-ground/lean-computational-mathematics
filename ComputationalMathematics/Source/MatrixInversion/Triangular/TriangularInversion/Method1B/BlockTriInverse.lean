@@ -2,7 +2,7 @@ import Mathlib.Algebra.BigOperators.Fin
 import Mathlib.Algebra.BigOperators.Group.Finset.Basic
 import Mathlib.Algebra.BigOperators.Ring.Finset
 import Mathlib.Algebra.Order.BigOperators.Group.Finset
-import Mathlib.Data.Real.Basic
+import Mathlib.Basic.Real.Basic
 import Mathlib.LinearAlgebra.Matrix.Orthogonal
 import Mathlib.Tactic.FieldSimp
 import Mathlib.Tactic.Linarith
@@ -143,7 +143,7 @@ theorem matrixInverseFl_forwardSub_unit_zero_below (fp : FPModel) (n : ℕ)
     obtain ⟨Θ, ρ, θ, _hΘ, _hρ, _hθ, heq⟩ := hspec a
     have hba : (fun k : Fin n => if k = d then (1 : ℝ) else 0) a = 0 := by
       show (if a = d then (1 : ℝ) else 0) = 0
-      rw [if_neg]
+      rw [ite_eq_right]
       intro h; rw [h] at ha_lt; exact lt_irrefl _ ha_lt
     have hsum0 :
         (Finset.sum (Finset.filter (fun j : Fin n => j.val < a.val) Finset.univ)
@@ -238,7 +238,7 @@ theorem method1B_block_row_certificates (fp : FPModel) (r m : ℕ)
         rw [hfirst, hsecond, add_zero]
         by_cases hAD : a = d
         · subst hAD; simp
-        · rw [if_neg hAD, if_neg]
+        · rw [ite_eq_right hAD, ite_eq_right]
           intro h
           exact hAD (Fin.ext (by have h2 := congrArg Fin.val h; simpa using h2))
     · -- Case C: row natAdd a, col castAdd d (off-diagonal block, )
@@ -274,7 +274,7 @@ theorem method1B_block_row_certificates (fp : FPModel) (r m : ℕ)
               matrixInverseX11 fp r m L b d := by
           have h := hδA_eq
           simpa [matrixInverseTvec, matrixInverseBlk21] using h
-        rw [hsecond, hTvec, ← Finset.sum_add_distrib, if_neg]
+        rw [hsecond, hTvec, ← Finset.sum_add_distrib, ite_eq_right]
         · apply Finset.sum_eq_zero; intro b _; ring
         · intro h
           have h2 := congrArg Fin.val h
@@ -297,7 +297,7 @@ theorem method1B_block_row_certificates (fp : FPModel) (r m : ℕ)
           have hz : L (Fin.castAdd m a) (Fin.natAdd r c) = 0 := by
             apply hLT; simp only [Fin.val_castAdd, Fin.val_natAdd]; omega
           rw [hz]; ring
-        rw [hsecond, if_neg]
+        rw [hsecond, ite_eq_right]
         intro h
         have h2 := congrArg Fin.val h
         simp only [Fin.val_castAdd, Fin.val_natAdd] at h2
@@ -330,7 +330,7 @@ theorem method1B_block_row_certificates (fp : FPModel) (r m : ℕ)
         rw [hfirst, hsecond, zero_add]
         by_cases hAD : a = d
         · subst hAD; simp
-        · rw [if_neg hAD, if_neg]
+        · rw [ite_eq_right hAD, ite_eq_right]
           intro h
           apply hAD
           have h2 := congrArg Fin.val h

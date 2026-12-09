@@ -54,7 +54,7 @@ theorem cnWholeLineStepKernel_zero : cnWholeLineStepKernel 0 = 0 := by
 
 theorem cnWholeLineStepKernel_eq_of_ne_zero (offset : ℤ) (hoffset : offset ≠ 0) :
     cnWholeLineStepKernel offset = (1 / 3 : ℝ) ^ offset.natAbs := by
-  simp only [cnWholeLineStepKernel, cnWholeLineResolventKernel, if_neg hoffset]
+  simp only [cnWholeLineStepKernel, cnWholeLineResolventKernel, ite_eq_right hoffset]
   ring
 
 theorem cnWholeLineStepKernel_pos_of_ne_zero (offset : ℤ) (hoffset : offset ≠ 0) :
@@ -130,7 +130,7 @@ theorem cnWholeLineResolventKernel_green (offset : ℤ) :
   cases offset with
   | ofNat n =>
       cases n with
-      | zero => norm_num; rfl
+      | zero => norm_num
       | succ n =>
           have hoffset : Int.ofNat (n + 1) ≠ 0 :=
             Int.ofNat_ne_zero.mpr (Nat.succ_ne_zero n)
@@ -138,7 +138,7 @@ theorem cnWholeLineResolventKernel_green (offset : ℤ) :
             (3 / 4 : ℝ) *
               (cnWholeLineResolventKernel (((n + 1 : ℕ) : ℤ) - 1) +
                 cnWholeLineResolventKernel (((n + 1 : ℕ) : ℤ) + 1)) = _
-          rw [if_neg hoffset]
+          rw [ite_eq_right hoffset]
           exact cnWholeLineResolventKernel_green_nat_succ n
   | negSucc n =>
       have hoffset : Int.negSucc n = -((n + 1 : ℕ) : ℤ) := by omega
@@ -147,7 +147,7 @@ theorem cnWholeLineResolventKernel_green (offset : ℤ) :
       have hright : -((n + 1 : ℕ) : ℤ) + 1 = -(((n + 1 : ℕ) : ℤ) - 1) := by omega
       rw [hleft, hright]
       simp only [cnWholeLineResolventKernel_neg]
-      rw [if_neg (by omega : -((n + 1 : ℕ) : ℤ) ≠ 0)]
+      rw [ite_eq_right (by omega : -((n + 1 : ℕ) : ℤ) ≠ 0)]
       rw [add_comm
         (cnWholeLineResolventKernel (((n + 1 : ℕ) : ℤ) + 1))
         (cnWholeLineResolventKernel (((n + 1 : ℕ) : ℤ) - 1))]

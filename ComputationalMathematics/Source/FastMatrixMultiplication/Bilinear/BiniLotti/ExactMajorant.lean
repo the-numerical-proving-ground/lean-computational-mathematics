@@ -243,9 +243,11 @@ theorem biniLotti_exactMajorant
           (BiniFlEvaluate fp alg (depth + 1) A B i j)
           (BiniStepMajorant K N e g gt * a * b) := by
         convert hmonoRaw using 1
-        dsimp [BiniExactLevel, BiniFlEvaluate, X, Y, Xhat, Yhat,
-          P, BiniStepMajorant, K, N, e, g, gt, PE, PN]
-        ring
+        all_goals
+          first
+          | rfl
+          | (dsimp [BiniExactLevel, BiniFlEvaluate, X, Y, Xhat, Yhat,
+                P, BiniStepMajorant, K, N, e, g, gt, PE, PN]; ring)
       have hCorrectEntry := congrArg
         (fun M : BiniMatrix h (depth + 1) ↦ M i j) hCorrect
       change BiniExactLevel alg A B i j =

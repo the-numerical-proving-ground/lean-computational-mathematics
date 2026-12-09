@@ -51,7 +51,7 @@ theorem shockState_initial_smooth : ContDiff ℝ ⊤ (fun x => shockState x 0) :
 
 theorem shockState_after {t : ℝ} (ht : 1 ≤ t) (x : ℝ) :
     shockState x t = outerState x t := by
-  simp only [shockState, if_neg (show ¬ t < 1 - |x| by linarith [abs_nonneg x])]
+  simp only [shockState, ite_eq_right (show ¬ t < 1 - |x| by linarith [abs_nonneg x])]
 
 theorem central_flux {x t : ℝ} (h : t < 1 - |x|) :
     huberFlux (-x / (1 - t)) = (-x / (1 - t)) ^ 2 / 2 := by
@@ -63,10 +63,10 @@ theorem central_flux {x t : ℝ} (h : t < 1 - |x|) :
 theorem outer_flux {x t : ℝ} (h : 1 - |x| ≤ t) :
     huberFlux (outerState x t) = t + |x| - 1 / 2 := by
   by_cases hx : x < 0
-  · rw [outerState, if_pos hx, abs_of_neg hx] at *
+  · rw [outerState, ite_eq_left hx, abs_of_neg hx] at *
     rw [huberFlux_of_ge (by linarith : 1 ≤ t - x)]
     ring
-  · rw [outerState, if_neg hx, abs_of_nonneg (le_of_not_gt hx)] at *
+  · rw [outerState, ite_eq_right hx, abs_of_nonneg (le_of_not_gt hx)] at *
     rw [huberFlux_of_le (by linarith : -t - x ≤ -1)]
     ring
 
@@ -78,7 +78,6 @@ theorem potential_match {x t : ℝ} (h : t = 1 - |x|) :
     simp only [abs_zero, sub_zero] at h
     subst t
     norm_num [centralPotential, outerPotential]
-    rfl
   have ha : 0 < |x| := abs_pos.mpr hx
   have hr : 1 - t ≠ 0 := by linarith
   have hsq : |x| ^ 2 = x ^ 2 := sq_abs x
@@ -92,11 +91,11 @@ theorem central_outer_state_match {x t : ℝ} (ht : t < 1) (h : t = 1 - |x|) :
   by_cases hx : x < 0
   · have hrel : t = 1 + x := by simpa only [abs_of_neg hx, sub_neg_eq_add] using h
     have hc : -x / (1 - t) = 1 := (div_eq_one_iff_eq hr).mpr (by linarith)
-    rw [hc, outerState, if_pos hx]
+    rw [hc, outerState, ite_eq_left hx]
     linarith
   · have hrel : t = 1 - x := by simpa only [abs_of_nonneg (le_of_not_gt hx)] using h
     have hc : -x / (1 - t) = -1 := (div_eq_iff hr).mpr (by linarith)
-    rw [hc, outerState, if_neg hx]
+    rw [hc, outerState, ite_eq_right hx]
     linarith
 
 

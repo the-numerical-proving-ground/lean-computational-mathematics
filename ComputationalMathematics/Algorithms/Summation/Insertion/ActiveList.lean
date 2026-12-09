@@ -1,7 +1,7 @@
 -- Algorithms/Summation/Insertion/ActiveList.lean
 
 import Mathlib.Data.List.Permutation
-import Mathlib.Data.Real.Basic
+import Mathlib.Basic.Real.Basic
 import Mathlib.Tactic.Linarith
 
 namespace NumStability

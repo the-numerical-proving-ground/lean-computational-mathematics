@@ -492,11 +492,11 @@ theorem firstOrder_twoTermCoefficient_le_operatorCertificate
     rectOpNorm2Le_finiteTranspose_of_rectOpNorm2Le
       Aplus hAplusOp hAplus
   have hz : vecNorm2 z <= AplusOp * vecNorm2 x := by
-    simpa [z, finiteTranspose] using hAplusT x
+    simpa [z, finiteTranspose] using! hAplusT x
   have hw : vecNorm2 w <= radius * (AplusOp * vecNorm2 x) := by
     calc
       vecNorm2 w <= radius * vecNorm2 z := by
-        simpa [w, finiteTranspose] using hDeltaT z
+        simpa [w, finiteTranspose] using! hDeltaT z
       _ <= radius * (AplusOp * vecNorm2 x) :=
         mul_le_mul_of_nonneg_left hz hradius
   have hnull :
@@ -877,7 +877,7 @@ theorem normwiseLeastSquaresRelative_bound_with_fixed_radius_remainder
       Matrix.det
         (rectGram (seminormalConditionTransferScaledMatrix A DeltaA eps) :
           Matrix (Fin m) (Fin m) Real) ≠ 0 := by
-    simpa [seminormalConditionTransferScaledMatrix] using hdet_eps0
+    simpa [seminormalConditionTransferScaledMatrix] using! hdet_eps0
   have hxpos : 0 < vecNorm2 x := by
     simpa [x, Aplus] using
       base_solution_norm_pos A b hdet hb

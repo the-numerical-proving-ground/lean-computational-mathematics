@@ -37,7 +37,7 @@ theorem lagrangianMomentumDifferential : lagrangianMomentumDifferentialTarget :=
   have hPressureDiff :
       HasDerivAt (fun b => lagrangianPressure label time - lagrangianPressure b time)
         (-deriv (fun ζ => lagrangianPressure ζ time) label) label := by
-    simpa using (hasDerivAt_const label (lagrangianPressure label time)).sub hpressure
+    simpa using! (hasDerivAt_const label (lagrangianPressure label time)).sub hpressure
   have heq : Urate label =
       -deriv (fun ζ => lagrangianPressure ζ time) label :=
     (hUintegral.congr_of_eventuallyEq hlocal.symm).unique hPressureDiff

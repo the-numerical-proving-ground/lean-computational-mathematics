@@ -1,6 +1,6 @@
 import Mathlib.Algebra.BigOperators.Group.Finset.Basic
 import Mathlib.Algebra.Order.BigOperators.Group.Finset
-import Mathlib.Data.Real.Basic
+import Mathlib.Basic.Real.Basic
 import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.Ring
 import ComputationalMathematics.Algorithms.LinearSystems.Cholesky.Factorization.Spec
@@ -2020,7 +2020,7 @@ private theorem rectMatMulVec_matMulRectRight {m n : ℕ}
     (A : Fin m → Fin n → ℝ) (V : Fin n → Fin n → ℝ) (x : Fin n → ℝ) :
     rectMatMulVec (matMulRectRight A V) x =
       rectMatMulVec A (matMulVec n V x) := by
-  simpa [matMulRectRight, rectMatMul, rectMatMulVec, matMulVec] using
+  simpa [matMulRectRight, rectMatMul, rectMatMulVec, matMulVec] using!
     (rectMatMulVec_rectMatMul A V x)
 
 /--
@@ -8861,7 +8861,7 @@ theorem single_min_norm_of_pseudoinverse_products
     have hSecondMat :
         x = rectMatMulVec
           (finiteTranspose (fun i j => A i j + DeltaA2 i j)) y := by
-      simpa [rectTransposeMulVec, rectMatMulVec, finiteTranspose] using hSecond
+      simpa [rectTransposeMulVec, rectMatMulVec, finiteTranspose] using! hSecond
     have hxsum :
         x = fun j =>
           z j +
@@ -8874,7 +8874,7 @@ theorem single_min_norm_of_pseudoinverse_products
         _ = fun j =>
               rectMatMulVec (finiteTranspose A) y j +
                 rectMatMulVec (finiteTranspose DeltaA2) y j := by
-              simpa [finiteTranspose] using
+              simpa [finiteTranspose] using!
                 (rectMatMulVec_mat_add
                   (finiteTranspose A) (finiteTranspose DeltaA2) y)
         _ = fun j =>
@@ -9035,7 +9035,7 @@ theorem rowwise_backward_error_bound_of_pseudoinverse_products
     have hSecondMat :
         x = rectMatMulVec
           (finiteTranspose (fun i j => A i j + DeltaA2 i j)) y := by
-      simpa [rectTransposeMulVec, rectMatMulVec, finiteTranspose] using hSecond
+      simpa [rectTransposeMulVec, rectMatMulVec, finiteTranspose] using! hSecond
     have hxsum :
         x = fun j =>
           z j +
@@ -9048,7 +9048,7 @@ theorem rowwise_backward_error_bound_of_pseudoinverse_products
         _ = fun j =>
               rectMatMulVec (finiteTranspose A) y j +
                 rectMatMulVec (finiteTranspose DeltaA2) y j := by
-              simpa [finiteTranspose] using
+              simpa [finiteTranspose] using!
                 (rectMatMulVec_mat_add
                   (finiteTranspose A) (finiteTranspose DeltaA2) y)
         _ = fun j =>

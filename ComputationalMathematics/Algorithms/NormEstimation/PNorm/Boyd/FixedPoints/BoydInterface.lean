@@ -7,7 +7,7 @@ import Mathlib.Analysis.Calculus.LocalExtr.Basic
 import Mathlib.Analysis.InnerProductSpace.NormPow
 import Mathlib.Analysis.SpecialFunctions.Sqrt
 import Mathlib.Data.Fintype.BigOperators
-import Mathlib.Data.Real.Basic
+import Mathlib.Basic.Real.Basic
 import Mathlib.LinearAlgebra.Matrix.Irreducible.Defs
 import Mathlib.Order.Fin.Basic
 import Mathlib.Tactic.FieldSimp
@@ -126,7 +126,7 @@ theorem boydCarrier_maximum_eq_opP {m n : ℕ}
         exact lt_of_le_of_ne (hnorm.nonneg z)
           (Ne.symm ((hnorm.eq_zero_iff z).not.mpr hz))
       have har : realVecLpNorm p a = r := by
-        simpa [a, r, realVecLpNorm, complexAbsVec] using
+        simpa [a, r, realVecLpNorm, complexAbsVec] using!
           (complexVecLpNorm_ofReal_abs_eq hpq.pos z)
       let u : Fin n → ℝ := fun j => r⁻¹ * a j
       have hu : u ∈ boydNonnegativeUnitCarrier p := by
@@ -160,7 +160,7 @@ theorem boydCarrier_maximum_eq_opP {m n : ℕ}
         complexVecLpNorm (ENNReal.ofReal p)
             (complexMatrixVecMul (realRectToCMatrix A) z) ≤
             realVecLpNorm p (P.yof a) := by
-          simpa [P, RectPNormPair.yof, a] using
+          simpa [P, RectPNormPair.yof, a] using!
             complex_rect_action_le_abs_real_action
               (le_of_lt hpq.lt) A hA z
         _ ≤ c * complexVecLpNorm (ENNReal.ofReal p) z := by

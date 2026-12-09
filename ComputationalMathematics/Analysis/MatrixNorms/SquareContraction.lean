@@ -103,16 +103,16 @@ theorem complexMatrixSVDFinDiagonalCoordinateMatrix_eq_monomial_of_perm
   ext k i
   rw [complexMatrixSVDFinDiagonalCoordinateMatrix_apply]
   by_cases hσ : complexMatrixSingularValue A i = 0
-  · rw [if_pos hσ]
+  · rw [ite_eq_left hσ]
     simp [MonomialMatrix, hσ]
-  · rw [if_neg hσ]
+  · rw [ite_eq_right hσ]
     have hq_i := hq ⟨i, hσ⟩
     have hidx_apply :
         b (complexMatrixLeftSingularVectorBasisIndex A b hcontains ⟨i, hσ⟩) =
           complexMatrixLeftSingularVector A i :=
       complexMatrixLeftSingularVectorBasisIndex_apply A b hcontains ⟨i, hσ⟩
     by_cases hk : b k = complexMatrixLeftSingularVector A i
-    · rw [if_pos hk]
+    · rw [ite_eq_left hk]
       have hb_inj : Function.Injective b :=
         b.orthonormal.linearIndependent.injective
       have hk_idx :
@@ -120,7 +120,7 @@ theorem complexMatrixSVDFinDiagonalCoordinateMatrix_eq_monomial_of_perm
         hb_inj (hk.trans hidx_apply.symm)
       have hkq : k = q i := hk_idx.trans hq_i.symm
       simp [MonomialMatrix, hkq]
-    · rw [if_neg hk]
+    · rw [ite_eq_right hk]
       have hkq : k ≠ q i := by
         intro hkq
         apply hk
@@ -156,7 +156,7 @@ theorem star_mul_monomialMatrix_apply
     if i = j then star (z i) * z i else 0
   by_cases hij : i = j
   · subst j
-    rw [if_pos rfl]
+    rw [ite_eq_left rfl]
     calc
       (∑ k : ι, (star M) i k * M k i)
           = ∑ k : ι, if k = q i then star (z i) * z i else 0 := by
@@ -166,7 +166,7 @@ theorem star_mul_monomialMatrix_apply
             · simp [M, MonomialMatrix, hk]
             · simp [M, MonomialMatrix, hk]
       _ = star (z i) * z i := by simp
-  · rw [if_neg hij]
+  · rw [ite_eq_right hij]
     refine Finset.sum_eq_zero ?_
     intro k _hk
     have hqij : q i ≠ q j := fun h => hij (q.injective h)

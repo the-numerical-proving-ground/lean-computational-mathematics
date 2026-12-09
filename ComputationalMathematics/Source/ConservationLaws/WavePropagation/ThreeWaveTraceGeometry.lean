@@ -239,7 +239,7 @@ theorem threeWaveEvolution_contact_traces
       hx.2.le
     have h0 : ¬ uniformInterface origin width i + speeds 0 * time < x :=
       not_lt.mpr (by linarith [hx.2])
-    simpa only [if_neg h1, if_pos h2, if_neg h0, sub_zero, add_zero] using h
+    simpa only [ite_eq_right h1, ite_eq_left h2, ite_eq_right h0, sub_zero, add_zero] using h
   have hright : EqOn
       (fun x => linearCharacteristicEvolution basis speeds
         (rEAUniformReconstructionUniformReconstruction origin width old) x time)
@@ -257,7 +257,7 @@ theorem threeWaveEvolution_contact_traces
       not_le.mpr hx.1
     have h0 : uniformInterface origin width i + speeds 0 * time < x :=
       by linarith [hx.1]
-    simpa only [if_neg h1, if_neg h2, if_pos h0, sub_zero] using h
+    simpa only [ite_eq_right h1, ite_eq_right h2, ite_eq_left h0, sub_zero] using h
   have hl := tendsto_nhdsLT_of_eqOn_Ioo h12 hleft
   have hr := tendsto_nhdsGT_of_eqOn_Ioo (by linarith :
     uniformInterface origin width (i - 1) + speeds 2 * time <

@@ -22,7 +22,7 @@ theorem advectionCauchy : advectionCauchyTarget := by
   have hcoord : Differentiable ℝ (fun p : ℝ × ℝ =>
       p.1 - velocity * (p.2 - initialTime)) := by fun_prop
   have hdiff : Differentiable ℝ (Function.uncurry solution) := by
-    simpa only [solution, Function.uncurry_apply_pair] using hinitial.comp hcoord
+    simpa only [solution, Function.uncurry_apply_pair] using! hinitial.comp hcoord
   have hcont : ContinuousOn (Function.uncurry solution)
       (Set.prod Set.univ (Set.Ici initialTime)) := hdiff.continuous.continuousOn
   have hdiffOn : DifferentiableOn ℝ (Function.uncurry solution)

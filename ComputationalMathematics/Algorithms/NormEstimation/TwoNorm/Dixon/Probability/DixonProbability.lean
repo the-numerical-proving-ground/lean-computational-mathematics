@@ -3,7 +3,7 @@ import Mathlib.Algebra.BigOperators.Group.Finset.Basic
 import Mathlib.Algebra.BigOperators.Ring.Finset
 import Mathlib.Algebra.Order.BigOperators.Group.Finset
 import Mathlib.Analysis.Real.Pi.Bounds
-import Mathlib.Data.Real.Basic
+import Mathlib.Basic.Real.Basic
 import Mathlib.LinearAlgebra.Matrix.Block
 import Mathlib.LinearAlgebra.Matrix.NonsingularInverse
 import Mathlib.MeasureTheory.Integral.MeanInequalities
@@ -94,7 +94,7 @@ theorem standardGaussian_coordinate_sq_integral
 theorem standardGaussian_norm_sq_integral (d : ℕ) :
     ∫ z, ‖WithLp.toLp 2 z‖ ^ 2 ∂standardGaussianVectorMeasure d = d := by
   simp_rw [EuclideanSpace.norm_sq_eq]
-  rw [integral_finset_sum]
+  rw [integral_finsetSum]
   · calc
       ∑ i, ∫ z, ‖z i‖ ^ 2 ∂standardGaussianVectorMeasure d =
           ∑ _i : Fin d, (1 : ℝ) := by
@@ -464,7 +464,7 @@ theorem standardGaussianDirection_inner_dixon_bound
     (d + 1) (orthogonalSphereBase d) u
   let T : OrthogonalSphere (d + 1) → OrthogonalSphere (d + 1) :=
     fun x => Q • x
-  have hT : Measurable T := (continuous_const.smul continuous_id).measurable
+  have hT : Measurable T := (continuous_id.const_smul Q).measurable
   have hE : MeasurableSet {x : OrthogonalSphere (d + 1) |
       |SphereInner d u x| ≤ δ} := by
     have hinner : Measurable (fun x : OrthogonalSphere (d + 1) =>

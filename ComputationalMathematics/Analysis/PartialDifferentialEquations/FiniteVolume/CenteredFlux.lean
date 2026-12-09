@@ -4,7 +4,7 @@ SPDX-License-Identifier: MIT
 
 import Mathlib.Algebra.Algebra.Defs
 import Mathlib.Algebra.Module.Pi
-import Mathlib.Data.Real.Basic
+import Mathlib.Basic.Real.Basic
 
 /-!
 # Centered numerical flux

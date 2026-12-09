@@ -205,6 +205,7 @@ theorem ieeeSingleFormat_minSubnormalMagnitude_lt_half :
     ieeeSingleFormat.minSubnormalMagnitude < (1 / 2 : ℝ) := by
   norm_num [minSubnormalMagnitude, ieeeSingleFormat, betaR, zpow_neg]
 
+set_option maxRecDepth 1024 in
 /-- Formal source discrepancy for the unconditional wording in
 and. With both inputs equal to the smallest
 positive IEEE-single subnormal, the returned high-plus-low expansion is not

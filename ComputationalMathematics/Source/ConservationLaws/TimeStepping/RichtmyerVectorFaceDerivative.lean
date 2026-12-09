@@ -35,7 +35,7 @@ theorem richtmyerVectorPredictor_hasDerivAt
   have hR := hfluxRight.comp_hasDerivAt x hright
   have hsum := (hleft.add hright).const_smul (1 / 2 : ℝ)
   have hdiff := (hR.sub hL).const_smul (timeStep / (2 * width))
-  simpa only [richtmyerPredictor] using hsum.sub hdiff
+  simpa only [richtmyerPredictor] using! hsum.sub hdiff
 
 theorem richtmyerVectorFlux_hasDerivAt
     {m : ℕ} (flux : (Fin m → ℝ) → Fin m → ℝ)
@@ -58,7 +58,7 @@ theorem richtmyerVectorFlux_hasDerivAt
   have hp := richtmyerVectorPredictor_hasDerivAt
     flux jacobian left right left' right' timeStep width x
     hleft hright (hflux _) (hflux _)
-  simpa only [richtmyerFlux] using
+  simpa only [richtmyerFlux] using!
     (hflux _).comp_hasDerivAt x hp
 
 /-- The actual vector face flux on exact neighboring spatial cell

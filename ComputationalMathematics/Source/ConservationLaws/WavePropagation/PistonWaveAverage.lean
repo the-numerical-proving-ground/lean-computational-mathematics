@@ -45,14 +45,14 @@ theorem slowField_acoustics
       (slowVelocity epsilon)
       bulkModulus density x t := by
   refine ⟨epsilon * bulkModulus, 0, 0, -epsilon, ?_, ?_, ?_, ?_, ?_, ?_⟩
-  · convert (((hasDerivAt_id t).const_mul epsilon).mul_const bulkModulus).const_add
-      initialPressure using 1; ring
+  · simpa [slowPressure] using!
+      (((hasDerivAt_id t).const_mul epsilon).mul_const bulkModulus).const_add initialPressure
   · simpa [slowPressure] using
       (hasDerivAt_const x (initialPressure + epsilon * t * bulkModulus))
   · simpa [slowVelocity] using
       (hasDerivAt_const t (epsilon * (1 - x)))
-  · convert ((hasDerivAt_const x (1 : ℝ)).sub (hasDerivAt_id x)).const_mul
-      epsilon using 1; ring
+  · simpa [slowVelocity] using!
+      ((hasDerivAt_const x (1 : ℝ)).sub (hasDerivAt_id x)).const_mul epsilon
   · ring
   · ring
 

@@ -25,7 +25,7 @@ theorem reconstructState
   rw [show characteristicCoordinatesCharacteristicVariables eigenbasis q =
       eigenbasis.equivFun q from
     characteristicCoordinates eigenbasis q]
-  simpa only [Module.Basis.equivFun_apply, Pi.basisFun_repr] using
+  simpa only [Module.Basis.equivFun_apply, Pi.basisFun_repr] using!
     (Module.Basis.toMatrix_mulVec_repr eigenbasis
       (Pi.basisFun ℝ (Fin m)) q)
 
@@ -42,7 +42,7 @@ theorem coordinatesOfReconstructed
     (Pi.basisFun ℝ (Fin m)) (eigenbasis.equivFun.symm w)
   have heq : R.mulVec w = eigenbasis.equivFun.symm w := by
     simpa only [R, ← Module.Basis.equivFun_apply,
-      LinearEquiv.apply_symm_apply, Pi.basisFun_repr] using h
+      LinearEquiv.apply_symm_apply, Pi.basisFun_repr] using! h
   rw [← show R = (Pi.basisFun ℝ (Fin m)).toMatrix eigenbasis from rfl, heq]
   exact eigenbasis.equivFun.apply_symm_apply w
 

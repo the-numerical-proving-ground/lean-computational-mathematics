@@ -90,10 +90,10 @@ theorem intervalMomentMatrix_quadraticForm
         ∑ i : Fin n, ∑ j : Fin n,
           starRingEnd ℂ (y i) *
             (starRingEnd ℂ (z t) ^ i.val * z t ^ j.val * (w t : ℂ)) * y j := by
-      rw [intervalIntegral.integral_finset_sum]
+      rw [intervalIntegral.integral_finsetSum]
       · apply Finset.sum_congr rfl
         intro i _
-        rw [intervalIntegral.integral_finset_sum]
+        rw [intervalIntegral.integral_finsetSum]
         intro j _
         exact ((hInt i j).const_mul (starRingEnd ℂ (y i))).mul_const (y j)
       · intro i _

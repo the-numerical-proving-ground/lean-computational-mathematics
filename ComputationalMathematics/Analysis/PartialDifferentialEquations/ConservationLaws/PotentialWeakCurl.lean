@@ -37,7 +37,7 @@ theorem contDiff_compactTest_exists_lipschitz
     apply (htest.continuous_fderiv one_ne_zero).norm.bddAbove_range_of_hasCompactSupport
     exact (hsupport.fderiv ℝ).norm
   obtain ⟨B, hB⟩ := hb
-  refine ⟨⟨max B 0, le_max_right _ _⟩, lipschitzWith_of_nnnorm_fderiv_le
+  refine ⟨⟨max B 0, le_max_right _ _⟩, lipschitzWith_of_nnNorm_fderiv_le
     (htest.differentiable one_ne_zero) ?_⟩
   intro z
   exact_mod_cast (hB (mem_range_self z)).trans (le_max_left B 0)
@@ -83,11 +83,11 @@ private theorem compactTest_differenceQuotient_tendsto
     Tendsto (fun n => (test (z + step n • v) - test z) / step n)
       atTop (𝓝 (fderiv ℝ test z v)) := by
   have hcurve : HasDerivAt (fun h : ℝ => z + h • v) v 0 := by
-    simpa only [one_smul] using ((hasDerivAt_id (0 : ℝ)).smul_const v).const_add z
+    simpa only [one_smul] using! ((hasDerivAt_id (0 : ℝ)).smul_const v).const_add z
   have hd := (htest.differentiable one_ne_zero (z + (0 : ℝ) • v)).hasFDerivAt.comp_hasDerivAt 0 hcurve
   have hd' : HasDerivAt (fun h : ℝ => test (z + h • v)) (fderiv ℝ test z v) 0 := by
-    simpa only [zero_smul, add_zero] using hd
-  simpa only [zero_add, zero_smul, add_zero, smul_eq_mul, div_eq_mul_inv, mul_comm] using
+    simpa only [zero_smul, add_zero] using! hd
+  simpa only [zero_add, zero_smul, add_zero, smul_eq_mul, div_eq_mul_inv, mul_comm] using!
     hd'.tendsto_slope_zero_right.comp hstep
 
 private theorem bounded_mul_compact_integrable
@@ -97,7 +97,7 @@ private theorem bounded_mul_compact_integrable
   apply ((hg.integrable_of_hasCompactSupport hsupport).norm.const_mul B).mono'
     (hq.mul hg.measurable).aestronglyMeasurable
   filter_upwards [] with z
-  simpa only [Real.norm_eq_abs, abs_mul] using
+  simpa only [Pi.mul_apply, Real.norm_eq_abs, abs_mul] using!
     mul_le_mul_of_nonneg_right (hbound z) (abs_nonneg (g z))
 
 /-- Actual a.e. limits of directional potential quotients imply the compact
@@ -182,7 +182,7 @@ theorem lipschitzPotential_compactTest_weakCurl
     exact (hpotential.continuous.mul (htest.continuous.comp (continuous_id.add continuous_const))).integrable_of_hasCompactSupport
       (hsupport.comp_homeomorph (Homeomorph.addRight c)).mul_left
   have heq (n : ℕ) : (∫ z, F n z) = ∫ z, G n z := by
-    letI : (volume : Measure (ℝ × ℝ)).IsAddRightInvariant :=
+    let _ : (volume : Measure (ℝ × ℝ)).IsAddRightInvariant :=
       Measure.prod.instIsAddRightInvariant (μ := (volume : Measure ℝ)) (ν := (volume : Measure ℝ))
     have hd := integral_potential_discreteCurl (volume : Measure (ℝ × ℝ)) potential test
       (step n • v) (step n • w) (by simpa only [add_zero] using hprod 0)
@@ -210,8 +210,11 @@ theorem lipschitzPotential_compactTest_weakCurl
         ring
   have hFint := tendsto_integral_of_dominated_convergence bound hFmeas hboundInt hFbound hFlim
   have hGint := tendsto_integral_of_dominated_convergence bound hGmeas hboundInt hGbound hGlim
-  have hD (u : ℝ × ℝ) : Continuous (fun z => fderiv ℝ test z u) :=
-    (htest.continuous_fderiv_apply one_ne_zero).comp (continuous_id.prodMk continuous_const)
+  have hD (u : ℝ × ℝ) : Continuous (fun z => fderiv ℝ test z u) := by
+    have hpair : Continuous (fun z : ℝ × ℝ => (z, u)) :=
+      continuous_id.prodMk continuous_const
+    have happly := (htest.continuous_fderiv_apply one_ne_zero).comp hpair
+    exact happly
   refine ⟨bounded_mul_compact_integrable A _ hA L hAbound (hD w) (hsupport.fderiv_apply ℝ w),
     bounded_mul_compact_integrable B _ hB L hBbound (hD v) (hsupport.fderiv_apply ℝ v), ?_⟩
   exact tendsto_nhds_unique hFint ((tendsto_congr heq).mpr hGint)

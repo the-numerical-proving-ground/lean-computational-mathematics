@@ -15,7 +15,7 @@ def ordinary_q0_ordered_top_eq_second_target : Prop :=
     let A : Matrix (Vertex k) (Vertex k) ℝ := fun i j =>
       ∫ ω, stochasticBlockAdjacency ω i j ∂graphMeasure k θ
     let hT : A.toEuclideanLin.IsSymmetric :=
-      Matrix.isHermitian_iff_isSymmetric.mp
+      Matrix.isSymmetric_toEuclideanLin_iff.mpr
         (stochasticBlock_mean_matrix_isHermitian hk θ hpq)
     let hn : Module.finrank ℝ (EuclideanSpace ℝ (Vertex k)) = 2 * k := by
       simp [Vertex]
@@ -29,7 +29,7 @@ theorem ordinary_q0_ordered_top_eq_second_candidate :
   let A : Matrix (Vertex k) (Vertex k) ℝ := fun i j =>
     ∫ ω, stochasticBlockAdjacency ω i j ∂graphMeasure k θ
   let hT : A.toEuclideanLin.IsSymmetric :=
-    Matrix.isHermitian_iff_isSymmetric.mp
+    Matrix.isSymmetric_toEuclideanLin_iff.mpr
       (stochasticBlock_mean_matrix_isHermitian hk θ hpq)
   let hn : Module.finrank ℝ (EuclideanSpace ℝ (Vertex k)) = 2 * k := by
     simp [Vertex]

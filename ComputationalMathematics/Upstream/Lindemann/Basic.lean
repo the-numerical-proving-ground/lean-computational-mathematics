@@ -21,6 +21,7 @@ public import Mathlib.RingTheory.IntegralClosure.Algebra.Basic
 import Mathlib.Analysis.Complex.Polynomial.Basic
 import Mathlib.Analysis.Complex.IsIntegral
 import ComputationalMathematics.Upstream.Lindemann.AlgebraicPart
+import ComputationalMathematics.Upstream.Lindemann.FinsuppQuotient
 import Mathlib.NumberTheory.Transcendental.Lindemann.AnalyticalPart
 import ComputationalMathematics.Upstream.Lindemann.SymmetricEval
 
@@ -169,7 +170,6 @@ private theorem linearIndependent_exp' [Fintype ι] (u : ι → ℂ) (hu : ∀ i
     apply sum_congr rfl
     intro j _hj
     rw [smul_comm (k ^ t), map_zsmul, hsz j]
-    rfl
   -- Then `k ^ t * n * w + q * ∑ j, w' j • sz j
   --  = k ^ t • (∑ j, w' j • ∑ u ∈ (p j).aroots K, q • gp u - n • exp u))`.
   have H' := calc
@@ -199,7 +199,6 @@ private theorem linearIndependent_exp' [Fintype ι] (u : ι → ℂ) (hu : ∀ i
       simp only [map_add, map_nsmul, map_zsmul, map_intCast, map_sum, map_multiset_sum,
         Multiset.map_map, Function.comp, aeval_algebraMap_apply ℂ,
         algMapKC_intCast]
-      rfl
     _ = k ^ t •
         (q • ∑ j, w' j • (((p j).aroots K).map fun x => gp.aeval (algebraMap K ℂ x)).sum -
           n • ∑ j, w' j • (((p j).aroots K).map fun x => exp (algebraMap K ℂ x)).sum) := by
@@ -280,9 +279,12 @@ theorem algebraicIndependent_exp (u : ι → integralClosure ℚ ℂ) (hu : Line
   simp_rw [MvPolynomial.aeval_def, MvPolynomial.eval₂_eq, ← Algebra.smul_def, ← exp_nsmul,
     ← exp_sum] at hp
   norm_cast at hp
-  apply (@linearIndependent_iff _ (integralClosure ℚ ℂ) ℂ _ _ moduleIC _).mp
-    (linearIndependent_exp (fun e ↦ ∑ i ∈ e.support, e i • u i) _)
-  exacts [hp, hu]
+  have hinj : Function.Injective (fun e : ι →₀ ℕ ↦ ∑ i ∈ e.support, e i • u i) := by
+    exact hu
+  have hcoeff := (@linearIndependent_iff _ (integralClosure ℚ ℂ) ℂ _ _ moduleIC _).mp
+    (linearIndependent_exp _ hinj) (AddMonoidAlgebra.coeff p) (by
+      simpa only [Finsupp.linearCombination_apply, MvPolynomial.sum_def] using hp)
+  exact AddMonoidAlgebra.coeffEquiv.injective hcoeff
 
 theorem transcendental_exp {a : ℂ} (a0 : a ≠ 0) (ha : IsAlgebraic ℤ a) :
     Transcendental ℤ (exp a) := by
@@ -309,8 +311,8 @@ theorem transcendental_pi : Transcendental ℤ Real.pi := by
   · intro i; fin_cases i
     · have isAlgebraic_pi := h.extendScalars (algebraMap ℤ ℚ).injective_int
       have isIntegral_pi : IsIntegral ℚ (Real.pi : ℂ) := by
-        simpa only [coe_algebraMap] using isAlgebraic_pi.isIntegral.algebraMap
-      exact isIntegral_pi.mul Complex.isIntegral_rat_I
+        simpa only [coe_algebraMap] using! isAlgebraic_pi.isIntegral.algebraMap
+      exact isIntegral_pi.mul (Complex.isIntegral_rat_I ℚ)
     · exact isIntegral_zero
   · intro i j; fin_cases i, j <;> simp [Real.pi_ne_zero]
   · intro i; fin_cases i <;> exact isIntegral_one

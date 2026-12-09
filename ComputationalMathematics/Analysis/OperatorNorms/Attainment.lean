@@ -268,24 +268,14 @@ theorem exists_unit_vector_attaining_mixedSubordinateNormValue
     {c : ℝ} (hTval : IsMixedSubordinateNormValue να νβ T c)
     (hcpos : 0 < c) :
     ∃ x : CVec n, να x = 1 ∧ νβ (T x) = c := by
-  let instSrcNAG : NormedAddCommGroup (NormedCVec n να) :=
-    NormedCVec.normedAddCommGroup hα
-  letI : NormedAddCommGroup (NormedCVec n να) := instSrcNAG
-  let instSrcModule : Module ℂ (NormedCVec n να) :=
-    (NormedCVec.equiv n να).module ℂ
-  letI : Module ℂ (NormedCVec n να) := instSrcModule
-  let instSrcNS : NormedSpace ℂ (NormedCVec n να) :=
+  letI : NormedAddCommGroup (NormedCVec n να) :=
+    NormedAddCommGroup.ofCore (𝕜 := ℂ) (NormedCVec.normedSpaceCore hα)
+  letI : NormedSpace ℂ (NormedCVec n να) :=
     NormedSpace.ofCore (𝕜 := ℂ) (NormedCVec.normedSpaceCore hα)
-  letI : NormedSpace ℂ (NormedCVec n να) := instSrcNS
-  let instTgtNAG : NormedAddCommGroup (NormedCVec m νβ) :=
-    NormedCVec.normedAddCommGroup hβ
-  letI : NormedAddCommGroup (NormedCVec m νβ) := instTgtNAG
-  let instTgtModule : Module ℂ (NormedCVec m νβ) :=
-    (NormedCVec.equiv m νβ).module ℂ
-  letI : Module ℂ (NormedCVec m νβ) := instTgtModule
-  let instTgtNS : NormedSpace ℂ (NormedCVec m νβ) :=
+  letI : NormedAddCommGroup (NormedCVec m νβ) :=
+    NormedAddCommGroup.ofCore (𝕜 := ℂ) (NormedCVec.normedSpaceCore hβ)
+  letI : NormedSpace ℂ (NormedCVec m νβ) :=
     NormedSpace.ofCore (𝕜 := ℂ) (NormedCVec.normedSpaceCore hβ)
-  letI : NormedSpace ℂ (NormedCVec m νβ) := instTgtNS
   let instSrcFin : FiniteDimensional ℂ (NormedCVec n να) := by
     let e : CVec n ≃ₗ[ℂ] NormedCVec n να :=
       { toFun := fun x => ⟨x⟩
@@ -301,13 +291,11 @@ theorem exists_unit_vector_attaining_mixedSubordinateNormValue
       map_add' := by
         intro x y
         apply NormedCVec.ext
-        have h := hTlin.map_add x.val y.val
-        simpa [complexVecAdd] using h
+        exact hTlin.map_add x.val y.val
       map_smul' := by
         intro a x
         apply NormedCVec.ext
-        have h := hTlin.map_smul a x.val
-        simpa [complexVecSMul] using h }
+        exact hTlin.map_smul a x.val }
   have hLbound : ∀ x : NormedCVec n να, ‖L x‖ ≤ c * ‖x‖ := by
     intro x
     exact hTval.1 x.val
@@ -325,9 +313,7 @@ theorem exists_unit_vector_attaining_mixedSubordinateNormValue
     rw [hfnorm]
     exact hcpos
   obtain ⟨x, hxnorm, hfxnorm⟩ :=
-    @exists_unit_vector_norm_apply_eq_opNorm_finiteDimensional
-      (NormedCVec n να) (NormedCVec m νβ)
-      instSrcNAG instSrcNS instSrcFin instTgtNAG instTgtNS f hfpos
+    exists_unit_vector_norm_apply_eq_opNorm_finiteDimensional f hfpos
   refine ⟨x.val, ?_, ?_⟩
   · simpa [NormedCVec.norm_eq] using hxnorm
   · have hfx : ‖f x‖ = c := hfxnorm.trans hfnorm

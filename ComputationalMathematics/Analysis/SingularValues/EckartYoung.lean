@@ -496,17 +496,17 @@ theorem IsRealMatrixSVD.tail_isRealMatrixSVD {m n k q : ℕ}
   · intro i j hij
     by_cases hi : i.val < q
     · by_cases hj : j.val < q
-      · simp only [realSVDTailSingularValues, dif_pos hi, dif_pos hj]
+      · simp only [realSVDTailSingularValues, dite_eq_left hi, dite_eq_left hj]
         apply h.singularValues_antitone
         apply Fin.le_iff_val_le_val.mpr
         simpa using hij
-      · simp only [realSVDTailSingularValues, dif_neg hj, dif_pos hi]
+      · simp only [realSVDTailSingularValues, dite_eq_right hj, dite_eq_left hi]
         exact h.singularValues_nonnegative _
     · have hj : ¬ j.val < q := by omega
-      simp only [realSVDTailSingularValues, dif_neg hj, dif_neg hi]
+      simp only [realSVDTailSingularValues, dite_eq_right hj, dite_eq_right hi]
       exact le_rfl
   · intro i hi
-    rw [realSVDTailSingularValues, dif_neg (Nat.not_lt_of_ge hi)]
+    rw [realSVDTailSingularValues, dite_eq_right (Nat.not_lt_of_ge hi)]
   · intro i j
     unfold realSVDTail
     apply Finset.sum_congr rfl
@@ -1045,14 +1045,14 @@ theorem IsRealMatrixSVD.isBestRankApproxUnitaryInvariant_head {m n k q : ℕ}
   · intro i
     rw [h.tail_singularValue_eq i]
     by_cases hi : i.val < q
-    · rw [realSVDTailSingularValues, dif_pos hi]
+    · rw [realSVDTailSingularValues, dite_eq_left hi]
       let c : Fin q := ⟨i.val, hi⟩
       have hshift := eckartYoungShiftedSingularValueLowerBound
         A B h.rank_le_width hB c
       rw [h.singularValue_eq_canonical
         (Fin.castLE h.rank_le_width (Fin.natAdd k c))]
       simpa [c] using hshift
-    · rw [realSVDTailSingularValues, dif_neg hi]
+    · rw [realSVDTailSingularValues, dite_eq_right hi]
       exact complexMatrixSingularValue_nonneg _ _
 
 /-! ## Frobenius optimality -/

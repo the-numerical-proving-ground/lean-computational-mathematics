@@ -1,6 +1,6 @@
 import Mathlib.Algebra.BigOperators.Group.Finset.Basic
 import Mathlib.Algebra.Order.BigOperators.Group.Finset
-import Mathlib.Data.Real.Basic
+import Mathlib.Basic.Real.Basic
 import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.Ring
 import ComputationalMathematics.Algorithms.LinearSystems.Cholesky.Factorization.Spec
@@ -303,7 +303,7 @@ theorem complement_projector_rectOpNorm2Le
     have hgap : 1 <= n - m := by omega
     have hmin : Nat.min 1 (n - m) = 1 := Nat.min_eq_left hgap
     simpa [projectorFactor, hmin,
-      lsAugmentedProjectionBlock, rectMatMul] using hcontractive
+      lsAugmentedProjectionBlock, rectMatMul] using! hcontractive
 
 /-- A supplied right inverse sends the pseudoinverse solution back to `b`. -/
 theorem base_system

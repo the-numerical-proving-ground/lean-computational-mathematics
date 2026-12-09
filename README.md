@@ -25,9 +25,9 @@ See the [library lookup](docs/LIBRARY_LOOKUP.md) for narrower imports.
 
 | Measure | Count |
 | --- | ---: |
-| Production Lean modules | 5,066 |
+| Production Lean modules | 5,067 |
 | Test Lean modules | 184 |
-| Production modules classified by architectural role | 5,066 |
+| Production modules classified by architectural role | 5,067 |
 | Unresolved project imports | 0 |
 
 The strict source scan counts production modules, including import-only entry
@@ -46,7 +46,8 @@ lake build ComputationalMathematics NumStabilityTest
 lake test
 ```
 
-The repository pins Lean 4.29.0-rc3 and its matching Mathlib revision.
+The repository pins Lean 4.36.0 and Mathlib v4.36.0. The Lake manifest
+also pins Batteries Recycling for the red-black tree modules.
 [Lean toolchain](lean-toolchain) · [Lake configuration](lakefile.toml)
 
 To use the library from another Lake package, add a dependency to your

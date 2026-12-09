@@ -145,7 +145,7 @@ theorem physicalCellGridMeasure_singleton_pos (domain : Set ℝ) (active : A →
 @[simp] theorem physicalCellWeight_uniform (origin dx : A → ℝ) (a : A) (i : ℤ) :
     physicalCellWeight (fun _ => univ) (uniformPhysicalEdge origin dx) a i =
       ENNReal.ofReal (dx a) := by
-  simp only [physicalCellWeight, mem_univ, if_true, uniformPhysicalEdge]
+  simp only [physicalCellWeight, mem_univ, ite_true, uniformPhysicalEdge]
   congr 1
   push_cast
   ring
@@ -164,7 +164,10 @@ theorem gridErrorENorm_physical_finite (active : A → Set ℤ) (edge : A → �
     gridErrorENorm p (physicalCellGridMeasure active edge a) Q reference =
       (∑' i : ℤ, physicalCellWeight active edge a i * ‖Q i - reference i‖ₑ ^ p.toReal) ^
         (1 / p.toReal) := by
-  rw [gridErrorENorm, eLpNorm_eq_lintegral_rpow_enorm_toReal hp0 hpinf,
+  have hError : AEStronglyMeasurable (fun i => Q i - reference i)
+      (physicalCellGridMeasure active edge a) :=
+    StronglyMeasurable.of_discrete.aestronglyMeasurable
+  rw [gridErrorENorm, eLpNorm_eq_lintegral_rpow_eNorm_toReal hp0 hpinf hError,
     physicalCellGridMeasure, lintegral_withDensity_eq_lintegral_mul _
       (measurable_of_countable _) (measurable_of_countable _), lintegral_count]
   rfl
@@ -186,9 +189,12 @@ theorem gridErrorENorm_physical_top (domain : Set ℝ) (active : A → Set ℤ)
     gridErrorENorm ∞ (physicalCellGridMeasure active edge a) Q reference =
       ⨆ i : active a, ‖Q i - reference i‖ₑ := by
   classical
-  rw [gridErrorENorm, eLpNorm_exponent_top, eLpNormEssSup_eq_essSup_enorm]
+  have hError : AEStronglyMeasurable (fun i => Q i - reference i)
+      (physicalCellGridMeasure active edge a) :=
+    StronglyMeasurable.of_discrete.aestronglyMeasurable
+  rw [gridErrorENorm, eLpNorm_exponent_top hError, eLpNormEssSup_eq_essSup_eNorm]
   apply le_antisymm
-  · apply essSup_le_of_ae_le
+  · refine essSup_le_of_ae_le _ ?_ isCobounded_le_of_bot
     apply ae_iff_of_countable.mpr
     intro i hi
     have hai : i ∈ active a := by

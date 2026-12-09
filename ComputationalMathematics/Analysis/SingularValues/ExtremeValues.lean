@@ -104,7 +104,7 @@ theorem realRectToCMatrix_last_singularValue_eq_rectCourantFischer
       (rectCourantFischer_extremeSingularValues_areOptimalBounds A).1
         (WithLp.toLp 2 x)
     rw [Matrix.toLpLin_apply, hnorm, hnorm] at h
-    simpa [σr, rectMatMulVec, Matrix.mulVec, dotProduct] using h.1
+    simpa [σr, rectMatMulVec, Matrix.mulVec, dotProduct] using! h.1
   have hr_le_hc : σr ≤ σc := by
     rw [hnormEq] at hrLower
     nlinarith

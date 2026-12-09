@@ -71,7 +71,6 @@ theorem burgersGodunov_periodic_localTruncation
     (periodicVectorExactCellAverage_left n hn
       (fun x τ (_ : Fin 1) => q x τ) width oldTime
       (fun x => funext (fun _ => hperiod x)) i)
-  dsimp only at hright hleft
   rw [scalarLift_average _ _ _ hcont] at hright hleft
   have hcast : ((i.val + 1 : ℕ) : ℝ) * width = (i.val : ℝ) * width + width := by
     push_cast
@@ -213,7 +212,6 @@ theorem burgersGodunov_mixed_periodic_localTruncation
     (periodicVectorExactCellAverage_left n hn
       (fun x τ (_ : Fin 1) => q x τ) width oldTime
       (fun x => funext (fun _ => hperiod x)) i)
-  dsimp only at hright hleft
   rw [scalarLift_average _ _ _ hcont] at hright hleft
   have hcast : ((i.val + 1 : ℕ) : ℝ) * width = (i.val : ℝ) * width + width := by
     push_cast

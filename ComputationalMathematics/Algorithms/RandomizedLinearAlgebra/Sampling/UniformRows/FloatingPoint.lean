@@ -1,4 +1,4 @@
-import Mathlib.Data.Real.Sqrt
+import Mathlib.Analysis.Real.Sqrt
 import Mathlib.Tactic.FieldSimp
 import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.Ring
@@ -1314,7 +1314,7 @@ theorem fl_uniformRowSampleSketch_computedDen_total_error_bound_exact
   have hdenom : uniformRowSampleScaleDen (m := m) s ≠ 0 :=
     uniformRowSampleScaleDen_ne_zero hm hs
   simpa [fl_uniformRowSampleSketchWithComputedDen, fl_uniformRowSampleSketch,
-    uniformRowSampleSketchWithComputedDen] using
+    uniformRowSampleSketchWithComputedDen] using!
     fl_uniformRowSampleSketch_error_bound fp U samples t j hdenom
 
 /-- The exact row-sketch Gram of the uniformly rescaled sampled rows is the
@@ -1947,7 +1947,7 @@ theorem fl_uniformRowSampleGramDotWithComputedDen_perturb_bound
       intro t _
       exact mul_nonneg (abs_nonneg _) (abs_nonneg _)
     · intro j k
-      simpa [uniformRowSampleGramComputedDenDotProductBudget, Bhat] using
+      simpa [uniformRowSampleGramComputedDenDotProductBudget, Bhat] using!
         dotProduct_error_bound fp s
           (fun t => Bhat t j) (fun t => Bhat t k) hγ
   have hBgram :
@@ -2801,7 +2801,7 @@ theorem uniformRowSampleGram_factoredInput_error_eq_rightGramCongruence_error
       simpa using
         congrFun (congrFun
           (rightGramCongruence_smul_finiteIdMatrix_eq_smul_rowGram C 1) j) k
-    simpa [hgram, idMatrix] using hcong
+    simpa [hgram, idMatrix] using! hcong
   ext j k
   calc
     uniformRowSampleGram (preconditionRows P (preconditionColumns U C)) samples j k -
@@ -2842,7 +2842,7 @@ theorem rightGramCongruence_smul_finiteIdMatrix_eq_smul_factoredInputGram
       simpa using
         congrFun (congrFun
           (rightGramCongruence_smul_finiteIdMatrix_eq_smul_rowGram C 1) j) k
-    simpa [hgram, idMatrix] using hcong
+    simpa [hgram, idMatrix] using! hcong
   rw [rightGramCongruence_smul_finiteIdMatrix_eq_smul_rowGram]
   rw [hAgram]
 
@@ -3120,7 +3120,7 @@ theorem rowGram_preconditionColumns_eq_rowGram_of_orthonormal
     simpa using
       congrFun (congrFun
         (rightGramCongruence_smul_finiteIdMatrix_eq_smul_rowGram C 1) j) k
-  simpa [hgram, idMatrix] using hcong
+  simpa [hgram, idMatrix] using! hcong
 
 /-- Implemented signed-Hadamard preconditioned basis formed by a computed or
 stored left preconditioner certificate and one rounded matrix product. -/
@@ -5520,7 +5520,7 @@ theorem uniformRowSampleGram_countSketchRectFactoredInput_error_eq_rightGramCong
       simpa using
         congrFun (congrFun
           (rightGramCongruence_smul_finiteIdMatrix_eq_smul_rowGram C 1) j) k
-    simpa [hgram, idMatrix] using hcong
+    simpa [hgram, idMatrix] using! hcong
   ext j k
   calc
     uniformRowSampleGram (preconditionRows P (preconditionColumns U C)) samples j k -
@@ -11906,7 +11906,7 @@ theorem uniformRowSampleGram_rectFactoredInput_error_eq_rightGramCongruence_erro
       simpa using
         congrFun (congrFun
           (rightGramCongruence_smul_finiteIdMatrix_eq_smul_rowGram C 1) j) k
-    simpa [hgram, idMatrix] using hcong
+    simpa [hgram, idMatrix] using! hcong
   ext j k
   calc
     uniformRowSampleGram (preconditionRows P (preconditionColumns U C)) samples j k -

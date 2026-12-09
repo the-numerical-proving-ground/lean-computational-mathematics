@@ -1,4 +1,4 @@
-import Mathlib.Data.Complex.Basic
+import Mathlib.Basic.Complex.Basic
 import Mathlib.LinearAlgebra.Matrix.Charpoly.Basic
 import Mathlib.LinearAlgebra.Matrix.Trace
 import ComputationalMathematics.Analysis.LinearOperators.Schur.Complex.Triangulation
@@ -189,19 +189,11 @@ theorem A_charpoly_factors_schur (A U T : Matrix (Fin n) (Fin n) ℂ)
     (hU : U ∈ Matrix.unitaryGroup (Fin n) ℂ) (hUeq : Uᴴ * A * U = T)
     (hTtri : ∀ i j, j < i → T i j = 0) :
     A.charpoly = ∏ i, (Polynomial.X - Polynomial.C (T i i)) := by
-  -- Package `U` as a unit with inverse `Uᴴ`.
-  have hUhU : Uᴴ * U = 1 := by
-    have := (Matrix.mem_unitaryGroup_iff' (A := U)).mp hU
-    rwa [Matrix.star_eq_conjTranspose] at this
   have hUUh : U * Uᴴ = 1 := by
     have := (Matrix.mem_unitaryGroup_iff (A := U)).mp hU
     rwa [Matrix.star_eq_conjTranspose] at this
-  let Uu : (Matrix (Fin n) (Fin n) ℂ)ˣ := ⟨U, Uᴴ, hUUh, hUhU⟩
-  have hinv : (Uu⁻¹).val = Uᴴ := rfl
-  have hval : Uu.val = U := rfl
-  have hconj : (Uu⁻¹.val * A * Uu.val).charpoly = A.charpoly :=
-    Matrix.charpoly_units_conj' Uu A
-  rw [hinv, hval, hUeq] at hconj
+  have hconj : T.charpoly = A.charpoly := by
+    rw [← hUeq, Matrix.charpoly_mul_comm (Uᴴ * A) U, ← mul_assoc, hUUh, one_mul]
   rw [← hconj]
   exact charpoly_eq_prod_diag_of_schur T hTtri
 
@@ -222,14 +214,14 @@ lemma normSq_cell_split (T D N : Matrix (Fin n) (Fin n) ℂ)
   · -- below diagonal: everything zero
     rw [hTtri i j h, hD, hN]
     rw [Matrix.diagonal_apply_ne _ h.ne']
-    rw [if_neg (not_lt.mpr (le_of_lt h))]
+    rw [ite_eq_right (not_lt.mpr (le_of_lt h))]
     simp
   · -- diagonal: N part is zero
     subst h
-    rw [hD, hN, Matrix.diagonal_apply_eq, if_neg (lt_irrefl _)]
+    rw [hD, hN, Matrix.diagonal_apply_eq, ite_eq_right (lt_irrefl _)]
     simp
   · -- strictly upper: D part is zero
-    rw [hD, hN, Matrix.diagonal_apply_ne _ h.ne, if_pos h]
+    rw [hD, hN, Matrix.diagonal_apply_ne _ h.ne, ite_eq_left h]
     simp
 
 /-- The squared Frobenius norm of `D = diagonal (T · ·)` collapses to the sum of

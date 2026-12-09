@@ -2,6 +2,7 @@
 SPDX-License-Identifier: MIT
 -/
 
+import Mathlib.Analysis.Calculus.Deriv.Mul
 import ComputationalMathematics.Source.ConservationLaws.Elasticity.FiveFieldElasticityTarget
 
 /-! Direct proofs of 's stress-state claims. -/

@@ -1,5 +1,5 @@
 import Mathlib.Algebra.Order.BigOperators.Ring.Finset
-import Mathlib.Data.Real.Sqrt
+import Mathlib.Analysis.Real.Sqrt
 import ComputationalMathematics.Analysis.LinearOperators.MatrixPowers.Henrici.DepartureFromNormality
 import ComputationalMathematics.Analysis.LinearOperators.MatrixPowers.Henrici.Extremal
 

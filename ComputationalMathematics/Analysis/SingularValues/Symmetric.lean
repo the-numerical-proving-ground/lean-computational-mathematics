@@ -95,7 +95,7 @@ theorem hermitianEigenvectorBasis_reconstruction {n : ℕ}
         apply Finset.sum_congr rfl
         intro k _
         ring]
-      simpa [Matrix.mulVec] using congrArg
+      simpa [Matrix.mulVec, dotProduct] using! congrArg
         (fun x : ℝ => x * hA.eigenvectorBasis a j) heig
 
 /-- Every finite real symmetric matrix admits a full SVD whose singular values
@@ -132,7 +132,7 @@ theorem exists_isSymmetricRealMatrixSVD {n : ℕ}
       · subst b
         simp [ha]
       · have hq0 := hq
-        rw [if_neg hab] at hq0
+        rw [ite_eq_right hab] at hq0
         simp only [ha, hb, hab, if_true, if_false]
         simpa [hq0]
     · have hab : a ≠ b := by
@@ -140,7 +140,7 @@ theorem exists_isSymmetricRealMatrixSVD {n : ℕ}
         subst b
         exact hb ha
       have hq0 := hq
-      rw [if_neg hab] at hq0
+      rw [ite_eq_right hab] at hq0
       simp only [ha, hb, hab, if_true, if_false]
       simpa [hq0]
     · have hab : a ≠ b := by
@@ -148,14 +148,14 @@ theorem exists_isSymmetricRealMatrixSVD {n : ℕ}
         subst b
         exact ha hb
       have hq0 := hq
-      rw [if_neg hab] at hq0
+      rw [ite_eq_right hab] at hq0
       simp only [ha, hb, hab, if_true, if_false]
       simpa [hq0]
     · by_cases hab : a = b
       · subst b
         simp [ha]
       · have hq0 := hq
-        rw [if_neg hab] at hq0
+        rw [ite_eq_right hab] at hq0
         simp only [ha, hb, hab, if_false]
         simpa [hq0]
   · exact hA.eigenvectorBasis.orthonormal
@@ -164,12 +164,12 @@ theorem exists_isSymmetricRealMatrixSVD {n : ℕ}
     unfold leftVector symmetricSVDLeftVector eigenvalue
     by_cases ha : hA.eigenvalues a < 0
     · simp only [ha, if_true]
-      simpa [Matrix.mulVec] using congrArg Neg.neg heig
+      simpa [Matrix.mulVec, dotProduct] using! congrArg Neg.neg heig
     · simp only [ha, if_false]
-      simpa [Matrix.mulVec] using heig
+      simpa [Matrix.mulVec, dotProduct] using! heig
   · intro a i
     have heig := congrFun (hA.mulVec_eigenvectorBasis a) i
-    simpa [rightVector, eigenvalue, Matrix.mulVec] using heig
+    simpa [rightVector, eigenvalue, Matrix.mulVec, dotProduct] using! heig
   · intro i j
     rw [hermitianEigenvectorBasis_reconstruction hA i j]
     apply Finset.sum_congr rfl
@@ -177,13 +177,13 @@ theorem exists_isSymmetricRealMatrixSVD {n : ℕ}
     unfold singularValue leftVector rightVector eigenvalue
       symmetricSVDLeftVector
     by_cases ha : hA.eigenvalues a < 0
-    · rw [if_pos ha, abs_of_neg ha]
+    · rw [ite_eq_left ha, abs_of_neg ha]
       change
         hA.eigenvalues a * hA.eigenvectorBasis a i *
             hA.eigenvectorBasis a j =
           (-hA.eigenvalues a) * (-hA.eigenvectorBasis a i) *
             hA.eigenvectorBasis a j
       ring
-    · rw [if_neg ha, abs_of_nonneg (le_of_not_gt ha)]
+    · rw [ite_eq_right ha, abs_of_nonneg (le_of_not_gt ha)]
 
 end NumStability

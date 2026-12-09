@@ -65,13 +65,13 @@ theorem integral_potential_discreteCurl
       (∫ z, (potential z - potential (z - a)) * (test (z + b) - test z) ∂μ) =
         ∫ z, (potential z - potential (z - b)) * (test (z + a) - test z) ∂μ := by
   have hdiffb : Integrable (fun z => potential z * (test (z + b) - test z)) μ := by
-    simpa only [mul_sub] using hb.sub hzero
+    simpa only [mul_sub] using! hb.sub hzero
   have hdiffa : Integrable (fun z => potential z * (test (z + a) - test z)) μ := by
-    simpa only [mul_sub] using ha.sub hzero
+    simpa only [mul_sub] using! ha.sub hzero
   have hshiftab : Integrable (fun z => potential z * (test (z + a + b) - test (z + a))) μ := by
-    simpa only [add_assoc, mul_sub] using hab.sub ha
+    simpa only [add_assoc, mul_sub] using! hab.sub ha
   have hshiftba : Integrable (fun z => potential z * (test (z + b + a) - test (z + b))) μ := by
-    simpa only [add_assoc, add_comm b a, mul_sub] using hab.sub hb
+    simpa only [add_assoc, add_comm b a, mul_sub] using! hab.sub hb
   have hleft := integral_potential_backwardDifference_mul μ potential
     (fun z => test (z + b) - test z) a hdiffb hshiftab
   have hright := integral_potential_backwardDifference_mul μ potential

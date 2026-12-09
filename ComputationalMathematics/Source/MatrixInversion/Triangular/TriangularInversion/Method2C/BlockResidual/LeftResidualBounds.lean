@@ -1,7 +1,7 @@
 import Mathlib.Algebra.BigOperators.Fin
 import Mathlib.Algebra.BigOperators.Group.Finset.Basic
 import Mathlib.Algebra.Order.BigOperators.Group.Finset
-import Mathlib.Data.Real.Basic
+import Mathlib.Basic.Real.Basic
 import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.LinearCombination
 import Mathlib.Tactic.Ring
@@ -136,7 +136,7 @@ theorem method2C_block_left_residual (fp : FPModel) (r m : ℕ)
         apply Finset.sum_eq_zero; intro k _
         rw [m2c_inv_bd, zero_mul]
       rw [h1, h2, add_zero]
-    rw [hres, if_neg (matrixInverseCastAdd_ne_natAdd b d), sub_zero, abs_zero]
+    rw [hres, ite_eq_right (matrixInverseCastAdd_ne_natAdd b d), sub_zero, abs_zero]
     exact mul_nonneg hC_nonneg
       (Finset.sum_nonneg fun _ _ => mul_nonneg (abs_nonneg _) (abs_nonneg _))
   · -- (2,1) off-diagonal block: the DERIVED residual.
@@ -158,7 +158,7 @@ theorem method2C_block_left_residual (fp : FPModel) (r m : ℕ)
       rw [Fin.sum_univ_add]
       simp only [m2c_inv_cb, m2c_inv_cd]
       rfl
-    rw [hres, hbud, if_neg ((matrixInverseCastAdd_ne_natAdd d c).symm), sub_zero]
+    rw [hres, hbud, ite_eq_right ((matrixInverseCastAdd_ne_natAdd d c).symm), sub_zero]
     refine le_trans (hoff c d) ?_
     apply mul_le_mul_of_nonneg_right hCoff
     exact add_nonneg

@@ -4422,14 +4422,14 @@ theorem isRightInverse_of_isLeftInverse {n : ℕ}
       (Matrix.of A_inv : Matrix (Fin n) (Fin n) ℝ) *
           (Matrix.of A : Matrix (Fin n) (Fin n) ℝ) = 1 := by
     ext i j
-    simpa [Matrix.mul_apply, Matrix.of_apply, idMatrix] using hLeft i j
+    simpa [Matrix.mul_apply, Matrix.of_apply, idMatrix] using! hLeft i j
   have hmatRight :
       (Matrix.of A : Matrix (Fin n) (Fin n) ℝ) *
           (Matrix.of A_inv : Matrix (Fin n) (Fin n) ℝ) = 1 :=
     (mul_eq_one_comm.mp hmatLeft)
   intro i j
   have hij := congrArg (fun M : Matrix (Fin n) (Fin n) ℝ => M i j) hmatRight
-  simpa [Matrix.mul_apply, Matrix.of_apply, idMatrix] using hij
+  simpa [Matrix.mul_apply, Matrix.of_apply, idMatrix] using! hij
 
 /-- Neumann-style resolution for `I + C`: if `‖ |C| ‖∞ ≤ c < 1` and
 `(I + C)w = v`, then each entry of `w` is bounded by
@@ -4668,7 +4668,7 @@ theorem perturbed_inverse_candidate_right_inverse_of_abs_left_product_bound
       _ = idMatrix n := by
               ext p q
               exact hRightA p q) i) j
-  simpa [idMatrix] using hcalc
+  simpa [idMatrix] using! hcalc
 
 /-- The same local inverse package gives a concrete infinity-norm bound for
 the explicit perturbed inverse candidate. -/

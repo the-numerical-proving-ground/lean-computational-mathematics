@@ -155,7 +155,7 @@ theorem l2_norm_matrix_pow_le (A : Matrix (Fin n) (Fin n) ℂ) (k : ℕ) :
   rw [hpow, hbase]
   cases k with
   | zero =>
-      simpa using (ContinuousLinearMap.norm_id_le (𝕜 := ℂ) (E := (EuclideanSpace ℂ (Fin n))))
+      simpa using! (ContinuousLinearMap.norm_id_le (𝕜 := ℂ) (E := (EuclideanSpace ℂ (Fin n))))
   | succ m => exact norm_pow_le' S (Nat.succ_pos m)
 
 /-- **Berger's power inequality, Hermitian case (unconditional).**

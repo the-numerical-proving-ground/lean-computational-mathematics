@@ -776,7 +776,7 @@ theorem neumaierFinite_step_exact
       finiteCorrectionFormulaTrace_exact_of_fastTwoSumFiniteCertificate
         fmt a b hcert
     simpa [neumaierFinite_stepTrace, hab,
-      CorrectionFormulaTrace.exact] using hexact.symm
+      CorrectionFormulaTrace.exact] using! hexact.symm
   · have hba : |a| ≤ |b| := le_of_lt (lt_of_not_ge hab)
     have hmain' : fmt.finiteNormalRange (b + a) ∨
         fmt.finiteRoundToEvenOp BasicOp.add b a = b + a := by
@@ -801,8 +801,8 @@ theorem neumaierFinite_step_exact
     have hexact' :
         fmt.finiteRoundToEvenOp BasicOp.add b a +
             (finiteCorrectionFormulaTrace fmt b a).e = b + a := by
-      simpa [CorrectionFormulaTrace.exact] using hexact.symm
-    simp only [neumaierFinite_stepTrace, hab, if_false]
+      simpa [CorrectionFormulaTrace.exact] using! hexact.symm
+    simp only [neumaierFinite_stepTrace, hab, ite_false]
     calc
       _ = fmt.finiteRoundToEvenOp BasicOp.add b a +
           (finiteCorrectionFormulaTrace fmt b a).e := by rw [hscomm]

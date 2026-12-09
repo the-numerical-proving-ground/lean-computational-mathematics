@@ -148,7 +148,7 @@ theorem m1b_block_right_residual (fp : FPModel) (b m : ℕ)
           have := p.isLt; omega
         rw [hz, zero_mul]
       rw [h1, h2, add_zero]
-    rw [hres, if_neg (m1b_castAdd_ne_natAdd p q), sub_zero, abs_zero]
+    rw [hres, ite_eq_right (m1b_castAdd_ne_natAdd p q), sub_zero, abs_zero]
     exact mul_nonneg hC_nonneg
       (Finset.sum_nonneg fun _ _ => mul_nonneg (abs_nonneg _) (abs_nonneg _))
   · -- (2,1) off-diagonal block: the DERIVED residual.
@@ -176,7 +176,7 @@ theorem m1b_block_right_residual (fp : FPModel) (b m : ℕ)
         rw [m1b_inv_bb]; rfl
       · refine Finset.sum_congr rfl fun l _ => ?_
         rw [m1b_inv_cb]; rfl
-    rw [hres, hbud, if_neg ((m1b_castAdd_ne_natAdd q c).symm), sub_zero]
+    rw [hres, hbud, ite_eq_right ((m1b_castAdd_ne_natAdd q c).symm), sub_zero]
     have hB1 : 0 ≤ (∑ k : Fin b, |matrixInverseBlk21 b m L c k| * |X11 k q|) :=
       Finset.sum_nonneg fun _ _ => mul_nonneg (abs_nonneg _) (abs_nonneg _)
     have hB2 : 0 ≤ (∑ l : Fin m, |matrixInverseBlk22 b m L c l|

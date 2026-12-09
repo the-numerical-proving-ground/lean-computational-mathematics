@@ -343,9 +343,9 @@ theorem biniError_mul (h : ℕ) :
         (fun k ↦ biniMul h depth (A i k) (B k j))
         (fun _ ↦ er) (fun _ ↦ by dsimp [er]; positivity) hterm
       convert hsum using 1
-      dsimp [er]
-      simp [pow_succ]
-      ring
+      · rfl
+      · rfl
+      · simp [er, pow_succ] <;> ring
 
 structure BiniCertificate (h depth : ℕ)
     (X Xhat : BiniMatrix h depth) (error norm : ℝ) : Prop where

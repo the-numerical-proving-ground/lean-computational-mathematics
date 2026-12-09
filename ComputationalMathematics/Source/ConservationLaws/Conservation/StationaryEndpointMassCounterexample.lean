@@ -23,7 +23,7 @@ theorem stationaryEndpointMassCounterexample :
   · intro ξ
     ring
   · intro ξ time
-    convert (hasDerivAt_id time).const_add ξ using 1
+    exact (hasDerivAt_id time).const_add ξ
   · intro x time
     norm_num
   · intro left right time
@@ -31,7 +31,6 @@ theorem stationaryEndpointMassCounterexample :
     ring
   · simp [lagrangianMassLabel]
   · norm_num [lagrangianMassLabel, intervalIntegral.integral_const]
-    exact one_add_one_eq_two
   · norm_num [lagrangianMassLabel, intervalIntegral.integral_const]
   · norm_num [lagrangianMassLabel, intervalIntegral.integral_const]
 

@@ -19,7 +19,7 @@ theorem lp_monotone
 
 theorem lp_monotone_zero :
     ∀ {Ω : Type*} [MeasurableSpace Ω] {μ : Measure Ω} {X : Ω → ℝ},
-      eLpNorm X 0 μ = 0 :=
+      AEStronglyMeasurable X μ → eLpNorm X 0 μ = 0 :=
   fun {_} {_} {_} => lpNormExponentZero
 
 /-- The printed finite-`p` formula uses the exponent `1 / p`; at the stated
@@ -28,14 +28,15 @@ theorem lp_norm_monotonicity_source_obstruction :
     ¬ ∃ r : ℝ, (0 : ℝ) * r = 1 := by
   norm_num
 
-/-- Mathlib totalizes the separate `eLpNorm` zero-exponent branch as zero;
+/-- For an almost-everywhere strongly measurable function, Mathlib's
+`eLpNorm` zero-exponent branch evaluates to zero;
 this records the available model without identifying it with the statement
 undefined `1 / 0` formula. -/
 theorem lp_norm_monotonicity_zero_model
     {Ω : Type*} [MeasurableSpace Ω]
-    {μ : Measure Ω} {X : Ω → ℝ} :
+    {μ : Measure Ω} {X : Ω → ℝ} (hX : AEStronglyMeasurable X μ) :
     eLpNorm X 0 μ = 0 :=
-  lpNormExponentZero
+  lpNormExponentZero hX
 
 /-- Corrected form of the equation: on a probability space, the extended
 `L^p` norm is monotone for nonzero exponents, including the `q = ∞` endpoint. -/

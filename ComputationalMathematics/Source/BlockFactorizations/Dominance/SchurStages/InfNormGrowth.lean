@@ -2,8 +2,8 @@ import Mathlib.Algebra.BigOperators.Group.Finset.Basic
 import Mathlib.Algebra.BigOperators.Ring.Finset
 import Mathlib.Algebra.Order.BigOperators.Group.Finset
 import Mathlib.Analysis.Asymptotics.Lemmas
-import Mathlib.Data.Real.Basic
-import Mathlib.Data.Real.Sqrt
+import Mathlib.Basic.Real.Basic
+import Mathlib.Analysis.Real.Sqrt
 import Mathlib.LinearAlgebra.Matrix.SchurComplement
 import Mathlib.Logic.Equiv.Fin.Basic
 import Mathlib.Tactic.Abel
@@ -2588,7 +2588,7 @@ theorem
   have hPivot0Fn :
       pivotFn 0 =
         nonsingInv r (Afn (0 : Fin (m + 1)) (0 : Fin (m + 1))) := by
-    simpa [Afn, pivotFn] using hPivot0
+    simpa [Afn, pivotFn] using! hPivot0
   have hTailFn : ∀ k : ℕ, ∀ hk : k < m,
       IsRightInverse r
         (schurStageMatrixBlock

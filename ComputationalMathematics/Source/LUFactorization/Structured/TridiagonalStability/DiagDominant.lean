@@ -247,7 +247,7 @@ theorem exists_threshold_actual_diagDominant_growth_bound_16
           |roundedPivotVec fp T i| +
               |roundedMultiplierVec fp T i| * |T.c im1| ≤
             16 * |T.d i| := by linarith
-      rw [dif_pos hi, him1_eq]
+      rw [dite_eq_left hi, him1_eq]
       have hUii : Uhat i i = roundedPivotVec fp T i := by
         simp [Uhat, tridiag_U_matrix]
       have hLim1 : Lhat i im1 =
@@ -264,7 +264,7 @@ theorem exists_threshold_actual_diagDominant_growth_bound_16
     · have hlocal : |roundedPivotVec fp T i| ≤
           16 * |T.d i| := by
         linarith [abs_nonneg (T.d i)]
-      rw [dif_neg hi]
+      rw [dite_eq_right hi]
       have hUii : Uhat i i = roundedPivotVec fp T i := by
         simp [Uhat, tridiag_U_matrix]
       have hAii : tridiag_to_matrix T i i = T.d i := by

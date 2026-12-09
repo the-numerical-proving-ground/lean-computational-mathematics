@@ -226,7 +226,7 @@ theorem pivotedStoredQRRhsComponentBudget_nonneg
     0 ≤ pivotedStoredQRRhsComponentBudget fp hmn A b k i := by
   by_cases hi : i.val < k
   · simp [pivotedStoredQRRhsComponentBudget, hi]
-  · simp only [pivotedStoredQRRhsComponentBudget, if_neg hi]
+  · simp only [pivotedStoredQRRhsComponentBudget, ite_eq_right hi]
     exact householderCompactComponentBudget_nonneg fp m
       (pivotedStoredQRRawVector fp hmn A k)
       (pivotedStoredQRBeta fp hmn A k)
@@ -1086,7 +1086,7 @@ theorem pivotedStoredQRComponentBudget_nonneg
     0 ≤ pivotedStoredQRComponentBudget fp hmn A k i j := by
   by_cases hj : j.val < k
   · simp [pivotedStoredQRComponentBudget, hj]
-  · simp only [pivotedStoredQRComponentBudget, if_neg hj]
+  · simp only [pivotedStoredQRComponentBudget, ite_eq_right hj]
     exact householderCompactComponentBudget_nonneg fp m
       (pivotedStoredQRRawVector fp hmn A k)
       (pivotedStoredQRBeta fp hmn A k)
@@ -1357,7 +1357,7 @@ theorem pivotedStoredQR_QdR_pivotPosition_sq_le_of_roundedPolicy
           (Wave19.Qacc (pivotedStoredQRPseq fp hmn A) n)
           (rectTopBlock (m := m) dR) i j =
         Wave19.applyProd P 0 n f i := by
-    simpa [P, v, beta, f, pivotedStoredQRPseq] using
+    simpa [P, v, beta, f, pivotedStoredQRPseq] using!
       qacc_matMulRect_eq_applyProd P
         (fun k => householder_symmetric m (v k) (beta k)) n
         (rectTopBlock (m := m) dR) i j

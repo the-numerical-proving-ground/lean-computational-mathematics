@@ -486,7 +486,7 @@ theorem lseEliminationActual_pivotedQR {p q : ℕ}
   rw [lseEliminationActualR_block B]
   simpa [lseEliminationActualQ, lseEliminationActualR,
     lseEliminationActualPerm, rectPermuteCols,
-    Wave13.columnPermuteMatrix] using h
+    Wave13.columnPermuteMatrix] using! h
 theorem lseEliminationActualR1_upper {p q : ℕ}
     (B : Fin p → Fin (p + q) → ℝ) :
     ∀ i j : Fin p, j.val < i.val → lseEliminationActualR1 B i j = 0 := by
@@ -497,7 +497,7 @@ theorem lseEliminationActualR1_diag_ne_zero_of_fullRowRank {p q : ℕ}
     (B : Fin p → Fin (p + q) → ℝ) (hB : LSEFullRowRank B) :
     ∀ i : Fin p, lseEliminationActualR1 B i i ≠ 0 := by
   intro i
-  simpa [lseEliminationActualR1, lseEliminationActualR] using
+  simpa [lseEliminationActualR1, lseEliminationActualR] using!
     exactPivotedQRMatrixSeq_final_diag_ne_zero_of_fullRowRank
       (s := p) le_rfl (Nat.le_add_right p q) B hB i.val i.isLt
 /-- Column pivoting plus source full row rank makes the constructed triangular
@@ -609,7 +609,7 @@ theorem lseEliminationActualReducedMatrix_injective_of_fullRanks
         R1 R1inv R2 0 dx hInv.1
   have hApi : rectMatMulVec (rectPermuteCols pi A) z = 0 := by
     rw [show rectPermuteCols pi A = lseEliminationBlockMatrix A1 A2 by
-      simpa [pi, A1, A2] using (lseEliminationActualA_block A B).symm]
+      simpa [pi, A1, A2] using! (lseEliminationActualA_block A B).symm]
     exact hAz
   have hQR := lseEliminationActual_pivotedQR B
   have hBpi : rectMatMulVec (rectPermuteCols pi B) z = 0 := by
@@ -638,7 +638,7 @@ theorem lseEliminationActualReducedMatrix_injective_of_fullRanks
       w hAw hBw
   have hz : z = 0 := by
     have := congrArg (vecPermute pi) hw
-    simpa [w, vecPermute_vecPermute_symm] using this
+    simpa [w, vecPermute_vecPermute_symm] using! this
   have hdx : dx = 0 := by
     ext i
     have hi := congrFun hz (Fin.natAdd p i)
@@ -698,7 +698,7 @@ theorem lseEliminationActual_isLSEMinimizer_of_reduced_minimizer
       (rectPermuteCols pi A) b (rectPermuteCols pi B) R d qtd Q z
       (by simpa [Q] using hQR.1) hfact
       (by rfl)
-    simpa [rectPermuteCols, Wave13.columnPermuteMatrix] using hpermutedR
+    simpa [rectPermuteCols, Wave13.columnPermuteMatrix] using! hpermutedR
   have horiginal := IsLSEMinimizer.of_permuteCols pi hpermuted
   simpa [lseEliminationActualSolution, pi, z, x1] using horiginal
 /-- The final exact pivoted QR and triangular back solve genuinely construct
@@ -736,7 +736,7 @@ theorem lseEliminationActualReducedSolution_is_reduced_minimizer
     funext i j
     simpa [Rfull, Q, pi, C, lseEliminationActualReducedR,
       lseEliminationActualReducedQ, lseEliminationActualReducedPerm,
-      matMulRectLeft, rectPermuteCols, Wave13.columnPermuteMatrix] using
+      matMulRectLeft, rectPermuteCols, Wave13.columnPermuteMatrix] using!
       exactPivotedQR_telescope (s := q) hqm le_rfl C i j
   have hRtopUpper : ∀ i j : Fin q, j.val < i.val → Rtop i j = 0 := by
     intro i j hji
@@ -754,7 +754,7 @@ theorem lseEliminationActualReducedSolution_is_reduced_minimizer
       ext i
       by_cases hi : i.val < q
       · have hitop := congrFun hxy ⟨i.val, hi⟩
-        simpa [Rtop, Rfull, lseEliminationActualReducedRTop] using hitop
+        simpa [Rtop, Rfull, lseEliminationActualReducedRTop] using! hitop
       · have hqi : q ≤ i.val := Nat.le_of_not_gt hi
         unfold rectMatMulVec
         apply Finset.sum_congr rfl

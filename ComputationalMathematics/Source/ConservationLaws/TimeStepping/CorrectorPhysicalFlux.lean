@@ -44,9 +44,9 @@ private theorem correctorPhysicalFluxPhysical_scalarAffine :
   have hflux : (if a < 0 then a * right + b else a * left + b) =
       a * right + b - max a 0 * (right - left) := by
     by_cases ha : a < 0
-    · rw [if_pos ha, max_eq_right ha.le]
+    · rw [ite_eq_left ha, max_eq_right ha.le]
       ring
-    · rw [if_neg ha, max_eq_left (le_of_not_gt ha)]
+    · rw [ite_eq_right ha, max_eq_left (le_of_not_gt ha)]
       ring
   refine ⟨?_, hflux, ?_, ?_⟩
   · intro time htime

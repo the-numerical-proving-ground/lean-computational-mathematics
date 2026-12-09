@@ -1,9 +1,9 @@
 import Mathlib.Algebra.BigOperators.Field
 import Mathlib.Algebra.BigOperators.Group.Finset.Basic
 import Mathlib.Algebra.Order.BigOperators.Group.Finset
-import Mathlib.Data.Complex.Basic
-import Mathlib.Data.Real.Basic
-import Mathlib.Data.Real.Sqrt
+import Mathlib.Basic.Complex.Basic
+import Mathlib.Basic.Real.Basic
+import Mathlib.Analysis.Real.Sqrt
 import Mathlib.LinearAlgebra.Matrix.Block
 import Mathlib.LinearAlgebra.Matrix.NonsingularInverse
 import Mathlib.LinearAlgebra.Matrix.Rank
@@ -294,9 +294,9 @@ lemma scaled_border_mass_sqrt {m : ℕ}
           (if a i = 0 then 0 else δ i / Real.sqrt (a i)) := by
       refine Finset.sum_congr rfl fun i _ => ?_
       by_cases hi : a i = 0
-      · rw [if_pos hi, hnz i hi]
+      · rw [ite_eq_left hi, hnz i hi]
         simp
-      · rw [if_neg hi]
+      · rw [ite_eq_right hi]
         have hi' := lt_of_le_of_ne (ha i) (Ne.symm hi)
         have hsi := Real.sqrt_pos.mpr hi'
         field_simp
@@ -313,9 +313,9 @@ lemma scaled_border_mass_sqrt {m : ℕ}
         ∑ i : Fin m, (if a i = 0 then 0 else δ i ^ 2 / a i) := by
       refine Finset.sum_congr rfl fun i _ => ?_
       by_cases hi : a i = 0
-      · rw [if_pos hi, if_pos hi]
+      · rw [ite_eq_left hi, ite_eq_left hi]
         norm_num
-      · rw [if_neg hi, if_neg hi, div_pow, Real.sq_sqrt (ha i)]
+      · rw [ite_eq_right hi, ite_eq_right hi, div_pow, Real.sq_sqrt (ha i)]
     rw [hL, hR] at h
     exact h.trans (mul_le_mul_of_nonneg_left hcert hW0)
   have hsum : |∑ i : Fin m, y i * δ i| ≤
@@ -645,7 +645,7 @@ theorem stage_border_mass_commonDenom (fp : FPModel) {n : ℕ}
           A ⟨i.val, by omega⟩ j) ^ 2 /
           A ⟨i.val, by omega⟩ ⟨i.val, by omega⟩) ≤
       (B * Real.sqrt C) ^ 2 * t := by
-    simpa only [if_neg (hAdiag _).ne'] using hcert0
+    simpa only [ite_eq_right (hAdiag _).ne'] using hcert0
   have hsqrt := scaled_border_mass_sqrt
     (fun i : Fin j.val =>
       (∑ p : Fin j.val,
@@ -955,10 +955,6 @@ private lemma source_boundary_two_formula (u : ℝ)
   simp only [sourceD, sourceR]
   norm_num [Nat.rawCast]
   ring_nf
-  norm_num [Nat.rawCast]
-  change -(u * 4) + u * 4 + (u ^ 2 * 48 - u ^ 2 * 4 * 10) +
-      u ^ 3 * 4 * 24 = u ^ 2 * 8 + u ^ 3 * 96
-  ring
 
 /-- In the two-dimensional stage, `B < P` is exactly the lower bound
     `1 < 36u` once `u > 0`. -/
@@ -981,7 +977,6 @@ private lemma sourceP_sub_B_two_formula (u : ℝ)
   norm_num [Nat.rawCast]
   ring_nf
   norm_num [Nat.rawCast]
-  exact Or.inl rfl
 
 /-- Exact product remainder in the two-dimensional stage. -/
 private lemma source_product_two_formula (u : ℝ)
@@ -1003,11 +998,6 @@ private lemma source_product_two_formula (u : ℝ)
   simp only [sourceD, sourceR]
   norm_num [Nat.rawCast]
   ring_nf
-  norm_num [Nat.rawCast]
-  change -(u ^ 2 * 9) + u ^ 2 * 4 * 2 + u ^ 3 * 36 +
-      (u ^ 3 * 4 * 12 - u ^ 4 * 4 * 144) =
-    -u ^ 2 + (u ^ 3 * 84 - u ^ 4 * 576)
-  ring
 
 /-- General difference between the signed-pivot and border coefficients. -/
 private lemma sourceP_sub_B_formula (u : ℝ) (n j : ℕ)

@@ -171,7 +171,7 @@ lemma conj_eigenvector_col_zero {N : ℕ} (A Q : Matrix (Fin (N + 1)) (Fin (N + 
   have hfull : (Qᵀ * A * Q) *ᵥ (Pi.single (0 : Fin (N + 1)) 1)
       = μ • (Pi.single (0 : Fin (N + 1)) (1 : ℝ) : Fin (N + 1) → ℝ) := by
     rw [← Matrix.mulVec_mulVec, ← Matrix.mulVec_mulVec, hQe, hev, Matrix.mulVec_smul, hQhv]
-  rw [hfull, Pi.smul_apply, Pi.single_apply, if_neg hi, smul_zero]
+  rw [hfull, Pi.smul_apply, Pi.single_apply, ite_eq_right hi, smul_zero]
 
 /-! ### Real unit eigenvector from a real root of the (split) characteristic polynomial -/
 
@@ -227,7 +227,9 @@ lemma exists_orthogonal_first_col {n : ℕ} (w : EuclideanSpace ℝ (Fin (n + 1)
     simp only [Set.mem_singleton_iff] at hi hj
     subst hi; subst hj
     simp only [Set.restrict_apply, hf]
-    rw [inner_self_eq_norm_sq_to_K]; simp [hw]
+    change inner ℝ w w = (if (0 : Fin (n + 1)) = 0 then 1 else 0)
+    rw [inner_self_eq_norm_sq_to_K, hw]
+    norm_num
   obtain ⟨b, hb⟩ := horth.exists_orthonormalBasis_extension_of_card_eq hcard
   refine ⟨(EuclideanSpace.basisFun (Fin (n + 1)) ℝ).toBasis.toMatrix b.toBasis,
     ?_, ?_⟩
@@ -251,19 +253,10 @@ matrix. -/
 lemma charpoly_conj_orthogonal {m : ℕ} (A Q : Matrix (Fin m) (Fin m) ℝ)
     (hQ : Q ∈ Matrix.orthogonalGroup (Fin m) ℝ) :
     (Qᵀ * A * Q).charpoly = A.charpoly := by
-  have hQT : Qᵀ * Q = 1 := by
-    have := hQ.1
-    rwa [Matrix.star_eq_conjTranspose, Matrix.conjTranspose_eq_transpose_of_trivial] at this
-  -- `Q` is a unit with inverse `Qᵀ`.
   have hunit : Q * Qᵀ = 1 := by
     have := hQ.2
     rwa [Matrix.star_eq_conjTranspose, Matrix.conjTranspose_eq_transpose_of_trivial] at this
-  let Qu : (Matrix (Fin m) (Fin m) ℝ)ˣ := ⟨Q, Qᵀ, hunit, hQT⟩
-  have hval : Qu.val = Q := rfl
-  have hinv : (Qu⁻¹).val = Qᵀ := rfl
-  have := Matrix.charpoly_units_conj' Qu A
-  rw [hval, hinv] at this
-  exact this
+  rw [Matrix.charpoly_mul_comm (Qᵀ * A) Q, ← mul_assoc, hunit, one_mul]
 
 /-- If `M`'s column `0` is zero below the diagonal, the trailing block's charpoly divides
     `M.charpoly`.  Proof: reindex row/col `0` to the end and read off the block factorization. -/

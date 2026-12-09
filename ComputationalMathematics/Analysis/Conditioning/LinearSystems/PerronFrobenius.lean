@@ -16595,12 +16595,12 @@ theorem isMaxComplexMatrixEigenvalueModulus_of_isComplexEigenvalueRadius
       (A := A) (ρ := ρ) hρ
   constructor
   · simpa [complexEigenvalueModulusSet_eq_complexMatrixEigenvalueModulusSet A]
-      using hgreatest.1
+      using! hgreatest.1
   · intro r hr
     exact hgreatest.2
       (by
         simpa [complexEigenvalueModulusSet_eq_complexMatrixEigenvalueModulusSet A]
-          using hr)
+          using! hr)
 
 /-- A local finite spectral-radius certificate also gives a greatest
 element of the Mathlib-spectrum-modulus set for the complexified `toLin'`
@@ -16769,7 +16769,7 @@ theorem toLin_exists_spectralRadius_attaining_eigenpair {n : ℕ}
   rcases Module.End.HasEigenvalue.exists_hasEigenvector heig with ⟨z, hz⟩
   refine ⟨lam, z, (Module.End.hasEigenvector_iff.mp hz).2, ?_, ?_⟩
   · exact Module.End.HasEigenvector.apply_eq_smul hz
-  · simpa [spectralRadius] using hEq
+  · simpa only [spectralRadius_eq_of_unital] using! hEq
 
 /-- Taking componentwise moduli of a complex eigenvector of a nonnegative real
 matrix gives a nonzero nonnegative real subeigenvector.  This is the
@@ -18102,7 +18102,7 @@ lemma matrix_pow_opNorm_ge_pow_subeigen {n : ℕ} (hn : 0 < n)
     simp [xc, Complex.norm_real, abs_of_nonneg (le_of_lt (hx i0))]
   have hA_nonneg : ∀ i j : Fin n, 0 ≤ A i j := by
     intro i j
-    simpa [A, Matrix.of] using hM_nonneg i j
+    simpa [A, Matrix.of] using! hM_nonneg i j
   have hsub_matrix : ∀ i : Fin n, lam * x i ≤ Matrix.mulVec A x i := by
     intro i
     simpa [A, matrix_mulVec_eq_matMulVec M x] using hsub i
@@ -18336,8 +18336,7 @@ end MatrixOperatorNormConditioning
 theorem toLin_spectralRadius_eq_matrix_spectralRadius {n : ℕ}
     (C : Matrix (Fin n) (Fin n) ℂ) :
     spectralRadius ℂ (Matrix.toLin' C) = spectralRadius ℂ C := by
-  unfold spectralRadius
-  rw [Matrix.spectrum_toLin' C]
+  simp only [spectralRadius, quasispectrum_eq_spectrum_union_zero, Matrix.spectrum_toLin']
 
 
 
@@ -19117,7 +19116,7 @@ theorem exists_spectralRadius_attaining_positive_subeigenvector
       (∀ i : Fin n, ‖mu‖ * y i ≤ matMulVec n M y i) := by
   have hM_nonneg : ∀ i j : Fin n, 0 ≤ M i j := by
     intro i j
-    simpa [Matrix.of] using hM.1 i j
+    simpa [Matrix.of] using! hM.1 i j
   obtain ⟨mu, z, x, hz_ne, hx_ne, hx_nonneg, heig, hrad, hsub⟩ :=
     exists_spectralRadius_attaining_nonneg_subeigenvector hn M hM_nonneg
   obtain ⟨y, hy_pos, hy_sub⟩ :=
@@ -19155,7 +19154,7 @@ theorem exists_spectralRadius_attaining_positive_eigenvector
   · rcases hstrong with ⟨eps, v, heps_pos, hv_pos, hsub_strong⟩
     have hM_nonneg : ∀ i j : Fin n, 0 ≤ M i j := by
       intro i j
-      simpa [Matrix.of] using hM.1 i j
+      simpa [Matrix.of] using! hM.1 i j
     have hlam_strong : 0 ≤ ‖mu‖ + eps :=
       add_nonneg (norm_nonneg mu) (le_of_lt heps_pos)
     have hle_radius :
@@ -19174,8 +19173,7 @@ theorem exists_spectralRadius_attaining_positive_eigenvector
                 (show Matrix (Fin n) (Fin n) ℂ from realRectToCMatrix M)) :=
           hle_radius
         _ = (nnnorm mu : ENNReal) := hrad.symm
-        _ = ENNReal.ofReal ‖mu‖ := by
-          simp [ENNReal.coe_nnreal_eq]
+        _ = ENNReal.ofReal ‖mu‖ := ENNReal.coe_nnreal_eq _
     have hreal_le : ‖mu‖ + eps ≤ ‖mu‖ :=
       (ENNReal.ofReal_le_ofReal_iff (norm_nonneg mu)).mp hle_ofReal
     exfalso

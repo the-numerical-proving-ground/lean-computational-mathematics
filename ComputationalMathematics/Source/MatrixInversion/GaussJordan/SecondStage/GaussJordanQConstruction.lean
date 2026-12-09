@@ -1,7 +1,7 @@
 import Mathlib.Algebra.BigOperators.Group.Finset.Basic
 import Mathlib.Algebra.BigOperators.Ring.Finset
 import Mathlib.Algebra.Order.BigOperators.Group.Finset
-import Mathlib.Data.Real.Basic
+import Mathlib.Basic.Real.Basic
 import Mathlib.Tactic.FieldSimp
 import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.Ring
@@ -89,8 +89,8 @@ theorem gjeInvStageMatrix_mul_stage (n : ℕ) (U : Fin n → Fin n → ℝ)
         (if j = k then gjeMultVec n U k i else 0) := rfl
   rw [hkj, hij, idMatrix]
   by_cases h : j = k
-  · rw [if_pos h, if_pos h.symm]; ring
-  · rw [if_neg h, if_neg (fun hh : k = j => h hh.symm)]; ring
+  · rw [ite_eq_left h, ite_eq_left h.symm]; ring
+  · rw [ite_eq_right h, ite_eq_right (fun hh : k = j => h hh.symm)]; ring
 
 /-- **Reverse-order cumulative product of the inverse stage matrices.**
     Mirrors `gje_cumulative_product` but appends each new inverse stage on the
@@ -640,7 +640,7 @@ theorem gjeStepMatrix_upper_triangular (fp : FPModel) (n : ℕ)
           omega
         have hkj : j.val < k.val := lt_trans hji hikval
         rw [hU k j hkj, matrixInverseFl_mul_zero_right]
-    rw [gjeStepMatrix, if_neg hik, hU i j hji, hmul,
+    rw [gjeStepMatrix, ite_eq_right hik, hU i j hji, hmul,
       matrixInverseFl_sub_zero_zero]
 
 /-- Every concrete second-stage iterate remains upper triangular. -/

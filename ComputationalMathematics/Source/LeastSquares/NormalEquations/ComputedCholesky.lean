@@ -407,12 +407,12 @@ theorem computedNormalEquationsB_fl_gram_fl_cholesky_source_closed
   have hGram : GramProductError n
       (fl_matMul fp n m n (fun i k => A k i) A)
       (rectLSGram A) (NormalEqAbsGram A) (gamma fp m) := by
-    simpa [rectLSGram, NormalEqAbsGram] using
+    simpa [rectLSGram, NormalEqAbsGram] using!
       gramProductError_from_fl_matMul fp m n A hm
   have hGramVec : GramVecError n
       (fl_matVec fp n m (fun i k => A k i) b)
       (rectLSRhs A b) (NormalEqAbsRhs A b) (gamma fp m) := by
-    simpa [rectLSRhs, NormalEqAbsRhs] using
+    simpa [rectLSRhs, NormalEqAbsRhs] using!
       gramVecError_from_fl_matVec fp m n A b hm
   exact computedNormalEquationsB_normal_equations_source_closed
     fp m n A b

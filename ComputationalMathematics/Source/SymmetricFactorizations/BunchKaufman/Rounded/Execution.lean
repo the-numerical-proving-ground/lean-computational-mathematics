@@ -461,7 +461,7 @@ theorem nonempty_roundedBunchKaufmanExecution (fp : FPModel) :
         Nonempty (RoundedBunchKaufmanPivotExecution fp A) := by
   intro n
   induction n using Nat.strong_induction_on with
-  | h n ih =>
+  | ind n ih =>
       intro A hA
       cases n with
       | zero => exact Nonempty.intro (.nil A)

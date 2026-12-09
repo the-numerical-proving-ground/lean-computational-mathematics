@@ -28,7 +28,7 @@ theorem hasDerivAt_gaussianHeatMoment_space (order : ℕ)
   have hF := hasFDerivAt_gaussianHeatMoment order diffusion space time initial hdiffusion htime
   have h := hF.comp_hasDerivAt space
     ((hasDerivAt_id space).prodMk (hasDerivAt_const space time))
-  simpa [gaussianHeatMomentDerivative] using h
+  simpa [gaussianHeatMomentDerivative] using! h
 
 theorem hasDerivAt_gaussianHeatMoment_time (order : ℕ)
     (diffusion space time : ℝ) (initial : BoundedContinuousFunction ℝ ℝ)
@@ -39,7 +39,7 @@ theorem hasDerivAt_gaussianHeatMoment_time (order : ℕ)
   have hF := hasFDerivAt_gaussianHeatMoment order diffusion space time initial hdiffusion htime
   have h := hF.comp_hasDerivAt time
     ((hasDerivAt_const time space).prodMk (hasDerivAt_id time))
-  simpa [gaussianHeatMomentDerivative] using h
+  simpa [gaussianHeatMomentDerivative] using! h
 
 theorem hasDerivAt_gaussianHeatFlow_space (diffusion space time : ℝ)
     (initial : BoundedContinuousFunction ℝ ℝ)

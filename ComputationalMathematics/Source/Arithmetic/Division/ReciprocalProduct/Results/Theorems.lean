@@ -90,7 +90,6 @@ theorem reciprocalProduct_ieeeDouble_upper_midpoint_rounds_to_one :
   have ha_value : a = (1 : ℝ) := by
     norm_num [a, fmt, ieeeDoubleFormat, normalizedValue, signValue, betaR,
       minNormalMantissa, zpow_neg]
-    rfl
   have hb_value : b = (1 : ℝ) + (2 : ℝ) ^ (-52 : ℤ) := by
     norm_num [b, fmt, ieeeDoubleFormat, normalizedValue, signValue, betaR,
       minNormalMantissa, zpow_neg]
@@ -150,7 +149,6 @@ theorem reciprocalProduct_ieeeDouble_rounds_to_one_of_mem_upper_half_cell
   have ha_value : a = (1 : ℝ) := by
     norm_num [a, fmt, ieeeDoubleFormat, normalizedValue, signValue, betaR,
       minNormalMantissa, zpow_neg]
-    rfl
   have hb_value : b = (1 : ℝ) + (2 : ℝ) ^ (-52 : ℤ) := by
     norm_num [b, fmt, ieeeDoubleFormat, normalizedValue, signValue, betaR,
       minNormalMantissa, zpow_neg]

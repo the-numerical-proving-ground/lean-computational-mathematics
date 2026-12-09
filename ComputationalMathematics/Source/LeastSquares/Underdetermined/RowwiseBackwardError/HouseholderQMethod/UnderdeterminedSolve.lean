@@ -1,6 +1,6 @@
 import Mathlib.Algebra.BigOperators.Group.Finset.Basic
 import Mathlib.Algebra.Order.BigOperators.Group.Finset
-import Mathlib.Data.Real.Basic
+import Mathlib.Basic.Real.Basic
 import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.Ring
 import ComputationalMathematics.Algorithms.LinearSystems.Cholesky.Factorization.Spec
@@ -12408,7 +12408,7 @@ theorem qmethod_full_row_rank_gram_det_ne_zero
           Matrix (Fin m) (Fin m) ℝ) ≠ 0 :=
     rectLSGram_det_ne_zero_of_rectMatMulVec_injective
       (finiteTranspose A) hinj
-  simpa [rectLSGram, rectGram, finiteTranspose] using hdet
+  simpa [rectLSGram, rectGram, finiteTranspose] using! hdet
 
 /-- The canonical table A^T(AA^T)^{-1} is a right inverse throughout the
     source-facing full-row-rank Q-method domain. -/
@@ -13912,7 +13912,7 @@ theorem qhat_inverse_transpose_defect_opNorm2Le_of_inverse_bound
     opNorm2Le_transpose
       (fun a b => Q_inv a b - Q b a)
       (mul_nonneg hqinv hetaQ) hRaw
-  simpa only [matTranspose] using hRawTranspose
+  simpa only [matTranspose] using! hRawTranspose
 
 /-- Frobenius-norm specialization of the inverse-transpose defect bound. -/
 theorem qhat_inverse_transpose_defect_opNorm2Le
@@ -13994,7 +13994,7 @@ theorem rectTransposeMulVec_finiteTranspose_matMulRectLeft
       matMulVec n Q (rectMatMulVec B y) := by
   ext j
   have h := congrFun (rectMatMulVec_matMulRectLeft Q B y) j
-  simpa [rectTransposeMulVec, finiteTranspose] using h
+  simpa [rectTransposeMulVec, finiteTranspose] using! h
 
 /-- Block specialization of the transpose-range identity for the concrete
     rounded `Q_hat` factor. -/
@@ -14280,7 +14280,7 @@ theorem computed_top_block_exists_exact_preimage
     fl_householderQRPanel_R_upper_trapezoidal
       fp (m + k) m (finiteTranspose A)
   have hupper : IsUpperTrapezoidal m m R_hat := by
-    simpa [R_hat] using
+    simpa [R_hat] using!
       lsQRTallBlock_top_upper_of_upper_trapezoidal
         (fl_householderQRPanel_R fp (m + k) m (finiteTranspose A))
         hupperTall
@@ -14342,7 +14342,7 @@ theorem computed_qhat_two_perturbed_systems_of_full_row_rank_domain
     fl_householderQRPanel_R_upper_trapezoidal
       fp (m + k) m (finiteTranspose A)
   have hupper : IsUpperTrapezoidal m m R_hat := by
-    simpa [R_hat] using
+    simpa [R_hat] using!
       lsQRTallBlock_top_upper_of_upper_trapezoidal
         (fl_householderQRPanel_R fp (m + k) m (finiteTranspose A))
         hupperTall

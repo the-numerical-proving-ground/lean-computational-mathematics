@@ -211,9 +211,9 @@ theorem toMatrix_orthogonalChangeOfBasis (b : Basis (Fin m) ℝ F)
     simp only [orthogonalChangeOfBasis, Module.Basis.map_apply]
   rw [hbk]
   have hsymmlm : (orthogonalChangeOfBasisEquiv b hQ).symm.toLinearMap = Matrix.toLin b b Qᵀ :=
-    LinearEquiv.ofLinear_symm_toLinearMap (Matrix.toLin b b Q) (Matrix.toLin b b Qᵀ)
+    rfl
   have hlm : (orthogonalChangeOfBasisEquiv b hQ).toLinearMap = Matrix.toLin b b Q :=
-    LinearEquiv.ofLinear_toLinearMap (Matrix.toLin b b Q) (Matrix.toLin b b Qᵀ)
+    rfl
   have hcomp : LinearMap.toMatrix b b
       (((orthogonalChangeOfBasisEquiv b hQ).symm.toLinearMap).comp
         (f.comp (orthogonalChangeOfBasisEquiv b hQ).toLinearMap))

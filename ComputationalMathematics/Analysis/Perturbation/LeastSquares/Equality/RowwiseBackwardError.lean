@@ -1,7 +1,7 @@
 import Mathlib.Algebra.BigOperators.Group.Finset.Basic
 import Mathlib.Algebra.Order.BigOperators.Group.Finset
 import Mathlib.Data.Fin.Tuple.Sort
-import Mathlib.Data.Real.Basic
+import Mathlib.Basic.Real.Basic
 import Mathlib.LinearAlgebra.Dual.Lemmas
 import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.Ring
@@ -7033,8 +7033,9 @@ theorem PivotedLeastSquaresRowwiseBackwardError.uniform_bounds_of_exact_perturba
       Astage A bstage b phi gammaTilde xhat π Q Rhat DeltaA Deltab
       hgamma hden hQ hR hfact hstage hExact hDeltab
   simpa [hcert,
-    PivotedLeastSquaresRowwiseBackwardError.of_exact_perturbations_coxHigham_deltaA_no_sqrt_m]
-    using
+    PivotedLeastSquaresRowwiseBackwardError.of_exact_perturbations_coxHigham_deltaA_no_sqrt_m,
+    PivotedLeastSquaresRowwiseBackwardError.of_exact_perturbations]
+    using!
       PivotedLeastSquaresRowwiseBackwardError.uniform_bounds_of_alphaBetaMax_le
         hm hn A b Astage bstage phi (5 * gammaTilde) xhat
         hphi hgamma5 hmax hcert
@@ -7250,8 +7251,9 @@ theorem PivotedLeastSquaresRowwiseBackwardError.uniform_bounds_of_exact_perturba
   let hcertOrig := PivotedLeastSquaresRowwiseBackwardError.of_permuteRows σ hcertPerm
   simpa [hcertOrig, hcertPerm,
     PivotedLeastSquaresRowwiseBackwardError.of_permuteRows,
-    PivotedLeastSquaresRowwiseBackwardError.of_exact_perturbations_coxHigham_deltaA_no_sqrt_m]
-    using
+    PivotedLeastSquaresRowwiseBackwardError.of_exact_perturbations_coxHigham_deltaA_no_sqrt_m,
+    PivotedLeastSquaresRowwiseBackwardError.of_exact_perturbations]
+    using!
       PivotedLeastSquaresRowwiseBackwardError.uniform_bounds_of_alphaBetaMax_le
         hm hn A b Astage bstage phi (5 * gammaTilde) xhat
         (le_of_lt hphi) hgamma5
@@ -7344,8 +7346,9 @@ theorem PivotedLeastSquaresRowwiseBackwardError.uniform_bounds_of_exact_perturba
   let hcertOrig := PivotedLeastSquaresRowwiseBackwardError.of_permuteRows σ hcertPerm
   simpa [hcertOrig, hcertPerm,
     PivotedLeastSquaresRowwiseBackwardError.of_permuteRows,
-    PivotedLeastSquaresRowwiseBackwardError.of_exact_perturbations_coxHigham_deltaA_no_sqrt_m]
-    using
+    PivotedLeastSquaresRowwiseBackwardError.of_exact_perturbations_coxHigham_deltaA_no_sqrt_m,
+    PivotedLeastSquaresRowwiseBackwardError.of_exact_perturbations]
+    using!
       PivotedLeastSquaresRowwiseBackwardError.uniform_bounds_of_alphaBetaMax_le
         hm hn A b Astage bstage phi (5 * gammaTilde) xhat
         (le_of_lt hphi) hgamma5

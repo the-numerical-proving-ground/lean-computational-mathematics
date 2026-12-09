@@ -88,8 +88,8 @@ theorem singleWaveJump
       hdata XL TL hoffL]
   change (∑ j, fR j) - (∑ j, fL j) = _
   rw [hsum]
-  simp only [fR, fL, if_pos hright,
-    if_neg (not_lt.mpr hleft.le), sub_smul]
+  simp only [fR, fL, ite_eq_left hright,
+    ite_eq_right (not_lt.mpr hleft.le), sub_smul]
 
 
 end NumStability

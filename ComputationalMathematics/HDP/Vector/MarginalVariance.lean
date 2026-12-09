@@ -19,7 +19,7 @@ theorem marginal_memLp
     {μ : Measure Ω} {X : Fin n → Ω → ℝ}
     (hLp : ∀ i, MemLp (X i) 2 μ) (x : Fin n → ℝ) :
     MemLp (fun ω => ∑ i, X i ω * x i) 2 μ := by
-  exact memLp_finset_sum _ (fun i _ => (hLp i).mul_const (x i))
+  exact memLp_finsetSum _ (fun i _ => (hLp i).mul_const (x i))
 
 /-- Every finite linear marginal of a centered vector has mean zero. -/
 theorem integral_marginal_eq_zero
@@ -29,7 +29,7 @@ theorem integral_marginal_eq_zero
     (hMean : NumStability.HDP.Vector.Covariance.meanVector μ X = 0)
     (x : Fin n → ℝ) :
     ∫ ω, (∑ i, X i ω * x i) ∂μ = 0 := by
-  rw [integral_finset_sum]
+  rw [integral_finsetSum]
   · apply Finset.sum_eq_zero
     intro i _
     have hi : ∫ ω, X i ω ∂μ = 0 := by

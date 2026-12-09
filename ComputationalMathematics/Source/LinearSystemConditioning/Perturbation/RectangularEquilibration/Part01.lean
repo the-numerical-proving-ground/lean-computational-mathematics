@@ -7764,7 +7764,7 @@ lemma complexVecLpNorm_realRect_matVec_le_sum_column_lpNorm
           apply Finset.sum_congr rfl
           intro j _
           have hsmul := hν.smul (x j) (fun i : Fin m => (A i j : ℂ))
-          simpa [ν, complexVecSMul, RectColumnLpNormOfReal] using hsmul
+          simpa [ν, complexVecSMul, RectColumnLpNormOfReal] using! hsmul
 
 /-- equation, upper side for finite real `p`: if every column has
 `p`-norm at most `B`, then `‖A‖_p ≤ n^(1-1/p) B`.  Taking `B` to be the
@@ -8080,7 +8080,7 @@ lemma rectMatMulVec_injective_of_matrix_rank_eq_width {m n : ℕ}
   apply htinj
   ext i
   have hi := congrFun hxy i
-  simpa [T, rectMatMulVec, Matrix.mulVecLin, Matrix.mulVec, dotProduct, Matrix.of] using hi
+  simpa [T, rectMatMulVec, Matrix.mulVecLin, Matrix.mulVec, dotProduct, Matrix.of] using! hi
 
 /-- Matrix-rank source bridge for the theorem: if the real rectangular
 matrix has full row rank, then its matrix-vector action is surjective. -/
@@ -8100,7 +8100,7 @@ lemma rectMatMulVec_surjective_of_matrix_rank_eq_height {m n : ℕ}
   refine ⟨x, ?_⟩
   ext i
   have hi := congrFun hx i
-  simpa [T, rectMatMulVec, Matrix.mulVecLin, Matrix.mulVec, dotProduct, Matrix.of] using hi
+  simpa [T, rectMatMulVec, Matrix.mulVecLin, Matrix.mulVec, dotProduct, Matrix.of] using! hi
 
 /--  Moore-Penrose construction, full-column-rank side: if the
 rectangular action `x ↦ A*x` is injective, the normal-equations candidate
@@ -8121,7 +8121,7 @@ theorem exists_rect_left_inverse_symmetric_range_of_rectMatMulVec_injective
     apply hA
     ext i
     have hi := congrFun hxy i
-    simpa [M, rectMatMulVec, Matrix.mulVec, dotProduct, Matrix.of] using hi
+    simpa [M, rectMatMulVec, Matrix.mulVec, dotProduct, Matrix.of] using! hi
   let G : Matrix (Fin n) (Fin n) ℝ := M.conjTranspose * M
   have hGpos : G.PosDef := by
     simpa [G] using Matrix.PosDef.conjTranspose_mul_self M hMinj
@@ -8137,7 +8137,7 @@ theorem exists_rect_left_inverse_symmetric_range_of_rectMatMulVec_injective
         _ = G⁻¹ * G := by rfl
         _ = 1 := Matrix.nonsing_inv_mul G hGunit
     have hij := congrFun (congrFun hleftM i) j
-    simpa [Aplus, AplusM, M, G, Matrix.mul_apply, Matrix.one_apply, Matrix.of] using hij
+    simpa [Aplus, AplusM, M, G, Matrix.mul_apply, Matrix.one_apply, Matrix.of] using! hij
   · have hGinvHerm : (G⁻¹).IsHermitian := by
       exact (Matrix.isHermitian_conjTranspose_mul_self M).inv
     have hPherm : (M * G⁻¹ * M.conjTranspose).IsHermitian := by
@@ -8386,7 +8386,7 @@ theorem continuous_realRectToCMatrix_RectRightScale {m n : ℕ}
       realRectToCMatrix (RectRightScale A d)) := by
   apply continuous_matrix
   intro i j
-  simpa [realRectToCMatrix, RectRightScale] using
+  simpa [realRectToCMatrix, RectRightScale] using!
     Complex.continuous_ofReal.comp ((continuous_const.mul (continuous_apply j)) :
       Continuous (fun d : Fin n → ℝ => A i j * d j))
 
@@ -8397,7 +8397,7 @@ theorem continuous_realRectToCMatrix_RectLeftScale {m n : ℕ}
       realRectToCMatrix (RectLeftScale d A)) := by
   apply continuous_matrix
   intro i j
-  simpa [realRectToCMatrix, RectLeftScale] using
+  simpa [realRectToCMatrix, RectLeftScale] using!
     Complex.continuous_ofReal.comp (((continuous_apply i).mul continuous_const) :
       Continuous (fun d : Fin m → ℝ => d i * A i j))
 

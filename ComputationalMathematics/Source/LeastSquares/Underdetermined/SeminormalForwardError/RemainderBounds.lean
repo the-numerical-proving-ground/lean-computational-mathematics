@@ -1,6 +1,6 @@
 import Mathlib.Algebra.BigOperators.Group.Finset.Basic
 import Mathlib.Algebra.Order.BigOperators.Group.Finset
-import Mathlib.Data.Real.Basic
+import Mathlib.Basic.Real.Basic
 import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.Ring
 import ComputationalMathematics.Algorithms.LinearSystems.Cholesky.Factorization.Spec
@@ -744,7 +744,7 @@ theorem finite_remainder_vecNorm2_le_radius
     calc
       vecNorm2 dualTerm <=
           frobNormRect (finiteTranspose F) * vecNorm2 dy := by
-        simpa [dualTerm, rectTransposeMulVec] using
+        simpa [dualTerm, rectTransposeMulVec] using!
           vecNorm2_rectMatMulVec_le_frobNormRect_mul (finiteTranspose F) dy
       _ = frobNorm F * vecNorm2 dy := by
         rw [frobNormRect_finiteTranspose, frobNormRect_eq_frobNormFn]

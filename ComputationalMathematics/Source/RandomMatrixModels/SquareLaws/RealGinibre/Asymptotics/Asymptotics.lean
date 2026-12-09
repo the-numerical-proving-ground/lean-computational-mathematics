@@ -165,7 +165,7 @@ theorem pascalCentralBinomial_sq_isEquivalent :
         (fun n : ℕ => (Nat.centralBinom n : ℝ) ^ 2)
         (fun n : ℕ =>
           ((4 : ℝ) ^ n / Real.sqrt (Real.pi * n)) ^ 2) := by
-    simpa [Pi.pow_apply] using pascalCentralBinomial_isEquivalent.pow 2
+    simpa [Pi.pow_apply] using! pascalCentralBinomial_isEquivalent.pow 2
   apply hsquare.congr_right
   filter_upwards [eventually_atTop.2 ⟨1, fun _ hn => hn⟩] with n hn
   have hnR : (n : ℝ) ≠ 0 := by

@@ -64,7 +64,7 @@ theorem totalRowSqNormTraceProbability_of_pos {m n s : ℕ}
     (A : Fin m → Fin n → ℝ) (h : 0 < rowSqNormProbDen A) :
     totalRowSqNormTraceProbability (s := s) A =
       FiniteProbability.onSome (rowSqNormTraceProbability (steps := s) A h) := by
-  simp only [totalRowSqNormTraceProbability, dif_pos h]
+  simp only [totalRowSqNormTraceProbability, dite_eq_left h]
 
 /-- On zero inputs the total law is deterministic at `none`. -/
 theorem totalRowSqNormTraceProbability_of_zero {m n s : ℕ}

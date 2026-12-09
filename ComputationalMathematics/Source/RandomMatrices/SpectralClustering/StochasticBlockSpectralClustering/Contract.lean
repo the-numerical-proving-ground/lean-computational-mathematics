@@ -173,7 +173,7 @@ theorem stochastic_block_spectral_clustering_of_structural_hypotheses :
       apply hFailure
       right
       simpa [v, NumStability.HDP.Graph.SpectralClustering.secondEigenvector]
-        using hActual
+        using! hActual
     exact (lt_of_not_ge hNotActual).trans_le hcard
   · subst θ
     have hsubset :
@@ -195,9 +195,10 @@ theorem stochastic_block_spectral_clustering_of_structural_hypotheses :
       apply hFailure
       left
       simpa [v, NumStability.HDP.Graph.SpectralClustering.secondEigenvector]
-        using hActual
+        using! hActual
     exact (lt_of_not_ge hNotActual).trans_le hcard
 
+set_option maxHeartbeats 700000 in
 /-- for the exact balanced loopless independent-
 Bernoulli stochastic-block law.  The statement includes the population
 expectation, Boolean adjacency support, and ordered-eigenvector certificate,
@@ -383,7 +384,7 @@ theorem stochastic_block_spectral_clustering :
         apply hFailure
         right
         simpa [v, n,
-          NumStability.HDP.Graph.SpectralClustering.secondEigenvector] using hActual
+          NumStability.HDP.Graph.SpectralClustering.secondEigenvector] using! hActual
       exact (lt_of_not_ge hNotActual).trans_le hcard
     · have hsubset :
           sbmSpectralMisclassifications (BalancedFinSBM.community k) v ⊆
@@ -412,7 +413,7 @@ theorem stochastic_block_spectral_clustering :
         apply hFailure
         left
         simpa [v, n,
-          NumStability.HDP.Graph.SpectralClustering.secondEigenvector] using hActual
+          NumStability.HDP.Graph.SpectralClustering.secondEigenvector] using! hActual
       exact (lt_of_not_ge hNotActual).trans_le hcard
 
 end NumStability.HDP.Contract

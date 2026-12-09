@@ -147,7 +147,8 @@ theorem eLpNorm_one_le_of_orliczAdmissible
   let f : Ω → ℝ≥0∞ :=
     fun ω => ENNReal.ofReal (ψ (|X ω| / t.toReal))
   have hf : Measurable f := ψ.measurable_ofReal_comp_of_nonneg
-    (hX.abs.div_const _) (fun _ => div_nonneg (abs_nonneg _) htpos.le)
+    (by simpa only [Real.norm_eq_abs] using hX.norm.div_const t.toReal)
+    (fun _ => div_nonneg (abs_nonneg _) htpos.le)
   have hpoint : ∀ ω, ENNReal.ofReal |X ω| ≤ C + C * f ω := by
     intro ω
     have hz : 0 ≤ |X ω| / t.toReal :=
@@ -167,8 +168,8 @@ theorem eLpNorm_one_le_of_orliczAdmissible
           ENNReal.ofReal_add (by norm_num)
             (ψ.nonnegative _ hz)]
         simp [C, f, mul_add]
-  rw [eLpNorm_one_eq_lintegral_enorm]
-  simp_rw [← ofReal_norm_eq_enorm, Real.norm_eq_abs]
+  rw [eLpNorm_one_eq_lintegral_eNorm hX.aestronglyMeasurable]
+  simp_rw [← ofReal_norm, Real.norm_eq_abs]
   calc
     (∫⁻ ω, ENNReal.ofReal |X ω| ∂μ) ≤
         ∫⁻ ω, C + C * f ω ∂μ := lintegral_mono hpoint
@@ -231,7 +232,7 @@ theorem orliczAEEqSpace_memLp_one
     (X : orliczAEEqSpace ψ μ) :
     MemLp (X.1 : Ω → ℝ) 1 μ := by
   obtain ⟨R, hR, hψR⟩ := ψ.exists_pos_one_le
-  refine ⟨X.1.aestronglyMeasurable, ?_⟩
+  rw [memLp_iff]
   refine (eLpNorm_one_le_orliczGauge ψ μ X.1 X.1.measurable hR hψR).trans_lt ?_
   exact ENNReal.mul_lt_top ENNReal.ofReal_lt_top X.2
 
@@ -261,7 +262,7 @@ theorem orliczToLpOne_norm_le
   have hRightTop : ENNReal.ofReal (2 * R) * orliczAEEqGauge ψ μ X.1 ≠ ∞ :=
     ne_of_lt (ENNReal.mul_lt_top ENNReal.ofReal_lt_top X.2)
   have hReal := (ENNReal.toReal_le_toReal
-    (orliczAEEqSpace_memLp_one ψ μ X).2.ne hRightTop).2 hBound
+    (memLp_iff.mp (orliczAEEqSpace_memLp_one ψ μ X)).ne hRightTop).2 hBound
   have h2R : 0 ≤ 2 * R := mul_nonneg (by norm_num) hR.le
   rw [ENNReal.toReal_mul, ENNReal.toReal_ofReal h2R] at hReal
   exact hReal
@@ -315,7 +316,7 @@ theorem orliczIntegral_le_liminf_of_ae_tendsto
       (fun ω => ENNReal.ofReal (ψ (|Xn n ω| / t.toReal))) := by
     intro n
     exact ψ.measurable_ofReal_comp_of_nonneg
-      ((hXn n).abs.div_const _)
+      (by simpa only [Real.norm_eq_abs] using (hXn n).norm.div_const t.toReal)
       (fun _ => div_nonneg (abs_nonneg _) htpos.le)
   have heq :
       (fun ω => ENNReal.ofReal (ψ (|X ω| / t.toReal))) =ᵐ[μ]

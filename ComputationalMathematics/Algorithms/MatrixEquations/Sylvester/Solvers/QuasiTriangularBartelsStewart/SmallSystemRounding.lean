@@ -214,15 +214,15 @@ theorem flGEBudget_succ_head (fp : FPModel) (N : Nat)
     (M : Fin (N + 2) → Fin (N + 2) → Real) (j : Fin (N + 2)) :
     flGEBudget fp (N + 1) M 0 j = |M 0 j| := by
   simp only [flGEBudget]
-  rw [dif_pos (show ((0 : Fin (N + 2)).val = 0) by simp)]
+  rw [dite_eq_left (show ((0 : Fin (N + 2)).val = 0) by simp)]
 
 /-- First-column value of the elimination budget. -/
 theorem flGEBudget_succ_col (fp : FPModel) (N : Nat)
     (M : Fin (N + 2) → Fin (N + 2) → Real) (i : Fin (N + 1)) :
     flGEBudget fp (N + 1) M i.succ 0 = |M i.succ 0| := by
   simp only [flGEBudget]
-  rw [dif_neg (by simp : ¬((i.succ : Fin (N + 2)).val = 0)),
-    dif_pos (show ((0 : Fin (N + 2)).val = 0) by simp)]
+  rw [dite_eq_right (by simp : ¬((i.succ : Fin (N + 2)).val = 0)),
+    dite_eq_left (show ((0 : Fin (N + 2)).val = 0) by simp)]
 
 /-- Interior value of the elimination budget: the entry, the multiplier
     fill-in, and the recursive Schur-complement budget. -/
@@ -233,8 +233,8 @@ theorem flGEBudget_succ_succ (fp : FPModel) (N : Nat)
         |fp.fl_div (M i.succ 0) (M 0 0)| * |M 0 j.succ| +
         flGEBudget fp N (flGESchur fp M) i j := by
   simp only [flGEBudget]
-  rw [dif_neg (by simp : ¬((i.succ : Fin (N + 2)).val = 0)),
-    dif_neg (by simp : ¬((j.succ : Fin (N + 2)).val = 0))]
+  rw [dite_eq_right (by simp : ¬((i.succ : Fin (N + 2)).val = 0)),
+    dite_eq_right (by simp : ¬((j.succ : Fin (N + 2)).val = 0))]
   have h1 : (⟨(i.succ : Fin (N + 2)).val - 1, by omega⟩ : Fin (N + 1)) = i :=
     Fin.ext (by simp)
   have h2 : (⟨(j.succ : Fin (N + 2)).val - 1, by omega⟩ : Fin (N + 1)) = j :=
@@ -1007,7 +1007,7 @@ theorem flPartitionBackSub_eq_blockSolve (fp : FPModel) (N : Nat)
         (blockSubRhs fp N T bb (flPartitionBackSub fp N bs be T bb)
           (bs r) (be r))
         ⟨r.val - bs r, by omega⟩ := by
-  rw [flPartitionBackSub, dif_pos hgate]
+  rw [flPartitionBackSub, dite_eq_left hgate]
   rfl
 
 /-- Kernel-component identification for every row of one block: for a
@@ -1097,7 +1097,7 @@ theorem abs_le_partitionBudget (fp : FPModel) (N : Nat)
     have hTc : blockSubCoeff N T (bs r) (be r)
         ⟨r.val - bs r, by omega⟩ ⟨c.val - bs r, by omega⟩ = T r c := by
       unfold blockSubCoeff
-      rw [dif_pos ⟨by omega, by omega⟩]
+      rw [dite_eq_left ⟨by omega, by omega⟩]
       have hr' : (⟨bs r + (r.val - bs r), by omega⟩ : Fin N) = r :=
         Fin.ext (show bs r + (r.val - bs r) = r.val by omega)
       have hc' : (⟨bs r + (c.val - bs r), by omega⟩ : Fin N) = c :=
@@ -1223,7 +1223,7 @@ theorem flPartitionBackSub_row (fp : FPModel) (N B : Nat)
     intro v
     have hval : u0.val = r.val - bs r := rfl
     unfold blockSubCoeff
-    rw [dif_pos ⟨by omega, by have := v.isLt; omega⟩]
+    rw [dite_eq_left ⟨by omega, by have := v.isLt; omega⟩]
     congr 1
     apply Fin.ext
     show bs r + u0.val = r.val
@@ -1235,7 +1235,7 @@ theorem flPartitionBackSub_row (fp : FPModel) (N B : Nat)
         (be r - 1) := by
     have hval : u0.val = r.val - bs r := rfl
     unfold blockSubRhs
-    rw [dif_pos (by omega : bs r + u0.val < N)]
+    rw [dite_eq_left (by omega : bs r + u0.val < N)]
     have hidx : (⟨bs r + u0.val, by omega⟩ : Fin N) = r := by
       apply Fin.ext
       show bs r + u0.val = r.val
@@ -1274,7 +1274,7 @@ theorem flPartitionBackSub_row (fp : FPModel) (N B : Nat)
     intro c
     simp only []
     by_cases hc : bs r ≤ c.val ∧ c.val < be r
-    · rw [dif_pos hc]
+    · rw [dite_eq_left hc]
       set v : Fin (be r - bs r - 1 + 1) := ⟨c.val - bs r, by omega⟩
         with hv_def
       have hval : v.val = c.val - bs r := rfl
@@ -1300,7 +1300,7 @@ theorem flPartitionBackSub_row (fp : FPModel) (N B : Nat)
           flGEBudget fp (be r - bs r - 1)
             (blockSubCoeff N T (bs r) (be r)) u0 v := by
         unfold partitionBudget
-        rw [dif_pos ⟨hc.1, hc.2, hg1, hg2, hg3⟩]
+        rw [dite_eq_left ⟨hc.1, hc.2, hg1, hg2, hg3⟩]
       rw [hpb]
       calc |(T r c + ΔM u0 v) * (1 + β) - T r c|
           ≤ gamma fp (5 * (be r - bs r - 1) + 5 + (N - (be r - 1) - 1)) *
@@ -1312,12 +1312,12 @@ theorem flPartitionBackSub_row (fp : FPModel) (N B : Nat)
             mul_le_mul_of_nonneg_right
               (gamma_mono fp (by omega) hgv)
               (flGEBudget_nonneg fp _ _ _ _)
-    · rw [dif_neg hc]
+    · rw [dite_eq_right hc]
       by_cases hc2 : be r - 1 < c.val
-      · rw [if_pos hc2]
+      · rw [ite_eq_left hc2]
         have hpb : partitionBudget fp N bs be T r c = |T r c| := by
           unfold partitionBudget
-          rw [dif_neg (by
+          rw [dite_eq_right (by
             intro hcon
             exact hc ⟨hcon.1, hcon.2.1⟩)]
         rw [hpb, abs_mul]
@@ -1328,7 +1328,7 @@ theorem flPartitionBackSub_row (fp : FPModel) (N B : Nat)
               mul_le_mul_of_nonneg_left
                 (gamma_mono fp (by omega) hgv) (abs_nonneg _)
           _ = gamma fp (N + 5 * B) * |T r c| := by ring
-      · rw [if_neg hc2, abs_zero]
+      · rw [ite_eq_right hc2, abs_zero]
         exact mul_nonneg hγnn (partitionBudget_nonneg fp N bs be T r c)
   · -- The row equation.
     simp only []
@@ -1343,8 +1343,8 @@ theorem flPartitionBackSub_row (fp : FPModel) (N B : Nat)
       intro c hcm
       simp only [Finset.mem_filter, Finset.mem_univ, true_and] at hcm
       have hTz : T r c = 0 := hz r c hcm
-      rw [dif_neg (by omega : ¬(bs r ≤ c.val ∧ c.val < be r)),
-        if_neg (by omega : ¬(be r - 1 < c.val)), hTz]
+      rw [dite_eq_right (by omega : ¬(bs r ≤ c.val ∧ c.val < be r)),
+        ite_eq_right (by omega : ¬(be r - 1 < c.val)), hTz]
       ring
     have hmid : (∑ v : Fin (be r - bs r - 1 + 1),
         (T r ⟨bs r + v.val, by have := v.isLt; omega⟩ +
@@ -1373,7 +1373,7 @@ theorem flPartitionBackSub_row (fp : FPModel) (N B : Nat)
       apply Finset.sum_congr rfl
       intro v _
       have hvlt := v.isLt
-      rw [dif_pos ⟨by show bs r ≤ bs r + v.val; omega,
+      rw [dite_eq_left ⟨by show bs r ≤ bs r + v.val; omega,
         by show bs r + v.val < be r; omega⟩]
       have hidx2 : (⟨(⟨bs r + v.val, by omega⟩ : Fin N).val - bs r,
           by
@@ -1397,8 +1397,8 @@ theorem flPartitionBackSub_row (fp : FPModel) (N B : Nat)
       apply Finset.sum_congr rfl
       intro c hcm
       simp only [Finset.mem_filter, Finset.mem_univ, true_and] at hcm
-      rw [dif_neg (by omega : ¬(bs r ≤ c.val ∧ c.val < be r)),
-        if_pos (by omega : be r - 1 < c.val)]
+      rw [dite_eq_right (by omega : ¬(bs r ≤ c.val ∧ c.val < be r)),
+        ite_eq_left (by omega : be r - 1 < c.val)]
       ring
     rw [hfirst, hmid, hlast]
     linear_combination (1 + β) * hEq +
@@ -1544,15 +1544,15 @@ theorem qqGrp_bounds (n : Nat) (dbl : Fin n → Bool) (k : Fin n) :
   have hk := k.isLt
   unfold qqGrpStart qqGrpEnd
   by_cases h1 : 0 < k.val ∧ dbl ⟨k.val - 1, by omega⟩ = true
-  · rw [if_pos h1, if_pos h1]
+  · rw [ite_eq_left h1, ite_eq_left h1]
     obtain ⟨h1a, -⟩ := h1
     omega
-  · rw [if_neg h1, if_neg h1]
+  · rw [ite_eq_right h1, ite_eq_right h1]
     by_cases h2 : dbl k = true ∧ k.val + 1 < n
-    · rw [if_pos h2]
+    · rw [ite_eq_left h2]
       obtain ⟨-, h2b⟩ := h2
       omega
-    · rw [if_neg h2]
+    · rw [ite_eq_right h2]
       omega
 
 /-- Under a well-formed pairing, every index lying inside a group carries
@@ -1570,10 +1570,10 @@ theorem qqGrp_mem_eq (n : Nat) (dbl : Fin n → Bool)
   · -- `k` is the second column of the marked pair `(k-1, k)`.
     have hgs : qqGrpStart n dbl k = k.val - 1 := by
       unfold qqGrpStart
-      rw [if_pos hks]
+      rw [ite_eq_left hks]
     have hge : qqGrpEnd n dbl k = k.val + 1 := by
       unfold qqGrpEnd
-      rw [if_pos hks]
+      rw [ite_eq_left hks]
     rw [hgs] at h1
     rw [hge] at h2
     rcases (by omega : k'.val = k.val - 1 ∨ k'.val = k.val) with hv | hv
@@ -1592,11 +1592,11 @@ theorem qqGrp_mem_eq (n : Nat) (dbl : Fin n → Bool)
       refine ⟨?_, ?_⟩
       · rw [hgs]
         unfold qqGrpStart
-        rw [if_neg hnots]
+        rw [ite_eq_right hnots]
         omega
       · rw [hge]
         unfold qqGrpEnd
-        rw [if_neg hnots, if_pos ⟨hdblk', hk'1⟩]
+        rw [ite_eq_right hnots, ite_eq_left ⟨hdblk', hk'1⟩]
         omega
     · have hk'eq : k' = k := Fin.ext hv
       rw [hk'eq]
@@ -1605,10 +1605,10 @@ theorem qqGrp_mem_eq (n : Nat) (dbl : Fin n → Bool)
     · -- `k` is the top of the marked pair `(k, k+1)`.
       have hgs : qqGrpStart n dbl k = k.val := by
         unfold qqGrpStart
-        rw [if_neg hks]
+        rw [ite_eq_right hks]
       have hge : qqGrpEnd n dbl k = k.val + 2 := by
         unfold qqGrpEnd
-        rw [if_neg hks, if_pos hkt]
+        rw [ite_eq_right hks, ite_eq_left hkt]
       rw [hgs] at h1
       rw [hge] at h2
       rcases (by omega : k'.val = k.val ∨ k'.val = k.val + 1) with hv | hv
@@ -1625,19 +1625,19 @@ theorem qqGrp_mem_eq (n : Nat) (dbl : Fin n → Bool)
         refine ⟨?_, ?_⟩
         · rw [hgs]
           unfold qqGrpStart
-          rw [if_pos hsec]
+          rw [ite_eq_left hsec]
           omega
         · rw [hge]
           unfold qqGrpEnd
-          rw [if_pos hsec]
+          rw [ite_eq_left hsec]
           omega
     · -- `k` is a singleton group.
       have hgs : qqGrpStart n dbl k = k.val := by
         unfold qqGrpStart
-        rw [if_neg hks]
+        rw [ite_eq_right hks]
       have hge : qqGrpEnd n dbl k = k.val + 1 := by
         unfold qqGrpEnd
-        rw [if_neg hks, if_neg hkt]
+        rw [ite_eq_right hks, ite_eq_right hkt]
       rw [hgs] at h1
       rw [hge] at h2
       have hk'eq : k' = k := Fin.ext (by omega)
@@ -2214,7 +2214,7 @@ theorem sylvesterQQBlockCoeff_entry (m n : Nat) (dblR : Fin m → Bool)
     (by rw [← hp_def, ← hw_def]; omega) hltv hn1v hm1v
   -- unfold the block coefficient
   unfold blockSubCoeff
-  rw [dif_pos ⟨hltu, hltv⟩]
+  rw [dite_eq_left ⟨hltu, hltv⟩]
   show sylvesterVecCoeff m n R S
       ((sylvesterQQIndexEquiv m n dblS hSp).symm
         ⟨sylvesterQQBs m n dblR dblS hSp a + u.val, hltu⟩)
@@ -2235,7 +2235,7 @@ theorem sylvesterQQBlockCoeff_entry (m n : Nat) (dblR : Fin m → Bool)
       v.val /
         (qqGrpEnd n dblS ((sylvesterQQIndexEquiv m n dblS hSp).symm a).1 -
           qqGrpStart n dblS ((sylvesterQQIndexEquiv m n dblS hSp).symm a).1)
-    · rw [if_pos (show _ = _ from Fin.ext (by
+    · rw [ite_eq_left (show _ = _ from Fin.ext (by
           show qqGrpStart n dblS ((sylvesterQQIndexEquiv m n dblS hSp).symm a).1 +
               u.val % (qqGrpEnd n dblS ((sylvesterQQIndexEquiv m n dblS hSp).symm a).1 -
         qqGrpStart n dblS ((sylvesterQQIndexEquiv m n dblS hSp).symm a).1) =
@@ -2243,7 +2243,7 @@ theorem sylvesterQQBlockCoeff_entry (m n : Nat) (dblR : Fin m → Bool)
               v.val % (qqGrpEnd n dblS ((sylvesterQQIndexEquiv m n dblS hSp).symm a).1 -
         qqGrpStart n dblS ((sylvesterQQIndexEquiv m n dblS hSp).symm a).1)
           omega)),
-        if_pos (show _ = _ from Fin.ext (by
+        ite_eq_left (show _ = _ from Fin.ext (by
           show qqGrpStart m dblR ((sylvesterQQIndexEquiv m n dblS hSp).symm a).2 +
               u.val / (qqGrpEnd n dblS ((sylvesterQQIndexEquiv m n dblS hSp).symm a).1 -
         qqGrpStart n dblS ((sylvesterQQIndexEquiv m n dblS hSp).symm a).1) =
@@ -2251,8 +2251,8 @@ theorem sylvesterQQBlockCoeff_entry (m n : Nat) (dblR : Fin m → Bool)
               v.val / (qqGrpEnd n dblS ((sylvesterQQIndexEquiv m n dblS hSp).symm a).1 -
         qqGrpStart n dblS ((sylvesterQQIndexEquiv m n dblS hSp).symm a).1)
           omega)),
-        dif_pos ⟨h1, hm1u, hm1v⟩, dif_pos ⟨h2, hn1u, hn1v⟩]
-    · rw [if_pos (show _ = _ from Fin.ext (by
+        dite_eq_left ⟨h1, hm1u, hm1v⟩, dite_eq_left ⟨h2, hn1u, hn1v⟩]
+    · rw [ite_eq_left (show _ = _ from Fin.ext (by
           show qqGrpStart n dblS ((sylvesterQQIndexEquiv m n dblS hSp).symm a).1 +
               u.val % (qqGrpEnd n dblS ((sylvesterQQIndexEquiv m n dblS hSp).symm a).1 -
         qqGrpStart n dblS ((sylvesterQQIndexEquiv m n dblS hSp).symm a).1) =
@@ -2260,7 +2260,7 @@ theorem sylvesterQQBlockCoeff_entry (m n : Nat) (dblR : Fin m → Bool)
               v.val % (qqGrpEnd n dblS ((sylvesterQQIndexEquiv m n dblS hSp).symm a).1 -
         qqGrpStart n dblS ((sylvesterQQIndexEquiv m n dblS hSp).symm a).1)
           omega)),
-        if_neg (show ¬(_ = _) from fun hcon => h2 (by
+        ite_eq_right (show ¬(_ = _) from fun hcon => h2 (by
           have hv : qqGrpStart m dblR ((sylvesterQQIndexEquiv m n dblS hSp).symm a).2 +
               u.val / (qqGrpEnd n dblS ((sylvesterQQIndexEquiv m n dblS hSp).symm a).1 -
         qqGrpStart n dblS ((sylvesterQQIndexEquiv m n dblS hSp).symm a).1) =
@@ -2268,15 +2268,15 @@ theorem sylvesterQQBlockCoeff_entry (m n : Nat) (dblR : Fin m → Bool)
               v.val / (qqGrpEnd n dblS ((sylvesterQQIndexEquiv m n dblS hSp).symm a).1 -
         qqGrpStart n dblS ((sylvesterQQIndexEquiv m n dblS hSp).symm a).1) := congrArg Fin.val hcon
           omega)),
-        dif_pos ⟨h1, hm1u, hm1v⟩,
-        dif_neg (show ¬(_ ∧ _ ∧ _) from fun hcon => h2 hcon.1)]
+        dite_eq_left ⟨h1, hm1u, hm1v⟩,
+        dite_eq_right (show ¬(_ ∧ _ ∧ _) from fun hcon => h2 hcon.1)]
   · by_cases h2 : u.val /
         (qqGrpEnd n dblS ((sylvesterQQIndexEquiv m n dblS hSp).symm a).1 -
           qqGrpStart n dblS ((sylvesterQQIndexEquiv m n dblS hSp).symm a).1) =
       v.val /
         (qqGrpEnd n dblS ((sylvesterQQIndexEquiv m n dblS hSp).symm a).1 -
           qqGrpStart n dblS ((sylvesterQQIndexEquiv m n dblS hSp).symm a).1)
-    · rw [if_neg (show ¬(_ = _) from fun hcon => h1 (by
+    · rw [ite_eq_right (show ¬(_ = _) from fun hcon => h1 (by
           have hv : qqGrpStart n dblS ((sylvesterQQIndexEquiv m n dblS hSp).symm a).1 +
               u.val % (qqGrpEnd n dblS ((sylvesterQQIndexEquiv m n dblS hSp).symm a).1 -
         qqGrpStart n dblS ((sylvesterQQIndexEquiv m n dblS hSp).symm a).1) =
@@ -2284,7 +2284,7 @@ theorem sylvesterQQBlockCoeff_entry (m n : Nat) (dblR : Fin m → Bool)
               v.val % (qqGrpEnd n dblS ((sylvesterQQIndexEquiv m n dblS hSp).symm a).1 -
         qqGrpStart n dblS ((sylvesterQQIndexEquiv m n dblS hSp).symm a).1) := congrArg Fin.val hcon
           omega)),
-        if_pos (show _ = _ from Fin.ext (by
+        ite_eq_left (show _ = _ from Fin.ext (by
           show qqGrpStart m dblR ((sylvesterQQIndexEquiv m n dblS hSp).symm a).2 +
               u.val / (qqGrpEnd n dblS ((sylvesterQQIndexEquiv m n dblS hSp).symm a).1 -
         qqGrpStart n dblS ((sylvesterQQIndexEquiv m n dblS hSp).symm a).1) =
@@ -2292,9 +2292,9 @@ theorem sylvesterQQBlockCoeff_entry (m n : Nat) (dblR : Fin m → Bool)
               v.val / (qqGrpEnd n dblS ((sylvesterQQIndexEquiv m n dblS hSp).symm a).1 -
         qqGrpStart n dblS ((sylvesterQQIndexEquiv m n dblS hSp).symm a).1)
           omega)),
-        dif_neg (show ¬(_ ∧ _ ∧ _) from fun hcon => h1 hcon.1),
-        dif_pos ⟨h2, hn1u, hn1v⟩]
-    · rw [if_neg (show ¬(_ = _) from fun hcon => h1 (by
+        dite_eq_right (show ¬(_ ∧ _ ∧ _) from fun hcon => h1 hcon.1),
+        dite_eq_left ⟨h2, hn1u, hn1v⟩]
+    · rw [ite_eq_right (show ¬(_ = _) from fun hcon => h1 (by
           have hv : qqGrpStart n dblS ((sylvesterQQIndexEquiv m n dblS hSp).symm a).1 +
               u.val % (qqGrpEnd n dblS ((sylvesterQQIndexEquiv m n dblS hSp).symm a).1 -
         qqGrpStart n dblS ((sylvesterQQIndexEquiv m n dblS hSp).symm a).1) =
@@ -2302,7 +2302,7 @@ theorem sylvesterQQBlockCoeff_entry (m n : Nat) (dblR : Fin m → Bool)
               v.val % (qqGrpEnd n dblS ((sylvesterQQIndexEquiv m n dblS hSp).symm a).1 -
         qqGrpStart n dblS ((sylvesterQQIndexEquiv m n dblS hSp).symm a).1) := congrArg Fin.val hcon
           omega)),
-        if_neg (show ¬(_ = _) from fun hcon => h2 (by
+        ite_eq_right (show ¬(_ = _) from fun hcon => h2 (by
           have hv : qqGrpStart m dblR ((sylvesterQQIndexEquiv m n dblS hSp).symm a).2 +
               u.val / (qqGrpEnd n dblS ((sylvesterQQIndexEquiv m n dblS hSp).symm a).1 -
         qqGrpStart n dblS ((sylvesterQQIndexEquiv m n dblS hSp).symm a).1) =
@@ -2310,8 +2310,8 @@ theorem sylvesterQQBlockCoeff_entry (m n : Nat) (dblR : Fin m → Bool)
               v.val / (qqGrpEnd n dblS ((sylvesterQQIndexEquiv m n dblS hSp).symm a).1 -
         qqGrpStart n dblS ((sylvesterQQIndexEquiv m n dblS hSp).symm a).1) := congrArg Fin.val hcon
           omega)),
-        dif_neg (show ¬(_ ∧ _ ∧ _) from fun hcon => h1 hcon.1),
-        dif_neg (show ¬(_ ∧ _ ∧ _) from fun hcon => h2 hcon.1)]
+        dite_eq_right (show ¬(_ ∧ _ ∧ _) from fun hcon => h1 hcon.1),
+        dite_eq_right (show ¬(_ ∧ _ ∧ _) from fun hcon => h2 hcon.1)]
 
 /-- quasi-quasi
     variant**: block-triangular zero pattern.  For a quasi-triangular pair
@@ -2359,7 +2359,7 @@ theorem sylvesterQQBackSubCoeff_zero (m n : Nat) (dblR : Fin m → Bool)
       have hbs := (sylvesterQQPartition_valid m n dblR dblS hRp hSp).1 c
       rw [hac] at hlt
       omega
-    · rw [if_pos hcol, if_neg hrow, sub_zero]
+    · rw [ite_eq_left hcol, ite_eq_right hrow, sub_zero]
       -- same column: below the R block
       unfold sylvesterQQRank at hvalc
       rw [← hcol] at hvalc
@@ -2383,12 +2383,12 @@ theorem sylvesterQQBackSubCoeff_zero (m n : Nat) (dblR : Fin m → Bool)
             exact hcon'
           have hrs : qqGrpStart m dblR p.2 = p.2.val - 1 := by
             unfold qqGrpStart
-            rw [if_pos hsec]
+            rw [ite_eq_left hsec]
           omega
         exact hR.2 p.2 q.2 hadj hdbl
       · exact hR.1 p.2 q.2 (by omega)
   · by_cases hrow : p.2 = q.2
-    · rw [if_neg hcol, if_pos hrow]
+    · rw [ite_eq_right hcol, ite_eq_left hrow]
       have hSz : S q.1 p.1 = 0 := by
         have hi2 : q.2.val = p.2.val := by rw [hrow]
         rcases Nat.lt_or_ge (qqGrpStart n dblS q.1) (qqGrpEnd n dblS p.1)
@@ -2432,13 +2432,13 @@ theorem sylvesterQQBackSubCoeff_zero (m n : Nat) (dblR : Fin m → Bool)
                 exact Bool.noConfusion hfalse
               have hgep : qqGrpEnd n dblS p.1 = p.1.val + 2 := by
                 unfold qqGrpEnd
-                rw [if_neg hnots, if_pos ⟨hcon', by omega⟩]
+                rw [ite_eq_right hnots, ite_eq_left ⟨hcon', by omega⟩]
               omega
             exact hS.2 q.1 p.1 hadj hdbl
           · exact hS.1 q.1 p.1 (by omega)
       rw [hSz]
       ring
-    · rw [if_neg hcol, if_neg hrow]
+    · rw [ite_eq_right hcol, ite_eq_right hrow]
       ring
 
 end Wave16

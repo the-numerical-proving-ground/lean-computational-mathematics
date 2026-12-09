@@ -41,7 +41,7 @@ theorem isSymmetricBernoulli_iff_hasUniformDiscreteCubeLaw
   constructor
   · intro hX
     have hMeas : ∀ i, AEMeasurable (X i) μ := fun i => (hX.2 i).aemeasurable
-    refine ⟨aemeasurable_pi_lambda _ hMeas, ?_⟩
+    refine ⟨AEMeasurable.of_eval hMeas, ?_⟩
     rw [(iIndepFun_iff_map_fun_eq_pi_map hMeas).1 hX.1]
     unfold discreteCubeMeasure
     congr 1
@@ -95,11 +95,12 @@ theorem variance_eq_one_of_hasLaw_rademacher
     {Ω : Type*} [MeasurableSpace Ω] {μ : Measure Ω} [IsProbabilityMeasure μ]
     {Z : Ω → ℝ} (hZ : HasLaw Z rademacherPMF.toMeasure μ) :
     variance Z μ = 1 := by
-  rw [hZ.variance_eq, variance_eq_sub rademacher_id_memLp]
-  change (∫ x : ℝ, x ^ 2 ∂rademacherPMF.toMeasure) -
-      (∫ x : ℝ, x ∂rademacherPMF.toMeasure) ^ 2 = 1
-  rw [rademacherPMF_mean]
-  simpa [Function.id_def, pow_two] using rademacherPMF_variance
+  calc
+    variance Z μ = variance id rademacherPMF.toMeasure := hZ.variance_eq
+    _ = 1 := by
+      rw [variance_eq_integral aemeasurable_id]
+      simp only [id_eq, rademacherPMF_mean]
+      exact rademacherPMF_variance
 
 /-- Every finite symmetric Bernoulli random vector is isotropic. -/
 theorem isIsotropic_of_isSymmetricBernoulli

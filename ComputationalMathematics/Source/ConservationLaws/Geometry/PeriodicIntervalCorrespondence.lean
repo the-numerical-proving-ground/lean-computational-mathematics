@@ -126,7 +126,6 @@ theorem periodicInterval_eq_cauchySolution
     intro x
     have hcell := toIcoMod_mem_Ico (sub_pos.mpr hab) a x
     have hb : toIcoMod (sub_pos.mpr hab) a x ≤ b := by
-      dsimp at hcell ⊢
       linarith [hcell.2]
     exact hinit _ hcell.1 hb
   intro x t hxa hxb ht

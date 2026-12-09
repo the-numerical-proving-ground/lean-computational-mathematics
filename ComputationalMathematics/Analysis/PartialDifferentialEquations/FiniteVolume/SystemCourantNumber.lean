@@ -4,7 +4,7 @@ SPDX-License-Identifier: MIT
 
 import Mathlib.Data.Finset.Lattice.Fold
 import Mathlib.Data.Fintype.Fin
-import Mathlib.Data.Real.Basic
+import Mathlib.Basic.Real.Basic
 
 /-!
 # Finite-system Courant number

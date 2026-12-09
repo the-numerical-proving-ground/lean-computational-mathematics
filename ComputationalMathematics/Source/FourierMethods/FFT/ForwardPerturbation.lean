@@ -61,7 +61,7 @@ theorem rankOneActionPerturbation_mulVec {n : ℕ}
   by_cases hx : x = 0
   · subst x
     simp [RankOneActionPerturbation, hzero rfl]
-  · rw [RankOneActionPerturbation, if_neg hx,
+  · rw [RankOneActionPerturbation, ite_eq_right hx,
       Matrix.smul_mulVec, Matrix.vecMulVec_mulVec,
       star_dot_self]
     have hnorm : FinEuclideanNorm x ≠ 0 := by
@@ -104,7 +104,7 @@ theorem rankOneActionPerturbation_norm_le {n : ℕ}
   by_cases hx : x = 0
   · subst x
     simp [RankOneActionPerturbation, FinEuclideanNorm]
-  · rw [RankOneActionPerturbation, if_neg hx, norm_smul,
+  · rw [RankOneActionPerturbation, ite_eq_right hx, norm_smul,
       vecMulVec_l2_opNorm]
     have hnorm : 0 < FinEuclideanNorm x := by
       apply lt_of_le_of_ne (norm_nonneg _)

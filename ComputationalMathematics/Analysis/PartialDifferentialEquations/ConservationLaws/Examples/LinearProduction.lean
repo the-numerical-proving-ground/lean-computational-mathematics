@@ -46,7 +46,7 @@ omit [CompleteSpace E] in
 theorem linearAmplitude_hasDerivAt_mass (profile : ℝ → E) (rate a b t : ℝ) :
     HasDerivAt (fun τ => ∫ x in a..b, (rate * τ) • profile x)
       (rate • ∫ x in a..b, profile x) t := by
-  simpa only [intervalIntegral.integral_smul, mul_one] using
+  simpa only [intervalIntegral.integral_smul, id_eq, mul_one] using
     ((hasDerivAt_id t).const_mul rate).smul_const (∫ x in a..b, profile x)
 
 end Examples
@@ -59,7 +59,7 @@ theorem linearAmplitude_isBalanceLawSolutionAt {m : ℕ}
     IsBalanceLawSolutionAt (fun ξ τ => (rate * τ) • profile ξ)
       (fun _ => 0) (rate • profile x) x t := by
   refine ⟨rate • profile x, 0, ?_, hasDerivAt_const x 0, by simp⟩
-  simpa only [mul_one] using ((hasDerivAt_id t).const_mul rate).smul_const (profile x)
+  simpa only [id_eq, mul_one] using! ((hasDerivAt_id t).const_mul rate).smul_const (profile x)
 theorem riemannStep_unitCell : (∫ x in (1 : ℝ)..2, (riemannData (0 : ℝ) 0 1) x) = 1 := by
   have heq : (∫ x in (1 : ℝ)..2, (riemannData (0 : ℝ) 0 1) x) = ∫ _x in (1 : ℝ)..2, (1 : ℝ) := by
     apply intervalIntegral.integral_congr
@@ -71,7 +71,6 @@ theorem riemannStep_unitCell : (∫ x in (1 : ℝ)..2, (riemannData (0 : ℝ) 0 
     exact (riemannData_isRiemannData 0 0 1).2 x (by linarith)
   rw [heq]
   norm_num
-  rfl
 
 /-- Signed production is retained: the unit rectangle contribution is exactly
 the supplied real rate, so a negative rate models depletion equally well. -/
@@ -99,7 +98,6 @@ theorem riemannStep_source_nonvacuity :
   have hnonzero : (∫ _τ in (1 : ℝ)..2, ∫ x in (1 : ℝ)..2, (riemannData (0 : ℝ) 0 1) x) = 1 := by
     rw [riemannStep_unitCell]
     norm_num
-    rfl
   refine ⟨hb, ?_, ?_, hnonzero, ?_⟩
   · simpa only [one_mul] using
       (riemannData_isRiemannData (0 : ℝ) 0 1).not_continuousAt_zero zero_ne_one

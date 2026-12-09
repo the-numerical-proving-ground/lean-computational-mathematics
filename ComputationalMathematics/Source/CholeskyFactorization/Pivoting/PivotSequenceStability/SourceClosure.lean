@@ -2,9 +2,9 @@ import Mathlib.Algebra.BigOperators.Field
 import Mathlib.Algebra.BigOperators.Group.Finset.Basic
 import Mathlib.Algebra.Order.BigOperators.Group.Finset
 import Mathlib.Analysis.SpecialFunctions.Pow.Real
-import Mathlib.Data.Complex.Basic
-import Mathlib.Data.Real.Basic
-import Mathlib.Data.Real.Sqrt
+import Mathlib.Basic.Complex.Basic
+import Mathlib.Basic.Real.Basic
+import Mathlib.Analysis.Real.Sqrt
 import Mathlib.LinearAlgebra.Matrix.Block
 import Mathlib.LinearAlgebra.Matrix.NonsingularInverse
 import Mathlib.LinearAlgebra.Matrix.Rank
@@ -58,6 +58,7 @@ def NoTies {n : ℕ} (hn : 0 < n)
     cpState hn A t i i <
       cpState hn A t (cpPivot hn A t) (cpPivot hn A t)
 
+set_option maxHeartbeats 800000 in
 /-- Finiteness turns the source's strict no-ties condition, together with the
 visible nonbreakdown condition for its first `r` stages, into the uniform gap,
 pivot floor, and entry cap consumed by the quantitative state-machine proof.
@@ -104,7 +105,7 @@ theorem finite_noTies_gap_floor_cap {n : ℕ} (hn : 0 < n)
     have hrest0 : 0 ≤ ∏ x ∈ Finset.univ.erase q, factor x :=
       Finset.prod_nonneg fun x _ => hfactor_nonneg x
     have hrest1 : (∏ x ∈ Finset.univ.erase q, factor x) ≤ 1 :=
-      Finset.prod_le_one
+      Finset.prod_le_one₀
         (fun x _ => hfactor_nonneg x)
         (fun x _ => hfactor_le_one x)
     calc

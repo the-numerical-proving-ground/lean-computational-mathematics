@@ -203,7 +203,7 @@ theorem circleIntegral_pow_smul_pow_inv_eq (a : A) (k n : ℕ) {R : ℝ} (hRpos 
   rw [hcongr]
   by_cases hnk : n = k
   · subst hnk
-    rw [if_pos rfl]
+    rw [ite_eq_left rfl]
     have hexp : (n : ℤ) - (n + 1) = -1 := by ring
     rw [hexp]
     have h2 : (∮ z in C(0, R), (z - 0) ^ (-1 : ℤ)) = ∮ z in C(0, R), (z - (0 : ℂ))⁻¹ := by
@@ -211,7 +211,7 @@ theorem circleIntegral_pow_smul_pow_inv_eq (a : A) (k n : ℕ) {R : ℝ} (hRpos 
       rw [zpow_neg_one]
     rw [h2]
     exact circleIntegral.integral_sub_inv_of_mem_ball (by simp [hRpos])
-  · rw [if_neg hnk]
+  · rw [ite_eq_right hnk]
     apply circleIntegral.integral_sub_zpow_of_ne
     intro h
     exact hnk (by omega)
@@ -239,8 +239,8 @@ theorem pow_eq_two_pi_I_inv_smul_circleIntegral (a : A) (k : ℕ) {R : ℝ} (hR 
   have hsingle : HasSum (fun n : ℕ => (if n = k then (2 * π * I : ℂ) else 0) • a ^ n)
       ((2 * π * I : ℂ) • a ^ k) := by
     have hs := hasSum_single (f := fun n : ℕ => (if n = k then (2 * π * I : ℂ) else 0) • a ^ n)
-      k (fun n hn => by simp only [if_neg hn, zero_smul])
-    rwa [if_pos rfl] at hs
+      k (fun n hn => by simp only [ite_eq_right hn, zero_smul])
+    rwa [ite_eq_left rfl] at hs
   have hval : (∮ z in C(0, R), z ^ k • resolvent a z) = (2 * π * I : ℂ) • a ^ k :=
     hswap.unique hsingle
   rw [hval, smul_smul, inv_mul_cancel₀, one_smul]

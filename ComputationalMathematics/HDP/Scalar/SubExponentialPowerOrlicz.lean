@@ -39,11 +39,12 @@ noncomputable def powerOrliczFunction (p : NNReal) (hp : 1 ≤ p) : OrliczFuncti
   rfl
 
 /-- For every `p ≥ 1`, the canonical power Orlicz function has exactly the
-classical `Lᵖ` gauge and finite space. -/
+classical `Lᵖ` gauge and finite space on almost-everywhere strongly measurable
+representatives. -/
 theorem canonicalPowerOrliczCoincidence :
     ∀ {Ω : Type*} [MeasurableSpace Ω]
       (μ : Measure Ω) (p : NNReal) (hp : 1 ≤ p),
-      (∀ X : Ω → ℝ,
+      (∀ X : Ω → ℝ, AEStronglyMeasurable X μ →
         orliczGauge (powerOrliczFunction p hp) μ X = eLpNorm X (p : ℝ≥0∞) μ) ∧
       (∀ X : Ω → ℝ, AEStronglyMeasurable X μ →
         (orliczMember (powerOrliczFunction p hp) μ X ↔

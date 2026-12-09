@@ -25,11 +25,11 @@ theorem burgersSelectedField_interface
     burgersSelectedField left right 0 t =
       burgersSelectedInterfaceState left right := by
   by_cases horder : left ≤ right
-  · simp only [burgersSelectedField, if_pos horder,
+  · simp only [burgersSelectedField, ite_eq_left horder,
       burgersRarefactionGlobalCandidate_positive left right 0 t htime,
       burgersRarefactionForward, zero_div,
       burgersSelectedInterfaceState]
-  · simp only [burgersSelectedField, if_neg horder,
+  · simp only [burgersSelectedField, ite_eq_right horder,
       burgersSelectedInterfaceState, travelingWave, zero_sub]
     by_cases hs : 0 < (left + right) / 2
     · have hloc : -((left + right) / 2 * t) < 0 := neg_neg_of_pos (mul_pos hs htime)
@@ -83,7 +83,7 @@ theorem burgersSelectedInterfaceFlux_eq_max (left right : ℝ) :
     (burgersSelectedInterfaceState left right) ^ 2 / 2 =
       max ((max 0 left) ^ 2 / 2) ((min 0 right) ^ 2 / 2) := by
   by_cases horder : left ≤ right
-  · simp only [burgersSelectedInterfaceState, if_pos horder]
+  · simp only [burgersSelectedInterfaceState, ite_eq_left horder]
     by_cases hl : 0 ≤ left
     · have hr := hl.trans horder
       rw [burgersRarefactionProfile_left left right 0 horder hl,
@@ -98,9 +98,9 @@ theorem burgersSelectedInterfaceFlux_eq_max (left right : ℝ) :
           max_eq_left (le_of_not_ge hl), min_eq_left (le_of_not_ge hr)]
         simp
   · have hdesc : right ≤ left := le_of_not_ge horder
-    simp only [burgersSelectedInterfaceState, if_neg horder]
+    simp only [burgersSelectedInterfaceState, ite_eq_right horder]
     by_cases hs : 0 < (left + right) / 2
-    · rw [if_pos hs]
+    · rw [ite_eq_left hs]
       have hl : 0 ≤ left := by linarith
       rw [max_eq_right hl]
       by_cases hr : 0 ≤ right
@@ -110,7 +110,7 @@ theorem burgersSelectedInterfaceFlux_eq_max (left right : ℝ) :
         have hprod : 0 ≤ (left - right) * (left + right) :=
           mul_nonneg (sub_nonneg.mpr hdesc) (by linarith)
         nlinarith
-    · rw [if_neg hs]
+    · rw [ite_eq_right hs]
       have hr : right ≤ 0 := by linarith
       rw [min_eq_right hr]
       by_cases hl : left ≤ 0

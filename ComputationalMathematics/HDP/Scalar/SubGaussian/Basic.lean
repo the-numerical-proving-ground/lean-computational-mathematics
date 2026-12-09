@@ -581,7 +581,6 @@ theorem gammaUpperBound {x : ℝ} (hx : 1 / 2 ≤ x) :
           _ ≤ ((n : ℝ) + 1 - x) * Real.Gamma ((n : ℝ) + 1) +
                 (x - (n : ℝ)) * Real.Gamma ((n : ℝ) + 1) := by
             gcongr
-            linarith
           _ = Real.Gamma ((n : ℝ) + 1) := by
             rw [← add_mul]
             ring
@@ -1835,7 +1834,7 @@ theorem independentGaussianSumLaw {ι Ω : Type*} [Fintype ι] [MeasurableSpace 
       _ = ∫ x, id x ∂(gaussianReal 0 (σ i)) := by rw [hLaw i |>.map_eq]
       _ = 0 := by simp
   have hMean : (∫ ω, (∑ i, X i ω) ∂μ) = 0 := by
-    rw [integral_finset_sum]
+    rw [integral_finsetSum]
     · simp [hMean_i]
     · intro i hi
       exact (hGaussian i).integrable
@@ -2434,9 +2433,8 @@ private theorem subGaussianFromTail
         have he : 0 ≤ Real.exp 1 * T := by positivity
         have hbound := mul_le_mul_of_nonneg_right h he
         simpa [K, mul_assoc] using hbound
-      · convert hSq using 1
-        all_goals simp [K]
-        all_goals ring
+      · change SubGaussianSquareWindow μ X K
+        convert hSq using 1 <;> dsimp [K] <;> ring
   | squarePoint =>
       let K := 128 * Real.exp 1 * T
       have hMom := subGaussianTailToMoment hTail
@@ -2445,9 +2443,8 @@ private theorem subGaussianFromTail
       have hPoint := subGaussianSquareWindowToPoint (by
         positivity) hSq
       refine ⟨K, by dsimp [K]; positivity, le_rfl, ?_⟩
-      convert hPoint using 1
-      all_goals simp [K]
-      all_goals ring
+      change SubGaussianSquarePoint μ X K
+      convert hPoint using 1 <;> dsimp [K] <;> ring
   | linearMGF =>
       let K₀ := 64 * Real.exp 1 * T
       let K := 2 * K₀
@@ -2460,9 +2457,8 @@ private theorem subGaussianFromTail
       refine ⟨K, by dsimp [K, K₀]; positivity, ?_, ?_⟩
       · dsimp [K, K₀]
         exact le_of_eq (by ring)
-      · convert hLinear using 1
-        all_goals simp [K, K₀]
-        all_goals ring
+      · change SubGaussianLinearMGF μ X K
+        convert hLinear using 1 <;> dsimp [K, K₀] <;> ring
 
 private theorem subGaussianConvert
     {Ω : Type*} [MeasurableSpace Ω]
@@ -3029,11 +3025,11 @@ theorem independentCenteredSubGaussianSum
   have hS_int : Integrable S μ := by
     dsimp [S]
     simpa only [Finset.sum_apply] using
-      (integrable_finset_sum (μ := μ) Finset.univ
+      (integrable_finsetSum (μ := μ) Finset.univ
         (fun i hi => (hX i).2.2.1))
   have hS_mean : (∫ ω, S ω ∂μ) = 0 := by
     dsimp [S]
-    rw [integral_finset_sum]
+    rw [integral_finsetSum]
     · exact Finset.sum_eq_zero (fun i hi => (hX i).2.2.2.1)
     · exact fun i hi => (hX i).2.2.1
   have hS_exp (lam : ℝ) :
@@ -3051,7 +3047,7 @@ theorem independentCenteredSubGaussianSum
     have hProd :
         (∏ i, ∫ ω, Real.exp (lam * (1 * X i ω)) ∂μ) ≤
           ∏ i, Real.exp (K i ^ 2 * lam ^ 2) := by
-      apply Finset.prod_le_prod
+      apply Finset.prod_le_prod₀
       · intro i hi
         exact integral_nonneg (fun ω => Real.exp_nonneg _)
       · intro i hi
@@ -3080,7 +3076,7 @@ theorem independentCenteredSubGaussianSum
       (μ := μ) (X := S) ⟨hS_int, hS_mean⟩ with
     ⟨C, hC, hGauge, _⟩
   refine ⟨C, hC, ?_, ?_⟩
-  · simpa [S, E] using hS_linear
+  · exact hS_linear
   · exact hGauge .linearMGF (by positivity) hS_linear
 
 /-! The tail form of. The positive energy hypothesis keeps the
@@ -3139,11 +3135,11 @@ theorem independentWeightedCenteredSubGaussianTail
   have hS_int : Integrable S μ := by
     dsimp [S]
     simpa only [Finset.sum_apply] using
-      (integrable_finset_sum (μ := μ) Finset.univ
+      (integrable_finsetSum (μ := μ) Finset.univ
         (fun i hi => (hX i).2.2.1.const_mul (a i)))
   have hS_mean : (∫ ω, S ω ∂μ) = 0 := by
     dsimp [S]
-    rw [integral_finset_sum]
+    rw [integral_finsetSum]
     · apply Finset.sum_eq_zero
       intro i hi
       rw [integral_const_mul, (hX i).2.2.2.1]
@@ -3169,7 +3165,7 @@ theorem independentWeightedCenteredSubGaussianTail
     have hProd :
         (∏ i, ∫ ω, Real.exp (lam * (1 * Y i ω)) ∂μ) ≤
           ∏ i, Real.exp (K ^ 2 * (lam * a i) ^ 2) := by
-      apply Finset.prod_le_prod
+      apply Finset.prod_le_prod₀
       · intro i hi
         exact integral_nonneg (fun ω => Real.exp_nonneg _)
       · intro i hi
@@ -3293,7 +3289,9 @@ lemma psiTwoAdmissible_neg_iff
     PsiTwoAdmissible μ (fun ω => -X ω) t ↔ PsiTwoAdmissible μ X t := by
   constructor <;> intro h
   · rcases h with ⟨hX, ht0, htTop, hInt, hBound⟩
-    have hX' : Measurable X := by simpa using hX.neg
+    have hX' : Measurable X := by
+      have hneg : Measurable (fun ω => -(-X ω)) := hX.neg
+      simpa only [neg_neg] using hneg
     refine ⟨hX', ht0, htTop, ?_, ?_⟩
     · simpa [sq] using hInt
     · simpa [sq] using hBound
@@ -3623,12 +3621,11 @@ theorem psiTwoGauge_squarePoint_of_pos
     have hcont : ContinuousAt
         (fun k : ℝ => ENNReal.ofReal (Real.exp (X ω ^ 2 / k ^ 2)))
         (PsiTwoGauge μ X).toReal := by
-      simpa only [Function.comp_apply] using
-        ENNReal.continuous_ofReal.continuousAt.comp hrealcont
+      exact ENNReal.continuous_ofReal.continuousAt.comp' hrealcont
     exact hcont.tendsto.comp hK_tendsto
   have hFatou : (∫⁻ ω, F ω ∂μ) ≤
       liminf (fun n => ∫⁻ ω, f n ω ∂μ) atTop := by
-    have h := lintegral_liminf_le (μ := μ) hfMeas
+    have h := lintegral_liminf_le (μ := μ) (u := atTop) hfMeas
     simpa only [(hfTendsto _).liminf_eq] using h
   have hLinBound : ∀ n, (∫⁻ ω, f n ω ∂μ) ≤ ENNReal.ofReal 2 := by
     intro n
@@ -3716,10 +3713,10 @@ theorem psiTwoGaugeToTail
         (psiTwoGauge_eq_zero_iff_ae_eq_zero hX).mp hGaugeZero
       have hEvent : {ω | |X ω| ≥ t} =ᵐ[μ] (∅ : Set Ω) := by
         filter_upwards [hXZero] with ω hω
-        change (t ≤ |X ω|) = False
+        change (t ≤ |X ω|) ↔ False
         rw [hω, abs_zero]
-        exact propext (iff_false_intro
-          (not_le_of_gt (lt_of_le_of_ne ht (Ne.symm htZero))))
+        exact iff_false_intro
+          (not_le_of_gt (lt_of_le_of_ne ht (Ne.symm htZero)))
       rw [Measure.real_def, measure_congr hEvent]
       simp only [measure_empty, ENNReal.toReal_zero]
       positivity
@@ -3876,11 +3873,11 @@ theorem independentCenteredSubGaussianSumPsiTwo :
   have hSInt : Integrable S μ := by
     dsimp [S]
     simpa only [Finset.sum_apply] using
-      (integrable_finset_sum (μ := μ) Finset.univ
+      (integrable_finsetSum (μ := μ) Finset.univ
         (fun i _ => (hCenter i).1))
   have hSMean : (∫ ω, S ω ∂μ) = 0 := by
     dsimp [S]
-    rw [integral_finset_sum]
+    rw [integral_finsetSum]
     · exact Finset.sum_eq_zero fun i _ => (hCenter i).2
     · exact fun i _ => (hCenter i).1
   by_cases hEzero : E = 0
@@ -3934,7 +3931,7 @@ theorem independentCenteredSubGaussianSumPsiTwo :
           (∏ i, ∫ ω, Real.exp (lam * (1 * X i ω)) ∂μ) ≤
             ∏ i, Real.exp (A ^ 2 * lam ^ 2 *
               (PsiTwoGauge μ (X i)).toReal ^ 2) := by
-        apply Finset.prod_le_prod
+        apply Finset.prod_le_prod₀
         · intro i _
           exact integral_nonneg fun ω => Real.exp_nonneg _
         · intro i _
@@ -4055,10 +4052,10 @@ theorem independentCenteredSubGaussianTailPsiTwo :
           (psiTwoGauge_eq_zero_iff_ae_eq_zero hSSub'.1).mp hGaugeZero
         have hEvent : {ω | |S ω| ≥ t} =ᵐ[μ] (∅ : Set Ω) := by
           filter_upwards [hSZero] with ω hω
-          change (t ≤ |S ω|) = False
+          change (t ≤ |S ω|) ↔ False
           rw [hω, abs_zero]
-          exact propext (iff_false_intro
-            (not_le_of_gt (lt_of_le_of_ne ht (Ne.symm htZero))))
+          exact iff_false_intro
+            (not_le_of_gt (lt_of_le_of_ne ht (Ne.symm htZero)))
         have hZeroProb : μ.real {ω | |S ω| ≥ t} = 0 := by
           rw [Measure.real_def, measure_congr hEvent]
           simp
@@ -4241,10 +4238,10 @@ theorem independentWeightedCenteredSubGaussianTailPsiTwo :
           _ ≤ 2 * Real.exp (-(c * 0 ^ 2 / D)) := by norm_num
       · have hEvent : {ω | |S ω| ≥ t} =ᵐ[μ] (∅ : Set Ω) := by
           filter_upwards [hSZero] with ω hω
-          change (t ≤ |S ω|) = False
+          change (t ≤ |S ω|) ↔ False
           rw [hω, abs_zero]
-          exact propext (iff_false_intro
-            (not_le_of_gt (lt_of_le_of_ne ht (Ne.symm htZero))))
+          exact iff_false_intro
+            (not_le_of_gt (lt_of_le_of_ne ht (Ne.symm htZero)))
         have hZeroProb : μ.real {ω | |S ω| ≥ t} = 0 := by
           rw [Measure.real_def, measure_congr hEvent]
           simp
@@ -4286,9 +4283,10 @@ def psiTwoMemberSubmodule
     refine ⟨hX.1.const_smul c, ?_⟩
     by_cases hc : c = 0
     · subst c
-      simpa using (show PsiTwoGauge μ (fun _ : Ω => (0 : ℝ)) < ∞ by
-        rw [psiTwoGauge_zero]
-        simp)
+      rw [zero_smul]
+      change PsiTwoGauge μ (fun _ : Ω => (0 : ℝ)) < ∞
+      rw [psiTwoGauge_zero]
+      exact ENNReal.zero_lt_top
     · rw [show c • X = (fun ω => c * X ω) by rfl,
       psiTwoGauge_smul_of_ne_zero hc]
       exact ENNReal.mul_lt_top ENNReal.ofReal_lt_top hX.2
@@ -4532,7 +4530,6 @@ theorem gaussianPsiTwoGauge_le_two_mul :
   have hstd := (standardNormalSquareMGF (1 / 2)).1 hsmall
   have hsqrt2_bound : (Real.sqrt (1 - 2 * (1 / 2 : ℝ) ^ 2))⁻¹ ≤ 2 := by
     norm_num [hsqrt2_sq]
-    nlinarith
   have hstdInt :
       Integrable (fun x : ℝ => Real.exp (x ^ 2 / (2 : ℝ) ^ 2))
         (gaussianReal 0 1) := by
@@ -4559,7 +4556,8 @@ theorem gaussianPsiTwoGauge_le_two_mul :
     by_cases hzero : σ = 0
     · subst σ
       have hvzero : (⟨(0 : ℝ) ^ 2, sq_nonneg (0 : ℝ)⟩ : ℝ≥0) = 0 := by
-        apply NNReal.eq
+        apply Subtype.ext
+        change (0 : ℝ) ^ 2 = 0
         norm_num
       have hgauss : gaussianReal 0
           (⟨(0 : ℝ) ^ 2, sq_nonneg (0 : ℝ)⟩ : ℝ≥0) = Measure.dirac 0 := by
@@ -4569,16 +4567,15 @@ theorem gaussianPsiTwoGauge_le_two_mul :
       calc
         PsiTwoGauge (Measure.dirac 0) id =
             PsiTwoGauge (Measure.dirac 0) (fun _ : ℝ => (0 : ℝ)) :=
-          psiTwoGauge_ae_congr measurable_id measurable_const (by
-            simpa [id_eq] using
-              (MeasureTheory.ae_eq_dirac (id : ℝ → ℝ)))
+          psiTwoGauge_ae_congr measurable_id measurable_const
+            (MeasureTheory.ae_eq_dirac (a := (0 : ℝ)) id)
         _ = 0 := psiTwoGauge_zero
         _ ≤ ENNReal.ofReal (2 * 0) := by simp
     · have hσpos : 0 < σ := lt_of_le_of_ne hσ (Ne.symm hzero)
       let v : ℝ≥0 := ⟨σ ^ 2, sq_nonneg σ⟩
       have hLaw : HasLaw (fun x : ℝ => σ * x) (gaussianReal 0 v)
           (gaussianReal 0 1) := by
-        simpa [v] using
+        simpa only [mul_zero, mul_one] using!
           (ProbabilityTheory.gaussianReal_const_mul
             (ProbabilityTheory.HasLaw.id (μ := gaussianReal 0 1)) σ)
       let f : ℝ → ℝ := fun x => Real.exp (x ^ 2 / (2 * σ) ^ 2)

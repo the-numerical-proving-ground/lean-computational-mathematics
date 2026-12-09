@@ -47,7 +47,7 @@ theorem looplessExpectedAdjacency_rank_eq_full_of_shifted_signals_ne_zero
     simp only [Pi.add_apply, Pi.smul_apply, smul_eq_mul,
       Finset.sum_add_distrib, ← Finset.mul_sum, hy 0, hy 1, mul_zero,
       allOnes, Function.const_apply, communitySign,
-      Fin.isValue, if_pos, Finset.sum_const, Finset.card_univ, Fintype.card_fin,
+      Fin.isValue, ite_eq_left, Finset.sum_const, Finset.card_univ, Fintype.card_fin,
       nsmul_eq_mul, Pi.zero_apply] at hsum0 hsum1
     norm_num at hsum1
     have he0 : (a * l1 + b * l2) * (k : ℝ) = 0 := by
@@ -201,22 +201,22 @@ theorem loopless_block_rank_classification_loopless_rank_classification
       else if (k : ℝ) * ((θ.p : ℝ) - θ.q) - θ.p = 0 then 2 * k - 1
       else 2 * k := by
   by_cases hexception : k = 1 ∧ θ.q = 0
-  · rw [if_pos hexception]
+  · rw [ite_eq_left hexception]
     obtain ⟨hk1, hq0⟩ := hexception
     subst k
     have hwitness : (looplessExpectedAdjacency 1 (1 : ℝ) 0).rank = 0 :=
       loopless_block_rank_counterexample.1
     simpa [hq0, looplessExpectedAdjacency_singleton_within_parameter_independent
       (θ.p : ℝ) 1 0] using hwitness
-  · rw [if_neg hexception]
+  · rw [ite_eq_right hexception]
     have hfirst : (k : ℝ) * ((θ.p : ℝ) + θ.q) - θ.p ≠ 0 :=
       ne_of_gt ((loopless_first_shifted_signal_pos_iff_not_singleton_zero
         hk θ hpq).mpr hexception)
     by_cases hsecond : (k : ℝ) * ((θ.p : ℝ) - θ.q) - θ.p = 0
-    · rw [if_pos hsecond]
+    · rw [ite_eq_left hsecond]
       exact looplessExpectedAdjacency_rank_eq_full_sub_one_of_second_signal_eq_zero
         hk θ hpq hfirst hsecond
-    · rw [if_neg hsecond]
+    · rw [ite_eq_right hsecond]
       exact looplessExpectedAdjacency_rank_eq_full_of_shifted_signals_ne_zero
         hk θ hpq hfirst hsecond
 

@@ -2174,7 +2174,7 @@ theorem lowRankResidualFrob_permuteCols {m n : ℕ}
     (π : Fin n ≃ Fin n) (A B : Fin m → Fin n → ℝ) :
     lowRankResidualFrob (rectPermuteCols π A) (rectPermuteCols π B) =
       lowRankResidualFrob A B := by
-  simpa [lowRankResidualFrob, rectPermuteCols] using
+  simpa [lowRankResidualFrob, rectPermuteCols] using!
     (frobNormRect_permuteCols π (fun i j => A i j - B i j))
 
 /-- Exact column-equivalence invariance of the Frobenius residual across
@@ -2183,7 +2183,7 @@ theorem lowRankResidualFrob_reindexCols {m n p : ℕ}
     (π : Fin p ≃ Fin n) (A B : Fin m → Fin n → ℝ) :
     lowRankResidualFrob (rectReindexCols π A) (rectReindexCols π B) =
       lowRankResidualFrob A B := by
-  simpa [lowRankResidualFrob, rectReindexCols] using
+  simpa [lowRankResidualFrob, rectReindexCols] using!
     (frobNormRect_reindexCols π (fun i j => A i j - B i j))
 
 /-- If `x` is in the right kernel of `B`, then the residual action `(A-B)x`
@@ -4229,7 +4229,7 @@ theorem matrix_det_ne_zero_of_posDef_add_posSemidef {r : ℕ}
           ((Head : Matrix (Fin r) (Fin r) ℝ) +
             (Tail : Matrix (Fin r) (Fin r) ℝ)) :=
     Matrix.PosDef.det_pos hsum
-  exact ne_of_gt (by simpa using hdet)
+  exact ne_of_gt (by simpa using! hdet)
 
 
 
@@ -13933,11 +13933,11 @@ theorem partialLeftBasisBlock_exists_replacement_tail
       intro i _
       have hXa : X i a = leftBasisBlock U Utail₀ i bc := by
         dsimp [X, blockCol]
-        rw [dif_pos hmem_a]
+        rw [dite_eq_left hmem_a]
         simp [hchoose_a]
       have hXb : X i b = leftBasisBlock U Utail₀ i bd := by
         dsimp [X, blockCol]
-        rw [dif_pos hmem_b]
+        rw [dite_eq_left hmem_b]
         simp [hchoose_b]
       rw [hXa, hXb]
     have hite_s :

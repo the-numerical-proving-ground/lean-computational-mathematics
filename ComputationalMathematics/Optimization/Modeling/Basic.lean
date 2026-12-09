@@ -1,6 +1,6 @@
 import ComputationalMathematics.Optimization.Convex.Basic
 import Mathlib.Algebra.BigOperators.Group.Finset.Basic
-import Mathlib.Data.Real.Sqrt
+import Mathlib.Analysis.Real.Sqrt
 
 /-!
 # Basic finite-dimensional optimization modeling imports

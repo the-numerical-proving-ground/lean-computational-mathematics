@@ -1,4 +1,4 @@
-import Mathlib.Data.Real.Basic
+import Mathlib.Basic.Real.Basic
 import Mathlib.Tactic
 import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.Ring
@@ -251,7 +251,7 @@ theorem matrixHornerP3Fold_infNorm_le_acc_majorant
   let tail : Fin n → Fin n → ℝ := matrixPolyP3Desc n X rest
   have hadd :
       infNorm (matAdd n term tail) ≤ infNorm term + infNorm tail := by
-    simpa [matAdd] using infNorm_add_le term tail
+    simpa [matAdd] using! infNorm_add_le term tail
   have hmul :
       infNorm term ≤ infNorm Y * infNorm (matPow n X rest.length) := by
     simpa [term] using
@@ -284,7 +284,7 @@ theorem matrixHornerP3Fold_oneNorm_le_acc_majorant
   let tail : Fin n → Fin n → ℝ := matrixPolyP3Desc n X rest
   have hadd :
       oneNorm (matAdd n term tail) ≤ oneNorm term + oneNorm tail := by
-    simpa [matAdd] using oneNorm_add_le term tail
+    simpa [matAdd] using! oneNorm_add_le term tail
   have hmul :
       oneNorm term ≤ oneNorm Y * oneNorm (matPow n X rest.length) := by
     simpa [term] using
@@ -361,7 +361,7 @@ theorem fl_matrixHornerP3Step_infNorm_error_bound
   rw [hdecomp]
   have hAdd :
       infNorm Eadd ≤ fp.u * infNorm (matAdd n Bhat A) := by
-    simpa [Eadd] using fl_matAdd_infNorm_error_bound fp n Bhat A
+    simpa [Eadd] using! fl_matAdd_infNorm_error_bound fp n Bhat A
   have hMul :
       infNorm Emul ≤ gamma fp n * infNorm Y * infNorm X := by
     simpa [Emul, Bhat, B] using
@@ -400,7 +400,7 @@ theorem fl_matrixHornerP3Step_oneNorm_error_bound
   rw [hdecomp]
   have hAdd :
       oneNorm Eadd ≤ fp.u * oneNorm (matAdd n Bhat A) := by
-    simpa [Eadd] using fl_matAdd_oneNorm_error_bound fp n Bhat A
+    simpa [Eadd] using! fl_matAdd_oneNorm_error_bound fp n Bhat A
   have hMul :
       oneNorm Emul ≤ gamma fp n * oneNorm Y * oneNorm X := by
     simpa [Emul, Bhat, B] using
@@ -452,7 +452,7 @@ theorem matrixHornerP3StepInfErrorBudget_le_acc_majorant
     calc
       infNorm (matAdd n Bhat A)
           ≤ infNorm Bhat + infNorm A := by
-            simpa [matAdd] using infNorm_add_le Bhat A
+            simpa [matAdd] using! infNorm_add_le Bhat A
       _ ≤ (1 + gamma fp n) * infNorm Yhat * infNorm X +
             infNorm A := add_le_add hBhat le_rfl
   have hfactor₁ : 0 ≤ (1 + gamma fp n) * infNorm X :=
@@ -529,7 +529,7 @@ theorem matrixHornerP3StepOneNormErrorBudget_le_acc_majorant
     calc
       oneNorm (matAdd n Bhat A)
           ≤ oneNorm Bhat + oneNorm A := by
-            simpa [matAdd] using oneNorm_add_le Bhat A
+            simpa [matAdd] using! oneNorm_add_le Bhat A
       _ ≤ (1 + gamma fp n) * oneNorm Yhat * oneNorm X +
             oneNorm A := add_le_add hBhat le_rfl
   have hfactor₁ : 0 ≤ (1 + gamma fp n) * oneNorm X :=
@@ -871,7 +871,7 @@ theorem fl_matrixHornerP3Desc_oneNorm_error_bound
       rw [hzero, matrixHornerP3ForwardOneNormErrorBudget]
       have hone_zero : oneNorm (zeroMatrix n) = 0 := by
         unfold oneNorm
-        simpa [zeroMatrix] using infNorm_zeroMatrix n
+        simpa [zeroMatrix] using! infNorm_zeroMatrix n
       exact le_of_eq hone_zero
   | cons A rest =>
       have hinit :
@@ -883,7 +883,7 @@ theorem fl_matrixHornerP3Desc_oneNorm_error_bound
         rw [hzero]
         have hone_zero : oneNorm (zeroMatrix n) = 0 := by
           unfold oneNorm
-          simpa [zeroMatrix] using infNorm_zeroMatrix n
+          simpa [zeroMatrix] using! infNorm_zeroMatrix n
         rw [hone_zero]
       simpa [fl_matrixHornerP3Desc, matrixHornerP3Desc,
         matrixHornerP3ForwardOneNormErrorBudget] using
@@ -1044,7 +1044,7 @@ theorem matrixHornerP3ForwardInfErrorBudgetFrom_le_scalar
           have hadd :
               infNorm (matrixHornerP3Step n X Y A) ≤
                 infNorm (matMul n Y X) + infNorm A := by
-            simpa [matrixHornerP3Step, matAdd] using
+            simpa [matrixHornerP3Step, matAdd] using!
               infNorm_add_le (matMul n Y X) A
           calc
             infNorm Y'
@@ -1158,7 +1158,7 @@ theorem matrixHornerP3ForwardOneNormErrorBudgetFrom_le_scalar
           have hadd :
               oneNorm (matrixHornerP3Step n X Y A) ≤
                 oneNorm (matMul n Y X) + oneNorm A := by
-            simpa [matrixHornerP3Step, matAdd] using
+            simpa [matrixHornerP3Step, matAdd] using!
               oneNorm_add_le (matMul n Y X) A
           calc
             oneNorm Y'
@@ -1224,7 +1224,7 @@ theorem matrixHornerP3ForwardOneNormErrorBudget_le_scalar
         rw [hzero]
         have hone_zero : oneNorm (zeroMatrix n) = 0 := by
           unfold oneNorm
-          simpa [zeroMatrix] using infNorm_zeroMatrix n
+          simpa [zeroMatrix] using! infNorm_zeroMatrix n
         rw [hone_zero]
       simpa [matrixHornerP3ForwardOneNormErrorBudget,
         matrixHornerP3ScalarOneNormForwardBudget] using

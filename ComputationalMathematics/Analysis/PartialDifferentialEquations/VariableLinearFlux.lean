@@ -36,6 +36,6 @@ theorem hasDerivAt_variableLinearFlux_comp
       HasDerivAt (fun ξ => state ξ j) (stateDerivative j) x :=
     (hasDerivAt_pi.mp hstate) j
   simpa only [Matrix.mulVec, dotProduct, Pi.add_apply, Finset.sum_add_distrib]
-    using HasDerivAt.fun_sum (fun j _ => (hcoefficientEntry j).mul (hstateEntry j))
+    using! HasDerivAt.fun_sum (fun j _ => (hcoefficientEntry j).mul (hstateEntry j))
 
 end NumStability

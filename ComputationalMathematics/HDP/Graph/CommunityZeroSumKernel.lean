@@ -29,10 +29,10 @@ theorem expectedAdjacency_mulVec_eq_zero_of_community_sums
     · exact Or.inl (Fin.ext h)
     · exact Or.inr (Fin.ext h)
   rcases hi with hi | hi
-  · simp only [hi, Fin.isValue, if_pos]
+  · simp only [hi, Fin.isValue, ite_eq_left]
     rw [← Finset.mul_sum, ← Finset.mul_sum, hx 0, hx 1]
     simp
-  · simp only [hi, Fin.isValue, if_pos]
+  · simp only [hi, Fin.isValue, ite_eq_left]
     rw [← Finset.mul_sum, ← Finset.mul_sum, hx 0, hx 1]
     simp
 

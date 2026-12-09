@@ -56,7 +56,7 @@ theorem sourceConstructedPivotedStoredQRSwappedPanel_active_eq_zero_of_input_eq_
   change (if (S (S i)).val < k then 0 else
       sourceConstructedPivotedStoredQRSwappedPanel fp hn hmn A k
         (S (S i)) j) = 0 at hpoint
-  rw [hSinv, if_neg (Nat.not_lt.mpr hi)] at hpoint
+  rw [hSinv, ite_eq_right (Nat.not_lt.mpr hi)] at hpoint
   exact hpoint
 /-- A zero active maximum propagates to the next constructor input. -/
 theorem sourceConstructedPivotedStoredQRActiveInput_succ_eq_zero_of_input_eq_zero
@@ -86,13 +86,13 @@ theorem sourceConstructedPivotedStoredQRActiveInput_succ_eq_zero_of_input_eq_zer
       sourceConstructedPivotedStoredQRSwappedPanel_active_eq_zero_of_input_eq_zero
         fp hn hmn A k (Nat.lt_trans (Nat.lt_succ_self k) hk1) hx
         (nextRowSwap q) hrow sourceCol (by omega)
-    simp only [sourceConstructedPivotedStoredQRActiveInput, dif_pos hk1,
+    simp only [sourceConstructedPivotedStoredQRActiveInput, dite_eq_left hk1,
       sourceConstructedActiveInput,
       sourceConstructedActivePanelPerm]
     change (if (nextRowSwap q).val < k + 1 then 0 else
       sourceConstructedPivotedStoredQRSwappedPanel fp hn hmn A (k + 1)
         (nextRowSwap q) nextCol) = 0
-    rw [if_neg hq]
+    rw [ite_eq_right hq]
     change fl_sourceConstructedPivotedStoredQRMatrixSeq fp hn hmn A (k + 1)
         (nextRowSwap q) (nextSwap nextCol) = 0
     rw [congrFun (congrFun hstep (nextRowSwap q)) sourceCol]
@@ -154,13 +154,13 @@ theorem sourceConstructedPivotedStoredQRActiveInput_succ_vecNorm2_le_appliedColu
           sourceConstructedPivotedStoredQRActiveInput fp hn hmn A (k + 1) q =
             fl_sourceConstructedPivotedStoredQRMatrixSeq fp hn hmn A (k + 1)
               (nextRowSwap q) sourceCol := by
-        simp only [sourceConstructedPivotedStoredQRActiveInput, dif_pos hk1,
+        simp only [sourceConstructedPivotedStoredQRActiveInput, dite_eq_left hk1,
           sourceConstructedActiveInput,
           sourceConstructedActivePanelPerm]
         change (if (nextRowSwap q).val < k + 1 then 0 else
           fl_sourceConstructedPivotedStoredQRMatrixSeq fp hn hmn A (k + 1)
             (nextRowSwap q) (nextSwap nextCol)) = _
-        rw [if_neg hq]
+        rw [ite_eq_right hq]
       rw [hnextInput, congrFun (congrFun hstep (nextRowSwap q)) sourceCol]
       change |fl_householderCoxHighamConstructedPanelStep fp hm k
           (pivotedQRActiveRow hmn k
@@ -180,7 +180,7 @@ theorem sourceConstructedPivotedStoredQRActiveInput_succ_vecNorm2_le_appliedColu
         simpa [x, sourceConstructedPivotedStoredQRActiveInput,
           sourceConstructedPivotedStoredQRRowSwap,
           Nat.lt_trans (Nat.lt_succ_self k) hk1] using hx
-      rw [dif_neg hxDirect]
+      rw [dite_eq_right hxDirect]
       simp only [hnotPrev, if_false, Nat.not_lt.mpr hrow, hnotPivot]
       simp [vecPermute, T, raw, b, x, currentRowSwap,
         sourceConstructedPivotedStoredQRActiveInput,

@@ -50,7 +50,7 @@ theorem cnWholeLineImplicitOperator_resolvent_apply (data : ℤ → ℝ)
         · subst j
           simp
         · have hoffset : i - j ≠ 0 := sub_ne_zero.mpr (Ne.symm hj)
-          simp only [if_neg hoffset, if_neg hj, zero_mul]
+          simp only [ite_eq_right hoffset, ite_eq_right hj, zero_mul]
       rw [heq, tsum_ite_eq]
 
 theorem cnWholeLineImplicitOperator_resolvent (data : ℤ → ℝ)

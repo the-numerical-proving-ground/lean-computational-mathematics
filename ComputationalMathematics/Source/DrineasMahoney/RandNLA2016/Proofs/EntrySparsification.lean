@@ -25,7 +25,7 @@ theorem correctedTruncatedEntryGuarantee : Targets.correctedTruncatedEntryGuaran
     apply FiniteProbability.eventProb_mono
     intro samples hgood
     exact ⟨by simpa [E, tau, algorithm1ExactTruncatedSpectralEvent,
-      elementwiseTruncatedTraceResidual, truncatedElementwiseSketch] using hgood,
+      elementwiseTruncatedTraceResidual, truncatedElementwiseSketch] using! hgood,
       truncatedElementwiseSketch_nonzero_card_le tau A (some samples)⟩
   · rw [truncatedElementwiseProbability_eventProb_of_not_pos tau A hden E,
       FiniteProbability.eventProb_atNone]
@@ -33,7 +33,7 @@ theorem correctedTruncatedEntryGuarantee : Targets.correctedTruncatedEntryGuaran
       refine ⟨?_, truncatedElementwiseSketch_nonzero_card_le tau A none⟩
       apply rectOpNorm2Le_mono (show eps / 2 ≤ eps by linarith)
       exact truncatedElementwiseSketch_none_error A (le_of_lt heps) hn hden
-    simp only [if_pos hnone]
+    simp only [ite_eq_left hnone]
     linarith
 
 end NumStability.Source.DrineasMahoney.RandNLA2016

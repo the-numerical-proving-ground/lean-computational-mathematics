@@ -18,12 +18,10 @@ theorem pressureExpansion : pressureExpansionTarget := by
   have hline : HasDerivAt
       (fun amplitude : ℝ => densityBackground + amplitude * densityPerturbation)
       densityPerturbation 0 := by
-    convert (hasDerivAt_const (0 : ℝ) densityBackground).add
-      ((hasDerivAt_id (0 : ℝ)).mul_const densityPerturbation) using 1
-    all_goals simp
+    exact HasDerivAt.const_add _ (hasDerivAt_mul_const _)
   have hpressureAt : HasDerivAt pressureLaw pressureSlope
       (densityBackground + (0 : ℝ) * densityPerturbation) := by
     simpa using hpressure
-  exact hpressureAt.comp 0 hline
+  exact HasDerivAt.comp 0 hpressureAt hline
 
 end NumStability.ConservationLaws

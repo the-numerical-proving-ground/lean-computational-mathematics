@@ -159,9 +159,9 @@ theorem flBunchTwoByTwoSolve_selected_tridiagonal (fp : FPModel)
   · intro p
     fin_cases p
     · rw [Fin.sum_univ_two]
-      simpa [ΔE, leadingTwoBlock, flBunchTwoByTwoSolve] using hrow0
+      simpa [ΔE, leadingTwoBlock, flBunchTwoByTwoSolve] using! hrow0
     · rw [Fin.sum_univ_two]
-      simpa [ΔE, leadingTwoBlock, flBunchTwoByTwoSolve] using hrow1
+      simpa [ΔE, leadingTwoBlock, flBunchTwoByTwoSolve] using! hrow1
 
 /-- No-breakdown condition for the actual schedule-local middle solve.  Only
 accepted `2 × 2` stages have a clause, requiring the computed second GEPP pivot

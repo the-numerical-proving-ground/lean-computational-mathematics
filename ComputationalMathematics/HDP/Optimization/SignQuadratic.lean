@@ -1,6 +1,6 @@
 import Mathlib.Data.Finset.Max
 import Mathlib.Data.Matrix.Basic
-import Mathlib.Data.Real.Basic
+import Mathlib.Basic.Real.Basic
 
 /-!
 # Quadratic optimization over sign vectors
@@ -48,7 +48,7 @@ noncomputable def signQuadraticMaximum {n : ℕ}
 theorem signQuadraticValue_le_maximum {n : ℕ}
     (A : Matrix (Fin n) (Fin n) ℝ) (x : SignVector n) :
     signQuadraticValue A x ≤ signQuadraticMaximum A := by
-  simpa [signQuadraticMaximum] using
+  simpa [signQuadraticMaximum] using!
     (Finset.le_sup' (signQuadraticValue A) (Finset.mem_univ x))
 
 theorem exists_signQuadraticValue_eq_maximum {n : ℕ}

@@ -1,5 +1,5 @@
 import Mathlib.Algebra.BigOperators.Fin
-import Mathlib.Data.Real.Basic
+import Mathlib.Basic.Real.Basic
 import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.NormNum
 import Mathlib.Tactic.Positivity
@@ -215,7 +215,6 @@ theorem KahanReturnedCounterexampleP5_finiteSystem_pos8 :
   norm_num [KahanReturnedCounterexampleP5Format,
     FloatingPointFormat.normalizedValue, FloatingPointFormat.signValue,
     FloatingPointFormat.betaR, zpow_neg]
-  rfl
 
 theorem KahanReturnedCounterexampleP5_finiteRoundToEvenOp_eq
     {op : BasicOp} {x y z : Real}
@@ -369,8 +368,6 @@ theorem KahanReturnedCounterexampleP5_finiteRoundToEven_90 :
     norm_num [KahanReturnedCounterexampleP5Format,
       FloatingPointFormat.minNormalMagnitude,
       FloatingPointFormat.maxFiniteMagnitude, FloatingPointFormat.betaR]
-    change (90 : Real) <= 496
-    norm_num
   · norm_num
   · norm_num
   · norm_num [FloatingPointFormat.evenMantissa]
@@ -400,8 +397,6 @@ theorem KahanReturnedCounterexampleP5_finiteRoundToEven_66 :
     norm_num [KahanReturnedCounterexampleP5Format,
       FloatingPointFormat.minNormalMagnitude,
       FloatingPointFormat.maxFiniteMagnitude, FloatingPointFormat.betaR]
-    change (66 : Real) <= 496
-    norm_num
   · norm_num
   · norm_num
   · norm_num [FloatingPointFormat.evenMantissa]
@@ -421,8 +416,6 @@ theorem KahanReturnedCounterexampleP5_finiteRoundToEven_252 :
     norm_num [KahanReturnedCounterexampleP5Format,
       FloatingPointFormat.minNormalMagnitude,
       FloatingPointFormat.maxFiniteMagnitude, FloatingPointFormat.betaR]
-    change (252 : Real) <= 496
-    norm_num
   · norm_num
   · norm_num
   · norm_num [KahanReturnedCounterexampleP5Format,
@@ -454,8 +447,6 @@ theorem KahanReturnedCounterexampleP5_finiteRoundToEven_264 :
     norm_num [KahanReturnedCounterexampleP5Format,
       FloatingPointFormat.minNormalMagnitude,
       FloatingPointFormat.maxFiniteMagnitude, FloatingPointFormat.betaR]
-    change (264 : Real) <= 496
-    norm_num
   · norm_num
   · norm_num
   · norm_num [FloatingPointFormat.evenMantissa]
@@ -485,8 +476,6 @@ theorem KahanReturnedCounterexampleP5_finiteRoundToEven_344 :
     norm_num [KahanReturnedCounterexampleP5Format,
       FloatingPointFormat.minNormalMagnitude,
       FloatingPointFormat.maxFiniteMagnitude, FloatingPointFormat.betaR]
-    change (344 : Real) <= 496
-    norm_num
   · norm_num
   · norm_num
   · norm_num [FloatingPointFormat.evenMantissa]
@@ -637,13 +626,13 @@ theorem KahanReturnedCounterexampleP5_rounding :
       KahanReturnedCounterexampleP5Format.finiteRoundToEvenOp
         BasicOp.sub 0 (-22 : Real) = 22
     exact KahanReturnedCounterexampleP5_finiteRoundToEvenOp_eq
-      (by norm_num [BasicOp.exact]; rfl)
+      (by norm_num [BasicOp.exact])
       KahanReturnedCounterexampleP5_finiteSystem_pos22
   · change
       KahanReturnedCounterexampleP5Format.finiteRoundToEvenOp
         BasicOp.add 22 (-22 : Real) = 0
     exact KahanReturnedCounterexampleP5_finiteRoundToEvenOp_eq
-      (by norm_num [BasicOp.exact]; rfl)
+      (by norm_num [BasicOp.exact])
       KahanReturnedCounterexampleP5_finiteSystem_zero
   · change
       KahanReturnedCounterexampleP5Format.finiteRoundToEvenOp
@@ -706,7 +695,7 @@ theorem KahanReturnedCounterexampleP5_rounding :
       KahanReturnedCounterexampleP5Format.finiteRoundToEvenOp
         BasicOp.add 256 (-256 : Real) = 0
     exact KahanReturnedCounterexampleP5_finiteRoundToEvenOp_eq
-      (by norm_num [BasicOp.exact]; rfl)
+      (by norm_num [BasicOp.exact])
       KahanReturnedCounterexampleP5_finiteSystem_zero
   · change
       KahanReturnedCounterexampleP5Format.finiteRoundToEvenOp
@@ -727,7 +716,7 @@ theorem KahanReturnedCounterexampleP5_rounding :
       KahanReturnedCounterexampleP5Format.finiteRoundToEvenOp
         BasicOp.sub (-352 : Real) (-352) = 0
     exact KahanReturnedCounterexampleP5_finiteRoundToEvenOp_eq
-      (by norm_num [BasicOp.exact]; rfl)
+      (by norm_num [BasicOp.exact])
       KahanReturnedCounterexampleP5_finiteSystem_zero
   · change
       KahanReturnedCounterexampleP5Format.finiteRoundToEvenOp
@@ -1276,7 +1265,7 @@ theorem KahanSuffixMajorant_propagate_of_localFacts_aux
         ih htailBudget htailLocal hnextS hmajorantStep.2
       dsimp [kahanCoupledTotalCorrectionPropagate]
       simpa [next, Nat.cast_succ, add_assoc, add_left_comm, add_comm,
-        mul_add, add_mul] using htail
+        mul_add, add_mul] using! htail
 
 /-- Corrected leading-`3*u` list propagation theorem for the local suffix
 facts. This does not close the leading-`2*u`; it is a
@@ -1843,7 +1832,7 @@ theorem KahanSuffixCounterexampleStep1_localFacts
     KahanCoupledCoeffStep.correctionResidualCoeff]
   constructor
   · norm_num
-    exact mul_nonneg (by norm_num : (0 : Real) <= 3) (sq_nonneg u)
+    positivity
   constructor
   · rw [abs_of_nonneg (by nlinarith [hu0, sq_nonneg u])]
     nlinarith [sq_nonneg u]

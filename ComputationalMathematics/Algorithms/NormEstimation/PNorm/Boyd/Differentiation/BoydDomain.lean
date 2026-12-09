@@ -10,10 +10,10 @@ import Mathlib.Analysis.Calculus.LocalExtr.Basic
 import Mathlib.Analysis.InnerProductSpace.NormPow
 import Mathlib.Analysis.InnerProductSpace.Rayleigh
 import Mathlib.Analysis.Normed.Algebra.GelfandFormula
-import Mathlib.Analysis.Seminorm
+import Mathlib.Analysis.Normed.Module.Seminorm.Basic
 import Mathlib.Analysis.SpecialFunctions.Sqrt
 import Mathlib.Data.Fintype.BigOperators
-import Mathlib.Data.Real.Basic
+import Mathlib.Basic.Real.Basic
 import Mathlib.LinearAlgebra.Matrix.Irreducible.Defs
 import Mathlib.Order.Fin.Basic
 import Mathlib.Tactic.FieldSimp
@@ -80,66 +80,16 @@ theorem differentiableAt_realLpGradient_of_two_le {n : ℕ} {p : ℝ}
       (fun t : ℝ => |t| ^ (p - 2) * t) (x i) :=
     (hasDerivAt_abs_rpow_sub_two_mul_self_of_two_le p (x i) hp2).differentiableAt
   have hcomp := hfactor.comp x hcoord
-  simpa [Function.comp_def] using hscale.mul hcomp
+  simpa [Function.comp_def] using! hscale.mul hcomp
 
 /-- Directional formula for the normalized gradient on the completed
 `p >= 2` domain. -/
 theorem realLpGradient_line_hasDerivAt_of_two_le {n : ℕ} {p : ℝ}
     (hp : 1 < p) (hp2 : 2 ≤ p) (x h : Fin n → ℝ) (hx : x ≠ 0) :
     HasDerivAt (fun t : ℝ => realLpGradient p (fun i => x i + t * h i))
-      (realLpGradientDirectional p x h) 0 := by
-  let S : ℝ := realLpPowerSum p x
-  let D : ℝ := boydWeightedPair p x x h
-  have hsum : HasDerivAt
-      (fun t : ℝ => realLpPowerSum p (fun i => x i + t * h i))
-      (p * D) 0 := by
-    unfold realLpPowerSum
-    have hterms : ∀ i ∈ (Finset.univ : Finset (Fin n)),
-        HasDerivAt (fun t : ℝ => |x i + t * h i| ^ p)
-          (p * |x i| ^ (p - 2) * x i * h i) 0 := by
-      intro i _hi
-      have hline : HasDerivAt (fun t : ℝ => x i + t * h i) (h i) 0 := by
-        have hline' := (hasDerivAt_const (x := (0 : ℝ)) (x i)).add
-          ((hasDerivAt_id (𝕜 := ℝ) 0).const_mul (h i))
-        convert hline' using 1
-        · funext t
-          simp only [Pi.add_apply, id_eq]
-          ring
-        · ring
-      have hbase : HasDerivAt (fun u : ℝ => |u| ^ p)
-          (p * |x i| ^ (p - 2) * x i) (x i + 0 * h i) := by
-        simpa using hasDerivAt_abs_rpow (x i) hp
-      convert hbase.comp 0 hline using 1
-    convert HasDerivAt.fun_sum hterms using 1
-    unfold D boydWeightedPair
-    rw [Finset.mul_sum]
-    apply Finset.sum_congr rfl
-    intro i _hi
-    ring
-  have hSpos : 0 < S := realLpPowerSum_pos hp hx
-  have hscale := hsum.rpow_const
-    (p := p⁻¹ - 1) (Or.inl (by simpa [S] using ne_of_gt hSpos))
-  apply hasDerivAt_pi.2
-  intro i
-  have hline : HasDerivAt (fun t : ℝ => x i + t * h i) (h i) 0 := by
-    have hline' := (hasDerivAt_const (x := (0 : ℝ)) (x i)).add
-      ((hasDerivAt_id (𝕜 := ℝ) 0).const_mul (h i))
-    convert hline' using 1
-    · funext t
-      simp only [Pi.add_apply, id_eq]
-      ring
-    · ring
-  have hbase : HasDerivAt (fun t : ℝ => |t| ^ (p - 2) * t)
-      ((p - 1) * |x i| ^ (p - 2)) (x i + 0 * h i) := by
-    simpa using hasDerivAt_abs_rpow_sub_two_mul_self_of_two_le p (x i) hp2
-  have hcoord := hbase.comp 0 hline
-  have hprod := hscale.mul hcoord
-  convert hprod using 1
-  unfold realLpGradientDirectional
-  simp only [Function.comp_apply, zero_mul, add_zero]
-  unfold D
-  field_simp [ne_of_gt (zero_lt_one.trans hp)]
-  ring
+      (realLpGradientDirectional p x h) 0 :=
+  realLpGradient_line_hasDerivAt_of_factors hp x h hx
+    (fun i => hasDerivAt_abs_rpow_sub_two_mul_self_of_two_le p (x i) hp2)
 
 /-- The actual Fréchet derivative action on the completed `p >= 2` domain. -/
 theorem fderiv_realLpGradient_apply_of_two_le {n : ℕ} {p : ℝ}

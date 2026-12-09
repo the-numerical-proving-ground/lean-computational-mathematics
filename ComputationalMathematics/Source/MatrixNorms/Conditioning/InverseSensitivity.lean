@@ -367,7 +367,7 @@ theorem mixedInverseAmbientRelativeAmplificationRadiusSup_tendsto_conditionNumbe
     have hs := Classical.choose_spec hi
     have heq : Bmap i = Classical.choose hi := by
       dsimp [Bmap]
-      rw [dif_pos hi]
+      rw [dite_eq_left hi]
     simpa [heq] using hs
   have hBlin : Filter.Eventually
       (fun i => IsComplexVectorMapLinear (Bmap i)) l := by

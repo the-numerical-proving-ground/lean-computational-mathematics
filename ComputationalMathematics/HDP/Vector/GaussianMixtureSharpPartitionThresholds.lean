@@ -89,7 +89,7 @@ theorem exists_canonicalEstimatedScale_partition_four_exp_tail_of_signal_noise_l
   have hcovarianceTail : μ.real covarianceBad ≤ 2 * Real.exp (-(n : ℝ)) := by
     simpa only [μ, covarianceBad, q, delta, rNoise, X,
       NumStability.HDP.Vector.EuclideanSpectralClustering.sampleSecondMoment,
-      populationSecondMoment] using (hcovariance hm hn mean)
+      populationSecondMoment] using! (hcovariance hm hn mean)
   have hidealTail : μ.real idealBad ≤ 2 * Real.exp (-(n : ℝ)) := by
     have htail := canonicalIdealMarginErrorCount_hoeffding hm mean hmean hidealScale
     have hraw : μ.real idealBad ≤ Real.exp (-2 * (m : ℝ) *
@@ -237,7 +237,7 @@ theorem exists_canonicalEstimatedScale_partition_four_exp_tail_of_sharp_covarian
   have hcovarianceTail : μ.real covarianceBad ≤ 2 * Real.exp (-(n : ℝ)) := by
     simpa only [μ, covarianceBad, q, delta, rNoise, X,
       NumStability.HDP.Vector.EuclideanSpectralClustering.sampleSecondMoment,
-      populationSecondMoment] using (hcovariance hm hn mean)
+      populationSecondMoment] using! (hcovariance hm hn mean)
   have hidealTail : μ.real idealBad ≤ 2 * Real.exp (-(n : ℝ)) := by
     have htail := canonicalIdealMarginErrorCount_half_fraction_dimension_tail
       (m := m) mean hmean epsilon hidealScale hidealThreshold

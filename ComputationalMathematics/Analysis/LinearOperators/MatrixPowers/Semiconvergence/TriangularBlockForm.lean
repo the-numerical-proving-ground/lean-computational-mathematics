@@ -255,11 +255,11 @@ noncomputable def scaleVec (n r : ℕ) (p : Fin n → ℝ) : Fin n → ℝ :=
 
 theorem scaleVec_top (n r : ℕ) (p : Fin n → ℝ) {i : Fin n} (hi : (i : ℕ) < r) :
     scaleVec n r p i = 1 := by
-  unfold scaleVec; rw [if_pos hi]
+  unfold scaleVec; rw [ite_eq_left hi]
 
 theorem scaleVec_bot (n r : ℕ) (p : Fin n → ℝ) {i : Fin n} (hi : ¬(i : ℕ) < r) :
     scaleVec n r p i = p i := by
-  unfold scaleVec; rw [if_neg hi]
+  unfold scaleVec; rw [ite_eq_right hi]
 
 theorem scaleVec_pos (n r : ℕ) {p : Fin n → ℝ} (hp : ∀ i, 0 < p i) (i : Fin n) :
     0 < scaleVec n r p i := by
@@ -342,7 +342,7 @@ noncomputable def compBlock (n r : ℕ) (C : Fin n → Fin n → ℝ) :
 
 theorem compBlock_eq (n r : ℕ) (C : Fin n → Fin n → ℝ) {l k : Fin n}
     (hl : ¬(l : ℕ) < r) (hk : ¬(k : ℕ) < r) : compBlock n r C l k = C l k := by
-  unfold compBlock; rw [if_neg (not_or.mpr ⟨hl, hk⟩)]
+  unfold compBlock; rw [ite_eq_right (not_or.mpr ⟨hl, hk⟩)]
 
 /-- `compBlock` is upper-triangular (`0` below the diagonal) whenever `C` is
     upper-triangular on the complement.  Off the complement it is `0`; on the
@@ -353,8 +353,8 @@ theorem compBlock_upperTriangular (n r : ℕ) (C : Fin n → Fin n → ℝ)
     (l k : Fin n) (hlk : (k : ℕ) < (l : ℕ)) : compBlock n r C l k = 0 := by
   unfold compBlock
   by_cases h : (l : ℕ) < r ∨ (k : ℕ) < r
-  · rw [if_pos h]
-  · rw [if_neg h]
+  · rw [ite_eq_left h]
+  · rw [ite_eq_right h]
     obtain ⟨hl, hk⟩ := not_or.mp h
     exact hCupper l k hl hk hlk
 
@@ -366,8 +366,8 @@ theorem compBlock_diag_le (n r : ℕ) (C : Fin n → Fin n → ℝ) {ρ : ℝ} (
     (k : Fin n) : |compBlock n r C k k| ≤ ρ := by
   unfold compBlock
   by_cases h : (k : ℕ) < r ∨ (k : ℕ) < r
-  · rw [if_pos h, abs_zero]; exact hρ0
-  · rw [if_neg h]
+  · rw [ite_eq_left h, abs_zero]; exact hρ0
+  · rw [ite_eq_right h]
     obtain ⟨hk, _⟩ := not_or.mp h
     exact hCdiag k hk
 

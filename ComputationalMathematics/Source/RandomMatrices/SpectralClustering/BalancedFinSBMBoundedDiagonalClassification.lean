@@ -52,7 +52,7 @@ theorem exists_all_unit_bounded_diagonal_binary_classification_tail :
   let μ : ℝ := min (θ.q : ℝ) ((θ.p : ℝ) - (θ.q : ℝ))
   let D := BalancedFinSBM.population k θ.p θ.q
   let hD := BalancedFinSBM.population_hermitian k θ.p θ.q
-  let b := NumStability.hermitianOrderedEigenbasis hD ⟨1, hn⟩
+  let b := SpectralClustering.secondEigenvector D hD hn
   have hb : SpectralClustering.IsSecondOrderedEigenvector D hn b := by
     exact SpectralClustering.secondEigenvector_completeOrderedCertificate D hD hn
   have hqR : (0 : ℝ) < θ.q := by exact_mod_cast hq
@@ -77,7 +77,7 @@ theorem exists_all_unit_bounded_diagonal_binary_classification_tail :
       intro i
       have hi := congrFun hscale i
       change Real.sqrt (n : ℝ) * b i = 1 * BalancedFinSBM.communitySign k i at hi
-      simpa only [one_mul] using hi
+      simpa only [one_mul] using! hi
   obtain ⟨u, hu, hsignal⟩ := horiented
   have hcompare : μ / 2 ≤ min (((θ.p : ℝ) - θ.q) / 2) θ.q := by
     dsimp [μ]

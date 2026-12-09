@@ -241,19 +241,19 @@ lemma exists_orthogonal_frame (W : Submodule ℝ (Fin n → ℝ)) (d : ℕ)
     with hv
   have hcard : finrank ℝ (EuclideanSpace ℝ (Fin n)) = Fintype.card (Fin n) := by simp
   -- `s.restrict v` is orthonormal
-  have horth : Orthonormal ℝ (s.restrict v) := by
+  have horth : Orthonormal ℝ (s.domRestrict v) := by
     rw [orthonormal_iff_ite]
     rintro ⟨i, hi_mem⟩ ⟨j, hj_mem⟩
     have hi : (i : ℕ) < d := hi_mem
     have hj : (j : ℕ) < d := hj_mem
-    simp only [Set.restrict_apply, hv, dif_pos hi, dif_pos hj]
+    simp only [Set.domRestrict_apply, hv, dite_eq_left hi, dite_eq_left hj]
     rw [← Submodule.coe_inner, orthonormal_iff_ite.mp bW.orthonormal]
     have hiff : ((⟨(i : ℕ), hi⟩ : Fin d) = ⟨(j : ℕ), hj⟩)
         ↔ ((⟨i, hi_mem⟩ : ↥s) = ⟨j, hj_mem⟩) := by
       rw [Fin.mk.injEq, Subtype.mk.injEq, Fin.val_eq_val]
     by_cases hcase : (⟨i, hi_mem⟩ : ↥s) = ⟨j, hj_mem⟩
-    · rw [if_pos hcase, if_pos (hiff.mpr hcase)]
-    · rw [if_neg hcase, if_neg (fun h => hcase (hiff.mp h))]
+    · rw [ite_eq_left hcase, ite_eq_left (hiff.mpr hcase)]
+    · rw [ite_eq_right hcase, ite_eq_right (fun h => hcase (hiff.mp h))]
   -- extend to an orthonormal basis of the whole space
   obtain ⟨b, hb⟩ := horth.exists_orthonormalBasis_extension_of_card_eq hcard
   -- the matrix
@@ -271,7 +271,7 @@ lemma exists_orthogonal_frame (W : Submodule ℝ (Fin n → ℝ)) (d : ℕ)
     rw [hcol]
     have hbc : b c = v c := hb c (by simp [hs, hc])
     rw [hbc]
-    simp only [hv, dif_pos hc]
+    simp only [hv, dite_eq_left hc]
     -- `↑(bW ⟨c,·⟩) ∈ WE`, so `euclEquiv (↑(bW⟨c,·⟩)) ∈ W`
     have hmemWE : ((bW ⟨(c : ℕ), hc⟩ : WE) : EuclideanSpace ℝ (Fin n)) ∈ WE :=
       (bW ⟨(c : ℕ), hc⟩).2
@@ -288,7 +288,7 @@ lemma exists_orthogonal_frame (W : Submodule ℝ (Fin n → ℝ)) (d : ℕ)
       funext k
       rw [hQdef, Module.Basis.toMatrix_apply]
       have hbc : b c = v c := hb c (by simp [hs, hc])
-      simp only [OrthonormalBasis.coe_toBasis, hbc, hv, dif_pos hc]
+      simp only [OrthonormalBasis.coe_toBasis, hbc, hv, dite_eq_left hc]
       rfl
     -- rewrite the range of generators as an image
     have hrange : (Set.range (fun c : {c : Fin n // (c : ℕ) < d} => (fun k => Q k c.1)))

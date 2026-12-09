@@ -39,7 +39,7 @@ theorem gaussianHeatFlow_zero (diffusion space time : ℝ) :
 theorem gaussianHeatFlow_const (diffusion space time value : ℝ)
     (hdiffusion : 0 < diffusion) (htime : 0 < time) :
     gaussianHeatFlow diffusion (fun _ : ℝ => value) space time = value := by
-  simp only [gaussianHeatFlow, if_pos htime, integral_mul_const,
+  simp only [gaussianHeatFlow, ite_eq_left htime, integral_mul_const,
     integral_gaussianHeatKernel_sub diffusion time space hdiffusion htime, one_mul]
 
 theorem abs_gaussianHeatFlow_le_norm (diffusion space time : ℝ)
@@ -56,7 +56,7 @@ theorem abs_gaussianHeatFlow_le_norm (diffusion space time : ℝ)
     exact mul_le_mul_of_nonneg_left (initial.norm_coe_le_norm location)
       (gaussianHeatKernel_pos diffusion time (space - location) hdiffusion htime).le
   have h := norm_integral_le_of_norm_le (hk.mul_const ‖initial‖) hbound
-  simpa only [gaussianHeatFlow, if_pos htime, Real.norm_eq_abs, integral_mul_const,
+  simpa only [gaussianHeatFlow, ite_eq_left htime, Real.norm_eq_abs, integral_mul_const,
     integral_gaussianHeatKernel_sub diffusion time space hdiffusion htime, one_mul] using h
 
 /-- A nonnegative continuous profile that is positive somewhere has positive
@@ -70,7 +70,7 @@ theorem gaussianHeatFlow_pos (diffusion space time location : ℝ)
     continuous_iff_continuousAt.mpr (fun displacement =>
       (hasDerivAt_gaussianHeatKernel_space diffusion time displacement
         hdiffusion htime).continuousAt)
-  rw [gaussianHeatFlow, if_pos htime]
+  rw [gaussianHeatFlow, ite_eq_left htime]
   apply integral_pos_of_integrable_nonneg_nonzero
     ((hkernel.comp (continuous_const.sub continuous_id)).mul initial.continuous)
     (integrable_gaussianHeatFlow_integrand diffusion space time initial hdiffusion htime)

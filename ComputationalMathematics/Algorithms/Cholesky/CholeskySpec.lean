@@ -1,8 +1,8 @@
 import Mathlib.Algebra.BigOperators.Field
 import Mathlib.Algebra.BigOperators.Group.Finset.Basic
 import Mathlib.Algebra.Order.BigOperators.Group.Finset
-import Mathlib.Data.Real.Basic
-import Mathlib.Data.Real.Sqrt
+import Mathlib.Basic.Real.Basic
+import Mathlib.Analysis.Real.Sqrt
 import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.Ring
 import ComputationalMathematics.Algorithms.LU.GaussianElimination
@@ -175,7 +175,7 @@ theorem cholesky_existence (n : ℕ) (A : Fin n → Fin n → ℝ)
       · subst hi; exact absurd hij (Nat.not_lt_zero _)
       · by_cases hj : j = 0
         · simp [hi, hj]
-        · simp only [dif_neg hi, dif_neg hj]
+        · simp only [dite_eq_right hi, dite_eq_right hj]
           exact hR₁.R_upper _ _ (by
             have := Fin.val_pred j hj
             have := Fin.val_pred i hi

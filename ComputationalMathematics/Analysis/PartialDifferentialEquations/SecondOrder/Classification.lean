@@ -3,7 +3,7 @@ SPDX-License-Identifier: MIT
 -/
 
 import Mathlib.Algebra.QuadraticDiscriminant
-import Mathlib.Data.Real.Basic
+import Mathlib.Basic.Real.Basic
 import Mathlib.Tactic.Positivity
 
 /-!

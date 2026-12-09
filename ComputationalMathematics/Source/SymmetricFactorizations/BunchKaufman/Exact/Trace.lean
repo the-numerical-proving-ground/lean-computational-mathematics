@@ -468,7 +468,7 @@ theorem nonempty_exactBunchKaufmanTrace :
         Nonempty (ExactBunchKaufmanPivotTrace A) := by
   intro n
   induction n using Nat.strong_induction_on with
-  | h n ih =>
+  | ind n ih =>
       intro A hA
       cases n with
       | zero => exact ⟨.nil A⟩

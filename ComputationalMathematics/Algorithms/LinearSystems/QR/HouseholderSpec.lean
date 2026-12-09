@@ -7,8 +7,8 @@
 -- β = 2/(vᵀv). Applying P to a vector in floating-point yields
 -- ŷ = (P + ΔP)b with ‖ΔP‖_F bounded.
 
-import Mathlib.Data.Real.Basic
-import Mathlib.Data.Real.Sqrt
+import Mathlib.Basic.Real.Basic
+import Mathlib.Analysis.Real.Sqrt
 import Mathlib.Algebra.BigOperators.Group.Finset.Basic
 import Mathlib.Algebra.Order.BigOperators.Group.Finset
 import Mathlib.Tactic.Linarith

@@ -34,7 +34,7 @@ theorem pow_div_pow_le_choose {n r : ℕ} (hr : 0 < r) (hrn : r ≤ n) :
       ∏ i ∈ Finset.range r,
           ((n : ℝ) / (r : ℝ) * ((r - i : ℕ) : ℝ)) ≤
         ∏ i ∈ Finset.range r, ((n - i : ℕ) : ℝ) := by
-    exact Finset.prod_le_prod
+    exact Finset.prod_le_prod₀
       (fun i hi ↦ mul_nonneg (by positivity) (by positivity)) hfactor
   have hleft :
       ∏ i ∈ Finset.range r,

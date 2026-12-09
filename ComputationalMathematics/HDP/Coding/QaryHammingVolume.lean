@@ -162,7 +162,7 @@ private theorem qary_card_le_card_mul_volume_of_cover {q n m : ℕ}
     simp [QaryWord]
   rw [hword, Fintype.card_prod, card_qaryBoundedSupportData,
     sum_bounded_supports] at hcard
-  simpa [← Nat.card_coe_set_eq, Nat.card_eq_fintype_card] using hcard
+  simpa only [← Nat.card_coe_set_eq, Nat.card_eq_fintype_card] using hcard
 
 /-- Maximal separation covers the whole cube, giving the finite-alphabet
 Gilbert--Varshamov counting inequality with the coarse ball bound. -/

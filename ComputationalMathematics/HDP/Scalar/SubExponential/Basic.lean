@@ -419,7 +419,7 @@ lemma exp_abs_remainder_series (y : ℝ) :
       intro a b hab
       change a + 2 = b + 2 at hab
       exact Nat.add_right_cancel hab
-    simpa [f] using hsum.comp_injective hinj
+    exact hsum.comp_injective hinj
 
 lemma mgfRemainderTerm_lintegral_le_geom
     {Ω : Type*} [MeasurableSpace Ω] {μ : Measure Ω} {X : Ω → ℝ} {K lam : ℝ}
@@ -453,7 +453,7 @@ lemma mgfRemainder_lintegral_le
       intro a b hab
       change a + 2 = b + 2 at hab
       exact Nat.add_right_cancel hab
-    simpa using hsum.comp_injective hinj
+    exact hsum.comp_injective hinj
   have hterm_sum :
       (∑' n : ℕ, ∫⁻ ω, mgfRemainderTerm X lam n ω ∂μ) ≤
         ∑' n : ℕ, ENNReal.ofReal (q ^ (n + 2)) := by
@@ -532,7 +532,7 @@ lemma mgfRemainder_integrable
     Integrable (mgfRemainder X lam) μ := by
   have hlin : Integrable (fun ω => |lam| * |X ω|) μ :=
     hX.norm.const_mul |lam|
-  simpa [mgfRemainder] using (hExp.sub (integrable_const 1)).sub hlin
+  exact (hExp.sub (integrable_const 1)).sub hlin
 
 /-! If all moments grow linearly, the centered MGF has a quadratic local
 bound.  The proof expands the exponential at order two, bounds the absolute
@@ -1393,7 +1393,7 @@ lemma remark279_exp_mgf_lt_one {lam : ℝ} (hl : lam < 1) :
       (integrableOn_Ici_iff_integrableOn_Ioi).2 hIoi
     have hInd : Integrable ((Ici (0 : ℝ)).indicator g) volume :=
       hIci.integrable_indicator measurableSet_Ici
-    simpa [g, Set.indicator, mem_setOf_eq] using hInd
+    simpa [g, Set.indicator] using! hInd
   have hInt : Integrable (fun x : ℝ => Real.exp (lam * x)) (expMeasure 1) := by
     change Integrable (fun x : ℝ => Real.exp (lam * x))
       (volume.withDensity (ProbabilityTheory.exponentialPDF 1))
@@ -1471,6 +1471,7 @@ lemma powerOrliczIntegral_eq
     (ψ : OrliczFunction) (μ : Measure Ω) (X : Ω → ℝ)
     (p : NNReal) (hp : 0 < p)
     (hψ : ∀ x : ℝ, 0 ≤ x → ψ x = x ^ (p : ℝ))
+    (hX : AEStronglyMeasurable X μ)
     {t : ℝ≥0∞} (ht0 : t ≠ 0) (htTop : t ≠ ∞) :
     orliczIntegral ψ μ X t =
       (eLpNorm X (p : ℝ≥0∞) μ / t) ^ (p : ℝ) := by
@@ -1485,7 +1486,7 @@ lemma powerOrliczIntegral_eq
     rw [hψ _ (div_nonneg (abs_nonneg _) htR.le)]
     rw [← ENNReal.ofReal_rpow_of_nonneg (div_nonneg (abs_nonneg _) htR.le) hpR0]
     rw [ENNReal.ofReal_div_of_pos htR]
-    rw [← ofReal_norm_eq_enorm]
+    rw [← ofReal_norm]
     simp only [Real.norm_eq_abs]
     rw [ENNReal.div_rpow_of_nonneg _ _ hpR0]
     rw [ENNReal.ofReal_toReal htTop]
@@ -1515,7 +1516,7 @@ lemma powerOrliczIntegral_eq
   rw [mul_comm (eLpNorm X (p : ℝ≥0∞) μ) t⁻¹]
   rw [← ENNReal.div_eq_inv_mul]
   rw [ENNReal.div_rpow_of_nonneg _ _ hpR0]
-  have hLp := eLpNorm_eq_lintegral_rpow_enorm_toReal hpE0 hpETop (f := X) (μ := μ)
+  have hLp := eLpNorm_eq_lintegral_rpow_eNorm_toReal hpE0 hpETop hX
   have hLp' : eLpNorm X (p : ℝ≥0∞) μ =
       (∫⁻ a, ‖X a‖ₑ ^ (p : ℝ) ∂μ) ^ (p : ℝ)⁻¹ := by
     simpa [one_div] using hLp
@@ -1534,7 +1535,8 @@ theorem powerOrliczGauge_eq_eLpNorm
     {Ω : Type*} [MeasurableSpace Ω]
     (ψ : OrliczFunction) (μ : Measure Ω) (X : Ω → ℝ)
     (p : NNReal) (hp : 0 < p)
-    (hψ : ∀ x : ℝ, 0 ≤ x → ψ x = x ^ (p : ℝ)) :
+    (hψ : ∀ x : ℝ, 0 ≤ x → ψ x = x ^ (p : ℝ))
+    (hX : AEStronglyMeasurable X μ) :
     orliczGauge ψ μ X = eLpNorm X (p : ℝ≥0∞) μ := by
   have hpR : 0 < (p : ℝ) := by exact_mod_cast hp
   let L : ℝ≥0∞ := eLpNorm X (p : ℝ≥0∞) μ
@@ -1543,7 +1545,7 @@ theorem powerOrliczGauge_eq_eLpNorm
     intro t ht
     rcases ht with ⟨ht0, htTop, hInt⟩
     have hpow : (L / t) ^ (p : ℝ) ≤ 1 := by
-      rw [← powerOrliczIntegral_eq ψ μ X p hp hψ ht0 htTop]
+      rw [← powerOrliczIntegral_eq ψ μ X p hp hψ hX ht0 htTop]
       exact hInt
     have hpow' : (L / t) ^ (p : ℝ) ≤ (1 : ℝ≥0∞) ^ (p : ℝ) := by
       simpa using hpow
@@ -1567,7 +1569,7 @@ theorem powerOrliczGauge_eq_eLpNorm
       have ht0 : t ≠ 0 := ne_of_gt ht
       apply sInf_le
       refine ⟨ht0, htTop, ?_⟩
-      rw [powerOrliczIntegral_eq ψ μ X p hp hψ ht0 htTop]
+      rw [powerOrliczIntegral_eq ψ μ X p hp hψ hX ht0 htTop]
       have hLzero : eLpNorm X (p : ℝ≥0∞) μ = 0 := by simpa [L] using hL0
       simp [hLzero, hpR]
     · have hL0' : L ≠ 0 := hL0
@@ -1575,7 +1577,7 @@ theorem powerOrliczGauge_eq_eLpNorm
       have hLtop' : eLpNorm X (p : ℝ≥0∞) μ ≠ ∞ := by simpa [L] using hLtop
       have hLmem : orliczAdmissible ψ μ X L := by
         refine ⟨hL0', hLtop, ?_⟩
-        rw [powerOrliczIntegral_eq ψ μ X p hp hψ hL0' hLtop]
+        rw [powerOrliczIntegral_eq ψ μ X p hp hψ hX hL0' hLtop]
         rw [ENNReal.div_self hL0'' hLtop']
         simp
       exact sInf_le hLmem
@@ -1588,21 +1590,22 @@ theorem powerOrliczMember_iff_memLp
     (hψ : ∀ x : ℝ, 0 ≤ x → ψ x = x ^ (p : ℝ))
     (hX : AEStronglyMeasurable X μ) :
     orliczMember ψ μ X ↔ MemLp X (p : ℝ≥0∞) μ := by
-  rw [orliczMember, powerOrliczGauge_eq_eLpNorm ψ μ X p hp hψ]
-  simp [MemLp, hX]
+  rw [orliczMember, powerOrliczGauge_eq_eLpNorm ψ μ X p hp hψ hX]
+  rfl
 
 theorem powerOrliczCoincidence :
     ∀ {Ω : Type*} [MeasurableSpace Ω]
       (ψ : OrliczFunction) (μ : Measure Ω) (p : NNReal),
       0 < p →
       (∀ x : ℝ, 0 ≤ x → ψ x = x ^ (p : ℝ)) →
-      (∀ X : Ω → ℝ, orliczGauge ψ μ X = eLpNorm X (p : ℝ≥0∞) μ) ∧
+      (∀ X : Ω → ℝ, AEStronglyMeasurable X μ →
+        orliczGauge ψ μ X = eLpNorm X (p : ℝ≥0∞) μ) ∧
       (∀ X : Ω → ℝ, AEStronglyMeasurable X μ →
         (orliczMember ψ μ X ↔ MemLp X (p : ℝ≥0∞) μ)) := by
   intro Ω _ ψ μ p hp hψ
   constructor
-  · intro X
-    exact powerOrliczGauge_eq_eLpNorm ψ μ X p hp hψ
+  · intro X hX
+    exact powerOrliczGauge_eq_eLpNorm ψ μ X p hp hψ hX
   · intro X hX
     exact powerOrliczMember_iff_memLp ψ μ X p hp hψ hX
 
@@ -1708,11 +1711,10 @@ lemma psiTwoOrliczFunction_integral_add_one
   calc
     orliczIntegral psiTwoOrliczFunction μ X t + 1 =
         (∫⁻ ω, g ω ∂μ) + 1 := by
-          congr 1
-          simp only [orliczIntegral, psiTwoOrliczFunction, g, f]
-          congr 1
-          funext ω
-          congr 2
+          refine congrArg (fun v : ℝ≥0∞ => v + 1) (lintegral_congr ?_)
+          intro ω
+          change ENNReal.ofReal (Real.exp ((|X ω| / t.toReal) ^ 2) - 1) =
+            ENNReal.ofReal (Real.exp (X ω ^ 2 / t.toReal ^ 2) - 1)
           rw [div_pow, sq_abs]
     _ = ∫⁻ ω, (g ω + 1) ∂μ := by
           symm
@@ -1952,7 +1954,7 @@ theorem psiOneGauge_map
     · rintro ⟨_, ht0, htTop, hMapInt, hMapBound⟩
       refine ⟨hf, ht0, htTop, ?_, ?_⟩
       · have : Integrable (g ∘ f) μ := hInt.1 (by simpa [g] using hMapInt)
-        simpa [g, Function.comp_apply] using this
+        exact this
       · have : (∫ ω, g (f ω) ∂μ) ≤ 2 := by
           rw [← hIntegral]
           simpa [g] using hMapBound
@@ -1960,7 +1962,7 @@ theorem psiOneGauge_map
     · rintro ⟨_, ht0, htTop, hCompInt, hCompBound⟩
       refine ⟨measurable_id, ht0, htTop, ?_, ?_⟩
       · apply hInt.2
-        simpa [g, Function.comp_apply] using hCompInt
+        exact hCompInt
       · rw [hIntegral]
         simpa [g] using hCompBound
   unfold PsiOneGauge
@@ -1996,7 +1998,7 @@ noncomputable def psiOneOrliczFunction : OrliczFunction :=
     map_zero := by norm_num
     tendsto_atTop := by
       have hexp : Tendsto Real.exp atTop atTop := Real.tendsto_exp_atTop
-      simpa using hexp.atTop_add (tendsto_const_nhds :
+      simpa [sub_eq_add_neg] using! hexp.atTop_add (tendsto_const_nhds :
         Tendsto (fun _ : ℝ => (-1 : ℝ)) atTop (𝓝 (-1))) }
 
 lemma psiOneOrliczFunction_integral_add_one

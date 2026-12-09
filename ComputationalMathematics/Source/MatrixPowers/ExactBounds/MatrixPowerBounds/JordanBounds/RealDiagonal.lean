@@ -3,7 +3,7 @@ import Mathlib.Algebra.BigOperators.Ring.Finset
 import Mathlib.Algebra.Order.BigOperators.Group.Finset
 import Mathlib.Analysis.SpecificLimits.Basic
 import Mathlib.Data.Fintype.BigOperators
-import Mathlib.Data.Real.Basic
+import Mathlib.Basic.Real.Basic
 import Mathlib.Tactic.FieldSimp
 import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.Ring
@@ -858,9 +858,9 @@ theorem upper_real_diagonalizable (n : ℕ) (hn : 0 < n)
   rw [matPow_similarity n A X X_inv J hXr hXl hsim k]
   have hJk : infNorm (matPow n J k) ≤ ρ ^ k := by
     refine infNorm_diagonal_le _ (pow_nonneg hρ0 k)
-      (fun i j hij => by rw [matPow_diagonal n J hdiag k i j, if_neg hij])
+      (fun i j hij => by rw [matPow_diagonal n J hdiag k i j, ite_eq_right hij])
       (fun i => ?_)
-    rw [matPow_diagonal n J hdiag k i i, if_pos rfl]
+    rw [matPow_diagonal n J hdiag k i i, ite_eq_left rfl]
     calc |J i i ^ k| = |J i i| ^ k := abs_pow _ _
       _ ≤ ρ ^ k := pow_le_pow_left₀ (abs_nonneg _) (hlam i) k
   calc infNorm (matMul n X (matMul n (matPow n J k) X_inv))

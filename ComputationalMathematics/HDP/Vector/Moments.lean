@@ -24,7 +24,7 @@ theorem expectation_vecNorm2Sq_eq_card
     (hSecond : ∀ i, (∫ ω, (X i ω) ^ 2 ∂μ) = 1) :
     (∫ ω, NumStability.vecNorm2Sq (fun i => X i ω) ∂μ) = n := by
   unfold NumStability.vecNorm2Sq
-  rw [integral_finset_sum Finset.univ]
+  rw [integral_finsetSum Finset.univ]
   · simp [hSecond]
   · intro i _hi
     exact hX i

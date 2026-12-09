@@ -15,6 +15,7 @@ import Mathlib.Probability.Distributions.Cauchy
 import Mathlib.Analysis.SpecialFunctions.NonIntegrable
 import Mathlib.Analysis.SpecialFunctions.Pow.Integral
 import Mathlib.Tactic
+import ComputationalMathematics.Analysis.Probability.MathlibCompatibility
 
 /-!
 # Expectation and variance
@@ -28,7 +29,7 @@ in the centered-variable API, since the suppresses it.
 noncomputable section
 
 open MeasureTheory
-open Probability
+open ProbabilityTheory
 
 namespace NumStability.HDP.Scalar.Preliminaries
 
@@ -479,11 +480,9 @@ theorem signedLayerCakeCorrectedSignedTailFormula
   have hInt' : Integrable X μ :=
     ⟨hX.aestronglyMeasurable, hInt.hasFiniteIntegral⟩
   have hintpos : Integrable (fun ω => max (X ω) 0) μ := by
-    have h' := hInt'.real_toNNReal
-    convert h' using 1
+    simpa only [Real.coe_toNNReal'] using hInt'.real_toNNReal
   have hintneg : Integrable (fun ω => max (-X ω) 0) μ := by
-    have h' := hInt'.neg.real_toNNReal
-    convert h' using 1
+    simpa only [Real.coe_toNNReal', Pi.neg_apply] using hInt'.neg.real_toNNReal
   have hfinitepos := hintpos.integral_eq_integral_meas_lt
     (Filter.Eventually.of_forall (fun ω => le_max_right (X ω) 0))
   rw [integral_eq_integral_pos_part_sub_integral_neg_part hInt']
@@ -616,7 +615,7 @@ lemma not_integrable_cauchy_pos :
     have hx1 : 1 < x := hx
     have hx0 : 0 < x := lt_trans zero_lt_one hx1
     rw [Real.norm_eq_abs, abs_of_pos (inv_pos.mpr hx0),
-      max_eq_left (show (0 : ℝ) ≤ x from hx0.le), Probability.cauchyPDFReal_def]
+      max_eq_left (show (0 : ℝ) ≤ x from hx0.le), ProbabilityTheory.cauchyPDFReal_def]
     norm_num
     field_simp
     nlinarith [sq_nonneg x, Real.pi_pos]
@@ -715,8 +714,9 @@ lemma not_integrable_cauchy_neg :
     filter_upwards [ae_restrict_mem measurableSet_Iio] with x hx
     have hx1 : x < -1 := hx
     have hx0 : x < 0 := lt_trans hx1 (by norm_num)
+    change ‖(-x)⁻¹‖ ≤ (2 * Real.pi) * (max (-x) 0 * cauchyPDFReal 0 1 x)
     rw [Real.norm_eq_abs, abs_of_pos (inv_pos.mpr (neg_pos.mpr hx0)),
-      max_eq_left (neg_nonneg.mpr hx0.le), Probability.cauchyPDFReal_def]
+      max_eq_left (neg_nonneg.mpr hx0.le), ProbabilityTheory.cauchyPDFReal_def]
     simp only [sub_zero, NNReal.coe_one, one_pow, mul_one]
     have hbasic : (-x)⁻¹ ≤ 2 * (-x) / ((-x) ^ 2 + 1) := by
       rw [inv_eq_one_div]
@@ -1019,12 +1019,12 @@ theorem minkowskiEpnorm
     (hX : AEStronglyMeasurable X μ) (hY : AEStronglyMeasurable Y μ)
     (hp : 1 ≤ p) :
     eLpNorm (X + Y) p μ ≤ eLpNorm X p μ + eLpNorm Y p μ := by
-  exact eLpNorm_add_le hX hY hp
+  exact eLpNorm_add_le hp
 
-/-! The corrected positive-exponent form of the Lp monotonicity
-  claim.  Mathlib's representative-level eLpNorm is used directly, so the
-  endpoint q = ∞ is included.  The printed p = 0 endpoint is excluded:
-  under the pinned API eLpNorm X 0 μ = 0, which is not an L0 norm. -/
+/-! Mathlib's extended `eLpNorm` is monotone on a probability space for
+  almost-everywhere strongly measurable functions. This includes the
+  `q = ∞` endpoint. At exponent zero, Mathlib assigns zero to such
+  functions and infinity to functions lacking that measurability. -/
 theorem lpNormMonoProbability
     {Ω : Type*} [MeasurableSpace Ω]
     {μ : Measure Ω} [IsProbabilityMeasure μ]
@@ -1036,9 +1036,9 @@ theorem lpNormMonoProbability
 
 theorem lpNormExponentZero
     {Ω : Type*} [MeasurableSpace Ω]
-    {μ : Measure Ω} {X : Ω → ℝ} :
-    eLpNorm X 0 μ = 0 := by
-  simp
+    {μ : Measure Ω} {X : Ω → ℝ} (hX : AEStronglyMeasurable X μ) :
+    eLpNorm X 0 μ = 0 :=
+  eLpNorm_exponent_zero hX
 
 /-! The source-facing Hölder inequality and its two endpoint branches. -/
 theorem holderIntegralBound
@@ -1070,23 +1070,23 @@ theorem holderEndpointOneTop
       (eLpNorm X 1 μ).toReal * (eLpNorm Y (⊤ : ENNReal) μ).toReal := by
   letI : ENNReal.HolderConjugate 1 (⊤ : ENNReal) := inferInstance
   have hprod : MemLp (fun ω => X ω * Y ω) 1 μ := by
-    exact hY.mul' hX
+    exact hX.fun_mul (r := 1) hY
   calc
     ‖expectation μ (fun ω => X ω * Y ω)‖ ≤
         ∫ ω, ‖X ω * Y ω‖ ∂μ := by
       exact norm_integral_le_integral_norm _
     _ = (eLpNorm (fun ω => X ω * Y ω) 1 μ).toReal := by
-      rw [eLpNorm_one_eq_lintegral_enorm]
+      rw [eLpNorm_one_eq_lintegral_eNorm hprod.aestronglyMeasurable]
       rw [integral_eq_lintegral_of_nonneg_ae]
       · simp only [ofReal_norm_eq_enorm]
       · exact Filter.Eventually.of_forall (fun ω => norm_nonneg _)
-      · exact hprod.1.norm
+      · exact hprod.aestronglyMeasurable.norm
     _ ≤ (eLpNorm X 1 μ * eLpNorm Y (⊤ : ENNReal) μ).toReal := by
       exact ENNReal.toReal_mono (ENNReal.mul_ne_top hX.eLpNorm_ne_top hY.eLpNorm_ne_top)
         (by
-          simpa using
-            (eLpNorm_le_eLpNorm_mul_eLpNorm_top 1 hX.1 Y (fun x y => x * y) 1
-              (.of_forall fun _ => by simp)))
+          simpa using!
+            (eLpNorm_le_eLpNorm_mul_eLpNorm_top 1 (fun x y : ℝ => x * y) 1
+              (by fun_prop) hY.aestronglyMeasurable (.of_forall fun _ => by simp)))
     _ = (eLpNorm X 1 μ).toReal * (eLpNorm Y (⊤ : ENNReal) μ).toReal := by
       simp only [ENNReal.toReal_mul]
 
@@ -1131,23 +1131,23 @@ theorem cauchySchwarzIntegralBound
       (eLpNorm X 2 μ).toReal * (eLpNorm Y 2 μ).toReal := by
   letI : ENNReal.HolderConjugate 2 2 := inferInstance
   have hprod : MemLp (fun ω => X ω * Y ω) 1 μ := by
-    exact hY.mul' hX
+    exact hX.fun_mul (r := 1) hY
   calc
     ‖expectation μ (fun ω => X ω * Y ω)‖ ≤
         ∫ ω, ‖X ω * Y ω‖ ∂μ := by
       exact norm_integral_le_integral_norm _
     _ = (eLpNorm (fun ω => X ω * Y ω) 1 μ).toReal := by
-      rw [eLpNorm_one_eq_lintegral_enorm]
+      rw [eLpNorm_one_eq_lintegral_eNorm hprod.aestronglyMeasurable]
       rw [integral_eq_lintegral_of_nonneg_ae]
       · simp only [ofReal_norm_eq_enorm]
       · exact Filter.Eventually.of_forall (fun ω => norm_nonneg _)
-      · exact hprod.1.norm
+      · exact hprod.aestronglyMeasurable.norm
     _ ≤ (eLpNorm X 2 μ * eLpNorm Y 2 μ).toReal := by
       apply ENNReal.toReal_mono
         (ENNReal.mul_ne_top hX.eLpNorm_ne_top hY.eLpNorm_ne_top)
-      simpa using eLpNorm_le_eLpNorm_mul_eLpNorm_of_nnnorm
-        (p := (2 : ENNReal)) (q := 2) (r := 1) hX.1 hY.1
-        (fun x y => x * y) 1 (.of_forall fun _ => by simp)
+      simpa using! eLpNorm_le_eLpNorm_mul_eLpNorm
+        (p := (2 : ENNReal)) (q := 2) (r := 1) (fun x y : ℝ => x * y) 1 (by fun_prop)
+        hX.aestronglyMeasurable hY.aestronglyMeasurable (.of_forall fun _ => by simp)
     _ = (eLpNorm X 2 μ).toReal * (eLpNorm Y 2 μ).toReal := by
       simp only [ENNReal.toReal_mul]
 
@@ -1158,8 +1158,8 @@ theorem eLpNormTwoToL2Norm
     {μ : Measure Ω} {Z : Ω → ℝ}
     (hZ : MemLp Z 2 μ) :
     (eLpNorm Z 2 μ).toReal = l2Norm μ Z := by
-  rw [toReal_eLpNorm hZ.1]
-  rw [lpNorm_eq_integral_norm_rpow_toReal (by norm_num) (by norm_num) hZ.1]
+  rw [toReal_eLpNorm]
+  rw [lpNorm_eq_integral_norm_rpow_toReal (by norm_num) (by norm_num) hZ.aestronglyMeasurable]
   simp [l2Norm, expectation, Real.sqrt_eq_rpow, Real.norm_eq_abs, ← sq_abs]
 
 /-- Centering contracts the real `L²` seminorm. This is in
@@ -1169,15 +1169,18 @@ theorem centered_eLpNorm_two_le
     {μ : Measure Ω} [IsProbabilityMeasure μ]
     {X : Ω → ℝ} (hX : MemLp X 2 μ) :
     eLpNorm (fun ω => X ω - ∫ x, X x ∂μ) 2 μ ≤ eLpNorm X 2 μ := by
-  rw [eLpNorm_eq_lintegral_rpow_enorm_toReal two_ne_zero ENNReal.ofNat_ne_top,
-    eLpNorm_eq_lintegral_rpow_enorm_toReal two_ne_zero ENNReal.ofNat_ne_top]
+  change eLpNorm (X - fun _ => ∫ x, X x ∂μ) 2 μ ≤ eLpNorm X 2 μ
+  rw [eLpNorm_eq_lintegral_rpow_eNorm_toReal two_ne_zero ENNReal.ofNat_ne_top
+      (hX.aestronglyMeasurable.sub aestronglyMeasurable_const),
+    eLpNorm_eq_lintegral_rpow_eNorm_toReal two_ne_zero ENNReal.ofNat_ne_top
+      hX.aestronglyMeasurable]
   norm_num only [ENNReal.toReal_ofNat]
   apply ENNReal.rpow_le_rpow ?_ (by norm_num)
   have hvariance :
       ProbabilityTheory.evariance X μ ≤ ∫⁻ ω, ‖X ω‖ₑ ^ 2 ∂μ := by
-    rw [ProbabilityTheory.evariance_def' hX.1]
+    rw [ProbabilityTheory.evariance_def' hX.aestronglyMeasurable]
     exact tsub_le_self
-  simpa only [ProbabilityTheory.evariance, ENNReal.rpow_two] using hvariance
+  simpa only [ProbabilityTheory.evariance, ENNReal.rpow_two, Pi.sub_apply] using hvariance
 
 /-! Remark 1.1.1: covariance is controlled by the product of the two
   centered L2 norms, hence by the product of the source standard deviations. -/
@@ -1188,9 +1191,9 @@ theorem covarianceCauchySchwarzBound
     (hX : MemLp X 2 μ) (hY : MemLp Y 2 μ) :
     ‖covariance μ X Y‖ ≤ standardDeviation μ X * standardDeviation μ Y := by
   have hXc : MemLp (fun ω => X ω - expectation μ X) 2 μ := by
-    simpa using hX.sub (memLp_const (expectation μ X))
+    simpa using! hX.sub (memLp_const (expectation μ X))
   have hYc : MemLp (fun ω => Y ω - expectation μ Y) 2 μ := by
-    simpa using hY.sub (memLp_const (expectation μ Y))
+    simpa using! hY.sub (memLp_const (expectation μ Y))
   have hbound := cauchySchwarzIntegralBound hXc hYc
   have hnormX := eLpNormTwoToL2Norm hXc
   have hnormY := eLpNormTwoToL2Norm hYc
@@ -1234,13 +1237,13 @@ theorem twoPointLpTriangleFailure :
   have hf : eLpNorm f (1 / 2 : ENNReal) μ = (2 : ENNReal)⁻¹ ^ 2 := by
     dsimp [f]
     rw [eLpNorm_indicator_const (s := ({0} : Set (Fin 2)))
-      (c := (1 : ℝ)) (measurableSet_singleton (0 : Fin 2)) (by norm_num) (by norm_num)]
+      (c := (1 : ℝ)) (measurableSet_singleton (0 : Fin 2)).nullMeasurableSet (by norm_num) (by norm_num)]
     rw [hμ0]
     norm_num
   have hg : eLpNorm g (1 / 2 : ENNReal) μ = (2 : ENNReal)⁻¹ ^ 2 := by
     dsimp [g]
     rw [eLpNorm_indicator_const (s := ({1} : Set (Fin 2)))
-      (c := (1 : ℝ)) (measurableSet_singleton (1 : Fin 2)) (by norm_num) (by norm_num)]
+      (c := (1 : ℝ)) (measurableSet_singleton (1 : Fin 2)).nullMeasurableSet (by norm_num) (by norm_num)]
     rw [hμ1]
     norm_num
   have hsum : f + g = (fun _ : Fin 2 => (1 : ℝ)) := by

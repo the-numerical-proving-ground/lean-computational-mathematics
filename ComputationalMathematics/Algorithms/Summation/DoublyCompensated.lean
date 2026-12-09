@@ -2,7 +2,7 @@
 
 import Mathlib.Algebra.BigOperators.Group.Finset.Basic
 import Mathlib.Algebra.BigOperators.Fin
-import Mathlib.Data.Real.Basic
+import Mathlib.Basic.Real.Basic
 import ComputationalMathematics.FloatingPoint.Model
 
 namespace NumStability

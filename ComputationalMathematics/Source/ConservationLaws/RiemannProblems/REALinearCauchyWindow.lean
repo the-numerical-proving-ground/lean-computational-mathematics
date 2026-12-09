@@ -64,7 +64,7 @@ theorem linearRiemannWindow_eq_characteristicCauchy
       linarith
     change basis.equivFun (linearRiemannSolution basis speeds _ _ _ _ _) p = _
     rw [linearRiemannSolution_coordinate]
-    simp only [riemannData, if_neg (not_lt_of_gt hfoot), if_pos hfoot]
+    simp only [riemannData, ite_eq_right (not_lt_of_gt hfoot), ite_eq_left hfoot]
     rfl
   have hafter : ∀ j, cell ≤ j → f (profiles j) = f (states j) := by
     intro j hj
@@ -103,7 +103,7 @@ theorem linearREAActiveEvolution_eq_characteristicCauchy
       linearCharacteristicEvolution basis speeds
         (rEAUniformReconstructionUniformReconstruction origin width states) x time := by
   unfold linearREAActiveEvolution reaBoundedEvolution
-  simp only [bilateralRiemannChainEvolution, dif_pos htime]
+  simp only [bilateralRiemannChainEvolution, dite_eq_left htime]
   exact linearRiemannWindow_eq_characteristicCauchy
     basis speeds states origin width hwidth x time _
 
@@ -119,7 +119,7 @@ theorem linearRiemannChainEvolution_eq_characteristicCauchy
       linearCharacteristicEvolution basis speeds
         (rEAUniformReconstructionUniformReconstruction origin width states) x time := by
   unfold linearRiemannChainEvolution
-  simp only [bilateralRiemannChainEvolution, dif_pos htime]
+  simp only [bilateralRiemannChainEvolution, dite_eq_left htime]
   exact linearRiemannWindow_eq_characteristicCauchy
     basis speeds states origin width hwidth x time _
 

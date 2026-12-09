@@ -254,7 +254,7 @@ theorem symmetricRealMatrixOperatorNorm_quadratic_characterization {n : ℕ}
   have hsym : (T : EuclideanSpace ℝ (Fin n) →ₗ[ℝ]
       EuclideanSpace ℝ (Fin n)).IsSymmetric := by
     simpa [T, realMatrixContinuousLinearMap] using
-      (Matrix.isHermitian_iff_isSymmetric.mp hA)
+      (Matrix.isSymmetric_toEuclideanLin_iff.mpr hA)
   have hop_le : realMatrixOperatorNorm A ≤ |realMatrixQuadraticForm A x| := by
     rw [realMatrixOperatorNorm]
     change ‖T‖ ≤ _
@@ -269,9 +269,9 @@ theorem symmetricRealMatrixOperatorNorm_quadratic_characterization {n : ℕ}
       have hzmax := hmax hz
       have hscale := T.rayleigh_smul y (c := (‖y‖⁻¹ : ℝ)) (inv_ne_zero hynorm)
       rw [← hscale]
-      simpa [z, T, realMatrixQuadraticForm,
+      simpa [z, T, realMatrixQuadraticForm, realMatrixContinuousLinearMap,
         ContinuousLinearMap.rayleighQuotient,
-        ContinuousLinearMap.reApplyInnerSelf_apply, hz] using hzmax
+        ContinuousLinearMap.reApplyInnerSelf_apply, hz] using! hzmax
   have heq : |realMatrixQuadraticForm A x| = realMatrixOperatorNorm A :=
     le_antisymm (hupper x hx) hop_le
   exact ⟨rfl, x, hx, heq, hupper⟩

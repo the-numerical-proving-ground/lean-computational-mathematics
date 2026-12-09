@@ -587,7 +587,7 @@ theorem computedQ_stage_self_dot {m n : Nat}
     (hdiag : Ne (gsColumnNorm2 (stageVectors A k.val k)) 0) :
     gsDot (gsColumn (computedQ A) k) (stageVectors A k.val k) =
       gsColumnNorm2 (stageVectors A k.val k) := by
-  simpa [computedQ, stageVectors, gsColumn] using
+  simpa [computedQ, stageVectors, gsColumn] using!
     (gsDot_normalize_self (stageVectors A k.val k) hdiag)
 
 /-- The normalized current MGS column has unit squared norm under the same
@@ -4869,7 +4869,7 @@ theorem
         (v := Fin.cases 0 v)
         (b := fun a : Fin (m + 1) => A a.succ j.succ.succ)
         (b0 := A 0 j.succ.succ) (beta := beta)) i.succ
-    simpa using h
+    simpa using! h
   have hraw_two :
       fl_householderApplyCompact fp (m + 1)
           (Fin.cases 0 v) beta
@@ -4881,7 +4881,7 @@ theorem
         (v := v)
         (b := fun a : Fin m => A a.succ.succ j.succ.succ)
         (b0 := A ((0 : Fin (m + 1)).succ) j.succ.succ) (beta := beta)) i
-    simpa using h
+    simpa using! h
   have hraw :
       fl_householderApplyCompactPanel fp (m + 2) (p + 2)
           (Fin.cases 0 (Fin.cases 0 v)) beta A i.succ.succ j.succ.succ =
@@ -5929,6 +5929,7 @@ theorem
       (fl_householderNormalizedVector_self_dot_exactWithUnitRoundoff_zero_cons_zero_cons
         u0 hu0 hn x hx)
 
+set_option maxHeartbeats 800000 in
 /-- Exact-arithmetic beta-one after adding three leading zeroes.
 
 This is the full pivot-3 beta counterpart of the triple-zero self-dot theorem
@@ -7050,19 +7051,6 @@ theorem fl_householderNormalizedVector_self_dot_not_forall_FPModel :
     householderNormalizedVector, fl_householderVector, fl_householderScale,
     fl_householderBeta, fl_norm2, fl_norm2Sq, fl_dotProduct,
     householderSign] at h
-  have hsqrt_sq :
-      Real.sqrt (1 : Real) * Real.sqrt (1 : Real) = 1 := by
-    exact Real.mul_self_sqrt (by norm_num)
-  have hsqrt_pow : Real.sqrt (1 : Real) ^ 2 = 1 := by
-    rw [pow_two]
-    exact hsqrt_sq
-  ring_nf at h
-  have hleft :
-      Real.sqrt (1 : Real) ^ 2 * 4 = (4 : Real) := by
-    rw [hsqrt_pow]
-    norm_num
-  have hbad : (4 : Real) = 2 := hleft.symm.trans h
-  norm_num at hbad
 
 /-- One-stage route audit for the source-faithful certificate boundary.
 
@@ -7114,19 +7102,6 @@ theorem sourceFaithfulHouseholderNormalizationModel_not_forall_FPModel :
     householderNormalizedVector, fl_householderVector, fl_householderScale,
     fl_householderBeta, fl_norm2, fl_norm2Sq, fl_dotProduct,
     householderSign] at h
-  have hsqrt_sq :
-      Real.sqrt (1 : Real) * Real.sqrt (1 : Real) = 1 := by
-    exact Real.mul_self_sqrt (by norm_num)
-  have hsqrt_pow : Real.sqrt (1 : Real) ^ 2 = 1 := by
-    rw [pow_two]
-    exact hsqrt_sq
-  ring_nf at h
-  have hleft :
-      Real.sqrt (1 : Real) ^ 2 * 4 = (4 : Real) := by
-    rw [hsqrt_pow]
-    norm_num
-  have hbad : (4 : Real) = 2 := hleft.symm.trans h
-  norm_num at hbad
 
 /-- Route audit for the stored-loop normalization bottleneck.
 
@@ -7224,7 +7199,7 @@ theorem trailingPanel_storedPanelStep_succ_zeroPrefix_eq_storedPanelStep_trailin
           exact hik h'
         simpa [trailingPanel, fl_householderStoredPanelStep, hjlt,
           hjnot_succ, hjeq, hjeq_succ, hik, hiknot_succ,
-          fl_householderApplyCompactPanel] using htail
+          fl_householderApplyCompactPanel] using! htail
     case neg =>
       have hjeqnot_succ : Not (j.succ.val = k + 1) := by
         intro h
@@ -7232,7 +7207,7 @@ theorem trailingPanel_storedPanelStep_succ_zeroPrefix_eq_storedPanelStep_trailin
         exact Nat.succ.inj (by simpa [Fin.val_succ] using h)
       simpa [trailingPanel, fl_householderStoredPanelStep, hjlt,
         hjnot_succ, hjeq, hjeqnot_succ,
-        fl_householderApplyCompactPanel] using htail
+        fl_householderApplyCompactPanel] using! htail
 
 /-- Arbitrary-width trailing-panel lift for a pivot-1 full stored step with a
 zero-prefixed reflector. -/
@@ -7564,7 +7539,7 @@ theorem
       householderTrailingActiveVector (m + 2) ((0 : Fin (m + 1)).succ)
           (fun a => A a ((0 : Fin (p + 1)).succ)) alpha =
         Fin.cases 0 vtail := by
-    simpa [vtail, panelFirstColumn, trailingPanel] using
+    simpa [vtail, panelFirstColumn, trailingPanel] using!
       (householderTrailingActiveVector_succ_zeroPrefix
         (m := m) (x := fun a => A a ((0 : Fin (p + 1)).succ)) alpha)
   have hbeta :
@@ -8053,11 +8028,11 @@ theorem
             householderTrailingActiveVector (m + 1) (0 : Fin (m + 1))
               (fun a => trailingPanel A a (Fin.mk 0 (Nat.succ_pos p))) alpha i) =
         2 := by
-    simpa [panelFirstColumn] using hself
+    simpa [panelFirstColumn] using! hself
   have h :=
     storedPanelStep_succ_trailingActiveVector_one_eq_panelFromTopAndTrailing_one_of_tail_self_dot_of_subtractZeroExact_of_succ
       fp (0 : Fin (m + 1)) (Nat.succ_pos p) A alpha hself' hfirstTail hcopy
-  simpa [panelFirstColumn] using h
+  simpa [panelFirstColumn] using! h
 
 /-- Full pivot-1 zero-prefix stored-step reconstruction.
 
@@ -8554,7 +8529,7 @@ theorem
     exact
       householderBetaSpec_trailingActiveVector_succ_zeroPrefix_eq_one_of_tail_self_dot
         (0 : Fin (m + 1)) (fun a => S0 a ((0 : Fin 1).succ)) (alpha 1)
-        (by simpa [v0, S0] using hselfTail)
+        (by simpa [v0, S0] using! hselfTail)
   have hA2 : A_hat 2 = Sfull := by
     have h1 := hStep 1 (Nat.lt_succ_self 1)
     rw [h1, hA1]
@@ -10540,7 +10515,7 @@ theorem storedSignedSequence_two_step_eq_secondStoredActiveStep_of_reflector_sel
       householderBetaSpec_trailingActiveVector_succ_zeroPrefix_eq_one_of_tail_self_dot
         (0 : Fin (m + 1)) (fun a => S0 a ((0 : Fin (p + 1)).succ))
         (alpha 1)
-        (by simpa [v0, S0, panelFirstColumn, trailingPanel] using hselfTail)
+        (by simpa [v0, S0, panelFirstColumn, trailingPanel] using! hselfTail)
   have hA2 : A_hat 2 = Sfull := by
     have h1 := hStep 1 (Nat.lt_succ_self 1)
     rw [h1, hA1]
@@ -11627,12 +11602,12 @@ theorem storedSignedSequenceTwiceTrailingClosureData_succ_succ_of_reflector_self
         hdetTail := ?_
         hvecTail := ?_
         hselfTail := ?_ }
-    · simpa using hvec0
-    · simpa using hself0
+    · simpa using! hvec0
+    · simpa using! hself0
     · simpa using hdetFirst
-    · simpa using hdetTail
-    · simpa using hvecTail
-    · simpa using hselfTail
+    · simpa using! hdetTail
+    · simpa using! hvecTail
+    · simpa using! hselfTail
   exact
     storedSignedSequenceTwiceTrailingClosureData_succ_succ_of_firstTwoReflectorData
       fp r p A_hat alpha hfirst htail
@@ -12376,7 +12351,7 @@ theorem
           (panelFirstColumn (Nat.succ_pos p)
             (trailingPanel (trailingPanel (trailingPanel (A_hat 3))))))
         hvecFull3
-    simpa [trailingPanel, panelFirstColumn] using h
+    simpa [trailingPanel, panelFirstColumn] using! h
   have hselfTailTail1 :
       (Finset.univ : Finset (Fin (r + (p + 1)))).sum
         (fun i =>
@@ -12398,7 +12373,7 @@ theorem
           A_hat 3 a ((0 : Fin (p + 1)).succ.succ.succ))
         (alpha := alpha 3)
         hselfFull3
-    simpa [trailingPanel, panelFirstColumn] using h
+    simpa [trailingPanel, panelFirstColumn] using! h
   exact
     storedSignedSequenceFirstTwoTailReflectorFacts_of_twice_trailing_stage_facts
       fp r p A_hat alpha hStep hvecTailTail0 hselfTailTail0
@@ -13300,7 +13275,7 @@ theorem
         intro k hk
         simpa [hmn] using hdetLead k hk)
   simpa [qrLeadingBlock, qrLeadingRow, qrLeadingColumn, trailingPanel]
-    using hpivot 2 (by omega : 2 < 1 + 2)
+    using! hpivot 2 (by omega : 2 < 1 + 2)
 
 /-- Stage-local leading-block nonbreakdown supplies the two determinant fields
 in the arbitrary-width first-two full-stage package.
@@ -13363,9 +13338,9 @@ theorem
         simpa [hmn] using hdetLead k hk)
   constructor
   · simpa [qrLeadingBlock, qrLeadingRow, qrLeadingColumn, trailingPanel]
-      using hpivot 2 (by omega : 2 < (p + 2) + 2)
+      using! hpivot 2 (by omega : 2 < (p + 2) + 2)
   · simpa [qrLeadingBlock, qrLeadingRow, qrLeadingColumn, trailingPanel]
-      using hpivot 3 (by omega : 3 < (p + 2) + 2)
+      using! hpivot 3 (by omega : 3 < (p + 2) + 2)
 
 /-- Package one-column full-stage facts while deriving the determinant field
 from the standard stage-local leading-block nonbreakdown hypothesis.
@@ -13796,7 +13771,7 @@ theorem
           (alpha 3) =
         ((Fin.cases 0 (Fin.cases 0 (Fin.cases 0 vtail3))) :
           Fin (r + (p + 2) + 2) -> Real) := by
-    simpa [vtail3] using
+    simpa [vtail3] using!
       (householderTrailingActiveVector_succ_succ_succ_zeroPrefix_of_succ_succ_succ
         (p := (0 : Fin (r + (p + 1))))
         (x := fun a : Fin (r + (p + 2) + 2) =>
@@ -14137,7 +14112,7 @@ theorem
           (alpha 3) =
         ((Fin.cases 0 (Fin.cases 0 (Fin.cases 0 vtail3))) :
           Fin (r + (p + 2) + 2) -> Real) := by
-    simpa [vtail3] using
+    simpa [vtail3] using!
       (householderTrailingActiveVector_succ_succ_succ_zeroPrefix_of_succ_succ_succ
         (p := (0 : Fin (r + (p + 1))))
         (x := fun a : Fin (r + (p + 2) + 2) =>
@@ -14747,7 +14722,7 @@ theorem storedSignedSequenceFirstTwoFullStageFacts_of_twice_trailing_full_stage_
           Fin (r + (p + 2) + 2) -> Real)))
         hvecFull5
     simpa [storedSignedSequenceTwiceTrailingSeq,
-      storedSignedSequenceTailAlpha2, trailingPanel, panelFirstColumn] using h
+      storedSignedSequenceTailAlpha2, trailingPanel, panelFirstColumn] using! h
   have hselfTailFull3 :
       (Finset.univ : Finset (Fin (r + (p + 2) + 2))).sum
         (fun i =>
@@ -14772,7 +14747,7 @@ theorem storedSignedSequenceFirstTwoFullStageFacts_of_twice_trailing_full_stage_
         (alpha := alpha 5)
         hselfFull5
     simpa [storedSignedSequenceTwiceTrailingSeq,
-      storedSignedSequenceTailAlpha2, trailingPanel, panelFirstColumn] using h
+      storedSignedSequenceTailAlpha2, trailingPanel, panelFirstColumn] using! h
   exact
     storedSignedSequenceFirstTwoFullStageFacts_of_full_stage_two_three_zero_prefixed_facts
       fp r p (storedSignedSequenceTwiceTrailingSeq A_hat)
@@ -14867,7 +14842,7 @@ theorem
             Matrix (Fin 1) (Fin 1) Real))
         0 := by
     simpa [qrLeadingBlock, qrLeadingRow, qrLeadingColumn, trailingPanel]
-      using hpivot 4 (by omega : 4 < (1 + 2) + 2)
+      using! hpivot 4 (by omega : 4 < (1 + 2) + 2)
   exact
     storedSignedSequenceOneTailFullStageFacts_of_twice_trailing_full_stage_four_zero_prefixed_facts
       fp A_hat alpha hvecFull4 hselfFull4 hdetTailTail4
@@ -14989,7 +14964,7 @@ theorem
             Matrix (Fin 1) (Fin 1) Real))
         0 := by
     simpa [qrLeadingBlock, qrLeadingRow, qrLeadingColumn, trailingPanel]
-      using hpivot 4 (by omega : 4 < ((p + 2) + 2) + 2)
+      using! hpivot 4 (by omega : 4 < ((p + 2) + 2) + 2)
   have hdetTailTailTail5 :
       Ne
         (Matrix.det
@@ -15001,7 +14976,7 @@ theorem
             Matrix (Fin 1) (Fin 1) Real))
         0 := by
     simpa [qrLeadingBlock, qrLeadingRow, qrLeadingColumn, trailingPanel]
-      using hpivot 5 (by omega : 5 < ((p + 2) + 2) + 2)
+      using! hpivot 5 (by omega : 5 < ((p + 2) + 2) + 2)
   exact
     storedSignedSequenceFirstTwoFullStageFacts_of_twice_trailing_full_stage_four_five_zero_prefixed_facts
       fp r p A_hat alpha hStep hvecFull4 hselfFull4
@@ -15094,7 +15069,7 @@ theorem
             Matrix (Fin 1) (Fin 1) Real))
         0 := by
     simpa [qrLeadingBlock, qrLeadingRow, qrLeadingColumn, trailingPanel]
-      using hpivot 4 (by omega : 4 < (1 + 2) + 2)
+      using! hpivot 4 (by omega : 4 < (1 + 2) + 2)
   exact
     storedSignedSequenceOneTailFullStageFacts_of_tail_normalized_facts
       fp (storedSignedSequenceTwiceTrailingSeq A_hat)
@@ -15262,7 +15237,7 @@ theorem
             Matrix (Fin 1) (Fin 1) Real))
         0 := by
     simpa [qrLeadingBlock, qrLeadingRow, qrLeadingColumn, trailingPanel]
-      using hpivot 4 (by omega : 4 < ((p + 2) + 2) + 2)
+      using! hpivot 4 (by omega : 4 < ((p + 2) + 2) + 2)
   have hdetTailTailTail5 :
       Ne
         (Matrix.det
@@ -15274,7 +15249,7 @@ theorem
             Matrix (Fin 1) (Fin 1) Real))
         0 := by
     simpa [qrLeadingBlock, qrLeadingRow, qrLeadingColumn, trailingPanel]
-      using hpivot 5 (by omega : 5 < ((p + 2) + 2) + 2)
+      using! hpivot 5 (by omega : 5 < ((p + 2) + 2) + 2)
   exact
     storedSignedSequenceFirstTwoFullStageFacts_of_tail_normalized_facts
       fp r p (storedSignedSequenceTwiceTrailingSeq A_hat)
@@ -15695,19 +15670,6 @@ theorem firstTwoTailNormalizedFacts_not_forall_from_tail_vector_eq_FPModel :
       fl_householderBeta, fl_norm2, fl_norm2Sq, fl_dotProduct,
       householderSign] at h
     simp at h
-    have hsqrt_sq :
-        Real.sqrt (1 : Real) * Real.sqrt (1 : Real) = 1 := by
-      exact Real.mul_self_sqrt (by norm_num)
-    have hsqrt_pow : Real.sqrt (1 : Real) ^ 2 = 1 := by
-      rw [pow_two]
-      exact hsqrt_sq
-    ring_nf at h
-    have hleft :
-        Real.sqrt (1 : Real) ^ 2 * 4 = (4 : Real) := by
-      rw [hsqrt_pow]
-      norm_num
-    have hbad_eq : (4 : Real) = 2 := hleft.symm.trans h
-    norm_num at hbad_eq
   exact hbad hself
 
 /-- Exact-arithmetic one-tail normalized reflector facts from the tail-vector
@@ -16689,7 +16651,7 @@ theorem
             Matrix (Fin 1) (Fin 1) Real))
         0 := by
     simpa [qrLeadingBlock, qrLeadingRow, qrLeadingColumn, trailingPanel]
-      using hpivot 4 (by omega : 4 < (1 + 2) + 2)
+      using! hpivot 4 (by omega : 4 < (1 + 2) + 2)
   have hvecTailFull :
       householderTrailingActiveVector (m + 1 + 2)
           ((0 : Fin (m + 1)).succ.succ)
@@ -16855,7 +16817,7 @@ theorem
             Matrix (Fin 1) (Fin 1) Real))
         0 := by
     simpa [qrLeadingBlock, qrLeadingRow, qrLeadingColumn, trailingPanel]
-      using hpivot 4 (by omega : 4 < ((p + 2) + 2) + 2)
+      using! hpivot 4 (by omega : 4 < ((p + 2) + 2) + 2)
   have hdetTailTailTail5 :
       Ne
         (Matrix.det
@@ -16867,7 +16829,7 @@ theorem
             Matrix (Fin 1) (Fin 1) Real))
         0 := by
     simpa [qrLeadingBlock, qrLeadingRow, qrLeadingColumn, trailingPanel]
-      using hpivot 5 (by omega : 5 < ((p + 2) + 2) + 2)
+      using! hpivot 5 (by omega : 5 < ((p + 2) + 2) + 2)
   have hStepTail : forall k (hk : k < (p + 2) + 2),
       storedSignedSequenceTwiceTrailingSeq A_hat (k + 1) =
         fl_householderStoredPanelStep (FPModel.exactWithUnitRoundoff u0 hu0)
@@ -16994,7 +16956,7 @@ theorem
           Fin (r + (p + 2) + 2) -> Real)))
         hvecFull5
     simpa [storedSignedSequenceTwiceTrailingSeq,
-      storedSignedSequenceTailAlpha2, trailingPanel, panelFirstColumn] using h
+      storedSignedSequenceTailAlpha2, trailingPanel, panelFirstColumn] using! h
   have hx3 :
       Ne
         (panelFirstColumn (Nat.succ_pos p)
@@ -18287,7 +18249,7 @@ theorem
   revert r A_hat alpha
   refine
     Nat.twoStepInduction
-      (P := fun p =>
+      (motive := fun p =>
         forall (r : Nat)
             (A_hat : Nat -> Fin (r + p + 2) -> Fin (p + 2) -> Real)
             (alpha : Nat -> Real),
@@ -18330,7 +18292,7 @@ theorem
   revert r A_hat alpha
   refine
     Nat.twoStepInduction
-      (P := fun p =>
+      (motive := fun p =>
         forall (r : Nat)
             (A_hat : Nat -> Fin (r + p + 2) -> Fin (p + 2) -> Real)
             (alpha : Nat -> Real),
@@ -19460,8 +19422,8 @@ theorem storedSignedSequenceTailNormalizedLoopRawFacts_succ_succ_of_twice_traili
   refine ⟨hStep, hdetLead, ?_, ?_, ?_, ?_, htail⟩
   · simpa [trailingPanel, panelFirstColumn] using hvecTailTail0
   · simpa [trailingPanel, panelFirstColumn] using hselfTailTail0
-  · simpa [trailingPanel, panelFirstColumn] using hvecTailTail1
-  · simpa [trailingPanel, panelFirstColumn] using hselfTailTail1
+  · simpa [trailingPanel, panelFirstColumn] using! hvecTailTail1
+  · simpa [trailingPanel, panelFirstColumn] using! hselfTailTail1
 
 /-- One-column raw normalized-loop facts from an explicit source-faithful
 normalization record for the stage-two twice-trailing reflector.
@@ -19676,7 +19638,7 @@ theorem
   revert r A_hat alpha
   refine
     Nat.twoStepInduction
-      (P := fun p =>
+      (motive := fun p =>
         forall (r : Nat)
             (A_hat : Nat -> Fin (r + p + 2) -> Fin (p + 2) -> Real)
             (alpha : Nat -> Real),
@@ -19721,7 +19683,7 @@ theorem
   revert r A_hat alpha
   refine
     Nat.twoStepInduction
-      (P := fun p =>
+      (motive := fun p =>
         forall (r : Nat)
             (A_hat : Nat -> Fin (r + p + 2) -> Fin (p + 2) -> Real)
             (alpha : Nat -> Real),
@@ -20420,7 +20382,7 @@ theorem
   revert r A_hat alpha
   refine
     Nat.twoStepInduction
-      (P := fun p =>
+      (motive := fun p =>
         forall (r : Nat)
             (A_hat : Nat -> Fin (r + p + 2) -> Fin (p + 2) -> Real)
             (alpha : Nat -> Real),
@@ -20464,7 +20426,7 @@ theorem
   revert r A_hat alpha
   refine
     Nat.twoStepInduction
-      (P := fun p =>
+      (motive := fun p =>
         forall (r : Nat)
             (A_hat : Nat -> Fin (r + p + 2) -> Fin (p + 2) -> Real)
             (alpha : Nat -> Real),
@@ -20513,7 +20475,7 @@ theorem
   revert r A_hat alpha
   refine
     Nat.twoStepInduction
-      (P := fun p =>
+      (motive := fun p =>
         forall (r : Nat)
             (A_hat : Nat -> Fin (r + p + 2) -> Fin (p + 2) -> Real)
             (alpha : Nat -> Real),
@@ -20562,7 +20524,7 @@ theorem
   revert r A_hat alpha
   refine
     Nat.twoStepInduction
-      (P := fun p =>
+      (motive := fun p =>
         forall (r : Nat)
             (A_hat : Nat -> Fin (r + p + 2) -> Fin (p + 2) -> Real)
             (alpha : Nat -> Real),
@@ -20656,7 +20618,7 @@ theorem
   revert r A_hat alpha
   refine
     Nat.twoStepInduction
-      (P := fun p =>
+      (motive := fun p =>
         forall (r : Nat)
             (A_hat : Nat -> Fin (r + p + 2) -> Fin (p + 2) -> Real)
             (alpha : Nat -> Real),
@@ -20767,7 +20729,7 @@ theorem
   revert r A_hat alpha
   refine
     Nat.twoStepInduction
-      (P := fun p =>
+      (motive := fun p =>
         forall (r : Nat)
             (A_hat : Nat -> Fin (r + p + 2) -> Fin (p + 2) -> Real)
             (alpha : Nat -> Real),
@@ -21454,7 +21416,7 @@ theorem storedSignedSequenceTwiceTrailingSourceClosureData_of_fullStageSourceClo
   revert r A_hat alpha
   refine
     Nat.twoStepInduction
-      (P := fun p =>
+      (motive := fun p =>
         forall (r : Nat)
             (A_hat : Nat -> Fin (r + p + 2) -> Fin (p + 2) -> Real)
             (alpha : Nat -> Real),
@@ -21587,7 +21549,7 @@ theorem storedSignedSequenceTwiceTrailingClosureData_of_sourceClosureData
   revert r A_hat alpha
   refine
     Nat.twoStepInduction
-      (P := fun p =>
+      (motive := fun p =>
         forall (r : Nat)
             (A_hat : Nat -> Fin (r + p + 2) -> Fin (p + 2) -> Real)
             (alpha : Nat -> Real),
@@ -22195,7 +22157,7 @@ theorem storedSignedSequenceTwiceTrailingFinalClosed_of_closureData
   revert r A_hat alpha
   refine
     Nat.twoStepInduction
-      (P := fun p =>
+      (motive := fun p =>
         forall (r : Nat)
             (A_hat : Nat -> Fin (r + p + 2) -> Fin (p + 2) -> Real)
             (alpha : Nat -> Real),
@@ -33042,7 +33004,7 @@ theorem qrsensitivitySourceOutput_of_householder_upper_diag_correctionMapDataRep
                     (fl_householderQRPanel_Q fp (n + m) n
                       (paddedFinInput A)))
                   R11 := by
-            simpa [R11, matMulRect, matMul] using hblock.1
+            simpa [R11, matMulRect, matMul] using! hblock.1
           have hrepair :
               Exists fun Q : Fin m -> Fin n -> Real =>
               Exists fun dA2 : Fin m -> Fin n -> Real =>
@@ -33350,7 +33312,7 @@ theorem qrsensitivitySourceOutput_of_householder_upper_diag_correctionMapDataRep
                     (fl_householderQRPanel_Q fp (n + m) n
                       (paddedFinInput A)))
                   R11 := by
-            simpa [R11, matMulRect, matMul] using hblock.1
+            simpa [R11, matMulRect, matMul] using! hblock.1
           have hTop : rectOpNorm2Le dTop etaTop :=
             topPerturbation_rectOpNorm2Le_of_stackedColumnwiseBound
               A dTop dBottom (HouseholderQRNormwiseBackwardError.gamma_tilde_nonneg fp hvalid)
@@ -33518,7 +33480,7 @@ theorem qrsensitivitySourceOutput_of_householder_upper_diag_csDiagonalRepair
                     (fl_householderQRPanel_Q fp (n + m) n
                       (paddedFinInput A)))
                   R11 := by
-            simpa [R11, matMulRect, matMul] using hblock.1
+            simpa [R11, matMulRect, matMul] using! hblock.1
           have hrepair :
               Exists fun Q : Fin m -> Fin n -> Real =>
               Exists fun dA2 : Fin m -> Fin n -> Real =>
@@ -33931,7 +33893,7 @@ theorem qrsensitivitySourceOutput_of_householder_upper_diag_csDiagonalRepair_of_
                     (fl_householderQRPanel_Q fp (n + m) n
                       (paddedFinInput A)))
                   R11 := by
-            simpa [R11, matMulRect, matMul] using hblock.1
+            simpa [R11, matMulRect, matMul] using! hblock.1
           have hTop : rectOpNorm2Le dTop etaTop :=
             topPerturbation_rectOpNorm2Le_of_stackedColumnwiseBound
               A dTop dBottom (HouseholderQRNormwiseBackwardError.gamma_tilde_nonneg fp hvalid)

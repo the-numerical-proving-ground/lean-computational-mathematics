@@ -1,5 +1,5 @@
 import Mathlib.Analysis.CStarAlgebra.Matrix
-import Mathlib.Data.Complex.Basic
+import Mathlib.Basic.Complex.Basic
 import Mathlib.LinearAlgebra.Matrix.Charpoly.Basic
 import Mathlib.LinearAlgebra.Matrix.Trace
 import ComputationalMathematics.Analysis.LinearOperators.MatrixPowers.ExactNormBounds.Schur

@@ -12,7 +12,7 @@
 --   L = unit lower bidiagonal with subdiag l̂
 --   U = upper bidiagonal with diagonal û and superdiag c
 
-import Mathlib.Data.Real.Basic
+import Mathlib.Basic.Real.Basic
 import Mathlib.Algebra.BigOperators.Group.Finset.Basic
 import Mathlib.Algebra.Order.BigOperators.Group.Finset
 import Mathlib.Tactic.Linarith
@@ -432,7 +432,7 @@ theorem LUFactSpec.isTridiagLU_of_tridiagonal {n : ℕ}
         ∀ i : Fin n, j.val + 1 < i.val → L i j = 0 := by
     intro t
     induction t using Nat.strong_induction_on with
-    | h t ih =>
+    | ind t ih =>
         intro j hjt i hij
         have hA_zero : A i j = 0 := hTri i j (Or.inr hij)
         have hsum :
@@ -464,7 +464,7 @@ theorem LUFactSpec.isTridiagLU_of_tridiagonal {n : ℕ}
         ∀ j : Fin n, i.val + 1 < j.val → U i j = 0 := by
     intro t
     induction t using Nat.strong_induction_on with
-    | h t ih =>
+    | ind t ih =>
         intro i hit j hij
         have hA_zero : A i j = 0 := hTri i j (Or.inl hij)
         have hsum :
@@ -1094,7 +1094,7 @@ theorem tridiag_colDom_L_entries_bounded {n : ℕ}
         ∀ i : Fin n, j.val + 1 = i.val → |L i j| ≤ 1 := by
     intro t
     induction t using Nat.strong_induction_on with
-    | h t ih =>
+    | ind t ih =>
         intro ht j hjt i hij
         have hA_le_U : |A i j| ≤ |U j j| := by
           by_cases ht0 : t = 0
@@ -1199,7 +1199,7 @@ private theorem tridiag_rowDom_U_super_le_diag {n : ℕ}
         |U ⟨t, ht⟩ j| ≤ |U ⟨t, ht⟩ ⟨t, ht⟩| := by
     intro t
     induction t using Nat.strong_induction_on with
-    | h t ih =>
+    | ind t ih =>
         intro ht j hij
         let i : Fin n := ⟨t, ht⟩
         have hsuper : U i j = A i j :=

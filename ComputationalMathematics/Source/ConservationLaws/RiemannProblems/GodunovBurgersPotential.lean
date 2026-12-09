@@ -102,7 +102,6 @@ theorem burgersRarefactionPotential_space_hasDerivAt
     (hl.div_const (2 * t))).sub (hr.div_const (2 * t))
   change HasDerivAt (fun y => burgersRarefactionPotential left right y t) _ x at hd
   apply hd.congr_deriv
-  dsimp
   rcases le_total x (left * t) with hx | hx
   · have hxright := hx.trans (mul_le_mul_of_nonneg_right horder htime.le)
     rw [max_eq_left (sub_nonpos.mpr hx), max_eq_left (sub_nonpos.mpr hxright)]
@@ -135,10 +134,12 @@ theorem burgersRarefactionPotential_time_hasDerivAt
     ((hasDerivAt_const t x).sub ((hasDerivAt_id t).const_mul left))
   have hr := (hasDerivAt_sq_max_zero (x - right * t)).comp t
     ((hasDerivAt_const t x).sub ((hasDerivAt_id t).const_mul right))
-  have hden := (hasDerivAt_id t).const_mul (2 : ℝ)
+  have hden : HasDerivAt (fun τ : ℝ => 2 * τ) 2 t := by
+    simpa only [id_eq, mul_one] using! (hasDerivAt_id t).const_mul (2 : ℝ)
+  have hden_ne : (2 : ℝ) * t ≠ 0 := mul_ne_zero (by norm_num) htime.ne'
   have hd := (((hasDerivAt_const t (left * x)).sub
     (((hasDerivAt_id t).const_mul (left ^ 2)).div_const 2)).add
-      (hl.div hden (by positivity))).sub (hr.div hden (by positivity))
+      (hl.div hden hden_ne)).sub (hr.div hden hden_ne)
   change HasDerivAt (fun τ => burgersRarefactionPotential left right x τ) _ t at hd
   apply hd.congr_deriv
   dsimp
@@ -204,7 +205,7 @@ theorem burgersRarefactionForward_flux_potential
     (fun τ (hτ : τ ∈ Set.uIcc s t) =>
       burgersRarefactionPotential_time_hasDerivAt left right x τ horder
         ((lt_min hs ht).trans_le hτ.1))
-    (by simpa only [neg_div] using hint.neg)
+    (by simpa only [neg_div] using! hint.neg)
   simp only [neg_div, intervalIntegral.integral_neg] at hh
   linarith
 

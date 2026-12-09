@@ -18,7 +18,7 @@ theorem countSketchHashProbability_eventProb_pairCollision_eq_inv
     (countSketchHashProbability (r := r) (m := m) hr).eventProb
       (countSketchHashPairCollision (r := r) a b) = (r : ℝ)⁻¹ := by
   simpa [countSketchHashProbability, countSketchHashProbMass,
-    countSketchHashPairCollision, CountSketchHash, RowTrace] using
+    countSketchHashPairCollision, CountSketchHash, RowTrace] using!
     uniformRowTraceProbability_eventProb_pair_collision_eq_inv
       (m := r) (steps := m) hr a b hab
 

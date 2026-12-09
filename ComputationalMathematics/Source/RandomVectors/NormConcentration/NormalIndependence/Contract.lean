@@ -1,4 +1,5 @@
 import ComputationalMathematics.Source.RandomVectors.NormConcentration.NormalIndependence.Signature
+import ComputationalMathematics.Analysis.Probability.MathlibCompatibility
 
 /-!
 # Gaussian independence, uncorrelatedness, and the identity-covariance discrepancy
@@ -50,10 +51,8 @@ theorem normal_identity_parenthetical_obstruction :
     have hLaw :
         NumStability.HDP.Vector.Gaussian.HasAffineStandardNormalLaw ν X 0 B := by
       unfold NumStability.HDP.Vector.Gaussian.HasAffineStandardNormalLaw X
-      simpa only [id_eq] using
-        (HasLaw.id : HasLaw id
-          (NumStability.HDP.Vector.Gaussian.affineGaussianVectorMeasure 0 B)
-          (NumStability.HDP.Vector.Gaussian.affineGaussianVectorMeasure 0 B))
+      change HasLaw id ν ν
+      exact HasLaw.id
     refine ⟨hLaw, iIndepFun.of_subsingleton, ?_, ?_⟩
     · rw [NumStability.HDP.Vector.Gaussian.covarianceMatrix_eq_mul_transpose_of_hasAffineStandardNormalLaw
         hLaw]

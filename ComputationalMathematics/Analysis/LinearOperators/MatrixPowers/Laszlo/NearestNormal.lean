@@ -275,9 +275,9 @@ lemma strictLowerSq_eq_sub_of_upperTriangular
   apply Finset.sum_congr rfl
   intro j _hj
   by_cases hji : j < i
-  · rw [if_pos hji, if_pos hji, Matrix.sub_apply, hTtri i j hji,
+  · rw [ite_eq_left hji, ite_eq_left hji, Matrix.sub_apply, hTtri i j hji,
       zero_sub, Complex.normSq_neg]
-  · rw [if_neg hji, if_neg hji]
+  · rw [ite_eq_right hji, ite_eq_right hji]
 
 /-- Scalar Young inequality in the coefficient form used by László's proof. -/
 lemma normSq_add_young_nat (r : ℕ) (a b : ℂ) :

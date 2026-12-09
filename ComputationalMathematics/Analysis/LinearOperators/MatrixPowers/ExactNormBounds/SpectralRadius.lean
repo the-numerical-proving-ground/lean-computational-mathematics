@@ -72,7 +72,7 @@ theorem map_ofReal_pow {n : ℕ} (M : Matrix (Fin n) (Fin n) ℝ) (k : ℕ) :
     (M ^ k).map Complex.ofReal = (M.map Complex.ofReal) ^ k := by
   have h := map_pow (Complex.ofRealHom.mapMatrix
     (m := Fin n)) M k
-  simpa [RingHom.mapMatrix_apply] using h
+  simpa only [RingHom.mapMatrix_apply] using! h
 
 /-- Norm of the complexified power of `|A|` equals the repo norm of the
     real power. -/

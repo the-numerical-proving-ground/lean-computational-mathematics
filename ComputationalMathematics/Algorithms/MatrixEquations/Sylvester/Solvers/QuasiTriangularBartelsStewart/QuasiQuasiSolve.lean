@@ -147,7 +147,7 @@ theorem blockSubCoeff_apply_of_mem (N : Nat) (T : Fin N → Fin N → Real)
     blockSubCoeff N T K E ⟨r.val - K, by omega⟩ ⟨c.val - K, by omega⟩ =
       T r c := by
   unfold blockSubCoeff
-  rw [dif_pos ⟨by omega, by omega⟩]
+  rw [dite_eq_left ⟨by omega, by omega⟩]
   have hr' : (⟨K + (r.val - K), by omega⟩ : Fin N) = r :=
     Fin.ext (show K + (r.val - K) = r.val by omega)
   have hc' : (⟨K + (c.val - K), by omega⟩ : Fin N) = c :=

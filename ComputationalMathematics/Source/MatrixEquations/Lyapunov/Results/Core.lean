@@ -107,8 +107,7 @@ private theorem kernel_deriv_integrableOn
     (fun t => A * sylvesterVectorizationKernel A B C t +
       sylvesterVectorizationKernel A B C t * B)
     (volume.restrict (Ioi (0 : Real)))
-  exact Integrable.add'' (ε' := LyapunovDataMatrix n)
-    (μ := volume.restrict (Ioi (0 : Real))) hleft hright
+  exact Integrable.add hleft hright
 
 /-- A convergent exponential kernel tends to zero at infinity.  This is proved,
 not assumed: the kernel and, by bounded left/right multiplication, its
@@ -293,7 +292,7 @@ theorem hurwitz_exists_shift_spectralRadius_lt
     nlinarith
   have hspec := spectrum.spectralRadius_lt_of_forall_lt
     (A + algebraMap Complex (LyapunovDataMatrix n) (s : Complex)) hall
-  simpa [ENNReal.coe_nnreal_eq] using hspec
+  exact hspec.trans_eq (ENNReal.coe_nnreal_eq ⟨s, hs.le⟩)
 
 private theorem matrixEquationEventually_norm_pow_le_of_spectralRadius_lt
     {R : Type*} [NormedRing R] [NormedAlgebra Complex R] [CompleteSpace R]
@@ -791,7 +790,7 @@ private theorem zero_posSemidef_not_posDef (hn : 0 < n) :
       ¬Matrix.PosDef
         (CStarMatrix.ofMatrix.symm (0 : LyapunovDataMatrix n)) := by
   constructor
-  · simpa using (Matrix.PosSemidef.zero :
+  · simpa using! (Matrix.PosSemidef.zero :
       Matrix.PosSemidef (0 : Matrix (Fin n) (Fin n) Complex))
   · intro hpd
     change Matrix.PosDef (0 : Matrix (Fin n) (Fin n) Complex) at hpd

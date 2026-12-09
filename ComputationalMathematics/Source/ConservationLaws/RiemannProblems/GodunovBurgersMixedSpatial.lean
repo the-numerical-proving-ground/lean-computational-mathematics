@@ -47,12 +47,12 @@ theorem burgersGodunov_mixed_smoothSpatial_error
     have h := firstOrderTaylorError_le_of_lipschitzDeriv A (fun x => max 0 (f x) * f' x)
       C center (center - width) hC hA
       (sq_max_zero_comp_deriv_lipschitz f f' B M K hB hM hvalue hderiv hvalueLip hLip)
-    convert h using 1 <;> dsimp [RA] <;> ring_nf
+    convert h using 1 <;> (try dsimp [RA]) <;> ring_nf
   have hRN : |RN| ≤ C * width ^ 2 := by
     have h := firstOrderTaylorError_le_of_lipschitzDeriv N (fun x => min 0 (f x) * f' x)
       C center (center + width) hC hN
       (sq_min_zero_comp_deriv_lipschitz f f' B M K hB hM hvalue hderiv hvalueLip hLip)
-    convert h using 1 <;> dsimp [RN] <;> ring_nf
+    convert h using 1 <;> (try dsimp [RN]) <;> ring_nf
   let splitG := (A center + N (center + width) - (A (center - width) + N center)) / width
   have hparts : max 0 (f center) + min 0 (f center) = f center := by
     simpa only [zero_add] using max_add_min (0 : ℝ) (f center)

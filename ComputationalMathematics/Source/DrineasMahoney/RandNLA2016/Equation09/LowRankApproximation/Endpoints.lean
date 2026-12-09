@@ -4663,7 +4663,7 @@ theorem vecNorm2Sq_sourceSVDFactorMatrix_eq_diagonal_transpose_action {m n : ℕ
     vecNorm2Sq_leftOrthonormalFactor U z hU
   rw [rectMatMulVec_sourceSVDFactorMatrix U
     (fun i j : Fin n => if i = j then sigma i else 0) V x]
-  simpa [y, z, matMulVec, rectMatMulVec] using hleft
+  simpa [y, z, matMulVec, rectMatMulVec] using! hleft
 
 /-- Exact source-factor transport for the ordered diagonal source-side
 tail-energy theorem.  The right orthogonal table transports the probe frame,
@@ -5243,7 +5243,7 @@ theorem rectRankAtMost_lowRankResidualFrob_ge_of_rectRightGramOrderedHeadDiagona
       hsigma_nonneg
       hdiag
       B hB
-  simpa [sigma, sigmaVals, rectRightGramOrderedHeadSingularDiagonal] using hthin
+  simpa [sigma, sigmaVals, rectRightGramOrderedHeadSingularDiagonal] using! hthin
 
 /-- Expanding the ordered top-`k` source factor gives the displayed selected
 right-Gram SVD terms in the constructed embedding order. -/
@@ -5533,7 +5533,7 @@ theorem rectRightGramOrdered_source_head_add_tail_replacement_left
     rectRightGramBasisSVD_head_add_tail A
       (rectRightGramSelectedIndexSet (rectRightGramOrderedTopEmbedding hk)) i j
   intro i c hτ
-  simpa [rectRightGramOrderedTailLeft] using hUtail i c hτ
+  simpa [rectRightGramOrderedTailLeft] using! hUtail i c hτ
 
 /-- For an exact source split `A = U Sigma V^T + Tail`, the Frobenius residual
 of the displayed source head is exactly the Frobenius norm of the tail.  This is
@@ -6530,7 +6530,7 @@ theorem frobNormSqRect_sourceSVDFactorMatrix_orthonormal
   have hleft :
       frobNormSqRect (sourceSVDFactorMatrix U Sigma V) =
         frobNormSqRect (fun a j => ∑ b : Fin q, Sigma a b * V j b) := by
-    simpa [sourceSVDFactorMatrix] using
+    simpa [sourceSVDFactorMatrix] using!
       (frobNormSqRect_leftOrthonormalFactor U
         (fun a j => ∑ b : Fin q, Sigma a b * V j b) hU)
   have hright :

@@ -152,7 +152,7 @@ theorem card_le_card_mul_hammingBallVolume_of_cover {n m : ℕ}
   letI : Fintype C := hCfin.fintype
   have hcard := Fintype.card_le_of_injective f hf
   rw [card_binaryWord, Fintype.card_prod, card_finsets_card_le] at hcard
-  simpa [← Nat.card_coe_set_eq, Nat.card_eq_fintype_card] using hcard
+  simpa only [← Nat.card_coe_set_eq, Nat.card_eq_fintype_card] using hcard
 
 /-- A finite `m`-separated binary code has disjoint Hamming balls of radius
 `⌊m/2⌋`; hence its number of codewords times that ball volume is at most
@@ -196,6 +196,6 @@ theorem card_mul_hammingBallVolume_half_le_of_separated {n m : ℕ}
   letI : Fintype P := hPfin.fintype
   have hcard := Fintype.card_le_of_injective f hf
   rw [Fintype.card_prod, card_finsets_card_le, card_binaryWord] at hcard
-  simpa [← Nat.card_coe_set_eq, Nat.card_eq_fintype_card] using hcard
+  simpa only [← Nat.card_coe_set_eq, Nat.card_eq_fintype_card] using hcard
 
 end NumStability.HDP.Coding

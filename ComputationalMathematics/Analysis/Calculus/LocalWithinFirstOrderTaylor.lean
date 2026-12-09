@@ -42,7 +42,7 @@ theorem norm_firstOrderTaylorError_le_of_local_within_deriv_variation
   have herror (y : ℝ) (hy : y ∈ Set.uIcc center x) :
       HasDerivWithinAt error (f' y - f' center) (Set.uIcc center x) y := by
     have hlinear : HasDerivAt (fun z : ℝ => f center + (z - center) • f' center) (f' center) y := by
-      simpa only [one_smul] using (((hasDerivAt_id y).sub_const center).smul_const (f' center)).const_add (f center)
+      simpa only [one_smul] using! (((hasDerivAt_id y).sub_const center).smul_const (f' center)).const_add (f center)
     exact (hf y hy).sub hlinear.hasDerivWithinAt
   have hbound (y : ℝ) (hy : y ∈ Set.uIcc center x) :
       ‖f' y - f' center‖ ≤ K * |x - center| :=

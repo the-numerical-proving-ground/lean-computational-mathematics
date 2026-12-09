@@ -39,6 +39,5 @@ theorem unequal_volumes_nonzero_update :
         advance nonuniformVolume interiorFlux () 1 (fun _ => (0 : ℝ)) (fun _ => 1) = 0 := by
   norm_num [advance, finiteVolumeCellAverageUpdate, netOutwardFlux, normalFaceFlux,
     interiorFlux, nonuniformVolume]
-  exact neg_add_cancel (1 : ℝ)
 
 end NumStability.CoordinateLineBalance.Witness

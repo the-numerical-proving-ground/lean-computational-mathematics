@@ -1,7 +1,7 @@
 import Mathlib.Algebra.BigOperators.Group.Finset.Basic
 import Mathlib.Algebra.Order.BigOperators.Group.Finset
 import Mathlib.Analysis.Matrix.Spectrum
-import Mathlib.Data.Real.Basic
+import Mathlib.Basic.Real.Basic
 import Mathlib.LinearAlgebra.Matrix.Rank
 import Mathlib.Tactic.FieldSimp
 import Mathlib.Tactic.Linarith
@@ -446,13 +446,13 @@ theorem rectMatMulVec_eq_zero_of_rectLSGram_mulVec_eq_zero {m n : ℕ}
     change (M.transpose * M).mulVec x = 0
     ext j
     have hj := congrFun hGx j
-    simpa [M, Matrix.mulVec, Matrix.mul_apply, rectMatMulVec, rectLSGram] using hj
+    simpa [M, Matrix.mulVec, Matrix.mul_apply, rectMatMulVec, rectLSGram] using! hj
   have hAx : x ∈ LinearMap.ker M.mulVecLin := by
     rw [← Matrix.ker_mulVecLin_transpose_mul_self M]
     exact hker
   ext i
   have hi := congrFun hAx i
-  simpa [M, Matrix.mulVec, rectMatMulVec] using hi
+  simpa [M, Matrix.mulVec, rectMatMulVec] using! hi
 /-- Full column rank of `A`, represented locally as injectivity of
     `x ↦ A x`, transfers to injectivity of the Gram action
     `x ↦ (Aᵀ A)x`. -/
@@ -483,7 +483,7 @@ theorem det_ne_zero_of_square_rectMatMulVec_injective {n : ℕ}
     apply hinj
     ext i
     have hi := congrFun hxy i
-    simpa [M, rectMatMulVec, Matrix.mulVec] using hi
+    simpa [M, rectMatMulVec, Matrix.mulVec] using! hi
   have hunitM : IsUnit M := Matrix.mulVec_injective_iff_isUnit.mp hM_inj
   have hdetUnit : IsUnit M.det := (Matrix.isUnit_iff_isUnit_det M).mp hunitM
   have hdetNe : M.det ≠ 0 := isUnit_iff_ne_zero.mp hdetUnit
@@ -643,7 +643,7 @@ theorem vecNorm2_eq_one_ne_zero {n : ℕ} {x : Fin n → ℝ}
     (hx : vecNorm2 x = 1) : x ≠ 0 := by
   intro hzero
   have hnorm : vecNorm2 x = 0 := by
-    simpa [hzero] using (vecNorm2_zero (n := n))
+    simpa [hzero] using! (vecNorm2_zero (n := n))
   linarith
 /-- Source-dimension embedding for completing `n` left singular columns by
     `m-n` left-null columns.  The two summands occupy the first `n` and last
@@ -1296,7 +1296,7 @@ theorem not_forall_leadingBlock_upper_det_activeBlockPos_implies_offdiag_le_diag
         ext i j
         fin_cases i <;> fin_cases j <;>
           norm_num [qrLeadingBlock, qrLeadingRow, qrLeadingColumn]
-      simpa [hblock] using diagDominanceCounterexample2_det_ne_zero
+      simpa [hblock] using! diagDominanceCounterexample2_det_ne_zero
   have hactive : ∀ k (hk : k < 2),
       0 < householderActiveBlockNorm2Sq ⟨k, hk⟩ ⟨k, hk⟩ (A_hat k) := by
     intro k hk

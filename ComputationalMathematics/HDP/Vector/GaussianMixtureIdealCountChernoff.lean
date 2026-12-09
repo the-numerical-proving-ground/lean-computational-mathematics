@@ -97,7 +97,7 @@ theorem canonicalIdealMarginErrorCount_mgf_le {m n : ℕ}
             (μ := μ) (X := W) lam (fun _ => 1) hIndep
             (fun i => by simpa only [one_mul] using hExp i))
       _ ≤ ∏ _i : Fin m, Real.exp ((Real.exp lam - 1) * p) :=
-        Finset.prod_le_prod (fun _ _ => integral_nonneg (fun _ => Real.exp_nonneg _))
+        Finset.prod_le_prod₀ (fun _ _ => integral_nonneg (fun _ => Real.exp_nonneg _))
           (fun i _ => hFactor i)
       _ = _ := by
         rw [← Real.exp_sum]

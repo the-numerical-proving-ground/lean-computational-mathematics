@@ -34,7 +34,8 @@ theorem rademacherPMF_toMeasure_eq :
       (measurable_of_countable rademacherValue)).symm]
   have hr : Measurable rademacherValue := measurable_of_countable _
   rw [fairBernoulliPMF_toMeasure_eq, Measure.map_add _ _ hr]
-  simp [Measure.map_smul, rademacherValue, add_comm]
+  rw [Measure.map_smul _ hr.aemeasurable, Measure.map_smul _ hr.aemeasurable]
+  simp [rademacherValue, add_comm]
 
 theorem gaussianReal_prod_translate_outer
     {S : Type*} [MeasurableSpace S] (nu : Measure S) [SFinite nu]
@@ -52,7 +53,7 @@ theorem gaussianReal_prod_translate_outer
     rw [show Measure.map e ((gaussianReal 0 1).prod nu) =
         (Measure.map (a + ·) (gaussianReal 0 1)).prod
           (Measure.map id nu) by
-      simpa [e] using
+      simpa [e] using!
         (Measure.map_prod_map (gaussianReal 0 1) nu
           (by fun_prop : Measurable (a + ·)) measurable_id).symm]
     simp [gaussianReal_map_const_add]

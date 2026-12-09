@@ -33,12 +33,13 @@ def burgersFiniteActionInitialData {N : ℕ}
 theorem burgersFiniteActionInitialData_measurable {N : ℕ}
     (old : Fin (N + 2) → ℝ) (origin width : ℝ) :
     Measurable (burgersFiniteActionInitialData old origin width) := by
-  unfold burgersFiniteActionInitialData
-  apply Measurable.add measurable_const
-  apply Finset.measurable_sum
-  intro j _
-  exact measurable_const.mul (Measurable.ite
-    (measurableSet_lt measurable_id measurable_const) measurable_const measurable_const)
+  have hterm (j : ℕ) : Measurable (fun x : ℝ =>
+      (burgersActionState old (j + 1) - burgersActionState old j) *
+        (if x < burgersActionFace origin width j then 0 else 1)) :=
+    measurable_const.mul (Measurable.ite
+      (measurableSet_lt measurable_id measurable_const) measurable_const measurable_const)
+  exact measurable_const.add
+    (Finset.measurable_fun_sum (Finset.range (N + 1)) fun j _ => hterm j)
 
 theorem burgersFiniteActionInitialData_abs_le {N : ℕ}
     (old : Fin (N + 2) → ℝ) (origin width x : ℝ) :
@@ -80,12 +81,12 @@ theorem burgersFiniteActionInitialData_eq_finiteGridREA {N : ℕ}
 private theorem hinge_hasDerivAt_away (face x : ℝ) (hx : x ≠ face) :
     HasDerivAt (fun y => max (y - face) 0) (if x < face then 0 else 1) x := by
   by_cases hlt : x < face
-  · rw [if_pos hlt]
+  · rw [ite_eq_left hlt]
     apply (hasDerivAt_const x (0 : ℝ)).congr_of_eventuallyEq
     filter_upwards [eventually_lt_nhds hlt] with y hy
     exact max_eq_right (sub_nonpos.mpr hy.le)
   · have hgt : face < x := lt_of_le_of_ne (le_of_not_gt hlt) hx.symm
-    rw [if_neg hlt]
+    rw [ite_eq_right hlt]
     apply ((hasDerivAt_id x).sub_const face).congr_of_eventuallyEq
     filter_upwards [eventually_gt_nhds hgt] with y hy
     exact max_eq_left (sub_nonneg.mpr hy.le)
@@ -134,7 +135,7 @@ theorem burgersFiniteActionInitialData_spatial_integral {N : ℕ}
       burgersPrimitiveBound_nonneg old⟩ (burgersInitialPrimitive old origin width) := by
     apply LipschitzWith.of_dist_le_mul
     intro x y
-    simpa only [Real.dist_eq, NNReal.coe_mk] using
+    simpa only [Real.dist_eq, NNReal.coe_mk] using!
       burgersInitialPrimitive_abs_sub_le old origin width x y
   have hac := hlip.lipschitzOnWith (s := uIcc left right) |>.absolutelyContinuousOnInterval
   have heq : deriv (burgersInitialPrimitive old origin width) =ᵐ[volume]

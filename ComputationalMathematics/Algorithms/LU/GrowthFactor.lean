@@ -3,7 +3,7 @@
 -- Growth factor for LU factorization and normwise backward error bounds
 --
 
-import Mathlib.Data.Real.Basic
+import Mathlib.Basic.Real.Basic
 import Mathlib.Algebra.BigOperators.Group.Finset.Basic
 import Mathlib.Algebra.Order.BigOperators.Group.Finset
 import Mathlib.Tactic.Linarith
@@ -802,7 +802,7 @@ theorem diag_product_le_maxEntryNorm_pow {n : ℕ} (hn : 0 < n)
     ∏ k : Fin n, |U k k| ≤ maxEntryNorm hn U ^ n := by
   calc ∏ k : Fin n, |U k k|
       ≤ ∏ _k : Fin n, maxEntryNorm hn U := by
-        apply Finset.prod_le_prod
+        apply Finset.prod_le_prod₀
         · intro k _; exact abs_nonneg _
         · intro k _; exact entry_le_maxEntryNorm hn U k k
     _ = maxEntryNorm hn U ^ n := by

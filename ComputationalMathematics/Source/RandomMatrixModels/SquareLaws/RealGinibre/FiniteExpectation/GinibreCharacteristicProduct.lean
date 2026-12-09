@@ -51,7 +51,7 @@ theorem integral_standardGaussian_sq :
 /-- The identity function is integrable under the standard real Gaussian. -/
 theorem integrable_standardGaussian_id :
     Integrable (fun x : ℝ => x) (gaussianReal 0 1) := by
-  simpa only [id_eq] using
+  simpa only [id_eq] using!
     ((memLp_id_gaussianReal (μ := (0 : ℝ)) (v := (1 : NNReal)) 1).integrable
       (by norm_num))
 
@@ -104,18 +104,18 @@ theorem integral_ginibrePermutationPairCoordinateFactor {n : ℕ}
       if (σ j = i ↔ τ j = i) then 1 else 0 := by
   by_cases hσ : σ j = i <;> by_cases hτ : τ j = i
   · have hiff : (σ j = i ↔ τ j = i) := ⟨fun _ => hτ, fun _ => hσ⟩
-    rw [if_pos hiff]
+    rw [ite_eq_left hiff]
     simpa [ginibrePermutationPairCoordinateFactor, hσ, hτ, pow_two] using
       integral_standardGaussian_sq
   · have hiff : ¬(σ j = i ↔ τ j = i) := fun h => hτ (h.mp hσ)
-    rw [if_neg hiff]
+    rw [ite_eq_right hiff]
     simp [ginibrePermutationPairCoordinateFactor, hσ, hτ]
   · have hiff : ¬(σ j = i ↔ τ j = i) := fun h => hσ (h.mpr hτ)
-    rw [if_neg hiff]
+    rw [ite_eq_right hiff]
     simp [ginibrePermutationPairCoordinateFactor, hσ, hτ]
   · have hiff : (σ j = i ↔ τ j = i) :=
       ⟨fun h => (hσ h).elim, fun h => (hτ h).elim⟩
-    rw [if_pos hiff]
+    rw [ite_eq_left hiff]
     simp [ginibrePermutationPairCoordinateFactor, hσ, hτ]
 
 /-- The full product of coordinate-factor integrals is the Kronecker delta
@@ -130,7 +130,7 @@ theorem prod_integral_ginibrePermutationPairCoordinateFactor {n : ℕ}
   by_cases hστ : σ = τ
   · subst τ
     simp
-  · rw [if_neg hστ]
+  · rw [ite_eq_right hστ]
     have hex : ∃ j : Fin n, σ j ≠ τ j := by
       by_contra h
       push_neg at h
@@ -266,10 +266,10 @@ theorem integrable_ginibreShiftedPermutationPairCoordinateFactor {n : ℕ}
     by_cases hσ : σ j = j <;> by_cases hτ : τ j = j
     · simpa [hσ, hτ] using
         integrable_standardGaussian_sub_mul_sub z w
-    · simpa [hσ, hτ] using
+    · simpa [hσ, hτ] using!
         (integrable_const (μ := gaussianReal 0 1) (c := (z : ℝ))).sub
           integrable_standardGaussian_id
-    · simpa [hσ, hτ] using
+    · simpa [hσ, hτ] using!
         (integrable_const (μ := gaussianReal 0 1) (c := (w : ℝ))).sub
           integrable_standardGaussian_id
     · simp [hσ, hτ]
@@ -351,7 +351,7 @@ theorem prod_integral_ginibreShiftedPermutationPairCoordinateFactor {n : ℕ}
       else 0 := by
   by_cases hστ : σ = τ
   · subst τ
-    rw [if_pos rfl]
+    rw [ite_eq_left rfl]
     simp_rw [integral_ginibreShiftedPermutationPairCoordinateFactor_self]
     rw [Finset.prod_comm]
     have hinner (j : Fin n) :
@@ -363,7 +363,7 @@ theorem prod_integral_ginibreShiftedPermutationPairCoordinateFactor {n : ℕ}
     rw [← Finset.prod_filter]
     simp [ginibrePermutationFixedPoints, Finset.prod_const]
   · simp_rw [integral_ginibreShiftedPermutationPairCoordinateFactor]
-    rw [if_neg hστ]
+    rw [ite_eq_right hστ]
     have hex : ∃ j : Fin n, σ j ≠ τ j := by
       by_contra h
       push_neg at h
@@ -737,10 +737,10 @@ theorem integrable_ginibreComplexShiftedPermutationPairCoordinateFactor
     by_cases hσ : σ j = j <;> by_cases hτ : τ j = j
     · simpa [hσ, hτ] using
         integrable_standardGaussian_complex_sub_mul_sub z w
-    · simpa [hσ, hτ] using
+    · simpa [hσ, hτ] using!
         (integrable_const (μ := gaussianReal 0 1) (c := z)).sub
           integrable_standardGaussian_complex_id
-    · simpa [hσ, hτ] using
+    · simpa [hσ, hτ] using!
         (integrable_const (μ := gaussianReal 0 1) (c := w)).sub
           integrable_standardGaussian_complex_id
     · simp [hσ, hτ]
@@ -817,7 +817,7 @@ theorem prod_integral_ginibreComplexShiftedPermutationPairCoordinateFactor
       else 0 := by
   by_cases hστ : σ = τ
   · subst τ
-    rw [if_pos rfl]
+    rw [ite_eq_left rfl]
     simp_rw [
       integral_ginibreComplexShiftedPermutationPairCoordinateFactor_self]
     rw [Finset.prod_comm]
@@ -830,7 +830,7 @@ theorem prod_integral_ginibreComplexShiftedPermutationPairCoordinateFactor
     rw [← Finset.prod_filter]
     simp [ginibrePermutationFixedPoints, Finset.prod_const]
   · simp_rw [integral_ginibreComplexShiftedPermutationPairCoordinateFactor]
-    rw [if_neg hστ]
+    rw [ite_eq_right hστ]
     have hex : ∃ j : Fin n, σ j ≠ τ j := by
       by_contra h
       push_neg at h

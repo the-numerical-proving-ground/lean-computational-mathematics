@@ -46,9 +46,8 @@ theorem latentSignedNoise_hasLaw (n : ℕ) :
     filter_upwards [rademacher_ae_eq_neg_one_or_one] with s hs
     rcases hs with rfl | rfl
     · have hh := congrArg (fun ν : Measure (Fin n → ℝ) ↦ ν A) hneg
-      dsimp only at hh
       rw [Measure.map_apply (by fun_prop) hA] at hh
-      simpa only [neg_one_mul] using hh
+      simpa only [neg_one_mul] using! hh
     · simp only [one_mul]
       rfl
   rw [lintegral_congr_ae heq]

@@ -1,7 +1,7 @@
 -- Model.lean
 
-import Mathlib.Data.Real.Basic
-import Mathlib.Data.Real.Sqrt
+import Mathlib.Basic.Real.Basic
+import Mathlib.Analysis.Real.Sqrt
 import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.Ring
 
@@ -180,7 +180,7 @@ theorem not_forall_u_le_cap (Ucap : ℝ) :
     linarith
   let fp : FPModel := FPModel.exactWithUnitRoundoff uBig huBig_nonneg
   have hle : uBig ≤ Ucap := by
-    simpa [fp, uBig] using hcap fp
+    simpa [fp, uBig] using! hcap fp
   have hU : Ucap ≤ max 0 Ucap := le_max_right 0 Ucap
   linarith
 

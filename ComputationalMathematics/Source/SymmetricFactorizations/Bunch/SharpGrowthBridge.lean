@@ -651,7 +651,7 @@ private theorem block_adjusted_log_le_log_det
     rw [Real.log_mul (ne_of_gt hbeta) (ne_of_gt (sq_pos_of_pos b.stageMax_pos)),
       Real.log_pow] at hlog
     simp only [BunchSharpBlock.penalty, hw',
-      if_neg (by norm_num : (2 : ℕ) ≠ 1),
+      ite_eq_right (by norm_num : (2 : ℕ) ≠ 1),
       bunchPenaltyTwo, Nat.cast_ofNat]
     convert hlog using 1
     ring
@@ -723,7 +723,7 @@ private theorem block_penalty_le_exponent (b : BunchSharpBlock) :
   · simpa [BunchSharpBlock.penalty, hw] using
       bunchPenaltyOne_le_exponent
   · simp only [BunchSharpBlock.penalty, hw,
-      if_neg (by norm_num : (2 : ℕ) ≠ 1)]
+      ite_eq_right (by norm_num : (2 : ℕ) ≠ 1)]
     exact bunchPenaltyTwo_le_exponent
 
 private theorem local_log_growth
@@ -1420,7 +1420,7 @@ private theorem adjusted_gap_le_potential
             have htmp := hgap
             simp only [hw, Nat.cast_ofNat,
               BunchSharpBlock.penalty,
-              if_neg (by norm_num : (2 : ℕ) ≠ 1)] at htmp
+              ite_eq_right (by norm_num : (2 : ℕ) ≠ 1)] at htmp
             rw [heq] at htmp
             exact htmp
           have hout := hgap'.trans hstep

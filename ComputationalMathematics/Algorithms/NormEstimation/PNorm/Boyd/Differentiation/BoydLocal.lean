@@ -9,10 +9,10 @@ import Mathlib.Analysis.Calculus.LocalExtr.Basic
 import Mathlib.Analysis.InnerProductSpace.NormPow
 import Mathlib.Analysis.InnerProductSpace.Rayleigh
 import Mathlib.Analysis.Normed.Algebra.GelfandFormula
-import Mathlib.Analysis.Seminorm
+import Mathlib.Analysis.Normed.Module.Seminorm.Basic
 import Mathlib.Analysis.SpecialFunctions.Sqrt
 import Mathlib.Data.Fintype.BigOperators
-import Mathlib.Data.Real.Basic
+import Mathlib.Basic.Real.Basic
 import Mathlib.LinearAlgebra.Matrix.Irreducible.Defs
 import Mathlib.Order.Fin.Basic
 import Mathlib.Tactic.FieldSimp
@@ -73,8 +73,8 @@ theorem differentiableAt_realLpGradientCoordinateFactor {n : ℕ}
   have hcoord : DifferentiableAt ℝ (fun y : Fin n → ℝ => y i) x :=
     (ContinuousLinearMap.proj (R := ℝ)
       (φ := fun _ : Fin n => ℝ) i).differentiableAt
-  have habs : DifferentiableAt ℝ (fun y : Fin n → ℝ => |y i|) x := by
-    exact (hasDerivAt_abs hxi).differentiableAt.comp x hcoord
+  have habs : DifferentiableAt ℝ (fun y : Fin n → ℝ => |y i|) x :=
+    hcoord.abs hxi
   have hpow : DifferentiableAt ℝ
       (fun y : Fin n → ℝ => |y i| ^ (p - 2)) x :=
     habs.rpow_const (Or.inl (abs_ne_zero.mpr hxi))
@@ -112,10 +112,13 @@ theorem differentiableAt_realLpGradient_of_all_ne {n : ℕ} {p : ℝ}
   exact hscale.mul
     (differentiableAt_realLpGradientCoordinateFactor p x i (hxcoord i))
 
-/-- Directional version of Boyd's normalized-dual differential. -/
-theorem realLpGradient_line_hasDerivAt {n : ℕ} {p : ℝ}
+set_option maxHeartbeats 700000 in
+/-- Differentiate the normalized gradient using the derivatives of its
+coordinate factors along the same line. -/
+theorem realLpGradient_line_hasDerivAt_of_line_factors {n : ℕ} {p : ℝ}
     (hp : 1 < p) (x h : Fin n → ℝ) (hx : x ≠ 0)
-    (hxcoord : ∀ i, x i ≠ 0) :
+    (hfactor : ∀ i, HasDerivAt (fun t : ℝ => |x i + t * h i| ^ (p - 2) * (x i + t * h i))
+      (((p - 1) * |x i| ^ (p - 2)) * h i) 0) :
     HasDerivAt (fun t : ℝ => realLpGradient p (fun i => x i + t * h i))
       (realLpGradientDirectional p x h) 0 := by
   let S : ℝ := realLpPowerSum p x
@@ -130,16 +133,12 @@ theorem realLpGradient_line_hasDerivAt {n : ℕ} {p : ℝ}
       intro i _hi
       have hline : HasDerivAt (fun t : ℝ => x i + t * h i) (h i) 0 := by
         have hline' := (hasDerivAt_const (x := (0 : ℝ)) (x i)).add
-          ((hasDerivAt_id (𝕜 := ℝ) 0).const_mul (h i))
-        convert hline' using 1
-        · funext t
-          simp only [Pi.add_apply, id_eq]
-          ring
-        · ring
+          ((hasDerivAt_id (𝕜 := ℝ) 0).mul_const (h i))
+        simpa only [id_eq, zero_add, one_mul] using! hline'
       have hbase : HasDerivAt (fun u : ℝ => |u| ^ p)
           (p * |x i| ^ (p - 2) * x i) (x i + 0 * h i) := by
-        simpa using hasDerivAt_abs_rpow (x i) hp
-      convert hbase.comp 0 hline using 1
+        simpa only [zero_mul, add_zero] using hasDerivAt_abs_rpow (x i) hp
+      simpa only [Function.comp_apply] using! hbase.comp 0 hline
     convert HasDerivAt.fun_sum hterms using 1
     unfold D boydWeightedPair
     rw [Finset.mul_sum]
@@ -151,25 +150,46 @@ theorem realLpGradient_line_hasDerivAt {n : ℕ} {p : ℝ}
     (p := p⁻¹ - 1) (Or.inl (by simpa [S] using ne_of_gt hSpos))
   apply hasDerivAt_pi.2
   intro i
+  let derivative :=
+    (p * D * (p⁻¹ - 1) * S ^ (p⁻¹ - 1 - 1)) * (|x i| ^ (p - 2) * x i) +
+      S ^ (p⁻¹ - 1) * (((p - 1) * |x i| ^ (p - 2)) * h i)
+  have hprod : HasDerivAt (fun t : ℝ => realLpGradient p (fun i => x i + t * h i) i)
+      derivative 0 := by
+    simpa only [derivative, realLpGradient, S, zero_mul, add_zero] using! hscale.mul (hfactor i)
+  have hpower : p⁻¹ - 1 - 1 = p⁻¹ - 2 := by ring
+  have hderivative : derivative = realLpGradientDirectional p x h i := by
+    simp only [derivative, realLpGradientDirectional, S, D, hpower]
+    field_simp [ne_of_gt (zero_lt_one.trans hp)] <;> ring
+  rwa [hderivative] at hprod
+
+/-- Differentiate the normalized gradient along a line when each
+coordinate factor has the stated derivative. -/
+theorem realLpGradient_line_hasDerivAt_of_factors {n : ℕ} {p : ℝ}
+    (hp : 1 < p) (x h : Fin n → ℝ) (hx : x ≠ 0)
+    (hfactor : ∀ i, HasDerivAt (fun t : ℝ => |t| ^ (p - 2) * t)
+      ((p - 1) * |x i| ^ (p - 2)) (x i)) :
+    HasDerivAt (fun t : ℝ => realLpGradient p (fun i => x i + t * h i))
+      (realLpGradientDirectional p x h) 0 := by
+  apply realLpGradient_line_hasDerivAt_of_line_factors hp x h hx
+  intro i
   have hline : HasDerivAt (fun t : ℝ => x i + t * h i) (h i) 0 := by
     have hline' := (hasDerivAt_const (x := (0 : ℝ)) (x i)).add
-      ((hasDerivAt_id (𝕜 := ℝ) 0).const_mul (h i))
-    convert hline' using 1
-    · funext t
-      simp only [Pi.add_apply, id_eq]
-      ring
-    · ring
+      ((hasDerivAt_id (𝕜 := ℝ) 0).mul_const (h i))
+    simpa only [id_eq, zero_add, one_mul] using! hline'
   have hbase : HasDerivAt (fun t : ℝ => |t| ^ (p - 2) * t)
       ((p - 1) * |x i| ^ (p - 2)) (x i + 0 * h i) := by
-    simpa using hasDerivAt_abs_rpow_sub_two_mul_self p (x i) (hxcoord i)
-  have hcoord := hbase.comp 0 hline
-  have hprod := hscale.mul hcoord
-  convert hprod using 1
-  unfold realLpGradientDirectional
-  simp only [Function.comp_apply, zero_mul, add_zero]
-  unfold D
-  field_simp [ne_of_gt (zero_lt_one.trans hp)]
-  ring
+    simpa only [zero_mul, add_zero] using hfactor i
+  exact HasDerivAt.comp (h := fun t : ℝ => x i + t * h i)
+    (h₂ := fun t : ℝ => |t| ^ (p - 2) * t) (x := (0 : ℝ)) hbase hline
+
+/-- Directional version of Boyd's normalized-dual differential. -/
+theorem realLpGradient_line_hasDerivAt {n : ℕ} {p : ℝ}
+    (hp : 1 < p) (x h : Fin n → ℝ) (hx : x ≠ 0)
+    (hxcoord : ∀ i, x i ≠ 0) :
+    HasDerivAt (fun t : ℝ => realLpGradient p (fun i => x i + t * h i))
+      (realLpGradientDirectional p x h) 0 :=
+  realLpGradient_line_hasDerivAt_of_factors hp x h hx
+    (fun i => hasDerivAt_abs_rpow_sub_two_mul_self p (x i) (hxcoord i))
 
 /-- The Frechet derivative acts by the preceding explicit formula. -/
 theorem fderiv_realLpGradient_apply {n : ℕ} {p : ℝ}

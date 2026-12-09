@@ -508,7 +508,7 @@ theorem extremal_sourceTrace_core :
             · intro i
               have hi : i = (0 : Fin 1) := Fin.eq_zero i
               subst i
-              simpa [luFirstStepU] using hpivot
+              simpa [luFirstStepU] using! hpivot
             · exact PartialPivotNoInterchangeTrace.step
                 hchoice.1 hpivot PartialPivotNoInterchangeTrace.done
           · let d : Fin 1 → ℝ := fun _ => -1
@@ -542,7 +542,7 @@ theorem extremal_sourceTrace_core :
             · intro i
               have hi : i = (0 : Fin 1) := Fin.eq_zero i
               subst i
-              simpa [luFirstStepU] using hpivot
+              simpa [luFirstStepU] using! hpivot
             · exact PartialPivotNoInterchangeTrace.step
                 hchoice.1 hpivot PartialPivotNoInterchangeTrace.done
   | succ k ih =>
@@ -728,7 +728,7 @@ theorem extremal_sourceTrace_core :
               firstPivotRowSwap] using hpivot
           have hLU₁A : LUFactSpec (k + 1) (luFirstSchurComplement A) L₁ U₁ := by
             simpa [S, Aperm, sigma, rowPermutedMatrix,
-              firstPivotRowSwap] using hLU₁
+              firstPivotRowSwap] using! hLU₁
           let d : Fin (k + 2) → ℝ := Fin.cases d0 d₁
           let L : Fin (k + 2) → Fin (k + 2) → ℝ := luFirstStepL A L₁
           have hd : ∀ i, d i ^ 2 = 1 := by
@@ -787,10 +787,10 @@ theorem extremal_sourceTrace_core :
               PartialPivotNoInterchangeTrace 0 (k + 2) A := by
             apply PartialPivotNoInterchangeTrace.step hchoice.1 hpivotA
             simpa [S, Aperm, sigma, rowPermutedMatrix,
-              firstPivotRowSwap] using
+              firstPivotRowSwap] using!
                 (noInterchangeTrace_rebase hnoswap₁ 1)
           simpa [Aperm, sigma, rowPermutedMatrix,
-            firstPivotRowSwap] using
+            firstPivotRowSwap] using!
               (⟨L, d, hLU, hd, hLform, hUlast, hUdiag, hnoswap⟩ :
                 ∃ (L : Fin (k + 2) → Fin (k + 2) → ℝ)
                     (d : Fin (k + 2) → ℝ),

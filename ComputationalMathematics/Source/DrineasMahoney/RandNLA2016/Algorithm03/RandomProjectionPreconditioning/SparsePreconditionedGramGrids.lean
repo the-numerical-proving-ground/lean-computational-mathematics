@@ -368,7 +368,7 @@ theorem countSketchUniformRowTraceProbability_eventProb_sparseStoredSignComputed
         1 -
             (((r : ℝ) / (s : ℝ)) * frobNormSqRect (V x) ^ 2) / ηRow ^ 2 ≤
           Q.eventProb (Fsample x) := by
-      simpa [Q, Fsample] using
+      simpa [Q, Fsample] using!
         uniformRowTraceProbability_eventProb_uniformRowSampleGram_frob_error_le_ge_one_sub_frobNorm
           (m := r) (s := s) (U := V x) hr hs ηRow hηRow
     have hsign_abs : ∀ k : Fin m, |rademacherSignVector x.2 k| ≤ 1 := by
@@ -1611,7 +1611,7 @@ theorem countSketchUniformRowTraceProbability_eventProb_sparseStoredSignPermuted
         1 -
             (((r : ℝ) / (s : ℝ)) * frobNormSqRect (V x) ^ 2) / ηRow ^ 2 ≤
           Q.eventProb (Fsample x) := by
-      simpa [Q, Fsample] using
+      simpa [Q, Fsample] using!
         uniformRowTraceProbability_eventProb_uniformRowSampleGram_frob_error_le_ge_one_sub_frobNorm
           (m := r) (s := s) (U := V x) hr hs ηRow hηRow
     have hsign_abs : ∀ k : Fin m, |rademacherSignVector x.2 k| ≤ 1 := by
@@ -2452,7 +2452,7 @@ theorem countSketchUniformRowTraceProbability_eventProb_sparseStoredSignTreeComp
         1 -
             (((r : ℝ) / (s : ℝ)) * frobNormSqRect (V x) ^ 2) / ηRow ^ 2 ≤
           Q.eventProb (Fsample x) := by
-      simpa [Q, Fsample] using
+      simpa [Q, Fsample] using!
         uniformRowTraceProbability_eventProb_uniformRowSampleGram_frob_error_le_ge_one_sub_frobNorm
           (m := r) (s := s) (U := V x) hr hs ηRow hηRow
     have hsign_abs : ∀ k : Fin m, |rademacherSignVector x.2 k| ≤ 1 := by

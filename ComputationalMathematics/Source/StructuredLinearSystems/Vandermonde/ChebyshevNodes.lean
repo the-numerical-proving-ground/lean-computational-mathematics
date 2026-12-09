@@ -388,13 +388,13 @@ theorem zero_discrete_orthogonality
   simp_rw [zeroMatrix_apply]
   by_cases hrs : r = s
   · subst s
-    rw [if_pos rfl]
+    rw [ite_eq_left rfl]
     by_cases hr0 : r.val = 0
-    · rw [if_pos hr0]
+    · rw [ite_eq_left hr0]
       have hr : r = ⟨0, Nat.zero_lt_succ n⟩ := Fin.ext hr0
       subst r
       simp
-    · rw [if_neg hr0]
+    · rw [ite_eq_right hr0]
       have hrpos : 0 < r.val := Nat.pos_of_ne_zero hr0
       have h2r : 2 * r.val < 2 * (n + 1) := by omega
       have hmode := zero_mode_sum n (2 * r.val)
@@ -416,7 +416,7 @@ theorem zero_discrete_orthogonality
         ring
       rw [hdiff, hsum, add_zero] at htwice
       linarith
-  · rw [if_neg hrs]
+  · rw [ite_eq_right hrs]
     rcases lt_or_gt_of_ne (fun h => hrs (Fin.ext h)) with hrslt | hrslt
     · have hdpos : 0 < s.val - r.val := Nat.sub_pos_of_lt hrslt
       have hdlt : s.val - r.val < 2 * (n + 1) := by omega
@@ -585,8 +585,7 @@ lemma extrema_product_sum_twice
               extremaAngle n j) +
             Real.cos (((r.val : Real) + (s.val : Real)) *
               extremaAngle n j)) := by
-      rw [Real.two_mul_cos_mul_cos]
-      congr 2 <;> ring
+      rw [Real.two_mul_cos_mul_cos, ← sub_mul, ← add_mul]
     _ = endpointWeight n j.val *
           Real.cos (((r.val : Real) - (s.val : Real)) *
             extremaAngle n j) +
@@ -604,6 +603,7 @@ instance isEndpoint_decidable (n : Nat)
   unfold isEndpoint
   infer_instance
 
+set_option maxHeartbeats 800000 in
 /-- 22.7, second discrete orthogonality identity, entrywise:
 `sum_j D_j C_{rj} C_{sj}` is `n` on the two endpoint rows, `n/2` on
 interior rows, and zero off diagonal. -/
@@ -619,7 +619,7 @@ theorem extrema_discrete_orthogonality
   simp_rw [extremaMatrix_apply]
   by_cases hrs : r = s
   · subst s
-    rw [if_pos rfl]
+    rw [ite_eq_left rfl]
     have htwice := extrema_product_sum_twice n r r
     have hzeroMode :
         (∑ j : Fin (n + 1),
@@ -631,7 +631,7 @@ theorem extrema_discrete_orthogonality
       exact endpointWeight_sum_one n hn
     rw [hzeroMode] at htwice
     by_cases hrend : isEndpoint n r
-    · rw [if_pos hrend]
+    · rw [ite_eq_left hrend]
       rcases hrend with hr0 | hrn
       · have hr : r = ⟨0, Nat.zero_lt_succ n⟩ := Fin.ext hr0
         subst r
@@ -652,7 +652,7 @@ theorem extrema_discrete_orthogonality
           ring
         rw [hsumTop] at htwice
         linarith
-    · rw [if_neg hrend]
+    · rw [ite_eq_right hrend]
       have hr0 : 0 < r.val := by
         have : r.val ≠ 0 := fun h => hrend (Or.inl h)
         exact Nat.pos_of_ne_zero this
@@ -674,7 +674,7 @@ theorem extrema_discrete_orthogonality
         ring
       rw [hsumMode, add_zero] at htwice
       linarith
-  · rw [if_neg hrs]
+  · rw [ite_eq_right hrs]
     rcases lt_or_gt_of_ne (fun h => hrs (Fin.ext h)) with hrslt | hrslt
     · have hdpos : 0 < s.val - r.val := Nat.sub_pos_of_lt hrslt
       have hdlt : s.val - r.val < 2 * n := by omega
@@ -921,7 +921,7 @@ theorem zero_isRightInverse (n : Nat) :
   rw [zero_discrete_orthogonality]
   by_cases hij : i = j
   · subst j
-    simp only [if_pos]
+    simp only [ite_eq_left]
     exact zero_gram_diagonal_mul_inv n i
   · simp [hij]
 
@@ -965,9 +965,9 @@ theorem zero_inverse_gram (n : Nat) :
   rw [zero_discrete_orthogonality]
   by_cases hij : i = j
   · subst j
-    simp only [if_pos]
+    simp only [ite_eq_left]
     rw [diagMatrix]
-    simp only [if_pos]
+    simp only [ite_eq_left]
     change zeroGramInvDiagonal n i *
         zeroGramInvDiagonal n i *
           zeroGramDiagonal n i =
@@ -1201,7 +1201,7 @@ theorem extrema_B_isRightInverse
   rw [hentry]
   by_cases hij : i = j
   · subst j
-    simp only [diagMatrix, if_pos]
+    simp only [diagMatrix, ite_eq_left]
     exact extrema_gram_diagonal_mul_inv n hn i
   · simp [diagMatrix, hij]
 
@@ -1279,7 +1279,7 @@ theorem extrema_B_inverse_gram
   rw [hentry]
   by_cases hij : i = j
   · subst j
-    simp only [diagMatrix, if_pos]
+    simp only [diagMatrix, ite_eq_left]
     change extremaGramInvDiagonal n i *
         extremaGramInvDiagonal n i *
           extremaGramDiagonal n i =

@@ -1,7 +1,7 @@
 import Mathlib.Algebra.BigOperators.Group.Finset.Basic
 import Mathlib.Algebra.Order.BigOperators.Group.Finset
 import Mathlib.Data.Fin.Tuple.Sort
-import Mathlib.Data.Real.Basic
+import Mathlib.Basic.Real.Basic
 import Mathlib.LinearAlgebra.Dual.Lemmas
 import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.Ring
@@ -77,7 +77,7 @@ theorem constrainedLeastSquaresAP_perturbed_reduced_rhs_residual_orthogonal_of_l
         b i + Deltab i -
           rectMatMulVec (fun i j => A i j + DeltaA i j) x0 i)
       (x := fun j => y j - x0 j) (s := s)
-      hred (by simpa [lsRhsResidual] using hs)
+      hred (by simpa [lsRhsResidual] using! hs)
 /--
     Wedin residual-side bound for source and perturbed LSE problems after
     reducing each problem to supplied homogeneous-nullspace coordinates.

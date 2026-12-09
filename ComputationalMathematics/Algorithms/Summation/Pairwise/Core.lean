@@ -1,6 +1,6 @@
 -- Algorithms/Summation/Pairwise/Core.lean
 
-import Mathlib.Data.Real.Basic
+import Mathlib.Basic.Real.Basic
 import Mathlib.Data.Nat.Log
 import Mathlib.Algebra.BigOperators.Group.Finset.Basic
 import Mathlib.Algebra.BigOperators.Fin
@@ -148,7 +148,7 @@ theorem pairwiseSum_backward_error (fp : FPModel) (r : ℕ) (v : Fin (2 ^ r) →
         have hval : e = ηL ⟨i.val, h⟩ + δ + ηL ⟨i.val, h⟩ * δ := by linarith [heq, (by ring : (1 + ηL ⟨i.val, h⟩) * (1 + δ) = 1 + (ηL ⟨i.val, h⟩ + δ + ηL ⟨i.val, h⟩ * δ))]
         rw [← hval]; exact he
       · -- right: combine ηR ⟨…⟩ with δ via gamma_mul
-        push_neg at h
+        push Not at h
         set j : Fin (2 ^ r) := ⟨i.val - 2 ^ r, by have := i.isLt; simp [pow_succ] at this; omega⟩
         obtain ⟨e, he, heq⟩ := gamma_mul fp r 1 (ηR j) δ (hηR j) hδ_1 hr
         have hval : e = ηR j + δ + ηR j * δ := by linarith [heq, (by ring : (1 + ηR j) * (1 + δ) = 1 + (ηR j + δ + ηR j * δ))]
@@ -169,7 +169,7 @@ theorem pairwiseSum_backward_error (fp : FPModel) (r : ℕ) (v : Fin (2 ^ r) →
           change dite (i.val < 2 ^ r)
             (fun h => ηL ⟨i.val, h⟩ + δ + ηL ⟨i.val, h⟩ * δ)
             (fun _ => ηR ⟨i.val - 2 ^ r, _⟩ + δ + ηR ⟨i.val - 2 ^ r, _⟩ * δ) = _
-          rw [dif_pos i.isLt]
+          rw [dite_eq_left i.isLt]
         rw [hη_i]; ring
       · -- right half: ∑ v ⟨i.val+2^r,_⟩ * (1+ηR i) * (1+δ) = ∑ v ⟨i.val+2^r,_⟩ * (1 + η ⟨i.val+2^r,_⟩)
         apply Finset.sum_congr rfl; intro i _
@@ -177,7 +177,7 @@ theorem pairwiseSum_backward_error (fp : FPModel) (r : ℕ) (v : Fin (2 ^ r) →
           change dite (i.val + 2 ^ r < 2 ^ r)
             (fun h => ηL ⟨i.val + 2 ^ r, h⟩ + δ + ηL ⟨i.val + 2 ^ r, h⟩ * δ)
             (fun _ => ηR ⟨i.val + 2 ^ r - 2 ^ r, _⟩ + δ + ηR ⟨i.val + 2 ^ r - 2 ^ r, _⟩ * δ) = _
-          rw [dif_neg (by omega : ¬ (i.val + 2 ^ r < 2 ^ r))]
+          rw [dite_eq_right (by omega : ¬ (i.val + 2 ^ r < 2 ^ r))]
           have hj : (⟨i.val + 2 ^ r - 2 ^ r,
               (by have := i.isLt; simp at this; omega : i.val + 2 ^ r - 2 ^ r < 2 ^ r)⟩
               : Fin (2 ^ r)) = i := Fin.ext (Nat.add_sub_cancel_right i.val (2 ^ r))
@@ -256,7 +256,7 @@ private def pairwiseCarryTreeAux : (n : ℕ) → SumTree (n + 1)
       let q := total - p
       have hp_lt : p < total := by
         simpa [p, r, total] using
-          Nat.pow_pred_clog_lt_self Nat.one_lt_two (by omega : 1 < n + 2)
+          Nat.pow_pred_clog_lt_self 2 (by omega : 1 < n + 2)
       have hq_pos : 0 < q := by
         exact Nat.sub_pos_of_lt hp_lt
       have hright : SumTree q :=
@@ -284,7 +284,7 @@ private lemma pairwiseCarryTreeAux_depth :
       let q := total - p
       have hp_lt : p < total := by
         simpa [p, r, total] using
-          Nat.pow_pred_clog_lt_self Nat.one_lt_two (by omega : 1 < n + 2)
+          Nat.pow_pred_clog_lt_self 2 (by omega : 1 < n + 2)
       have hq_pos : 0 < q := by
         exact Nat.sub_pos_of_lt hp_lt
       have hright_depth :

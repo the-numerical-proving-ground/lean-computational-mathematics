@@ -16,6 +16,7 @@ namespace NumStability
 
 namespace FloatingPointFormat
 
+set_option maxRecDepth 10000 in
 theorem divisionRoundTrip_ieeeDouble_two_pow_le_maxFiniteMagnitude
     {k : ℕ} (hk : k ≤ 1023) :
     (2 : ℝ) ^ k ≤ ieeeDoubleFormat.maxFiniteMagnitude := by
@@ -38,12 +39,12 @@ theorem divisionRoundTrip_ieeeDouble_two_pow_le_maxFiniteMagnitude
     rw [show (1024 : ℤ) = ((1023 : ℕ) : ℤ) + 1 by norm_num]
     rw [zpow_add₀ (by norm_num : (2 : ℝ) ≠ 0), zpow_natCast, zpow_one]
     field_simp
+  have hnonneg : 0 ≤ (2 : ℝ) ^ (1024 : ℤ) := zpow_nonneg (by norm_num) _
   calc
     (2 : ℝ) ^ k ≤ (2 : ℝ) ^ (1023 : ℕ) := hpow_k
     _ = (2 : ℝ) ^ (1024 : ℤ) * (1 / 2 : ℝ) := hhalf
     _ ≤ (2 : ℝ) ^ (1024 : ℤ) * (1 - (2 : ℝ) ^ (-53 : ℤ)) :=
-      mul_le_mul_of_nonneg_left hfactor
-        (le_of_lt (zpow_pos (by norm_num : (0 : ℝ) < 2) (1024 : ℤ)))
+      mul_le_mul_of_nonneg_left hfactor hnonneg
 
 /-- The generic rounded lower approximation to `(2^k)/3`, multiplied exactly
 by `3`, is the midpoint immediately below `2^k`. -/
@@ -3512,7 +3513,6 @@ theorem divisionRoundTrip_ieeeDouble_finiteSystem_one :
       minNormalMantissa]
   · norm_num [ieeeDoubleFormat, exponentInRange]
   · norm_num [ieeeDoubleFormat, normalizedValue, signValue, betaR, zpow_neg]
-    rfl
 
 theorem divisionRoundTrip_ieeeDouble_finiteSystem_two :
     ieeeDoubleFormat.finiteSystem (2 : ℝ) := by
@@ -3522,7 +3522,6 @@ theorem divisionRoundTrip_ieeeDouble_finiteSystem_two :
       minNormalMantissa]
   · norm_num [ieeeDoubleFormat, exponentInRange]
   · norm_num [ieeeDoubleFormat, normalizedValue, signValue, betaR, zpow_neg]
-    rfl
 
 theorem divisionRoundTrip_ieeeDouble_finiteSystem_four :
     ieeeDoubleFormat.finiteSystem (4 : ℝ) := by
@@ -3532,7 +3531,6 @@ theorem divisionRoundTrip_ieeeDouble_finiteSystem_four :
       minNormalMantissa]
   · norm_num [ieeeDoubleFormat, exponentInRange]
   · norm_num [ieeeDoubleFormat, normalizedValue, signValue, betaR, zpow_neg]
-    rfl
 
 theorem divisionRoundTrip_ieeeDouble_finiteSystem_eight :
     ieeeDoubleFormat.finiteSystem (8 : ℝ) := by
@@ -3542,7 +3540,6 @@ theorem divisionRoundTrip_ieeeDouble_finiteSystem_eight :
       minNormalMantissa]
   · norm_num [ieeeDoubleFormat, exponentInRange]
   · norm_num [ieeeDoubleFormat, normalizedValue, signValue, betaR, zpow_neg]
-    rfl
 
 theorem divisionRoundTrip_ieeeDouble_finiteSystem_sixteen :
     ieeeDoubleFormat.finiteSystem (16 : ℝ) := by
@@ -3552,7 +3549,6 @@ theorem divisionRoundTrip_ieeeDouble_finiteSystem_sixteen :
       minNormalMantissa]
   · norm_num [ieeeDoubleFormat, exponentInRange]
   · norm_num [ieeeDoubleFormat, normalizedValue, signValue, betaR, zpow_neg]
-    rfl
 
 theorem divisionRoundTrip_ieeeDouble_finiteSystem_thirtytwo :
     ieeeDoubleFormat.finiteSystem (32 : ℝ) := by
@@ -3562,7 +3558,6 @@ theorem divisionRoundTrip_ieeeDouble_finiteSystem_thirtytwo :
       minNormalMantissa]
   · norm_num [ieeeDoubleFormat, exponentInRange]
   · norm_num [ieeeDoubleFormat, normalizedValue, signValue, betaR, zpow_neg]
-    rfl
 
 theorem divisionRoundTrip_ieeeDouble_finiteSystem_three :
     ieeeDoubleFormat.finiteSystem (3 : ℝ) := by
@@ -3572,7 +3567,6 @@ theorem divisionRoundTrip_ieeeDouble_finiteSystem_three :
       minNormalMantissa]
   · norm_num [ieeeDoubleFormat, exponentInRange]
   · norm_num [ieeeDoubleFormat, normalizedValue, signValue, betaR, zpow_neg]
-    rfl
 
 theorem divisionRoundTrip_ieeeDouble_finiteSystem_five :
     ieeeDoubleFormat.finiteSystem (5 : ℝ) := by
@@ -3582,7 +3576,6 @@ theorem divisionRoundTrip_ieeeDouble_finiteSystem_five :
       minNormalMantissa]
   · norm_num [ieeeDoubleFormat, exponentInRange]
   · norm_num [ieeeDoubleFormat, normalizedValue, signValue, betaR, zpow_neg]
-    rfl
 
 theorem divisionRoundTrip_ieeeDouble_finiteSystem_neg_one :
     ieeeDoubleFormat.finiteSystem (-1 : ℝ) := by

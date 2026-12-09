@@ -18,6 +18,21 @@ namespace NumStability
 
 namespace FloatingPointFormat
 
+-- The binary64 witnesses use large exact powers in their arithmetic proof terms.
+set_option maxRecDepth 10000
+
+private theorem roundedLinearCancellation_minNormalMagnitude_lt_quarter_of_beta_two
+    (fmt : FloatingPointFormat) (hbase : fmt.betaR = 2)
+    (hexponent : fmt.emin - 1 < -2) : fmt.minNormalMagnitude < (1 / 4 : ℝ) := by
+  rw [minNormalMagnitude, hbase, show (1 / 4 : ℝ) = (2 : ℝ) ^ (-2 : ℤ) by norm_num]
+  exact zpow_lt_zpow_right₀ (by norm_num : (1 : ℝ) < 2) hexponent
+
+set_option backward.isDefEq.respectTransparency.types true in
+private theorem roundedLinearCancellation_ieeeDouble_minNormalMagnitude_lt_quarter :
+    ieeeDoubleFormat.minNormalMagnitude < (1 / 4 : ℝ) :=
+  roundedLinearCancellation_minNormalMagnitude_lt_quarter_of_beta_two
+    ieeeDoubleFormat rfl (by decide)
+
 /-- The literal finite round-to-even evaluation path. -/
 def roundedLinearCancellation_eval (fmt : FloatingPointFormat) (x : ℝ) : ℝ :=
   let y1 := fmt.finiteRoundToEvenOp BasicOp.sub x (1 / 2 : ℝ)
@@ -2605,18 +2620,7 @@ theorem roundedLinearCancellation_ieeeDouble_finiteSystem_upper_branch_exists_ne
     have hmin_lt_lower :
         ieeeDoubleFormat.minNormalMagnitude <
           (6004799503160662 : ℝ) * (2 : ℝ) ^ (-54 : ℤ) := by
-      have hmin_lt_quarter :
-          ieeeDoubleFormat.minNormalMagnitude < (1 / 4 : ℝ) := by
-        have hpow :
-            (4 : ℝ) < (2 : ℝ) ^ (1022 : ℕ) := by
-          have hpow_lt :
-              (2 : ℝ) ^ (2 : ℕ) < (2 : ℝ) ^ (1022 : ℕ) :=
-            pow_lt_pow_right₀ (by norm_num : (1 : ℝ) < 2)
-              (by norm_num : (2 : ℕ) < 1022)
-          norm_num at hpow_lt ⊢
-          exact hpow_lt
-        simpa [ieeeDoubleFormat, minNormalMagnitude, betaR, zpow_neg] using
-          one_div_lt_one_div_of_lt (by norm_num : (0 : ℝ) < 4) hpow
+      have hmin_lt_quarter := roundedLinearCancellation_ieeeDouble_minNormalMagnitude_lt_quarter
       have hquarter_lt_lower :
           (1 / 4 : ℝ) <
             (6004799503160662 : ℝ) * (2 : ℝ) ^ (-54 : ℤ) := by
@@ -2922,18 +2926,7 @@ theorem roundedLinearCancellation_ieeeDouble_finiteSystem_zero_branch_exists_neg
       ieeeDoubleFormat.subnormalSystem_le_minNormalMagnitude hsub
     have hmin_lt_lower :
         ieeeDoubleFormat.minNormalMagnitude < (3 / 10 : ℝ) := by
-      have hmin_lt_quarter :
-          ieeeDoubleFormat.minNormalMagnitude < (1 / 4 : ℝ) := by
-        have hpow :
-            (4 : ℝ) < (2 : ℝ) ^ (1022 : ℕ) := by
-          have hpow_lt :
-              (2 : ℝ) ^ (2 : ℕ) < (2 : ℝ) ^ (1022 : ℕ) :=
-            pow_lt_pow_right₀ (by norm_num : (1 : ℝ) < 2)
-              (by norm_num : (2 : ℕ) < 1022)
-          norm_num at hpow_lt ⊢
-          exact hpow_lt
-        simpa [ieeeDoubleFormat, minNormalMagnitude, betaR, zpow_neg] using
-          one_div_lt_one_div_of_lt (by norm_num : (0 : ℝ) < 4) hpow
+      have hmin_lt_quarter := roundedLinearCancellation_ieeeDouble_minNormalMagnitude_lt_quarter
       linarith
     linarith
 
@@ -2979,7 +2972,6 @@ theorem roundedLinearCancellation_ieeeSingle_one_finiteSystem :
       minNormalMantissa]
   · norm_num [ieeeSingleFormat, exponentInRange]
   · norm_num [ieeeSingleFormat, normalizedValue, signValue, betaR, zpow_neg]
-    rfl
 
 theorem roundedLinearCancellation_ieeeDouble_one_finiteSystem :
     ieeeDoubleFormat.finiteSystem (1 : ℝ) :=
@@ -3083,18 +3075,7 @@ theorem roundedLinearCancellation_ieeeDouble_upper_neighbor_le_of_finiteSystem_o
         ieeeDoubleFormat.subnormalSystem_le_minNormalMagnitude hsub
       have hmin_lt_third :
           ieeeDoubleFormat.minNormalMagnitude < (1 / 3 : ℝ) := by
-        have hmin_lt_quarter :
-            ieeeDoubleFormat.minNormalMagnitude < (1 / 4 : ℝ) := by
-          have hpow :
-              (4 : ℝ) < (2 : ℝ) ^ (1022 : ℕ) := by
-            have hpow_lt :
-                (2 : ℝ) ^ (2 : ℕ) < (2 : ℝ) ^ (1022 : ℕ) :=
-              pow_lt_pow_right₀ (by norm_num : (1 : ℝ) < 2)
-                (by norm_num : (2 : ℕ) < 1022)
-            norm_num at hpow_lt ⊢
-            exact hpow_lt
-          simpa [ieeeDoubleFormat, minNormalMagnitude, betaR, zpow_neg] using
-            one_div_lt_one_div_of_lt (by norm_num : (0 : ℝ) < 4) hpow
+        have hmin_lt_quarter := roundedLinearCancellation_ieeeDouble_minNormalMagnitude_lt_quarter
         linarith
       linarith
   by_contra hle

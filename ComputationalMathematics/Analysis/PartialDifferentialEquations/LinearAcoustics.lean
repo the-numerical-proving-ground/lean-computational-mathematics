@@ -195,9 +195,9 @@ theorem linearAcousticsRightInvariant_isLinearAdvectionSolutionAt
     ⟨pt, px, ut, ux, hpt, hpx, hut, hux, hpressure, hvelocity⟩
   refine ⟨pt + density * soundSpeed * ut,
     px + density * soundSpeed * ux, ?_, ?_, ?_⟩
-  · simpa [linearAcousticsRightInvariant, mul_assoc] using
+  · simpa [linearAcousticsRightInvariant, mul_assoc] using!
       hpt.add (hut.const_mul (density * soundSpeed))
-  · simpa [linearAcousticsRightInvariant, mul_assoc] using
+  · simpa [linearAcousticsRightInvariant, mul_assoc] using!
       hpx.add (hux.const_mul (density * soundSpeed))
   · rw [hmaterial] at hpressure
     field_simp [hdensity] at hvelocity
@@ -225,9 +225,9 @@ theorem linearAcousticsLeftInvariant_isLinearAdvectionSolutionAt
     ⟨pt, px, ut, ux, hpt, hpx, hut, hux, hpressure, hvelocity⟩
   refine ⟨pt - density * soundSpeed * ut,
     px - density * soundSpeed * ux, ?_, ?_, ?_⟩
-  · simpa [linearAcousticsLeftInvariant, mul_assoc] using
+  · simpa [linearAcousticsLeftInvariant, mul_assoc] using!
       hpt.sub (hut.const_mul (density * soundSpeed))
-  · simpa [linearAcousticsLeftInvariant, mul_assoc] using
+  · simpa [linearAcousticsLeftInvariant, mul_assoc] using!
       hpx.sub (hux.const_mul (density * soundSpeed))
   · rw [hmaterial] at hpressure
     field_simp [hdensity] at hvelocity

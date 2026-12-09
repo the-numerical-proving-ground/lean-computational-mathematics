@@ -40,7 +40,7 @@ theorem mgsNormalizationEps_nonneg (fp : FPModel) (m : Nat)
 theorem mgsExactNormalized_norm_eq_one {m : Nat} (x : Fin m -> Real)
     (hx : 0 < vecNorm2 x) :
     vecNorm2 (mgsExactNormalized x) = 1 := by
-  simpa [mgsExactNormalized] using vecNorm2_inv_smul_self_of_pos x hx
+  simpa [mgsExactNormalized] using! vecNorm2_inv_smul_self_of_pos x hx
 
 /-- Componentwise normalization error for the literal rounded MGS executor.
 
@@ -466,7 +466,7 @@ theorem flMGSVectors_succ_later_exact_normalized_norm_le {m n : Nat}
         flMGSUpdateLocalBudget fp qhat w i := by
     intro i
     rw [flMGSVectors_succ_later fp A hkj]
-    simpa [qhat, w, V] using
+    simpa [qhat, w, V] using!
       flMGSUpdate_entry_error_bound fp qhat w i hm0
   have hcap : mgsUpdateLocalNormCoeff fp m qhat <=
       mgsUpdateLocalNormCap fp m := by
@@ -1477,7 +1477,7 @@ theorem fl_modifiedGramSchmidt_padded_repaired_factorization {m n : Nat}
       Bfin = matMulRect (n + m) (n + m) n Qfull
         (flMGSPaddedRBlock fp A) := by
     exact mgsPadded_forward_product_of_transpose_representation
-      hQfull (by simpa [Bfin] using hrepr)
+      hQfull (by simpa [Bfin] using! hrepr)
   have hsumprod :
       Bsum = mgsPaddedRowsFromFin
         (matMulRect (n + m) (n + m) n Qfull
@@ -1505,7 +1505,7 @@ theorem fl_modifiedGramSchmidt_padded_repaired_factorization {m n : Nat}
   have htop :
       dTop = matMul n (mgsPaddedEconomyP11 Qfull)
         (fl_modifiedGramSchmidtR fp A) := by
-    simpa [mgsPaddedEconomyR_flMGSPaddedRBlock fp A, matMulRect] using htop0
+    simpa [mgsPaddedEconomyR_flMGSPaddedRBlock fp A, matMulRect] using! htop0
   have hcolF : forall j : Fin n,
       columnFrob dA j <= mgsPaddedAccumulatedCoeff fp m n *
         columnFrob (mgsPaddedFinInput A) j := by
@@ -1662,7 +1662,7 @@ theorem flMGSVectors_stage_norm_le_growth_pow {m n : Nat}
       have htj : t < j.val := by omega
       have htn : t < n := lt_trans htj j.isLt
       let k : Fin n := Fin.mk t htn
-      have hkj : k < j := by simpa [k] using htj
+      have hkj : k < j := by simpa [k] using! htj
       have hkpos : 0 < vecNorm2 (flMGSVectors fp A k.val k) :=
         flMGSVectors_pivot_norm_pos_of_diag_ne_zero fp A hm k (hpivot k)
       have hstep := flMGSVectors_succ_later_norm_le_growth
@@ -1761,7 +1761,7 @@ theorem flMGSVectors_step_reconstruction_norm_le {m n : Nat}
     simpa [abs_of_nonneg hs0, vecNorm2_abs] using hcs
   have hrerr0 : |rerr| <= gamma fp m *
       (Finset.univ.sum fun r : Fin m => |qhat r| * |v r|) := by
-    simpa [rerr, Rhat, qhat, v, V] using hstate.projection k j hkj
+    simpa [rerr, Rhat, qhat, v, V] using! hstate.projection k j hkj
   have hrerr : |rerr| <= gamma fp m *
       (mgsComputedQNormCap fp m * vecNorm2 v) := by
     calc

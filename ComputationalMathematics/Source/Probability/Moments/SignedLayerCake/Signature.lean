@@ -1,5 +1,6 @@
 import Mathlib.MeasureTheory.Integral.Layercake
-import ComputationalMathematics.HDP.Scalar.Preliminaries
+import Mathlib.Probability.Distributions.Cauchy
+import ComputationalMathematics.HDP.Scalar.Preliminaries.Basic
 
 /-! Frozen proof-free signature for the corrected public form of.
     The public contract exports the valid positive/negative-part identities,
@@ -27,9 +28,9 @@ def signed_layer_cake_contract_type : Prop :=
             (∫ t in Set.Iio 0, μ.real {a | X a < t})))
       ∧
         ((∫⁻ t in Set.Ioi 0,
-          Probability.cauchyMeasure 0 1 {x | t < x}) = ⊤) ∧
+          ProbabilityTheory.cauchyMeasure 0 1 {x | t < x}) = ⊤) ∧
         ((∫⁻ t in Set.Iio 0,
-          Probability.cauchyMeasure 0 1 {x | x < t}) = ⊤)
+          ProbabilityTheory.cauchyMeasure 0 1 {x | x < t}) = ⊤)
     )
 
 end NumStability.HDP.Contract

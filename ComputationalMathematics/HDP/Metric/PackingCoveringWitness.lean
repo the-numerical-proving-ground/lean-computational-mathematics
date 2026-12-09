@@ -1,4 +1,4 @@
-import Mathlib.Data.Set.Pairwise.Chain
+import Mathlib.Order.Preorder.PairwiseChain
 import Mathlib.Order.Zorn
 import Mathlib.Topology.MetricSpace.CoveringNumbers
 
@@ -44,7 +44,7 @@ theorem cardinalMk_le_of_isSeparated_two_mul_of_isCover
 private theorem exists_maximal_isSeparated
     {T : Type*} [MetricSpace T] (ε : ℝ≥0) (K : Set T) :
     ∃ P : Set T, Maximal (fun P ↦ P ⊆ K ∧ Metric.IsSeparated ε P) P := by
-  apply zorn_subset
+  apply zorn_subset {P | P ⊆ K ∧ Metric.IsSeparated ε P}
   intro c hcS hc
   refine ⟨⋃₀ c, ⟨?_, ?_⟩, ?_⟩
   · intro x hx

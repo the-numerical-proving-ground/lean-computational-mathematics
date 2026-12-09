@@ -2404,7 +2404,7 @@ lemma linearFunctional_eq_adjointWeight_mul_Ax (n : ℕ)
       n A_inv c (matMulVec n A x)
   have hleft := rectMatMulVec_left_inverse_of_IsLeftInverse hLeft x
   have hmat : matMulVec n A_inv (matMulVec n A x) = x := by
-    simpa [matMulVec, rectMatMulVec] using hleft
+    simpa [matMulVec, rectMatMulVec] using! hleft
   calc
     LinearFunctional n c x
         = LinearFunctional n c

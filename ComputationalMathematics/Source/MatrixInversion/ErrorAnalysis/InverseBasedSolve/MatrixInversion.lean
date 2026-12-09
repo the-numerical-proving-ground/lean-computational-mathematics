@@ -1,7 +1,7 @@
 import Mathlib.Algebra.BigOperators.Group.Finset.Basic
 import Mathlib.Algebra.BigOperators.Ring.Finset
 import Mathlib.Algebra.Order.BigOperators.Group.Finset
-import Mathlib.Data.Real.Basic
+import Mathlib.Basic.Real.Basic
 import Mathlib.LinearAlgebra.Matrix.Orthogonal
 import Mathlib.Tactic.FieldSimp
 import Mathlib.Tactic.Linarith
@@ -594,7 +594,7 @@ theorem right_inverse_solve_forward_error_bound
   have hres : ∀ k : Fin n,
       |matMulVec n A x_hat k - b k| ≤ gamma fp (n + 1) * E k := by
     intro k
-    simpa [x_hat, E] using hres0 k
+    simpa [x_hat, E] using! hres0 k
   have hfwd :=
     forward_error_of_residual_bound
       n A A_inv x x_hat b (fun k => gamma fp (n + 1) * E k)

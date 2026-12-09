@@ -42,7 +42,7 @@ theorem characteristicCoordinates
   have hSR : S * R = 1 := by simp [S, R]
   have hInv : R⁻¹ = S := Matrix.inv_eq_left_inv hSR
   have hrepr : R.mulVec (eigenbasis.equivFun q) = q := by
-    simpa only [R, Module.Basis.equivFun_apply, Pi.basisFun_repr] using
+    simpa only [R, Module.Basis.equivFun_apply] using!
       (Module.Basis.toMatrix_mulVec_repr eigenbasis
         (Pi.basisFun ℝ (Fin m)) q)
   have h := congrArg (fun z => (R⁻¹).mulVec z) hrepr

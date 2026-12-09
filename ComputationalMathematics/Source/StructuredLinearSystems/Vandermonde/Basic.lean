@@ -8,7 +8,7 @@ Authors: QED
 import Mathlib.LinearAlgebra.Matrix.NonsingularInverse
 import Mathlib.LinearAlgebra.Matrix.Block
 import Mathlib.LinearAlgebra.Vandermonde
-import Mathlib.Data.Complex.Basic
+import Mathlib.Basic.Complex.Basic
 import Mathlib.Algebra.Polynomial.BigOperators
 import Mathlib.Algebra.Polynomial.Div
 import Mathlib.Algebra.Polynomial.Eval.Degree
@@ -178,7 +178,7 @@ theorem syntheticQuotient_coeff
     omega
   have hv := Multiset.prod_X_sub_C_coeff (NodesExcept alpha i) hj
   rw [hcard] at hv
-  simpa [NodesExcept, ElementarySymmetricExcept] using hv
+  simpa [NodesExcept, ElementarySymmetricExcept] using! hv
 
 /-- Product form of the normalization denominator in. -/
 theorem denominator_eq_prod
@@ -239,7 +239,7 @@ theorem sum_esymm_eq_prod_one_add (s : Multiset ℝ) :
       (s.map fun x ↦ 1 + x).prod := by
   have h := congrArg (Polynomial.eval (1 : ℝ))
     (Multiset.prod_X_add_C_eq_sum_esymm s)
-  simpa [Polynomial.eval_finset_sum, Polynomial.eval_multiset_prod,
+  simpa [Polynomial.eval_finsetSum, Polynomial.eval_multiset_prod,
     ← Fin.sum_univ_eq_sum_range,
     Multiset.map_map] using h.symm
 
@@ -523,10 +523,10 @@ theorem printed_cardinal
       simp [div_eq_mul_inv, Finset.sum_mul]]
   by_cases hji : j = i
   · subst j
-    rw [if_pos rfl]
+    rw [ite_eq_left rfl]
     change d / d = 1
     exact div_self hd
-  · rw [if_neg hji, syntheticQuotient_eval_other alpha i j hji,
+  · rw [ite_eq_right hji, syntheticQuotient_eval_other alpha i j hji,
       zero_div]
 
 /-- End-to-end exact correctness of the path. -/
@@ -534,7 +534,7 @@ theorem printed_leftInverse
     {alpha : Fin n → ℂ} (halpha : Function.Injective alpha) :
     vandermondePrinted alpha * vandermonde_Vandermonde alpha = 1 := by
   ext i j
-  simpa [Matrix.mul_apply, vandermonde_Vandermonde, eq_comm] using
+  simpa [Matrix.mul_apply, vandermonde_Vandermonde, eq_comm] using!
     printed_cardinal halpha i j
 
 /-- Exact mathematical output specification of. The analysis's
@@ -684,7 +684,7 @@ theorem CoefficientPolynomial_iterateDerivative_eval {N : ℕ}
     (∑ k : Fin N, Polynomial.monomial (k : ℕ) (x k))).eval a = _
   rw [Polynomial.iterate_derivative_sum]
   simp_rw [← Polynomial.C_mul_X_pow_eq_monomial,
-    Polynomial.iterate_derivative_C_mul, Polynomial.eval_finset_sum,
+    Polynomial.iterate_derivative_C_mul, Polynomial.eval_finsetSum,
     Polynomial.eval_mul, Polynomial.eval_C]
 
 /-- General confluent Vandermonde matrix from the prose following.
@@ -799,7 +799,7 @@ noncomputable def NewtonPolynomial {N : ℕ}
 theorem newtonPolynomial_eval_eq_product_sum {N : ℕ} (alpha c : Fin N → ℂ) (x : ℂ) :
     (NewtonPolynomial alpha c).eval x =
       ∑ i : Fin N, c i * ∏ j ∈ Finset.Iio i, (x - alpha j) := by
-  simp [NewtonPolynomial, Polynomial.eval_finset_sum,
+  simp [NewtonPolynomial, Polynomial.eval_finsetSum,
     Polynomial.eval_prod]
 
 /-- One scalar branch of the confluent divided-difference recurrence.
@@ -858,7 +858,7 @@ theorem vandermondeEval {N : ℕ}
     (p : Fin N → Polynomial ℂ) (a : Fin N → ℂ) (x : ℂ) :
     (BasisExpansion p a).eval x =
       ∑ j : Fin N, a j * (p j).eval x := by
-  simp [BasisExpansion, Polynomial.eval_finset_sum]
+  simp [BasisExpansion, Polynomial.eval_finsetSum]
 
 /-- a polynomial family satisfying the three-term
 recurrence.  Natural-number indices keep the mathematical recurrence separate
@@ -1313,12 +1313,12 @@ theorem basisMultiply_apply (theta beta gamma : ℕ → ℂ) (alpha : ℂ)
           have hone : r - 1 + 1 = r := by omega
           have hsubsub : r - 1 - 1 ≠ r := by omega
           simp [hr, har, hrr]
-          rw [if_pos hone]
+          rw [ite_eq_left hone]
           by_cases hzero : r - 1 = 0
-          · rw [if_pos hzero]
+          · rw [ite_eq_left hzero]
             simp
             ring
-          · rw [if_neg hzero, Finsupp.single_eq_of_ne hsubsub.symm]
+          · rw [ite_eq_right hzero, Finsupp.single_eq_of_ne hsubsub.symm]
             ring
         · by_cases hdiag : a = r
           · have hsub : a - 1 ≠ r := by omega
@@ -1341,7 +1341,7 @@ theorem basisMultiply_apply (theta beta gamma : ℕ → ℂ) (alpha : ℂ)
               · subst a
                 have hzero : 0 ≠ r - 1 := hprev'
                 simp [hr, hprev, hdiag, hzero]
-              · rw [if_neg ha0, Finsupp.single_eq_of_ne hsub.symm]
+              · rw [ite_eq_right ha0, Finsupp.single_eq_of_ne hsub.symm]
                 simp [hr, hprev, hdiag, hnext, hprev']
 
 /-- One executable Stage-II coefficient step: form `(x-alpha)q+c` from the
@@ -1360,7 +1360,7 @@ theorem basisMultiplyRow_synthesis
       (Polynomial.X - Polynomial.C alpha) * p j := by
   cases j with
   | zero =>
-      simp only [BasisMultiplyRow, if_pos, add_zero]
+      simp only [BasisMultiplyRow, ite_eq_left, add_zero]
       rw [map_add]
       simp only [BasisSynthesis, Finsupp.lsum_single,
         LinearMap.toSpanSingleton_apply]
@@ -2022,7 +2022,7 @@ noncomputable def vandermondePsi {n : ℕ}
 theorem chebyshevNodeExtremaEval {n : ℕ}
     (p : Fin n → Polynomial ℂ) (a : Fin n → ℂ) (x : ℂ) :
     (vandermondePsi p a).eval x = ∑ i : Fin n, a i * (p i).eval x := by
-  simp [vandermondePsi, Polynomial.eval_finset_sum]
+  simp [vandermondePsi, Polynomial.eval_finsetSum]
 
 /-- , in source order: nested multiplication for a
 Newton-form polynomial.  Each pair stores `(alpha_k, c_k)`. -/
@@ -2357,13 +2357,13 @@ theorem printedStageIIStep_shifted {n : ℕ}
       simp only [Nat.succ_ne_zero, if_false, Nat.zero_ne_add_one,
         Nat.add_sub_cancel, zero_add]
       by_cases hi : k + (r + 1) < n + 1
-      · conv_lhs => rw [finExtend, dif_pos hi]
+      · conv_lhs => rw [finExtend, dite_eq_left hi]
         change printedStageIIStep theta beta gamma
             (finExtend alpha) n k (finExtend a) (k + (r + 1)) = _
         have hne : k + (r + 1) ≠ k := by omega
-        simp only [printedStageIIStep, if_neg hne]
+        simp only [printedStageIIStep, ite_eq_right hne]
         by_cases hinterior : k < k + (r + 1) ∧ k + (r + 1) + 2 ≤ n
-        · rw [if_pos hinterior]
+        · rw [ite_eq_left hinterior]
           have hj : k + (r + 1) - k = r + 1 := by omega
           have hi0 : k + 1 + r = k + (r + 1) := by omega
           have hi1 : k + 1 + (r + 1) = k + (r + 1) + 1 := by omega
@@ -2371,9 +2371,9 @@ theorem printedStageIIStep_shifted {n : ℕ}
           rw [hj]
           simp only [Nat.add_sub_cancel]
           rw [hi0, hi1, hi2]
-        · rw [if_neg hinterior]
+        · rw [ite_eq_right hinterior]
           by_cases hlast : k + (r + 1) = n - 1
-          · rw [if_pos hlast]
+          · rw [ite_eq_left hlast]
             have hr : r = n - k - 2 := by omega
             have hr1 : r + 1 = n - k - 1 := by omega
             have hbeta : n - k - 2 + 1 = n - k - 1 := by omega
@@ -2386,7 +2386,7 @@ theorem printedStageIIStep_shifted {n : ℕ}
             ring
           · have hn : k + (r + 1) = n := by omega
             have hnlast : k + (r + 1) ≠ n - 1 := hlast
-            rw [if_neg hnlast, if_pos hn]
+            rw [ite_eq_right hnlast, ite_eq_left hn]
             have hr : r = n - k - 1 := by omega
             have hi0 : k + 1 + r = n := by omega
             have hout1 : ¬ k + 1 + (r + 1) < n + 1 := by omega
@@ -2397,7 +2397,7 @@ theorem printedStageIIStep_shifted {n : ℕ}
               simp [finExtend, hout2]
             rw [hi0, hzero1, hzero2, hr]
             ring
-      · conv_lhs => rw [finExtend, dif_neg hi]
+      · conv_lhs => rw [finExtend, dite_eq_right hi]
         have hout0 : ¬ k + 1 + r < n + 1 := by omega
         have hout1 : ¬ k + 1 + (r + 1) < n + 1 := by omega
         have hout2 : ¬ k + 1 + (r + 1 + 1) < n + 1 := by omega
@@ -2599,7 +2599,7 @@ theorem ShiftedCoefficients_zero_eq_sum {n : ℕ}
   ext r
   by_cases hr : r < n + 1
   · let i : Fin (n + 1) := ⟨r, hr⟩
-    rw [Finsupp.finset_sum_apply]
+    rw [Finsupp.finsetSum_apply]
     rw [Finset.sum_eq_single i]
     · simp [ShiftedCoefficients_apply, finExtend, hr, i]
     · intro j _hju hji
@@ -2609,7 +2609,7 @@ theorem ShiftedCoefficients_zero_eq_sum {n : ℕ}
         exact Fin.ext h
       simp [hne]
     · simp
-  · rw [Finsupp.finset_sum_apply]
+  · rw [Finsupp.finsetSum_apply]
     have hleft : ShiftedCoefficients 0 a r = 0 := by
       simp [ShiftedCoefficients_apply, finExtend, hr]
     rw [hleft]
@@ -2756,7 +2756,7 @@ theorem Hermite_hasseDeriv_divByMonic_eval (q : Polynomial ℂ) (a : ℂ) (k : �
       (Polynomial.hasseDeriv (k + 1) q).eval a := by
   rw [← Polynomial.taylor_coeff, ← Polynomial.taylor_coeff]
   nth_rewrite 2 [Hermite_reconstruct_divByMonic q a]
-  rw [map_add, Polynomial.taylor_mul]
+  rw [map_add (Polynomial.taylor a), Polynomial.taylor_mul]
   simp [Polynomial.taylor_X, Polynomial.taylor_C,
     Polynomial.coeff_add, Polynomial.coeff_X_mul]
 
@@ -2812,7 +2812,7 @@ theorem HermiteNodeOrder_recent_equal (alpha : ℕ → ℂ) {j r : ℕ}
   | succ j ih =>
       simp only [HermiteNodeOrder] at hr
       by_cases hnode : alpha (j + 1) = alpha j
-      · rw [if_pos hnode] at hr
+      · rw [ite_eq_left hnode] at hr
         cases r with
         | zero => simpa using hnode.symm
         | succ r =>
@@ -2820,7 +2820,7 @@ theorem HermiteNodeOrder_recent_equal (alpha : ℕ → ℂ) {j r : ℕ}
             have hindex : j + 1 - (r + 1) - 1 = j - r - 1 := by omega
             rw [hindex, ih hr']
             exact hnode.symm
-      · rw [if_neg hnode] at hr
+      · rw [ite_eq_right hnode] at hr
         omega
 
 theorem HermiteNodeOrder_boundary_ne (alpha : ℕ → ℂ) {j : ℕ}
@@ -2831,7 +2831,7 @@ theorem HermiteNodeOrder_boundary_ne (alpha : ℕ → ℂ) {j : ℕ}
   | succ j ih =>
       simp only [HermiteNodeOrder] at hj ⊢
       by_cases hnode : alpha (j + 1) = alpha j
-      · rw [if_pos hnode] at hj ⊢
+      · rw [ite_eq_left hnode] at hj ⊢
         have hj' : HermiteNodeOrder alpha j < j := by omega
         have hb := ih hj'
         have hindex : j + 1 - (HermiteNodeOrder alpha j + 1) - 1 =
@@ -2839,7 +2839,7 @@ theorem HermiteNodeOrder_boundary_ne (alpha : ℕ → ℂ) {j : ℕ}
         rw [hindex]
         intro h
         exact hb (hnode.symm.trans h)
-      · rw [if_neg hnode] at hj ⊢
+      · rw [ite_eq_right hnode] at hj ⊢
         simpa using hnode
 
 theorem HermiteNodeOrder_ne_of_le
@@ -3194,9 +3194,9 @@ theorem Hermite_confluentTable_eq_windowDD
             simpa using ih k htN le_rfl (HermiteNodeOrder_le alpha k)
         | succ t hkt hsaved =>
             simp only [StageILastSaved]
-            rw [if_neg (by omega : ¬t + 1 ≤ k)]
+            rw [ite_eq_right (by omega : ¬t + 1 ≤ k)]
             by_cases heq : alpha (t + 1) = alpha (t + 1 - k - 1)
-            · rw [if_pos heq, hsaved (by omega)]
+            · rw [ite_eq_left heq, hsaved (by omega)]
               have heq' : alpha (t - k) = alpha (t + 1) := by
                 have hindex : t + 1 - k - 1 = t - k := by omega
                 rw [hindex] at heq
@@ -3209,14 +3209,14 @@ theorem Hermite_confluentTable_eq_windowDD
               have hshift : t - k + 1 = t + 1 - k := by omega
               rw [← hshift]
               exact HermiteWindowDD_slide_of_block_equal alpha q (t - k) k hblock
-            · rw [if_neg heq]
+            · rw [ite_eq_right heq]
               exact ih (t + 1) htN (by omega)
                 (HermiteNodeOrder_le_of_ne alpha (by omega) heq)
       intro j hjN hkj horder
       rw [ConfluentDividedDifferenceTable]
-      rw [if_neg (by omega : ¬j ≤ k)]
+      rw [ite_eq_right (by omega : ¬j ≤ k)]
       by_cases heq : alpha j = alpha (j - k - 1)
-      · rw [if_pos heq]
+      · rw [ite_eq_left heq]
         have hordergt : k < HermiteNodeOrder alpha j :=
           HermiteNodeOrder_lt_of_equal_on alpha N hcontig hjN (by omega) heq
         have hordereq : HermiteNodeOrder alpha j = k + 1 := by omega
@@ -3240,7 +3240,7 @@ theorem Hermite_confluentTable_eq_windowDD
                   (j - k - 1) (k + 1) hrepeat]
                 congr 2
                 omega
-      · rw [if_neg heq, ih j hjN (by omega)
+      · rw [ite_eq_right heq, ih j hjN (by omega)
             (HermiteNodeOrder_le_of_ne alpha (by omega) heq),
           hsaved (j - 1) (by omega) (by omega)]
         have hrec := HermiteWindowDD_first_last_recurrence alpha q
@@ -3468,7 +3468,7 @@ theorem Hermite_confluentVandermondeLike_transpose_mulVec_apply
         (BasisExpansion p a)).eval (alpha j) := by
   simp only [HermiteConfluentVandermondeLike, Matrix.transpose_apply,
     Matrix.mulVec, dotProduct, BasisExpansion,
-    Polynomial.iterate_derivative_sum, Polynomial.eval_finset_sum,
+    Polynomial.iterate_derivative_sum, Polynomial.eval_finsetSum,
     Polynomial.iterate_derivative_C_mul, Polynomial.eval_mul,
     Polynomial.eval_C]
   apply Finset.sum_congr rfl
@@ -3655,10 +3655,10 @@ theorem stageIInner_apply
   induction count using Nat.twoStepInduction generalizing d m with
   | zero =>
       simp only [stageIInner]
-      rw [if_neg (by omega : ¬(k + 2 ≤ m ∧ m ≤ k + 0))]
+      rw [ite_eq_right (by omega : ¬(k + 2 ≤ m ∧ m ≤ k + 0))]
   | one =>
       simp only [stageIInner]
-      rw [if_neg (by omega : ¬(k + 2 ≤ m ∧ m ≤ k + 1))]
+      rw [ite_eq_right (by omega : ¬(k + 2 ≤ m ∧ m ≤ k + 1))]
   | more c ih ih1 =>
       simp only [stageIInner]
       let d' := Function.update d (k + (c + 2))
@@ -3669,17 +3669,17 @@ theorem stageIInner_apply
           (c + 1) d' m = _
       rw [ih1 d' m]
       by_cases htop : m = k + (c + 2)
-      · rw [if_neg (by omega : ¬(k + 2 ≤ m ∧ m ≤ k + (c + 1)))]
-        rw [if_pos (by omega : k + 2 ≤ m ∧ m ≤ k + (c + 2))]
+      · rw [ite_eq_right (by omega : ¬(k + 2 ≤ m ∧ m ≤ k + (c + 1)))]
+        rw [ite_eq_left (by omega : k + 2 ≤ m ∧ m ≤ k + (c + 2))]
         subst m
         simp [d']
       · by_cases hactive : k + 2 ≤ m ∧ m ≤ k + (c + 1)
-        · rw [if_pos hactive, if_pos (by omega : k + 2 ≤ m ∧ m ≤ k + (c + 2))]
+        · rw [ite_eq_left hactive, ite_eq_left (by omega : k + 2 ≤ m ∧ m ≤ k + (c + 2))]
           have hm0 : m ≠ k + (c + 2) := by omega
           have hm1 : m - 1 ≠ k + (c + 2) := by omega
           have hm2 : m - 2 ≠ k + (c + 2) := by omega
           simp [d', hm0, hm1, hm2]
-        · rw [if_neg hactive, if_neg (by omega : ¬(k + 2 ≤ m ∧ m ≤ k + (c + 2)))]
+        · rw [ite_eq_right hactive, ite_eq_right (by omega : ¬(k + 2 ≤ m ∧ m ≤ k + (c + 2)))]
           simp [d', htop]
 
 noncomputable def stageISweep
@@ -3710,7 +3710,7 @@ theorem stageIIUpperFactor_transpose_mulVec_apply
   simp only [dotProduct, Matrix.transpose_apply, StageIIUpperFactor,
     LinearMap.toMatrix'_apply, StageIIUpperLinear]
   by_cases hi0 : (i : ℕ) ≤ k
-  · rw [if_pos hi0]
+  · rw [ite_eq_left hi0]
     calc
       _ = ∑ x : Fin (n + 1), if x = i then b x else 0 := by
         apply Finset.sum_congr rfl
@@ -3726,9 +3726,9 @@ theorem stageIIUpperFactor_transpose_mulVec_apply
         all_goals try omega
         all_goals simp
       _ = b i := by simp
-  · rw [if_neg hi0]
+  · rw [ite_eq_right hi0]
     by_cases hi1 : (i : ℕ) = k + 1
-    · rw [if_pos hi1]
+    · rw [ite_eq_left hi1]
       let kf : Fin (n + 1) := ⟨k, by omega⟩
       let k1f : Fin (n + 1) := ⟨k + 1, by omega⟩
       calc
@@ -3778,7 +3778,7 @@ theorem stageIIUpperFactor_transpose_mulVec_apply
             _ = _ := by
                 have hkle : k ≤ n := Nat.le_of_lt hk
                 simp [kf, k1f, finExtend, hkle, hk]
-    · rw [if_neg hi1]
+    · rw [ite_eq_right hi1]
       have hi2 : k + 2 ≤ (i : ℕ) := by omega
       let im2 : Fin (n + 1) := ⟨(i : ℕ) - 2, by omega⟩
       let im1 : Fin (n + 1) := ⟨(i : ℕ) - 1, by omega⟩
@@ -3874,19 +3874,19 @@ theorem stageISweep_eq_upper_transpose_mulVec
   funext i
   rw [stageIIUpperFactor_transpose_mulVec_apply theta beta gamma alpha b k hk i]
   by_cases hi0 : (i : ℕ) ≤ k
-  · rw [if_pos hi0]
+  · rw [ite_eq_left hi0]
     have hik1 : (i : ℕ) ≠ k + 1 := by omega
     have hnot : ¬(k + 2 ≤ (i : ℕ) ∧ (i : ℕ) ≤ k + (n - k)) := by omega
     simp [stageISweep, stageIInner_apply, hik1,
       hnot, FinExtend_apply]
-  · rw [if_neg hi0]
+  · rw [ite_eq_right hi0]
     by_cases hi1 : (i : ℕ) = k + 1
-    · rw [if_pos hi1]
+    · rw [ite_eq_left hi1]
       have hknot : ¬(k + 2 ≤ k ∧ k ≤ k + (n - k)) := by omega
       have hk1not : ¬(k + 2 ≤ k + 1 ∧ k + 1 ≤ k + (n - k)) := by omega
       simp [stageISweep, stageIInner_apply, hi1,
         finExtend]
-    · rw [if_neg hi1]
+    · rw [ite_eq_right hi1]
       have hi2 : k + 2 ≤ (i : ℕ) := by omega
       have hkn : k ≤ n := Nat.le_of_lt hk
       have htop : (i : ℕ) ≤ k + (n - k) := by omega
@@ -3905,13 +3905,13 @@ theorem stageISweep_restrict_eq_upper_transpose_mulVec
   rw [stageIIUpperFactor_transpose_mulVec_apply theta beta gamma alpha
     (fun i => d i) k hk i]
   by_cases hi0 : (i : ℕ) ≤ k
-  · rw [if_pos hi0]
+  · rw [ite_eq_left hi0]
     have hik1 : (i : ℕ) ≠ k + 1 := by omega
     have hnot : ¬(k + 2 ≤ (i : ℕ) ∧ (i : ℕ) ≤ k + (n - k)) := by omega
     simp [stageISweep, stageIInner_apply, hik1, hnot]
-  · rw [if_neg hi0]
+  · rw [ite_eq_right hi0]
     by_cases hi1 : (i : ℕ) = k + 1
-    · rw [if_pos hi1]
+    · rw [ite_eq_left hi1]
       have ha : finExtend alpha k = alpha ⟨k, by omega⟩ := by
         simp [finExtend, show k < n + 1 by omega]
       have hd0 : finExtend (fun q : Fin (n + 1) => d q) k = d k := by
@@ -3921,7 +3921,7 @@ theorem stageISweep_restrict_eq_upper_transpose_mulVec
         simp [finExtend, show k + 1 < n + 1 by omega]
       simp [stageISweep, stageIInner_apply, hi1,
         ha, hd0, hd1]
-    · rw [if_neg hi1]
+    · rw [ite_eq_right hi1]
       have hi2 : k + 2 ≤ (i : ℕ) := by omega
       have hkn : k ≤ n := Nat.le_of_lt hk
       have htop : (i : ℕ) ≤ k + (n - k) := by omega
@@ -4002,10 +4002,10 @@ theorem stageIIInner_above
   | succ count ih =>
       simp only [stageIIInner]
       by_cases heq : alpha (k + count + 1) = alpha (k + count + 1 - k - 1)
-      · rw [if_pos heq]
+      · rw [ite_eq_left heq]
         rw [ih _ _ (by omega)]
         simp [show m ≠ k + count + 1 by omega]
-      · rw [if_neg heq]
+      · rw [ite_eq_right heq]
         rw [ih _ _ (by omega)]
         simp [show m ≠ k + count + 1 by omega]
 
@@ -6141,7 +6141,7 @@ theorem roundedFactorSeq_bound
     simpa only [RoundedFactorDelta,
       RoundedFactorSeq,
       VandermondeFactorizationExactFactorSeq,
-      FactorRelativeBudget, Fin.append_right] using
+      FactorRelativeBudget, Fin.append_right] using!
       roundedStageILowerFactorSeq_bound rm huround alpha f n k i j
 
 /--  at the actual factor-product level, with the exact printed
@@ -6290,11 +6290,11 @@ theorem checkerboard_one (d : ℕ) :
   intro i j
   by_cases hij : i = j
   · subst j
-    rw [Matrix.one_apply, if_pos rfl]
+    rw [Matrix.one_apply, ite_eq_left rfl]
     simp only [mul_one]
     rw [checkerSign_sq]
     simp
-  · rw [Matrix.one_apply, if_neg hij]
+  · rw [Matrix.one_apply, ite_eq_right hij]
     simp
 
 theorem checkerboard_mul_scaled_sum {d : ℕ}

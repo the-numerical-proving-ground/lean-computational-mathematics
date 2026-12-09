@@ -140,7 +140,7 @@ theorem blockSchur_blockDiagDomRow_opNorm2_lowerNorm2
       _ ≤ opNorm2 (A i.succ j.succ) +
           opNorm2 (A i.succ 0) * opNorm2 A11_inv * opNorm2 (A 0 j.succ) := by
         apply add_le_add_right
-        simpa [matMul, Matrix.mul_apply] using
+        simpa [matMul, Matrix.mul_apply] using!
           opNorm2_matMul_triple_le (A i.succ 0) A11_inv (A 0 j.succ)
   · intro i
     let perturb := matMul r (matMul r (A i.succ 0) A11_inv) (A 0 i.succ)
@@ -161,7 +161,7 @@ theorem blockSchur_blockDiagDomRow_opNorm2_lowerNorm2
       (by
         intro x
         rw [hEq i i]
-        simpa [perturb, matMulVec, matMul, Matrix.mul_apply, Pi.sub_apply] using
+        simpa [perturb, matMulVec, matMul, Matrix.mul_apply, Pi.sub_apply] using!
           Matrix.sub_mulVec (A i.succ i.succ)
             (A i.succ 0 * A11_inv * A 0 i.succ) x)
 

@@ -67,7 +67,7 @@ theorem prod_one_add_delta_bounds (n : ℕ) {u : ℝ}
       have hlower : -u ≤ delta i := (abs_le.mp (hdelta i)).1
       linarith
     simpa using
-      (Finset.prod_le_prod
+      (Finset.prod_le_prod₀
         (s := (Finset.univ : Finset (Fin n)))
         (f := fun _i : Fin n => 1 - u)
         (g := fun i : Fin n => 1 + delta i)
@@ -82,7 +82,7 @@ theorem prod_one_add_delta_bounds (n : ℕ) {u : ℝ}
       have hupper : delta i ≤ u := (abs_le.mp (hdelta i)).2
       linarith
     simpa using
-      (Finset.prod_le_prod
+      (Finset.prod_le_prod₀
         (s := (Finset.univ : Finset (Fin n)))
         (f := fun i : Fin n => 1 + delta i)
         (g := fun _i : Fin n => 1 + u)
@@ -102,7 +102,7 @@ theorem prod_one_add_delta_abs_sub_one_le_exp_sub_one (n : ℕ) {u : ℝ}
   have hbern :
       1 - x ≤ (1 - u) ^ n := by
     have hpow := one_add_mul_le_pow (a := -u) (n := n) (by linarith)
-    simpa [x] using hpow
+    simpa [x] using! hpow
   have hP_lower : 1 - x ≤ P := by
     exact hbern.trans (by simpa [P] using hbounds.1)
   have hone_add_le_exp : 1 + u ≤ Real.exp u := by

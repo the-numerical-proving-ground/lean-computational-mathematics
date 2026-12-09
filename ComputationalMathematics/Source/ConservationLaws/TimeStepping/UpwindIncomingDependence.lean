@@ -172,7 +172,7 @@ theorem selectedLinearGodunovIncomingDependenceTargetV3_proof :
       eigenbasis.equivFun (run.actualInformation data) p = data (-1, p) := by
     rw [hcoordinate data p]
     have hnegative : -waveSpeed p < 0 := neg_lt_zero.mpr hpos
-    rw [riemannData, if_pos hnegative]
+    rw [riemannData, ite_eq_left hnegative]
     change eigenbasis.equivFun (eigenbasis.equivFun.symm (fun q => data (-1, q))) p = data (-1, p)
     exact congrFun (eigenbasis.equivFun.apply_symm_apply (fun q => data (-1, q))) p
   have hrightTrace (data : IncomingCharacteristicData m) (p : Fin m)
@@ -180,7 +180,7 @@ theorem selectedLinearGodunovIncomingDependenceTargetV3_proof :
       eigenbasis.equivFun (run.actualInformation data) p = data (0, p) := by
     rw [hcoordinate data p]
     have hpositive : 0 < -waveSpeed p := neg_pos.mpr hneg
-    rw [riemannData, if_neg (not_lt.mpr (le_of_lt hpositive)), if_pos hpositive]
+    rw [riemannData, ite_eq_right (not_lt.mpr (le_of_lt hpositive)), ite_eq_left hpositive]
     change eigenbasis.equivFun (eigenbasis.equivFun.symm (fun q => data (0, q))) p = data (0, p)
     exact congrFun (eigenbasis.equivFun.apply_symm_apply (fun q => data (0, q))) p
   have hfactor (data : IncomingCharacteristicData m) :

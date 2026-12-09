@@ -2,7 +2,7 @@ import Mathlib.Algebra.BigOperators.Group.Finset.Basic
 import Mathlib.Algebra.BigOperators.Ring.Finset
 import Mathlib.Algebra.Order.BigOperators.Group.Finset
 import Mathlib.Analysis.Asymptotics.Lemmas
-import Mathlib.Data.Real.Basic
+import Mathlib.Basic.Real.Basic
 import Mathlib.LinearAlgebra.Matrix.Orthogonal
 import Mathlib.Tactic.FieldSimp
 import Mathlib.Tactic.Linarith
@@ -186,7 +186,7 @@ theorem sub_trueInverse_eq_mul_rightResidual (n : ℕ)
   let XM : Matrix (Fin n) (Fin n) ℝ := X
   have hAinvA : AinvM * AM = 1 := by
     ext i j
-    simpa [AinvM, AM, Matrix.mul_apply] using hLeft i j
+    simpa [AinvM, AM, Matrix.mul_apply] using! hLeft i j
   have hmat : XM - AinvM = AinvM * (AM * XM - 1) := by
     calc
       XM - AinvM = (AinvM * AM) * XM - AinvM := by rw [hAinvA]; simp
@@ -207,7 +207,7 @@ theorem sub_trueInverse_eq_leftResidual_mul (n : ℕ)
   let YM : Matrix (Fin n) (Fin n) ℝ := Y
   have hAAinv : AM * AinvM = 1 := by
     ext i j
-    simpa [AM, AinvM, Matrix.mul_apply] using hRight i j
+    simpa [AM, AinvM, Matrix.mul_apply] using! hRight i j
   have hmat : YM - AinvM = (YM * AM - 1) * AinvM := by
     calc
       YM - AinvM = YM * (AM * AinvM) - AinvM := by rw [hAAinv]; simp
@@ -380,9 +380,11 @@ is nonzero there. -/
 theorem gammaUnitCoefficientScalar_continuousAt_zero (k : ℕ) :
     ContinuousAt (fun u : ℝ => gammaUnitCoefficientScalar k u) 0 := by
   unfold gammaUnitCoefficientScalar
-  exact continuousAt_const.div
-    (continuousAt_const.sub (continuousAt_const.mul continuousAt_id))
-    (by norm_num)
+  have hden : ContinuousAt (fun u : ℝ => 1 - (k : ℝ) * u) 0 :=
+    continuousAt_const.sub (continuousAt_const.mul continuousAt_id)
+  have hden0 : 1 - (k : ℝ) * 0 ≠ 0 := by simp
+  exact ContinuousAt.div (f := fun _ : ℝ => (k : ℝ))
+    (g := fun u : ℝ => 1 - (k : ℝ) * u) continuousAt_const hden hden0
 
 /-- The gamma-style quadratic coefficient is continuous at zero; its
 denominator is nonzero there. -/
@@ -390,9 +392,11 @@ theorem gammaQuadraticCoefficientScalar_continuousAt_zero (k : ℕ) :
     ContinuousAt
       (fun u : ℝ => gammaQuadraticCoefficientScalar k u) 0 := by
   unfold gammaQuadraticCoefficientScalar
-  exact continuousAt_const.div
-    (continuousAt_const.sub (continuousAt_const.mul continuousAt_id))
-    (by norm_num)
+  have hden : ContinuousAt (fun u : ℝ => 1 - (k : ℝ) * u) 0 :=
+    continuousAt_const.sub (continuousAt_const.mul continuousAt_id)
+  have hden0 : 1 - (k : ℝ) * 0 ≠ 0 := by simp
+  exact ContinuousAt.div (f := fun _ : ℝ => (k : ℝ) ^ 2)
+    (g := fun u : ℝ => 1 - (k : ℝ) * u) continuousAt_const hden hden0
 
 /-- The rational unit coefficient is locally bounded near zero, expressed as
 a Mathlib O(1) statement. -/

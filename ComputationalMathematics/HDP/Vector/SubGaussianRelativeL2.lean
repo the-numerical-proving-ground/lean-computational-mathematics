@@ -55,10 +55,8 @@ theorem relativeSubGaussianL2Hypothesis_iff_second_moment
     refine ⟨hMeas, K, hK, ?_⟩
     intro x
     obtain ⟨hSG, hFinite, hBound⟩ := hMarginal x
-    have hMarginalMeas :=
-      NumStability.HDP.Vector.SubGaussian.measurable_linearMarginal hMeas x
     have hLp : MemLp (NumStability.HDP.Vector.linearMarginal X x) 2 μ :=
-      ⟨hMarginalMeas.aestronglyMeasurable, hFinite⟩
+      memLp_iff.mpr hFinite
     refine ⟨hSG, hLp, ?_⟩
     rwa [NumStability.HDP.Scalar.Preliminaries.eLpNorm_two_eq_ofReal_sqrt_integral_sq
       hLp] at hBound

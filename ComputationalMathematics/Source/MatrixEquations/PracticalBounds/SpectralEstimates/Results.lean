@@ -5585,7 +5585,7 @@ theorem sylvesterTriangularShiftedCoeff_det_ne_zero_of_singleton_global_no_commo
       NoCommonComplexRightEigenvalue
         (realMatrixToComplex A)
         (realMatrixToComplex (fun _ _ : Fin 1 => T k k)) := by
-    simpa [Matrix.of_apply] using
+    simpa [Matrix.of_apply] using!
       noCommonComplexRightEigenvalue_of_singletonBlock_quasiSchur
         m n A T pmap k hBT hsingle hnoGlobal
   have hdetVec :
@@ -5611,7 +5611,7 @@ theorem sylvesterTriangularShiftedCoeff_det_ne_zero_of_singleton_global_vecCoeff
     sylvesterTriangularShiftedCoeff_det_ne_zero_of_singleton_global_no_common_complex_right_eigenvalue_left
       m n A T pmap k hzero hsingle
       (by
-        simpa [Matrix.of_apply] using
+        simpa [Matrix.of_apply] using!
           no_common_complex_right_eigenvalue_of_sylvesterVecCoeff_det_ne_zero
             m n A T hdetGlobal)
 
@@ -5647,7 +5647,7 @@ theorem sylvesterTriangularShiftedCoeff_det_ne_zero_of_realQuasiSchur_factors_si
   exact
     sylvesterTriangularShiftedCoeff_det_ne_zero_of_singleton_global_no_common_complex_right_eigenvalue_left
       m n R S pmap k hzero hsingle
-      (by simpa [Matrix.of_apply] using hnoRS)
+      (by simpa [Matrix.of_apply] using! hnoRS)
 
 /-- supplied real orthogonal
     Schur factorizations transport original-coordinate vec/Kronecker
@@ -15377,7 +15377,7 @@ theorem sylvesterVecCoeff_schurTriangular_mulVec_eq_zero_iff (m n : Nat)
     intro h
     have hsol : IsSylvesterSolutionRect m n A B (0 : RMatFn m n) X :=
       (sylvester_vec_system_iff_solution m n A B (0 : RMatFn m n) X).mp
-        (by simpa using h)
+        (by simpa using! h)
     have hzero : IsSylvesterSolutionRect m n A B
         (0 : RMatFn m n) (0 : RMatFn m n) := by
       apply (sylvester_vec_system_iff_solution m n A B

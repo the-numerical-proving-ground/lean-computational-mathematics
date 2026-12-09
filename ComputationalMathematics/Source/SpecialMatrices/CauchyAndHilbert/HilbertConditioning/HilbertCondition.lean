@@ -216,7 +216,7 @@ theorem hilbertInverseTelescoper_diag_eq_delannoyTerm
     hilbertInverseTelescoper i i n =
       ((n - i : ℕ) : ℝ) ^ 2 * hilbertDelannoyTerm n i ^ 2 /
         (2 * i + 1 : ℕ) := by
-  simp only [hilbertInverseTelescoper, hin, if_pos, hilbertDelannoyTerm]
+  simp only [hilbertInverseTelescoper, hin, ite_eq_left, hilbertDelannoyTerm]
   rw [Nat.cast_choose ℝ (le_of_lt hin),
     Nat.cast_choose ℝ (show i ≤ n + i by omega)]
   have hni : n - i ≠ 0 := by omega

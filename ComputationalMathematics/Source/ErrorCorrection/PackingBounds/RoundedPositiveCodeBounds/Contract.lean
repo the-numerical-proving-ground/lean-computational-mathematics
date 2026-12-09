@@ -75,17 +75,15 @@ theorem rounded_positive_code_bounds_printed_statement_counterexample :
     have he : Real.logb 2 (Real.exp 1) = 1 / Real.log 2 := by
       rw [Real.logb, Real.log_exp]
     have hlog : Real.log 2 < 1 := by
-      have h := Real.strictMonoOn_log (by norm_num : (0 : ℝ) < 2)
-        (Real.exp_pos 1) Real.exp_one_gt_two
-      simpa using h
+      have h : Real.log 2 < Real.log (Real.exp 1) :=
+        Real.strictMonoOn_log (by norm_num : (0 : ℝ) < 2)
+          (Real.exp_pos 1) Real.exp_one_gt_two
+      rwa [Real.log_exp] at h
     have hlogPos : 0 < Real.log 2 := Real.log_pos (by norm_num)
     have hgt : (1 : ℝ) < Real.logb 2 (Real.exp 1) := by
       rw [he, one_div]
       exact (one_lt_inv₀ hlogPos).2 hlog
-    have hrhs : (1 : ℝ) * Real.logb 2 (Real.exp 1 / 1) =
-        Real.logb 2 (Real.exp 1) := by
-      rw [one_mul, div_one]
-    exact hgt.trans_eq hrhs.symm
+    exact hgt
   · rintro ⟨k, hk, hcode, _hrate⟩
     exact no_positive_message_code_length_two_correcting_one_error
       k hk hcode

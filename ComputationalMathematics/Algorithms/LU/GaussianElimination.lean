@@ -5,7 +5,7 @@
 -- If Gaussian elimination with any pivoting strategy computes L̂, Û from A,
 -- then L̂Û = A + ΔA with |ΔA| ≤ γ(n)|L̂||Û| componentwise.
 
-import Mathlib.Data.Real.Basic
+import Mathlib.Basic.Real.Basic
 import Mathlib.Algebra.BigOperators.Group.Finset.Basic
 import Mathlib.Algebra.Order.BigOperators.Group.Finset
 import Mathlib.LinearAlgebra.Matrix.Block
@@ -159,7 +159,7 @@ theorem LUFactSpec.of_firstSchurComplement_explicit {m : ℕ}
         intro h
         subst h
         exact (Nat.not_lt_zero _ hij).elim
-      simp only [L, luFirstStepL, dif_neg hi, dif_neg hj]
+      simp only [L, luFirstStepL, dite_eq_right hi, dite_eq_right hj]
       exact hS.L_upper_zero (i.pred hi) (j.pred hj) (by
         have hival := Fin.val_pred i hi
         have hjval := Fin.val_pred j hj
@@ -173,7 +173,7 @@ theorem LUFactSpec.of_firstSchurComplement_explicit {m : ℕ}
     · by_cases hj : j = 0
       · subst hj
         simp [U, luFirstStepU, hi]
-      · simp only [U, luFirstStepU, dif_neg hi, dif_neg hj]
+      · simp only [U, luFirstStepU, dite_eq_right hi, dite_eq_right hj]
         exact hS.U_lower_zero (i.pred hi) (j.pred hj) (by
           have hival := Fin.val_pred i hi
           have hjval := Fin.val_pred j hj

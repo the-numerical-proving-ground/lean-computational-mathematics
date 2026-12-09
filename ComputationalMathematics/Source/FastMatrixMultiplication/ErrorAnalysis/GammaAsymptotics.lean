@@ -44,9 +44,11 @@ theorem gammaRemainder_factor (k : ℕ) (u : ℝ) :
 theorem gammaRemainderCoefficient_continuousAt_zero (k : ℕ) :
     ContinuousAt (GammaRemainderCoefficient k) 0 := by
   unfold GammaRemainderCoefficient
-  exact continuousAt_const.div
-    (continuousAt_const.sub (continuousAt_const.mul continuousAt_id))
-    (by norm_num)
+  have hden : ContinuousAt (fun u : ℝ => 1 - (k : ℝ) * u) 0 :=
+    continuousAt_const.sub (continuousAt_const.mul continuousAt_id)
+  have hden0 : 1 - (k : ℝ) * 0 ≠ 0 := by simp
+  exact ContinuousAt.div (f := fun _ : ℝ => (k : ℝ) ^ 2)
+    (g := fun u : ℝ => 1 - (k : ℝ) * u) continuousAt_const hden hden0
 
 /-- The remainder in the source's first-order gamma expansion is genuinely
 `O(u²)` as `u → 0`, with the operation count fixed. -/

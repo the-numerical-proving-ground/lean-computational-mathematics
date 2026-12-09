@@ -136,7 +136,6 @@ theorem fluxDomainCriterion : FluxDomainCriterionTarget := by
     rintro ⟨coefficient, _hcoefficient, hbound⟩
     have h := hbound reference href reference href reference href
     norm_num [Real.norm_eq_abs] at h
-    exact (one_ne_zero : (1 : ℝ) ≠ 0) h
   · refine ⟨square_left_locally_radial, square_left_not_globally_radial, ?_⟩
     rintro ⟨coefficient, hcoefficient, hbound⟩
     apply square_left_not_globally_radial

@@ -3,7 +3,7 @@ SPDX-License-Identifier: MIT
 -/
 
 import Mathlib.Data.List.Basic
-import Mathlib.Data.Real.Basic
+import Mathlib.Basic.Real.Basic
 import ComputationalMathematics.Analysis.PartialDifferentialEquations.FiniteVolume.CellAverage
 
 /-!

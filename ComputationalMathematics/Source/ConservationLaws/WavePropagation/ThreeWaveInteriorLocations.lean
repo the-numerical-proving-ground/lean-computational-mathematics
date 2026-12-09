@@ -121,13 +121,13 @@ theorem threeWaveEvolution_interior_not_continuousAt_iff
         hwidth (mul_pos hs1 htime) (abs_le.mp (hcfl 1)).2 i j
         (by rw [← hz]; exact hzcell)
       subst j
-      exact Or.inl ⟨hz, by simpa only [sub_add_cancel] using hactive⟩
+      exact Or.inl ⟨hz, by simpa only [sub_add_cancel] using! hactive⟩
     · change z = uniformInterface origin width j + speeds 2 * time at hz
       have hj := positive_shift_interface_in_cell origin width (speeds 2 * time)
         hwidth (mul_pos (lt_trans hs1 hs12) htime) (abs_le.mp (hcfl 2)).2 i j
         (by rw [← hz]; exact hzcell)
       subst j
-      exact Or.inr (Or.inl ⟨hz, by simpa only [sub_add_cancel] using hactive⟩)
+      exact Or.inr (Or.inl ⟨hz, by simpa only [sub_add_cancel] using! hactive⟩)
   · rintro (⟨hz, hactive⟩ | ⟨hz, hactive⟩ | ⟨hz, hactive⟩)
     · exact ⟨1, i - 1, hz, by simpa only [sub_add_cancel] using hactive⟩
     · exact ⟨2, i - 1, hz, by simpa only [sub_add_cancel] using hactive⟩

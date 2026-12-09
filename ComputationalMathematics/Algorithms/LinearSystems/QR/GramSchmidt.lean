@@ -328,7 +328,7 @@ theorem modifiedGramSchmidtQ_column_norm_sq {m n : Nat}
     (hdiag :
       Ne (gsColumnNorm2 (modifiedGramSchmidtVectors A k.val k)) 0) :
     finiteVecNorm2Sq (gsColumn (modifiedGramSchmidtQ A) k) = 1 := by
-  simpa [modifiedGramSchmidtQ, gsColumn] using
+  simpa [modifiedGramSchmidtQ, gsColumn] using!
     (gsNormalize_norm_sq (modifiedGramSchmidtVectors A k.val k) hdiag)
 
 /-- Computed MGS `R` coefficients.  Below-diagonal entries are definitionally
@@ -534,7 +534,7 @@ theorem modifiedGramSchmidtQ_dot_vectors_succ_later_eq_zero_of_prev
   rw [modifiedGramSchmidtVectors_succ_later A hkj]
   apply gsDot_projectAway_eq_zero_of_left_orthogonal
   · exact hprev
-  · simpa [modifiedGramSchmidtQ, gsColumn] using hiq
+  · simpa [modifiedGramSchmidtQ, gsColumn] using! hiq
 
 /-- If an older `q_i` column is already orthogonal to every intervening
 normalized column, then its orthogonality to column `j`'s active residual
@@ -563,7 +563,7 @@ theorem modifiedGramSchmidtQ_dot_vectors_stage_eq_zero_of_lt_of_prev
     have htn : t < n := Nat.lt_trans htj j.isLt
     let k : Fin n := ⟨t, htn⟩
     have hkj : k < j := by
-      simpa [k] using htj
+      simpa [k] using! htj
     have hprev_stage :
         gsDot (gsColumn (modifiedGramSchmidtQ A) i)
           (modifiedGramSchmidtVectors A k.val j) = 0 := by
@@ -582,7 +582,7 @@ theorem modifiedGramSchmidtQ_dot_vectors_stage_eq_zero_of_lt_of_prev
   have htarget : P j.val :=
     Nat.le_induction
       (m := i.val + 1)
-      (P := fun t _ => P t)
+      (motive := fun t _ => P t)
       hbase
       (by
         intro t hit hPt
@@ -631,7 +631,7 @@ theorem modifiedGramSchmidtQ_dot_eq_zero_of_lt
   have hmain : forall t, P t := by
     intro t
     induction t using Nat.strong_induction_on with
-    | h t ih =>
+    | ind t ih =>
         intro j hjt i hij
         apply modifiedGramSchmidtQ_dot_eq_zero_of_lt_of_prev A hij (hdiag i)
         intro k hik hkj
@@ -1217,7 +1217,7 @@ theorem opNorm2Le_of_rectOpNorm2Le_square {n : Nat}
     (hM : rectOpNorm2Le M c) :
     opNorm2Le M c := by
   intro x
-  simpa [opNorm2Le, rectOpNorm2Le, matMulVec, rectMatMulVec] using hM x
+  simpa [opNorm2Le, rectOpNorm2Le, matMulVec, rectMatMulVec] using! hM x
 
 /-- Monotonicity of square operator-norm upper-bound predicates in the
 radius. -/
@@ -2723,7 +2723,7 @@ theorem mgsHouseholderColumnInner_paddedStage {m n : Nat}
         gsDot (gsColumn (modifiedGramSchmidtQ A) k)
             (modifiedGramSchmidtVectors A k.val k) =
           gsColumnNorm2 (modifiedGramSchmidtVectors A k.val k)
-      simpa [modifiedGramSchmidtQ, gsColumn] using
+      simpa [modifiedGramSchmidtQ, gsColumn] using!
         (gsDot_normalize_self (modifiedGramSchmidtVectors A k.val k) hdiag)
 
 /-- Applying the source reflector at stage `k` advances the exact padded
@@ -3345,7 +3345,7 @@ theorem mgsPaddedEconomy_blocks_gram_sum_eq_id {m n : Nat}
         simpa using congrArg Fin.val hcast
       simp [idMatrix, hij, hne]
   simpa [rectangularGram, finiteTranspose, matMulRect,
-    mgsPaddedEconomyP11, mgsPaddedEconomyQ, mgsPaddedRowToFin, hidx] using hcol
+    mgsPaddedEconomyP11, mgsPaddedEconomyQ, mgsPaddedRowToFin, hidx] using! hcol
 
 /-- Equivalent form of `mgsPaddedEconomy_blocks_gram_sum_eq_id`: the bottom-left
 economy block has Gram matrix `I - P11^T P11`. -/
@@ -3489,7 +3489,7 @@ theorem rectOpNorm2Le_of_opNorm2Le_square {n : Nat}
     (hM : opNorm2Le M c) :
     rectOpNorm2Le M c := by
   intro x
-  simpa [opNorm2Le, rectOpNorm2Le, matMulVec, rectMatMulVec] using hM x
+  simpa [opNorm2Le, rectOpNorm2Le, matMulVec, rectMatMulVec] using! hM x
 
 /-- Square matrix products preserve operator-2 certificates, returned in the
 rectangular predicate used by the QR files. -/
@@ -3502,7 +3502,7 @@ theorem rectOpNorm2Le_matMul_square {n : Nat}
     rectOpNorm2Le_rectMatMul A B hcA
       (rectOpNorm2Le_of_opNorm2Le_square A hA)
       (rectOpNorm2Le_of_opNorm2Le_square B hB)
-  simpa [rectMatMul, matMul] using hprod
+  simpa [rectMatMul, matMul] using! hprod
 
 /-- Orthonormal columns remain orthonormal after right multiplication by the
 transpose of a square orthogonal matrix. -/
@@ -3587,7 +3587,7 @@ theorem finiteTranspose_matMul {n : Nat}
     (A B : Fin n -> Fin n -> Real) :
     finiteTranspose (matMul n A B) =
       matMul n (finiteTranspose B) (finiteTranspose A) := by
-  simpa [finiteTranspose, matTranspose] using matTranspose_matMul A B
+  simpa [finiteTranspose, matTranspose] using! matTranspose_matMul A B
 
 /-- A finite diagonal matrix is symmetric. -/
 theorem finiteTranspose_finiteDiagonal {n : Nat} (d : Fin n -> Real) :
@@ -3673,7 +3673,7 @@ theorem rectangularGram_matMul_left_orthogonal {n : Nat}
     have hcol := hU.col_orthonormal i j
     simpa [GramSchmidtOrthonormalColumns, rectangularGram, matMulRect,
       finiteTranspose, idMatrix] using hcol
-  simpa [matMulRect, matMul] using
+  simpa [matMulRect, matMul] using!
     rectangularGram_matMulRect_of_orthonormal_left hUcols G
 
 /-- A finite diagonal matrix acts componentwise. -/
@@ -4392,7 +4392,7 @@ theorem mgs_correctionMapData_of_csOrthogonalAlgebra {m n : Nat}
       GramSchmidtOrthonormalColumns.matMulRect_finiteTranspose_of_orthogonal
         hVorth hWorth
   have hUtop : opNorm2Le (finiteTranspose U) 1 := by
-    simpa [finiteTranspose, matTranspose] using
+    simpa [finiteTranspose, matTranspose] using!
       hUorth.transpose_opNorm2Le_one
   have hmiddle_rect :
       rectOpNorm2Le (matMul n T (finiteTranspose U)) (1 * 1) :=
@@ -4511,7 +4511,7 @@ theorem mgs_p11_opNorm2Le_one_of_csDiagonalAlgebra
     rw [hCdiag]
     exact opNorm2Le_finiteDiagonal_csCosine c s hcs
   have hWtop : opNorm2Le (finiteTranspose W) 1 := by
-    simpa [finiteTranspose, matTranspose] using
+    simpa [finiteTranspose, matTranspose] using!
       hWorth.transpose_opNorm2Le_one
   have hmiddle_rect :
       rectOpNorm2Le (matMul n C (finiteTranspose W)) (1 * 1) :=
@@ -4549,7 +4549,7 @@ theorem mgs_p21_rectOpNorm2Le_one_of_csDiagonalAlgebra
     rw [hSdiag]
     exact opNorm2Le_finiteDiagonal_csSine c s hcs
   have hWtop : opNorm2Le (finiteTranspose W) 1 := by
-    simpa [finiteTranspose, matTranspose] using
+    simpa [finiteTranspose, matTranspose] using!
       hWorth.transpose_opNorm2Le_one
   have hmiddle_rect :
       rectOpNorm2Le (matMul n S (finiteTranspose W)) (1 * 1) :=
@@ -5137,7 +5137,7 @@ theorem mgsRepairedPerturbation_rectOpNorm2Le_of_bounds {m n : Nat}
     rectOpNorm2Le_rectMatMul F dTop hcF hF hTop
   have hprod :
       rectOpNorm2Le (matMulRect m n n F dTop) (cF * etaTop) := by
-    simpa [matMulRect, rectMatMul] using hprodRect
+    simpa [matMulRect, rectMatMul] using! hprodRect
   exact rectOpNorm2Le_add (matMulRect m n n F dTop) dBottom hprod hBottom
 
 /-- Columnwise budget for the repaired perturbation
@@ -5588,7 +5588,7 @@ theorem gramSchmidtOrthogonalityResidual_eq_close_expansion {m n : Nat}
   have horth :
       idMatrix n i j =
         (Finset.univ.sum fun r : Fin m => Q r i * Q r j) := by
-    simpa [rectangularGram] using (hQ i j).symm
+    simpa [rectangularGram] using! (hQ i j).symm
   calc
     (Finset.univ.sum fun r : Fin m => Qhat r i * Qhat r j) -
         idMatrix n i j =

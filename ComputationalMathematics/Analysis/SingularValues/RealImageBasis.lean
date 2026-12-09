@@ -31,7 +31,7 @@ theorem leftCoordinates_linearIndependent (h : IsRealMatrixSVD A r s u v) :
   let e := WithLp.linearEquiv 2 ℝ (Fin m → ℝ)
   have hi := h.leftSingularVectors_orthonormal.linearIndependent.map_injOn
     e.toLinearMap (fun _ _ _ _ hxy ↦ e.injective hxy)
-  simpa only [Function.comp_def, leftCoordinates, WithLp.coe_linearEquiv] using hi
+  simpa only [Function.comp_def, leftCoordinates, WithLp.coe_linearEquiv] using! hi
 
 theorem range_le_leftCoordinates_span (h : IsRealMatrixSVD A r s u v) :
     LinearMap.range A.mulVecLin ≤ Submodule.span ℝ (Set.range (leftCoordinates u)) := by
@@ -73,7 +73,7 @@ def imageFamily (h : IsRealMatrixSVD A r s u v) :
 theorem imageFamily_linearIndependent (h : IsRealMatrixSVD A r s u v) :
     LinearIndependent ℝ (imageFamily h) := by
   apply LinearIndependent.of_comp (LinearMap.range A.mulVecLin).subtype
-  simpa only [Function.comp_def, imageFamily] using leftCoordinates_linearIndependent h
+  simpa only [Function.comp_def, imageFamily] using! leftCoordinates_linearIndependent h
 
 theorem imageFamily_span_eq_top (h : IsRealMatrixSVD A r s u v) :
     Submodule.span ℝ (Set.range (imageFamily h)) = ⊤ := by

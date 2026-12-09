@@ -26,9 +26,8 @@ theorem finiteComplexCStarMatrix_nonneg_of_finitePSD
     0 ≤ finiteComplexCStarMatrix M := by
   have hmat : Matrix.PosSemidef (M : Matrix ι ι ℝ) :=
     finitePSD.to_matrix_posSemidef M hM hPSD
-  set_option linter.deprecated false in
-  rw [Matrix.posSemidef_iff_eq_conjTranspose_mul_self] at hmat
-  rcases hmat with ⟨B, hB⟩
+  obtain ⟨B, hB⟩ := CStarAlgebra.nonneg_iff_eq_star_mul_self.mp hmat.nonneg
+  rw [Matrix.star_eq_conjTranspose] at hB
   let C : CStarMatrix ι ι ℂ := finiteComplexCStarMatrix (fun i j => B i j)
   have h_eq : finiteComplexCStarMatrix M = star C * C := by
     ext i j

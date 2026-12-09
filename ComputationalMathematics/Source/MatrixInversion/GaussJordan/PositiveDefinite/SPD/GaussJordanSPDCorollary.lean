@@ -1,7 +1,7 @@
 import Mathlib.Algebra.BigOperators.Group.Finset.Basic
 import Mathlib.Algebra.BigOperators.Ring.Finset
 import Mathlib.Algebra.Order.BigOperators.Group.Finset
-import Mathlib.Data.Real.Basic
+import Mathlib.Basic.Real.Basic
 import Mathlib.Tactic.FieldSimp
 import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.Ring
@@ -92,7 +92,7 @@ theorem gjePositiveDefinite_kappa2_sq_eq_kappa2_gram
   have hGramInv :
       nonsingInv n (matMul n (fun i j => R j i) R) =
         matMul n R_inv (fun i j => R_inv j i) := by
-    simpa [rectMatMul, finiteTranspose, matMul] using
+    simpa [rectMatMul, finiteTranspose, matMul] using!
       (nonsingInv_rectMatMul_transpose_self_of_IsInverse hInv)
   rw [hGramInv]
   unfold kappa2
@@ -209,11 +209,11 @@ theorem gjePositiveDefinite_kappa2_factor_le_sqrt_perturbationEnvelope
   have hGramRight : IsRightInverse (k + 1) Gram (nonsingInv (k + 1) Gram) := by
     have hraw : IsRightInverse (k + 1) Gram
         (matMul (k + 1) R_inv (fun i j => R_inv j i)) := by
-      simpa [Gram, rectMatMul, finiteTranspose, matMul] using
+      simpa [Gram, rectMatMul, finiteTranspose, matMul] using!
         (IsRightInverse_rectMatMul_transpose_self_of_IsInverse hRInv)
     have hinv : nonsingInv (k + 1) Gram =
         matMul (k + 1) R_inv (fun i j => R_inv j i) := by
-      simpa [Gram, rectMatMul, finiteTranspose, matMul] using
+      simpa [Gram, rectMatMul, finiteTranspose, matMul] using!
         (nonsingInv_rectMatMul_transpose_self_of_IsInverse hRInv)
     rw [hinv]
     exact hraw
@@ -633,12 +633,12 @@ theorem gjePositiveDefinite_condU_opNorm2Le (n : ℕ)
       ((n : ℝ) * kappa2 U U_inv) := by
   have hInvAbs : opNorm2Le (absMatrix n U_inv)
       (Real.sqrt n * opNorm2 U_inv) := by
-    simpa [absMatrix] using
+    simpa [absMatrix] using!
       opNorm2Le_abs_of_opNorm2Le n U_inv (opNorm2 U_inv)
         (opNorm2_nonneg U_inv) (opNorm2Le_opNorm2 U_inv)
   have hUAbs : opNorm2Le (absMatrix n U)
       (Real.sqrt n * opNorm2 U) := by
-    simpa [absMatrix] using
+    simpa [absMatrix] using!
       opNorm2Le_abs_of_opNorm2Le n U (opNorm2 U)
         (opNorm2_nonneg U) (opNorm2Le_opNorm2 U)
   have hprod :=
@@ -722,7 +722,7 @@ theorem gjePositiveDefinite_residual_twoFactor_of_cond_bound
     vecNorm2_le_of_abs_le r
       (fun i => c * matMulVec n (matMul n MLU B) (absVec n x_hat) i) hAbs
   have habsNorm : vecNorm2 (absVec n x_hat) = vecNorm2 x_hat := by
-    simpa [absVec] using vecNorm2_abs x_hat
+    simpa [absVec] using! vecNorm2_abs x_hat
   change vecNorm2 r ≤ _
   calc
     vecNorm2 r ≤
@@ -785,7 +785,7 @@ theorem gjePositiveDefinite_forward_twoFactor_of_cond_bound
     mul_nonneg (mul_nonneg (by norm_num) (Nat.cast_nonneg n)) fp.u_nonneg
   have hAinvAbs : opNorm2Le (absMatrix n A_inv)
       (Real.sqrt n * opNorm2 A_inv) := by
-    simpa [absMatrix] using
+    simpa [absMatrix] using!
       opNorm2Le_abs_of_opNorm2Le n A_inv (opNorm2 A_inv)
         (opNorm2_nonneg A_inv) (opNorm2Le_opNorm2 A_inv)
   have hM1 : opNorm2Le M1 c1 :=
@@ -826,7 +826,7 @@ theorem gjePositiveDefinite_forward_twoFactor_of_cond_bound
           (mul_le_mul_of_nonneg_left (hB (absVec n x_hat)) (by norm_num))
       _ = (c1 + 3 * cB) * vecNorm2 (absVec n x_hat) := by ring
   have habsNorm : vecNorm2 (absVec n x_hat) = vecNorm2 x_hat := by
-    simpa [absVec] using vecNorm2_abs x_hat
+    simpa [absVec] using! vecNorm2_abs x_hat
   change vecNorm2 e ≤ _
   calc
     vecNorm2 e ≤ vecNorm2 (fun i => c *
@@ -1087,7 +1087,7 @@ theorem gjePositiveDefinite_residual_twoFactor_of
     vecNorm2_le_of_abs_le r
       (fun i => c * matMulVec n (matMul n MLU B) (absVec n x_hat) i) hAbs
   have habsNorm : vecNorm2 (absVec n x_hat) = vecNorm2 x_hat := by
-    simpa [absVec] using vecNorm2_abs x_hat
+    simpa [absVec] using! vecNorm2_abs x_hat
   change vecNorm2 r ≤ _
   calc
     vecNorm2 r ≤
@@ -1153,7 +1153,7 @@ theorem gjePositiveDefinite_forward_twoFactor_of
     mul_nonneg (mul_nonneg (by norm_num) (Nat.cast_nonneg n)) fp.u_nonneg
   have hAinvAbs : opNorm2Le (absMatrix n A_inv)
       (Real.sqrt n * opNorm2 A_inv) := by
-    simpa [absMatrix] using
+    simpa [absMatrix] using!
       opNorm2Le_abs_of_opNorm2Le n A_inv (opNorm2 A_inv)
         (opNorm2_nonneg A_inv) (opNorm2Le_opNorm2 A_inv)
   have hM1 : opNorm2Le M1 c1 := by
@@ -1197,7 +1197,7 @@ theorem gjePositiveDefinite_forward_twoFactor_of
           (mul_le_mul_of_nonneg_left (hB (absVec n x_hat)) (by norm_num))
       _ = (c1 + 3 * cB) * vecNorm2 (absVec n x_hat) := by ring
   have habsNorm : vecNorm2 (absVec n x_hat) = vecNorm2 x_hat := by
-    simpa [absVec] using vecNorm2_abs x_hat
+    simpa [absVec] using! vecNorm2_abs x_hat
   change vecNorm2 e ≤ _
   calc
     vecNorm2 e ≤ vecNorm2 (fun i => c *

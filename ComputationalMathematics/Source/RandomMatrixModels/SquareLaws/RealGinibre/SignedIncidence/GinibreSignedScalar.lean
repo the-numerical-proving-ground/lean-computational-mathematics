@@ -75,7 +75,12 @@ theorem ginibreCharacteristicProductKernel_eq_sub_two_add_tail
   rcases m with (_ | _ | m)
   · simp [ginibreCharacteristicProductKernel]
   · norm_num [ginibreCharacteristicProductKernel, Finset.sum_range_succ]
-  · convert ginibreCharacteristicProductKernel_add_two m t using 1
+  · have h₁ : m + 2 - 1 = m + 1 := by omega
+    have h₂ : m + 2 - 2 = m := by omega
+    change ginibreCharacteristicProductKernel (m + 2) t = _
+    rw [show m + 1 + 1 - 1 = m + 1 from h₁,
+      show m + 1 + 1 - 2 = m from h₂]
+    exact ginibreCharacteristicProductKernel_add_two m t
 
 /-- Every polynomial moment is integrable against the unnormalized standard
 Gaussian density. -/
@@ -213,7 +218,7 @@ theorem integral_Ioi_ginibre_signed_boundary
       -t * Real.exp (-(1 / 2 : ℝ) * t ^ 2) *
         ((m : ℝ) * (a - t ^ 2 / 2) ^ (m - 1) +
           (a - t ^ 2 / 2) ^ m)) (Ioi 0)
-    simpa only [neg_mul] using
+    simpa only [neg_mul] using!
       (integrableOn_ginibre_signed_boundary_derivative a m).neg
   have hlim : Tendsto F atTop (nhds 0) := by
     simpa only [F] using tendsto_ginibre_signed_boundary_primitive a m
@@ -275,7 +280,6 @@ theorem integral_exp_neg_sq_div_two_mul_half_sq_pow
       have hpow : (2 : ℝ) ^ m * (1 / 2 : ℝ) ^ m = 1 := by
         rw [← mul_pow]
         norm_num
-        exact one_pow m
       have hscaled := congrArg
         (fun q : ℝ => (s ^ 2) ^ m * q * Real.exp (-(s ^ 2 / 2)))
         hpow.symm

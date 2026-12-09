@@ -6,7 +6,7 @@ import Mathlib.Analysis.Calculus.LocalExtr.Basic
 import Mathlib.Analysis.InnerProductSpace.NormPow
 import Mathlib.Analysis.SpecialFunctions.Sqrt
 import Mathlib.Data.Fintype.BigOperators
-import Mathlib.Data.Real.Basic
+import Mathlib.Basic.Real.Basic
 import Mathlib.Tactic.FieldSimp
 import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.Ring
@@ -51,7 +51,7 @@ lemma realVecLpNorm_zero {n : ℕ} {p : ℝ} (hp : 1 ≤ p) :
   haveI : Fact (1 ≤ ENNReal.ofReal p) := ⟨by
     rw [ENNReal.one_le_ofReal]
     exact hp⟩
-  simpa [realVecLpNorm] using
+  simpa [realVecLpNorm] using!
     (complexVecLpNorm_isComplexVectorNorm
       (n := n) (ENNReal.ofReal p)).eq_zero_iff
       (0 : Fin n → ℂ) |>.2 rfl

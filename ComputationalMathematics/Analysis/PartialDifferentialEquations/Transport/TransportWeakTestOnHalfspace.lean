@@ -164,7 +164,7 @@ private theorem halfspace_test_curve_integral
     have hdiff := (htest.differentiableOn one_ne_zero _
       (hmap (show (0 : ℝ) ≤ t from (show (0 : ℝ) < t from ht).le))).differentiableAt hnhds
     have hγ : HasDerivAt (fun τ : ℝ => (y + speed * τ, τ)) (speed, 1) t := by
-      simpa only [mul_one] using
+      simpa only [id_eq, mul_one] using
         (((hasDerivAt_id t).const_mul speed).const_add y).prodMk (hasDerivAt_id t)
     rw [halfspace_fderivWithin_eq test _ _ ht]
     exact HasFDerivAt.comp_hasDerivAt (f := fun τ : ℝ => (y + speed * τ, τ)) t
@@ -196,7 +196,7 @@ theorem travelingWave_weakTestOnHalfspace_integrable
       forwardSpacetimeHalfspace := by
     apply hD.bdd_mul ((hprofile.comp (by fun_prop)).aestronglyMeasurable)
     filter_upwards [] with z
-    simpa only [Real.norm_eq_abs, travelingWave] using hbound (z.1 - speed * z.2)
+    simpa only [Real.norm_eq_abs, Function.comp_apply] using hbound (z.1 - speed * z.2)
   have hpositive := hproduct.mono_set
     (show (univ : Set ℝ) ×ˢ Ioi (0 : ℝ) ⊆ forwardSpacetimeHalfspace by
       intro z hz
@@ -267,7 +267,7 @@ theorem travelingWave_forward_weakTestOnHalfspace_directional
       (Ioi (0 : ℝ) ×ˢ univ) := by
     apply hpositive.bdd_mul (hprofile.comp measurable_snd).aestronglyMeasurable
     filter_upwards [] with z
-    simpa only [Real.norm_eq_abs] using hbound z.2
+    simpa only [Real.norm_eq_abs, Function.comp_apply] using hbound z.2
   have hprod : Integrable (Function.uncurry (fun t y : ℝ =>
       profile y * D (y + speed * t, t)))
       ((volume.restrict (Ioi (0 : ℝ))).prod volume) := by

@@ -39,29 +39,29 @@ theorem finiteMonotoneConservative_fixedHorizonMeanError_prefix
     | zero => rfl
     | succ k =>
       change (if k < steps then orbit (k + 1) else update (extend orbit k)) = _
-      rw [if_pos (by omega)]
+      rw [ite_eq_left (by omega)]
   let defect := fun k i => if k < steps then residual k i else 0
   have hA : ∀ k i, extend approx (k + 1) i = update (extend approx k) i := by
     intro k i
     change (if k < steps then approx (k + 1) else update (extend approx k)) i = _
     by_cases hk : k < steps
-    · rw [if_pos hk, heq approx k (by omega)]
+    · rw [ite_eq_left hk, heq approx k (by omega)]
       exact happrox k hk i
-    · rw [if_neg hk]
+    · rw [ite_eq_right hk]
   have hE : ∀ k i, extend exactState (k + 1) i =
       update (extend exactState k) i + defect k i := by
     intro k i
     change (if k < steps then exactState (k + 1) else update (extend exactState k)) i =
       _ + (if k < steps then residual k i else 0)
     by_cases hk : k < steps
-    · rw [if_pos hk, if_pos hk, heq exactState k (by omega)]
+    · rw [ite_eq_left hk, ite_eq_left hk, heq exactState k (by omega)]
       exact hexact k hk i
-    · rw [if_neg hk, if_neg hk, add_zero]
+    · rw [ite_eq_right hk, ite_eq_right hk, add_zero]
   have hD : ∀ k i, |defect k i| ≤ timeStep * localBound * width := by
     intro k i
     by_cases hk : k < steps
-    · simpa only [defect, if_pos hk] using hlocal k hk i
-    · simp only [defect, if_neg hk, abs_zero]
+    · simpa only [defect, ite_eq_left hk] using hlocal k hk i
+    · simp only [defect, ite_eq_right hk, abs_zero]
       exact mul_nonneg (mul_nonneg htime hbound) hwidth.le
   have h := finiteMonotoneConservative_fixedHorizonMeanError update hmono hconserve
     timeStep width localBound horizon hwidth hbound (extend approx) (extend exactState)

@@ -32,7 +32,7 @@ def finUniformProbability (N : ℕ) : ProbabilityMeasure (Fin (N + 1)) :=
 def empiricalProbability (a : AddCircle (1 : ℝ)) (N : ℕ) :
     ProbabilityMeasure (AddCircle (1 : ℝ)) :=
   (finUniformProbability N).map
-    (Measurable.aemeasurable (measurable_of_finite fun i : Fin (N + 1) ↦ i.val • a))
+    (fun i : Fin (N + 1) ↦ i.val • a)
 
 def haarProbability : ProbabilityMeasure (AddCircle (1 : ℝ)) :=
   ⟨AddCircle.haarAddCircle, inferInstance⟩
@@ -78,7 +78,7 @@ lemma fourier_ne_one_of_infinite_addOrder
   intro heq
   have hz : h • a = 0 := by
     apply AddCircle.injective_toCircle (by norm_num)
-    simpa [fourier_apply] using heq
+    simpa [fourier_apply] using! heq
   have hdvd : (addOrderOf a : ℤ) ∣ h :=
     addOrderOf_dvd_iff_zsmul_eq_zero.mpr hz
   rw [ha] at hdvd
@@ -142,7 +142,7 @@ lemma tendsto_fourier_average
       simpa [one_div] using
         (tendsto_one_div_add_atTop_nhds_zero_nat (𝕜 := ℂ))
     have hbounded := fourier_geom_sum_norm_bounded ha hh
-    simpa [smul_eq_mul] using
+    simpa [smul_eq_mul] using!
       (NormedField.tendsto_zero_smul_of_tendsto_zero_of_bounded hinv hbounded)
   simp only [hh, if_false]
   simpa only [fourier_nsmul, Fin.sum_univ_eq_sum_range] using hzero
@@ -185,15 +185,18 @@ lemma tendsto_integral_empirical_span_fourier
       (fun N : ℕ ↦ ∫ x, f x
         ∂(empiricalProbability a N : Measure (AddCircle (1 : ℝ))))
       atTop (𝓝 (∫ x, f x ∂AddCircle.haarAddCircle)) := by
-  refine Submodule.span_induction (p := fun f _ ↦
+  let converges (g : C(AddCircle (1 : ℝ), ℂ)) : Prop :=
     Tendsto
-      (fun N : ℕ ↦ ∫ x, f x
+      (fun N : ℕ ↦ ∫ x, g x
         ∂(empiricalProbability a N : Measure (AddCircle (1 : ℝ))))
-      atTop (𝓝 (∫ x, f x ∂AddCircle.haarAddCircle))) ?_ ?_ ?_ ?_ hf
+      atTop (𝓝 (∫ x, g x ∂AddCircle.haarAddCircle))
+  change converges f
+  refine Submodule.span_induction (p := fun g _ ↦ converges g) ?_ ?_ ?_ ?_ hf
   · rintro _ ⟨h, rfl⟩
     exact tendsto_integral_empirical_fourier ha h
-  · simp
+  · simp [converges]
   · intro f g _ _ hf hg
+    dsimp only [converges] at hf hg ⊢
     have hfint (μ : Measure (AddCircle (1 : ℝ))) [IsProbabilityMeasure μ] :
         Integrable f μ := by
       refine ⟨f.continuous.measurable.aestronglyMeasurable, ?_⟩
@@ -224,6 +227,7 @@ lemma tendsto_integral_empirical_span_fourier
     rw [hseq, hlim]
     exact hf.add hg
   · intro c f _ hf
+    dsimp only [converges] at hf ⊢
     have hseq :
         (fun N : ℕ ↦ ∫ x, (c • f) x
           ∂(empiricalProbability a N : Measure (AddCircle (1 : ℝ)))) =
@@ -314,7 +318,6 @@ lemma volume_sphere_eq_zero (c : AddCircle (1 : ℝ)) (r : ℝ) :
         (volume : Measure (AddCircle (1 : ℝ)))]
         (∅ : Set (AddCircle (1 : ℝ))) := by
     filter_upwards [(AddCircle.closedBall_ae_eq_ball (x := c) (ε := r))] with x hx
-    apply propext
     constructor
     · rintro ⟨hclosed, hnotBall⟩
       exact (hnotBall (hx.mp hclosed)).elim

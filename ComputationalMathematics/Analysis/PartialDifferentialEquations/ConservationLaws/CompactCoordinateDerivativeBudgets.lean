@@ -36,7 +36,7 @@ theorem contDiffOn_two_exists_compact_coordinate_derivative_budgets
     have h := (hsmooth.contDiffAt ((hspaceOpen.prod htimeOpen).mem_nhds (hbox hp)))
     have hd := (h.fderiv_right (m := 1) (by norm_num)).clm_apply (contDiffAt_const (c := ((1,0) : ℝ × ℝ)))
     exact (show ContDiffAt ℝ 1 (Function.uncurry (LocalLinearAdvection.qx q)) (x,t) from by
-      simpa only [LocalLinearAdvection.qx, Function.uncurry_apply_pair] using hd).contDiffWithinAt
+      simpa only [LocalLinearAdvection.qx, Function.uncurry_apply_pair] using! hd).contDiffWithinAt
   have hT : ContDiffOn ℝ 1 (Function.uncurry (LocalLinearAdvection.qt q))
       (Icc left right ×ˢ Icc start finish) := by
     intro p hp
@@ -44,7 +44,7 @@ theorem contDiffOn_two_exists_compact_coordinate_derivative_budgets
     have h := (hsmooth.contDiffAt ((hspaceOpen.prod htimeOpen).mem_nhds (hbox hp)))
     have hd := (h.fderiv_right (m := 1) (by norm_num)).clm_apply (contDiffAt_const (c := ((0,1) : ℝ × ℝ)))
     exact (show ContDiffAt ℝ 1 (Function.uncurry (LocalLinearAdvection.qt q)) (x,t) from by
-      simpa only [LocalLinearAdvection.qt, Function.uncurry_apply_pair] using hd).contDiffWithinAt
+      simpa only [LocalLinearAdvection.qt, Function.uncurry_apply_pair] using! hd).contDiffWithinAt
   obtain ⟨Kspace,hKs⟩ := hX.exists_lipschitzOnWith (by norm_num)
     ((convex_Icc left right).prod (convex_Icc start finish)) (isCompact_Icc.prod isCompact_Icc)
   obtain ⟨Ktime,hKt⟩ := hT.exists_lipschitzOnWith (by norm_num)

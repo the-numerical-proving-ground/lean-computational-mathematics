@@ -1679,7 +1679,7 @@ theorem kahanCoupledCoeffStepOfIndex_residualCoeff_sub_correctionResidualCoeff_s
         (kahanCoupledCoeffStepOfIndex fp v i).correctionResidualCoeff -
         (kahanTrace_deltaWitness fp v i).deltaY| ≤
       fp.u ^ 2 := by
-  simpa [kahanCoupledCoeffStepOfIndex] using
+  simpa [kahanCoupledCoeffStepOfIndex] using!
     kahanCoupledCoeffStepOfWitness_residualCoeff_sub_correctionResidualCoeff_sub_deltaY_abs_le_u_sq
       fp v i (kahanTrace_deltaWitness fp v i)
 
@@ -1692,7 +1692,7 @@ theorem kahanCoupledCoeffStepOfIndex_residualCoeff_add_deltaSub_sub_deltaY_abs_l
         (kahanTrace_deltaWitness fp v i).deltaSub -
         (kahanTrace_deltaWitness fp v i).deltaY| ≤
       8 * fp.u ^ 2 := by
-  simpa [kahanCoupledCoeffStepOfIndex] using
+  simpa [kahanCoupledCoeffStepOfIndex] using!
     kahanCoupledCoeffStepOfWitness_residualCoeff_add_deltaSub_sub_deltaY_abs_le_eight_u_sq
       fp v i (kahanTrace_deltaWitness fp v i) hu1
 

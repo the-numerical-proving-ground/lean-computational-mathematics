@@ -4,7 +4,7 @@ SPDX-License-Identifier: MIT
 
 import ComputationalMathematics.Analysis.PartialDifferentialEquations.Diffusion.WholeLineDiffusionL2Existence
 import Mathlib.Topology.MetricSpace.Lipschitz
-import Mathlib.Data.Real.Sqrt
+import Mathlib.Analysis.Real.Sqrt
 
 /-!
 # Whole-line CN evolution without a coefficient bound
@@ -94,6 +94,7 @@ theorem evolution_step (steps : ℕ) (before : lp (fun _ : ℤ => ℝ) 2) :
   exact grid.update_spec _
 
 theorem evolution_lipschitz (steps : ℕ) : LipschitzWith 1 (grid.evolution steps) := by
+  change LipschitzWith 1 (grid.update^[steps])
   simpa only [one_pow] using grid.update_lipschitz.iterate steps
 
 /-- The unit perturbation bound holds for every iteration count, with no

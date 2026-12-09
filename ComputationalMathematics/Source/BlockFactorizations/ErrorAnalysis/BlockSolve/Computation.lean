@@ -507,7 +507,7 @@ theorem
     intro i j s t
     by_cases hji : j = i
     · subst j
-      simp only [DeltaU, if_pos]
+      simp only [DeltaU, ite_eq_left]
       calc
         |DeltaSuffix i i s t + DeltaDiag i s t| ≤
             |DeltaSuffix i i s t| + |DeltaDiag i s t| := abs_add_le _ _
@@ -519,7 +519,7 @@ theorem
         _ = rowPerturbBound := by
           dsimp only [rowPerturbBound, cRows, suffixPerturbBound]
           ring
-    · simp only [DeltaU, if_neg hji, add_zero]
+    · simp only [DeltaU, ite_eq_right hji, add_zero]
       calc
         |DeltaSuffix i j s t| ≤ suffixPerturbBound :=
           hSuffix.entry_bound i j s t
@@ -570,7 +570,7 @@ theorem
               g i +
                 ∑ j ∈ (Finset.univ.filter
                   (fun j : Fin m => i.val ≤ j.val)) \ {i}, g j := by
-            exact Finset.sum_eq_add_sum_diff_singleton i g (by simp)
+            exact Finset.sum_eq_add_sum_sdiff_singleton i g (by simp)
           _ = g i +
                 ∑ j ∈ Finset.univ.filter (fun j : Fin m => i.val < j.val),
                   g j := by rw [htailset]
@@ -599,7 +599,7 @@ theorem
         have hij : i.val < j.val := by
           simpa only [Finset.mem_filter, Finset.mem_univ, true_and] using hj
         have hneji : j ≠ i := by omega
-        simp only [DeltaU, if_neg hneji, add_zero, Matrix.add_mul]
+        simp only [DeltaU, ite_eq_right hneji, add_zero, Matrix.add_mul]
       rw [hTailExpand]
       simp only [DhatCombined]
       calc

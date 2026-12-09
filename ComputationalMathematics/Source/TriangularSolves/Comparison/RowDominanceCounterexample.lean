@@ -81,7 +81,6 @@ theorem printedRowDominanceCounter_condSkeel_eq :
     · norm_num [Fin.sum_univ_two,
         printedRowDominanceCounterU,
         printedRowDominanceCounterUInv]
-      simpa [add_comm] using (show (2 : ℝ) + 3 ≤ 5 by norm_num)
     · norm_num [Fin.sum_univ_two,
         printedRowDominanceCounterU,
         printedRowDominanceCounterUInv]
@@ -97,7 +96,6 @@ theorem printedRowDominanceCounter_condSkeel_eq :
       norm_num [Fin.sum_univ_two,
         printedRowDominanceCounterU,
         printedRowDominanceCounterUInv]
-      simpa [add_comm] using (show (2 : ℝ) + 3 = 5 by norm_num)
     rw [hrow] at h
     exact h
 

@@ -6,7 +6,7 @@ import Mathlib.Topology.MetricSpace.Bounded
 /-!
 # Bounded packings without a maximum in a real normed space
 
-The existing finite-block metric embeds isometrically in real `ℓ^∞(ℕ)`.
+The existing finite-block metric embeds isometrically in real `ℓ^∞(ℕ, ℝ)`.
 Its image is bounded, has finite packings of unbounded size, and has no
 infinite packing at radius one. This ordinary example selects no author's
 maximum, cardinality, or infinite-value convention.
@@ -21,9 +21,9 @@ namespace NumStability.HDP.Metric.PackingNonattainment
 /-- A bounded subset of an actual real normed space can have an infinite
 packing supremum while every admissible packing is finite. -/
 theorem exists_bounded_normed_packing_supremum_without_infinite_packing :
-    ∃ K : Set ℓ^∞(ℕ), Bornology.IsBounded K ∧
+    ∃ K : Set ℓ^∞(ℕ, ℝ), Bornology.IsBounded K ∧
       _root_.Metric.packingNumber (1 : ℝ≥0) K = ⊤ ∧
-      ∀ P : Set ℓ^∞(ℕ), P ⊆ K →
+      ∀ P : Set ℓ^∞(ℕ, ℝ), P ⊆ K →
         _root_.Metric.IsSeparated (1 : ℝ≥0∞) P → P.Finite := by
   letI : Countable Point := by
     have hinj : Function.Injective (fun p : Point => (p.fst, p.snd.val)) := by
@@ -60,9 +60,9 @@ theorem exists_bounded_normed_packing_supremum_without_infinite_packing :
 
 /-- The bounded normed-space packing supremum need not have an attaining set. -/
 theorem exists_bounded_normed_packing_supremum_not_attained :
-    ∃ K : Set ℓ^∞(ℕ), Bornology.IsBounded K ∧
+    ∃ K : Set ℓ^∞(ℕ, ℝ), Bornology.IsBounded K ∧
       _root_.Metric.packingNumber (1 : ℝ≥0) K = ⊤ ∧
-      ¬ ∃ P : Set ℓ^∞(ℕ), P ⊆ K ∧
+      ¬ ∃ P : Set ℓ^∞(ℕ, ℝ), P ⊆ K ∧
         _root_.Metric.IsSeparated (1 : ℝ≥0∞) P ∧ P.encard = ⊤ := by
   obtain ⟨K, hK, htop, hfinite⟩ :=
     exists_bounded_normed_packing_supremum_without_infinite_packing
@@ -73,13 +73,13 @@ theorem exists_bounded_normed_packing_supremum_not_attained :
 /-- A top radius-one packing supremum with finite admissible packings
 precludes a greatest natural packing cardinality. -/
 theorem no_largest_ncard_of_normed_packingNumber_eq_top_of_finite :
-    ∀ K : Set ℓ^∞(ℕ),
+    ∀ K : Set ℓ^∞(ℕ, ℝ),
       _root_.Metric.packingNumber (1 : ℝ≥0) K = ⊤ →
-      (∀ P : Set ℓ^∞(ℕ), P ⊆ K →
+      (∀ P : Set ℓ^∞(ℕ, ℝ), P ⊆ K →
         _root_.Metric.IsSeparated (1 : ℝ≥0∞) P → P.Finite) →
-      ¬ ∃ S : Set ℓ^∞(ℕ), S ⊆ K ∧
+      ¬ ∃ S : Set ℓ^∞(ℕ, ℝ), S ⊆ K ∧
         _root_.Metric.IsSeparated (1 : ℝ≥0∞) S ∧
-        ∀ T : Set ℓ^∞(ℕ), T ⊆ K →
+        ∀ T : Set ℓ^∞(ℕ, ℝ), T ⊆ K →
           _root_.Metric.IsSeparated (1 : ℝ≥0∞) T → T.ncard ≤ S.ncard := by
   intro K htop hfinite
   rintro ⟨S, _, _, hmax⟩
@@ -92,19 +92,19 @@ theorem no_largest_ncard_of_normed_packingNumber_eq_top_of_finite :
   rw [htop] at hbound
   exact (not_le_of_gt (ENat.coe_lt_top S.ncard)) hbound
 
-/-- A bounded subset of real `ℓ^∞(ℕ)` has no greatest exact cardinality
+/-- A bounded subset of real `ℓ^∞(ℕ, ℝ)` has no greatest exact cardinality
 among its strict radius-one separated subsets. -/
 theorem exists_bounded_normed_no_largest_cardinal_separated_set :
-  ∃ K : Set ℓ^∞(ℕ), Bornology.IsBounded K ∧
-    ¬ ∃ S : Set ℓ^∞(ℕ), S ⊆ K ∧
+  ∃ K : Set ℓ^∞(ℕ, ℝ), Bornology.IsBounded K ∧
+    ¬ ∃ S : Set ℓ^∞(ℕ, ℝ), S ⊆ K ∧
       _root_.Metric.IsSeparated (1 : ℝ≥0∞) S ∧
-      ∀ T : Set ℓ^∞(ℕ), T ⊆ K →
+      ∀ T : Set ℓ^∞(ℕ, ℝ), T ⊆ K →
         _root_.Metric.IsSeparated (1 : ℝ≥0∞) T → Cardinal.mk T ≤ Cardinal.mk S := by
   obtain ⟨K, hbounded, htop, hfinite⟩ :=
     NumStability.HDP.Metric.PackingNonattainment.exists_bounded_normed_packing_supremum_without_infinite_packing
   refine ⟨K, hbounded, ?_⟩
   have hn := no_largest_ncard_of_normed_packingNumber_eq_top_of_finite K htop hfinite
-  have hc := NumStability.Set.cardinal_nonmaximum_of_finite_ncard_nonmaximum ℓ^∞(ℕ)
+  have hc := NumStability.Set.cardinal_nonmaximum_of_finite_ncard_nonmaximum ℓ^∞(ℕ, ℝ)
     (fun P => P ⊆ K ∧ _root_.Metric.IsSeparated (1 : ℝ≥0∞) P)
     (fun P hP => hfinite P hP.1 hP.2)
     (by

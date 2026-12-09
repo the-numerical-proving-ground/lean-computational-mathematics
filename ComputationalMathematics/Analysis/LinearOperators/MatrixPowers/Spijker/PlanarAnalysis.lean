@@ -48,7 +48,7 @@ lemma hasDerivAt_spijkerProjectedCurve
       (spijkerProjectionDirection theta * deriv gamma t) t := by
     exact hgamma.hasDerivAt.const_mul (spijkerProjectionDirection theta)
   have hre := Complex.reCLM.hasFDerivAt.comp t hmul.hasFDerivAt
-  simpa [spijkerProjectedCurve, spijkerRealProjection] using hre.hasDerivAt
+  simpa [spijkerProjectedCurve, spijkerRealProjection] using! hre.hasDerivAt
 
 lemma deriv_spijkerProjectedCurve
     {gamma : Real -> Complex} {t theta : Real} (hgamma : DifferentiableAt Real gamma t) :
@@ -80,7 +80,7 @@ lemma continuous_uncurry_spijkerProjectionIntegrand
         (spijkerProjectionDirection p.1 * deriv gamma p.2).re) := by
     simpa [Function.comp_def] using Complex.reCLM.continuous.comp hmul
   simpa [spijkerProjectionIntegrand, spijkerRealProjection,
-    Function.uncurry] using hre.abs
+    Function.uncurry] using! hre.abs
 
 lemma integrable_spijkerProjectionIntegrand_prod
     {gamma : Real -> Complex} (hgamma : ContDiff Real 1 gamma) :

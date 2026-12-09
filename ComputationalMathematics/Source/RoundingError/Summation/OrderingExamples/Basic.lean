@@ -1,5 +1,5 @@
-import Batteries.Data.RBMap.Depth
-import Batteries.Data.RBMap.Lemmas
+import RBTree.Depth
+import RBTree.Lemmas
 import Mathlib.Data.Nat.Log
 import Mathlib.Tactic.FinCases
 import Mathlib.Tactic.Linarith
@@ -1770,7 +1770,7 @@ theorem psumRealCmp_ne_gt_iff_le {x y : ℝ} :
 real keys are stored once; a counted multiset tree is still needed for duplicate
 active values. -/
 abbrev PsumRBSet : Type :=
-  Batteries.RBSet ℝ psumRealCmp
+  RBTree.RBSet ℝ psumRealCmp
 
 namespace PsumRBSet
 
@@ -1782,13 +1782,13 @@ noncomputable def eraseValue (t : PsumRBSet) (x : ℝ) : PsumRBSet :=
 real order. -/
 theorem toList_sortedLE (t : PsumRBSet) : t.toList.SortedLE := by
   have hpair :
-      t.toList.Pairwise (Batteries.RBNode.cmpLT psumRealCmp) :=
-    Batteries.RBSet.toList_sorted (t := t)
+      t.toList.Pairwise (RBTree.RBNode.cmpLT psumRealCmp) :=
+    RBTree.RBSet.toList_sorted (t := t)
   rw [List.sortedLE_iff_pairwise]
   exact hpair.imp (by
     intro x y hxy
     have hcmp : psumRealCmp x y = .lt :=
-      (Batteries.RBNode.cmpLT_iff (cmp := psumRealCmp)).1 hxy
+      (RBTree.RBNode.cmpLT_iff (cmp := psumRealCmp)).1 hxy
     exact le_of_lt (psumRealCmp_eq_lt.1 hcmp))
 
 /-- A red-black lower-bound search returns a Psum predecessor certificate for
@@ -1797,19 +1797,19 @@ theorem lowerBound_neighbor {target x : ℝ} {t : PsumRBSet}
     (h : t.lowerBound? target = some x) :
     PsumLowerNeighbor target t.toList x := by
   constructor
-  · exact Batteries.RBSet.lowerBound?_mem_toList h
+  · exact RBTree.RBSet.lowerBound?_mem_toList h
   constructor
   · exact psumRealCmp_ne_lt_iff_ge.1
-      (Batteries.RBSet.lowerBound?_le h)
+      (RBTree.RBSet.lowerBound?_le h)
   · intro y hy hyle
     by_contra hxy_not
     have hxy : x < y := lt_of_not_ge hxy_not
     have hyTree : y ∈ t :=
-      Batteries.RBSet.mem_of_mem_toList (t := t) hy
+      RBTree.RBSet.mem_of_mem_toList (t := t) hy
     have hcmp_xy : psumRealCmp x y = .lt :=
       psumRealCmp_eq_lt.2 hxy
     have hcmp_target_y : psumRealCmp target y = .lt :=
-      (Batteries.RBSet.lowerBound?_lt
+      (RBTree.RBSet.lowerBound?_lt
         (t := t) (x := target) (y := x) (z := y) h hyTree).1 hcmp_xy
     exact (not_lt_of_ge hyle) (psumRealCmp_eq_lt.1 hcmp_target_y)
 
@@ -1819,19 +1819,19 @@ theorem upperBound_neighbor {target x : ℝ} {t : PsumRBSet}
     (h : t.upperBound? target = some x) :
     PsumUpperNeighbor target t.toList x := by
   constructor
-  · exact Batteries.RBSet.upperBound?_mem_toList h
+  · exact RBTree.RBSet.upperBound?_mem_toList h
   constructor
   · exact psumRealCmp_ne_gt_iff_le.1
-      (Batteries.RBSet.upperBound?_ge h)
+      (RBTree.RBSet.upperBound?_ge h)
   · intro y hy hty
     by_contra hxy_not
     have hyx : y < x := lt_of_not_ge hxy_not
     have hyTree : y ∈ t :=
-      Batteries.RBSet.mem_of_mem_toList (t := t) hy
+      RBTree.RBSet.mem_of_mem_toList (t := t) hy
     have hcmp_yx : psumRealCmp y x = .lt :=
       psumRealCmp_eq_lt.2 hyx
     have hcmp_y_target : psumRealCmp y target = .lt :=
-      (Batteries.RBSet.lt_upperBound?
+      (RBTree.RBSet.lt_upperBound?
         (t := t) (x := target) (y := x) (z := y) h hyTree).1 hcmp_yx
     exact (not_lt_of_ge hty) (psumRealCmp_eq_lt.1 hcmp_y_target)
 
@@ -1851,11 +1851,11 @@ theorem lowerBound?_eq_none_no_le {target : ℝ} {t : PsumRBSet}
     ∀ y ∈ t.toList, ¬ y ≤ target := by
   intro y hy hyle
   have hyTree : y ∈ t :=
-    Batteries.RBSet.mem_of_mem_toList (t := t) hy
+    RBTree.RBSet.mem_of_mem_toList (t := t) hy
   have hcmp : psumRealCmp target y ≠ .lt :=
     psumRealCmp_ne_lt_iff_ge.2 hyle
   have hexists : ∃ z, t.lowerBound? target = some z :=
-    (Batteries.RBSet.lowerBound?_exists (t := t) (x := target)).2
+    (RBTree.RBSet.lowerBound?_exists (t := t) (x := target)).2
       ⟨y, hyTree, hcmp⟩
   rcases hexists with ⟨z, hz⟩
   rw [h] at hz
@@ -1868,11 +1868,11 @@ theorem upperBound?_eq_none_no_ge {target : ℝ} {t : PsumRBSet}
     ∀ y ∈ t.toList, ¬ target ≤ y := by
   intro y hy hty
   have hyTree : y ∈ t :=
-    Batteries.RBSet.mem_of_mem_toList (t := t) hy
+    RBTree.RBSet.mem_of_mem_toList (t := t) hy
   have hcmp : psumRealCmp target y ≠ .gt :=
     psumRealCmp_ne_gt_iff_le.2 hty
   have hexists : ∃ z, t.upperBound? target = some z :=
-    (Batteries.RBSet.upperBound?_exists (t := t) (x := target)).2
+    (RBTree.RBSet.upperBound?_exists (t := t) (x := target)).2
       ⟨y, hyTree, hcmp⟩
   rcases hexists with ⟨z, hz⟩
   rw [h] at hz
@@ -1950,16 +1950,15 @@ theorem neighborSelect_mem_and_min {acc selected : ℝ} {t : PsumRBSet}
 Psum search/delete step budget. -/
 theorem depth_le_logBudget (t : PsumRBSet) :
     t.1.depth ≤ 2 * Nat.log2 (t.size + 1) := by
-  simpa using
-    (Batteries.RBNode.WF.depth_bound
-      (cmp := psumRealCmp) (t := t.1) t.2)
+  exact RBTree.RBNode.WF.depth_bound
+    (cmp := psumRealCmp) (t := t.1) t.2
 
 /-- The red-black depth plus one comparison is bounded by the existing
 per-step Psum logarithmic budget. -/
 theorem depth_succ_le_stepBudget (t : PsumRBSet) :
     t.1.depth + 1 ≤ psumLogSearchStepBudget t.toList.length := by
   have hdepth := depth_le_logBudget t
-  have hsize := Batteries.RBSet.size_eq (t := t)
+  have hsize := RBTree.RBSet.size_eq (t := t)
   unfold psumLogSearchStepBudget
   rw [← hsize]
   omega
@@ -1977,12 +1976,12 @@ end PsumRBSet
 append.  This is the structural list fact needed to expose native erase/alter
 updates in the counted-map Psum implementation. -/
 theorem rbNode_append_toList {α : Type _}
-    (l r : Batteries.RBNode α) :
+    (l r : RBTree.RBNode α) :
     (l.append r).toList = l.toList ++ r.toList := by
   fun_induction l.append r <;> simp [*]
   case case3 a x b c y d a' z c' h ih =>
     have hmid :
-        (Batteries.RBNode.node Batteries.RBColor.red a' z c').toList =
+        (RBTree.RBNode.node RBTree.RBColor.red a' z c').toList =
           b.toList ++ c.toList := by
       rw [← h]
       exact ih
@@ -1990,7 +1989,7 @@ theorem rbNode_append_toList {α : Type _}
       congrArg (fun xs => xs ++ (y :: d.toList)) hmid
   case case5 a x b c y d a' z c' h ih =>
     have hmid :
-        (Batteries.RBNode.node Batteries.RBColor.red a' z c').toList =
+        (RBTree.RBNode.node RBTree.RBColor.red a' z c').toList =
           b.toList ++ c.toList := by
       rw [← h]
       exact ih
@@ -2000,18 +1999,18 @@ theorem rbNode_append_toList {α : Type _}
 /-- Unwinding a red-black deletion path preserves the traversal as the path
 prefix/suffix wrapped around the replacement subtree. -/
 theorem rbNodePath_del_toList {α : Type _}
-    (p : Batteries.RBNode.Path α) (t : Batteries.RBNode α)
-    (c : Batteries.RBColor) :
+    (p : RBTree.RBNode.Path α) (t : RBTree.RBNode α)
+    (c : RBTree.RBColor) :
     (p.del t c).toList = p.withList t.toList := by
   induction p generalizing t c with
   | root =>
-      cases c <;> simp [Batteries.RBNode.Path.del]
+      cases c <;> simp [RBTree.RBNode.Path.del]
   | left pc parent y b ih =>
       cases c <;>
-        simp [Batteries.RBNode.Path.del, ih]
+        simp [RBTree.RBNode.Path.del, ih]
   | right pc a y parent ih =>
       cases c <;>
-        simp [Batteries.RBNode.Path.del, ih]
+        simp [RBTree.RBNode.Path.del, ih]
 
 /-- Expand counted active-set entries into the list/multiset view used by the
 source Psum algorithm.  An entry `(x, k)` contributes `k` copies of `x`. -/
@@ -2252,7 +2251,7 @@ theorem psumCountEntriesExpand_length_ge_entries_length_of_positive
 /-- A concrete counted red-black map for Psum active values.  Keys are active
 real values and values are positive multiplicities. -/
 abbrev PsumCountRBMap : Type :=
-  Batteries.RBMap ℝ ℕ psumRealCmp
+  RBTree.RBMap ℝ ℕ psumRealCmp
 
 namespace PsumCountRBMap
 
@@ -2267,13 +2266,13 @@ def PositiveCounts (t : PsumCountRBMap) : Prop :=
 /-- Lower-bound query for the counted red-black map, using only the key. -/
 noncomputable def lowerBound? (t : PsumCountRBMap) (target : ℝ) :
     Option (ℝ × ℕ) :=
-  Batteries.RBSet.lowerBoundP? t
+  RBTree.RBSet.lowerBoundP? t
     (fun p : ℝ × ℕ => psumRealCmp target p.1)
 
 /-- Upper-bound query for the counted red-black map, using only the key. -/
 noncomputable def upperBound? (t : PsumCountRBMap) (target : ℝ) :
     Option (ℝ × ℕ) :=
-  Batteries.RBSet.upperBoundP? t
+  RBTree.RBSet.upperBoundP? t
     (fun p : ℝ × ℕ => psumRealCmp target p.1)
 
 /-- A map entry with positive count contributes its key to the expanded active
@@ -2295,7 +2294,7 @@ theorem exists_entry_of_mem_activeList {t : PsumCountRBMap} {x : ℝ}
 theorem find?_some_of_mem_toList {t : PsumCountRBMap} {x : ℝ} {k : ℕ}
     (hmem : (x, k) ∈ t.toList) :
     t.find? x = some k := by
-  exact (Batteries.RBMap.find?_some
+  exact (RBTree.RBMap.find?_some
     (t := t) (x := x) (v := k)).2
     ⟨x, hmem, psumRealCmp_eq_eq.2 rfl⟩
 
@@ -2314,16 +2313,13 @@ theorem lowerBound_neighbor {target x : ℝ} {k : ℕ}
     (h : lowerBound? t target = some (x, k)) :
     PsumLowerNeighbor target (activeList t) x := by
   have hentryMem : (x, k) ∈ t.toList := by
-    simpa [lowerBound?] using
-      (Batteries.RBSet.lowerBoundP?_mem_toList
-        (t := t)
-        (cut := fun p : ℝ × ℕ => psumRealCmp target p.1)
-        h)
+    exact RBTree.RBSet.lowerBoundP?_mem_toList
+      (t := t) (cut := fun p : ℝ × ℕ => psumRealCmp target p.1) h
   constructor
   · exact mem_activeList_of_entry hentryMem (hpos hentryMem)
   constructor
   · exact psumRealCmp_ne_lt_iff_ge.1
-      (Batteries.RBSet.lowerBoundP?_le
+      (RBTree.RBSet.lowerBoundP?_le
         (t := t)
         (cut := fun p : ℝ × ℕ => psumRealCmp target p.1)
         (by simpa [lowerBound?] using h))
@@ -2332,18 +2328,18 @@ theorem lowerBound_neighbor {target x : ℝ} {k : ℕ}
     by_contra hxy_not
     have hxy : x < y := lt_of_not_ge hxy_not
     have hyTree :
-        Batteries.RBSet.Mem (cmp := Ordering.byKey Prod.fst psumRealCmp)
+        RBTree.RBSet.Mem (cmp := Ordering.byKey Prod.fst psumRealCmp)
           (y, ky)
-          (t : Batteries.RBSet (ℝ × ℕ)
+          (t : RBTree.RBSet (ℝ × ℕ)
             (Ordering.byKey Prod.fst psumRealCmp)) :=
-      Batteries.RBSet.mem_of_mem_toList
-        (t := (t : Batteries.RBSet (ℝ × ℕ)
+      RBTree.RBSet.mem_of_mem_toList
+        (t := (t : RBTree.RBSet (ℝ × ℕ)
           (Ordering.byKey Prod.fst psumRealCmp))) hyEntry
     have hcmp_xy :
         Ordering.byKey Prod.fst psumRealCmp (x, k) (y, ky) = .lt := by
       simpa [Ordering.byKey, psumRealCmp_eq_lt] using hxy
     have hcmp_target_y : psumRealCmp target y = .lt :=
-      (Batteries.RBSet.lowerBoundP?_lt
+      (RBTree.RBSet.lowerBoundP?_lt
         (t := t)
         (cut := fun p : ℝ × ℕ => psumRealCmp target p.1)
         (x := (x, k)) (y := (y, ky))
@@ -2359,16 +2355,13 @@ theorem upperBound_neighbor {target x : ℝ} {k : ℕ}
     (h : upperBound? t target = some (x, k)) :
     PsumUpperNeighbor target (activeList t) x := by
   have hentryMem : (x, k) ∈ t.toList := by
-    simpa [upperBound?] using
-      (Batteries.RBSet.upperBoundP?_mem_toList
-        (t := t)
-        (cut := fun p : ℝ × ℕ => psumRealCmp target p.1)
-        h)
+    exact RBTree.RBSet.upperBoundP?_mem_toList
+      (t := t) (cut := fun p : ℝ × ℕ => psumRealCmp target p.1) h
   constructor
   · exact mem_activeList_of_entry hentryMem (hpos hentryMem)
   constructor
   · exact psumRealCmp_ne_gt_iff_le.1
-      (Batteries.RBSet.upperBoundP?_ge
+      (RBTree.RBSet.upperBoundP?_ge
         (t := t)
         (cut := fun p : ℝ × ℕ => psumRealCmp target p.1)
         (by simpa [upperBound?] using h))
@@ -2377,18 +2370,18 @@ theorem upperBound_neighbor {target x : ℝ} {k : ℕ}
     by_contra hxy_not
     have hyx : y < x := lt_of_not_ge hxy_not
     have hyTree :
-        Batteries.RBSet.Mem (cmp := Ordering.byKey Prod.fst psumRealCmp)
+        RBTree.RBSet.Mem (cmp := Ordering.byKey Prod.fst psumRealCmp)
           (y, ky)
-          (t : Batteries.RBSet (ℝ × ℕ)
+          (t : RBTree.RBSet (ℝ × ℕ)
             (Ordering.byKey Prod.fst psumRealCmp)) :=
-      Batteries.RBSet.mem_of_mem_toList
-        (t := (t : Batteries.RBSet (ℝ × ℕ)
+      RBTree.RBSet.mem_of_mem_toList
+        (t := (t : RBTree.RBSet (ℝ × ℕ)
           (Ordering.byKey Prod.fst psumRealCmp))) hyEntry
     have hcmp_yx :
         Ordering.byKey Prod.fst psumRealCmp (y, ky) (x, k) = .lt := by
       simpa [Ordering.byKey, psumRealCmp_eq_lt] using hyx
     have hcmp_target_y : psumRealCmp target y = .gt :=
-      (Batteries.RBSet.lt_upperBoundP?
+      (RBTree.RBSet.lt_upperBoundP?
         (t := t)
         (cut := fun p : ℝ × ℕ => psumRealCmp target p.1)
         (x := (x, k)) (y := (y, ky))
@@ -2414,7 +2407,7 @@ invariant rules out the `0` branch for certified calls; it is included here so
 the executable operation remains total. -/
 noncomputable def eraseOneNative (t : PsumCountRBMap) (x : ℝ) :
     PsumCountRBMap :=
-  Batteries.RBMap.alter t x (fun
+  RBTree.RBMap.alter t x (fun
     | none => none
     | some k =>
         match k with
@@ -2425,7 +2418,7 @@ noncomputable def eraseOneNative (t : PsumCountRBMap) (x : ℝ) :
 /-- Local ordered-traversal payload produced by the native counted-map
 decrement/delete branch. -/
 def eraseOneNativeBranchList (x : ℝ) (k : ℕ)
-    (a b : Batteries.RBNode (ℝ × ℕ)) : List (ℝ × ℕ) :=
+    (a b : RBTree.RBNode (ℝ × ℕ)) : List (ℝ × ℕ) :=
   match k with
   | 0 => a.toList ++ b.toList
   | 1 => a.toList ++ b.toList
@@ -2435,10 +2428,10 @@ def eraseOneNativeBranchList (x : ℝ) (k : ℕ)
 from the zoomed node traversal. -/
 theorem eraseOneNativeBranchList_expand_perm_node
     {x : ℝ} {k : ℕ} (hk : 0 < k)
-    (c : Batteries.RBColor) (a b : Batteries.RBNode (ℝ × ℕ)) :
+    (c : RBTree.RBColor) (a b : RBTree.RBNode (ℝ × ℕ)) :
     (x :: psumCountEntriesExpand (eraseOneNativeBranchList x k a b)).Perm
       (psumCountEntriesExpand
-        (Batteries.RBNode.node c a (x, k) b).toList) := by
+        (RBTree.RBNode.node c a (x, k) b).toList) := by
   cases k with
   | zero => omega
   | succ k0 =>
@@ -2467,40 +2460,40 @@ ordered traversal is exactly the local decrement/delete of that entry, wrapped
 back through the red-black search path.  This is the executable `RBMap.alter`
 branch theorem needed by the C4.3 counted-map Psum loop. -/
 theorem eraseOneNative_toList_of_zoom {t : PsumCountRBMap} {x : ℝ}
-    {c : Batteries.RBColor} {a b : Batteries.RBNode (ℝ × ℕ)}
-    {path : Batteries.RBNode.Path (ℝ × ℕ)} {k : ℕ}
+    {c : RBTree.RBColor} {a b : RBTree.RBNode (ℝ × ℕ)}
+    {path : RBTree.RBNode.Path (ℝ × ℕ)} {k : ℕ}
     (hzoom :
       t.1.zoom (fun p : ℝ × ℕ => psumRealCmp x p.1) =
-        (Batteries.RBNode.node c a (x, k) b, path)) :
+        (RBTree.RBNode.node c a (x, k) b, path)) :
     (eraseOneNative t x).toList =
       path.withList (eraseOneNativeBranchList x k a b) := by
-  unfold eraseOneNative Batteries.RBMap.alter Batteries.RBSet.alterP
-  simp only [Batteries.RBMap.toList, Batteries.RBSet.toList]
-  simp only [Batteries.RBNode.alter, hzoom]
+  unfold eraseOneNative RBTree.RBMap.alter RBTree.RBSet.alterP
+  simp only [RBTree.RBMap.toList, RBTree.RBSet.toList]
+  simp only [RBTree.RBNode.alter, hzoom]
   cases k with
   | zero =>
-      simp [Batteries.RBMap.alter.adapt, rbNodePath_del_toList,
+      simp [RBTree.RBMap.alter.adapt, rbNodePath_del_toList,
         rbNode_append_toList, eraseOneNativeBranchList]
   | succ k0 =>
       cases k0 with
       | zero =>
-          simp [Batteries.RBMap.alter.adapt, rbNodePath_del_toList,
+          simp [RBTree.RBMap.alter.adapt, rbNodePath_del_toList,
             rbNode_append_toList, eraseOneNativeBranchList]
       | succ k1 =>
-          simp [Batteries.RBMap.alter.adapt, eraseOneNativeBranchList]
+          simp [RBTree.RBMap.alter.adapt, eraseOneNativeBranchList]
 
 /-- A successful counted-map key lookup identifies the same concrete red-black
 `zoom` branch.  This lifts the user-facing `find?` certificate to the native
 node/path shape consumed by the `RBMap.alter` traversal theorem. -/
 theorem find?_some_zoom {t : PsumCountRBMap} {x : ℝ} {k : ℕ}
     (hfind : t.find? x = some k) :
-    ∃ (c : Batteries.RBColor) (a b : Batteries.RBNode (ℝ × ℕ))
-      (path : Batteries.RBNode.Path (ℝ × ℕ)),
+    ∃ (c : RBTree.RBColor) (a b : RBTree.RBNode (ℝ × ℕ))
+      (path : RBTree.RBNode.Path (ℝ × ℕ)),
       t.1.zoom (fun p : ℝ × ℕ => psumRealCmp x p.1) =
-        (Batteries.RBNode.node c a (x, k) b, path) := by
-  simp only [Batteries.RBMap.find?, Batteries.RBMap.findEntry?,
-    Batteries.RBSet.findP?] at hfind
-  rw [Batteries.RBNode.find?_eq_zoom] at hfind
+        (RBTree.RBNode.node c a (x, k) b, path) := by
+  simp only [RBTree.RBMap.find?, RBTree.RBMap.findEntry?,
+    RBTree.RBSet.findP?] at hfind
+  rw [RBTree.RBNode.find?_eq_zoom] at hfind
   cases hzoom : t.1.zoom (fun p : ℝ × ℕ => psumRealCmp x p.1) with
   | mk found path =>
       rw [hzoom] at hfind
@@ -2516,13 +2509,13 @@ theorem find?_some_zoom {t : PsumCountRBMap} {x : ℝ} {k : ℕ}
           have hx : x' = x := by
             have hmemFind :
                 (x', k) ∈
-                  Batteries.RBNode.find?
+                  RBTree.RBNode.find?
                     (fun p : ℝ × ℕ => psumRealCmp x p.1) t.1 := by
-              rw [Batteries.RBNode.find?_eq_zoom, hzoom]
+              rw [RBTree.RBNode.find?_eq_zoom, hzoom]
               exact rfl
             have hcut :
                 psumRealCmp x x' = .eq :=
-              Batteries.RBNode.find?_some_eq_eq
+              RBTree.RBNode.find?_some_eq_eq
                 (t := t.1)
                 (cut := fun p : ℝ × ℕ => psumRealCmp x p.1)
                 (x := (x', k)) hmemFind
@@ -2533,10 +2526,10 @@ theorem find?_some_zoom {t : PsumCountRBMap} {x : ℝ} {k : ℕ}
 /-- Global `find?`-indexed form of the native decrement traversal theorem. -/
 theorem eraseOneNative_toList_of_find? {t : PsumCountRBMap} {x : ℝ}
     {k : ℕ} (hfind : t.find? x = some k) :
-    ∃ (c : Batteries.RBColor) (a b : Batteries.RBNode (ℝ × ℕ))
-      (path : Batteries.RBNode.Path (ℝ × ℕ)),
+    ∃ (c : RBTree.RBColor) (a b : RBTree.RBNode (ℝ × ℕ))
+      (path : RBTree.RBNode.Path (ℝ × ℕ)),
       t.1.zoom (fun p : ℝ × ℕ => psumRealCmp x p.1) =
-        (Batteries.RBNode.node c a (x, k) b, path) ∧
+        (RBTree.RBNode.node c a (x, k) b, path) ∧
       (eraseOneNative t x).toList =
         path.withList (eraseOneNativeBranchList x k a b) := by
   rcases find?_some_zoom hfind with ⟨c, a, b, path, hzoom⟩
@@ -2547,13 +2540,13 @@ theorem eraseOneNative_toList_of_find? {t : PsumCountRBMap} {x : ℝ}
 count and the concrete decrement/delete traversal for that key. -/
 theorem eraseOneNative_toList_of_mem_activeList {t : PsumCountRBMap}
     {x : ℝ} (hmem : x ∈ activeList t) :
-    ∃ (k : ℕ) (c : Batteries.RBColor)
-      (a b : Batteries.RBNode (ℝ × ℕ))
-      (path : Batteries.RBNode.Path (ℝ × ℕ)),
+    ∃ (k : ℕ) (c : RBTree.RBColor)
+      (a b : RBTree.RBNode (ℝ × ℕ))
+      (path : RBTree.RBNode.Path (ℝ × ℕ)),
       0 < k ∧
       t.find? x = some k ∧
       t.1.zoom (fun p : ℝ × ℕ => psumRealCmp x p.1) =
-        (Batteries.RBNode.node c a (x, k) b, path) ∧
+        (RBTree.RBNode.node c a (x, k) b, path) ∧
       (eraseOneNative t x).toList =
         path.withList (eraseOneNativeBranchList x k a b) := by
   rcases exists_find?_of_mem_activeList hmem with ⟨k, hpos, hfind⟩
@@ -2570,26 +2563,26 @@ theorem eraseOneNative_activeList_perm {t : PsumCountRBMap}
     ⟨k, c, a, b, path, hk, _hfind, hzoom, hlist⟩
   have horig :
       path.withList
-        (Batteries.RBNode.node c a (x, k) b).toList =
+        (RBTree.RBNode.node c a (x, k) b).toList =
         t.toList := by
     exact
-      (Batteries.RBNode.zoom_toList (t := t.1)
+      (RBTree.RBNode.zoom_toList (t := t.1)
         (cut := fun p : ℝ × ℕ => psumRealCmp x p.1)
-        (t' := Batteries.RBNode.node c a (x, k) b)
+        (t' := RBTree.RBNode.node c a (x, k) b)
         (p' := path) hzoom)
   have hlocal :
       (x ::
         psumCountEntriesExpand (eraseOneNativeBranchList x k a b)).Perm
         (psumCountEntriesExpand
-          (Batteries.RBNode.node c a (x, k) b).toList) :=
+          (RBTree.RBNode.node c a (x, k) b).toList) :=
     eraseOneNativeBranchList_expand_perm_node hk c a b
   have hwrapped :
       (x :: psumCountEntriesExpand
         (path.withList (eraseOneNativeBranchList x k a b))).Perm
         (psumCountEntriesExpand
           (path.withList
-            (Batteries.RBNode.node c a (x, k) b).toList)) := by
-    unfold Batteries.RBNode.Path.withList
+            (RBTree.RBNode.node c a (x, k) b).toList)) := by
+    unfold RBTree.RBNode.Path.withList
     simp only [psumCountEntriesExpand_append, List.append_assoc]
     simpa [List.append_assoc] using
       (list_cons_append_perm_append_of_cons_perm x
@@ -2597,7 +2590,7 @@ theorem eraseOneNative_activeList_perm {t : PsumCountRBMap}
         (psumCountEntriesExpand (eraseOneNativeBranchList x k a b))
         (psumCountEntriesExpand path.listR)
         (psumCountEntriesExpand
-          (Batteries.RBNode.node c a (x, k) b).toList)
+          (RBTree.RBNode.node c a (x, k) b).toList)
         hlocal)
   rw [activeList, hlist]
   change
@@ -2627,17 +2620,17 @@ theorem eraseOneNative_preserves_positive {t : PsumCountRBMap}
     ⟨k, c, a, b, path, hk, _hfind, hzoom, hlist⟩
   have horig :
       path.withList
-        (Batteries.RBNode.node c a (x, k) b).toList =
+        (RBTree.RBNode.node c a (x, k) b).toList =
         t.toList := by
     exact
-      (Batteries.RBNode.zoom_toList (t := t.1)
+      (RBTree.RBNode.zoom_toList (t := t.1)
         (cut := fun p : ℝ × ℕ => psumRealCmp x p.1)
-        (t' := Batteries.RBNode.node c a (x, k) b)
+        (t' := RBTree.RBNode.node c a (x, k) b)
         (p' := path) hzoom)
   have hposOrig :
       ∀ {y : ℝ} {m : ℕ},
         (y, m) ∈ path.withList
-          (Batteries.RBNode.node c a (x, k) b).toList →
+          (RBTree.RBNode.node c a (x, k) b).toList →
         0 < m := by
     intro y m hy
     exact hpos (by
@@ -2657,20 +2650,20 @@ theorem eraseOneNative_preserves_positive {t : PsumCountRBMap}
                 (y, m) ∈ a.toList ∨
                 (y, m) ∈ b.toList ∨
                 (y, m) ∈ path.listR := by
-            simpa [Batteries.RBNode.Path.withList,
+            simpa [RBTree.RBNode.Path.withList,
               eraseOneNativeBranchList] using hbranch
           rcases hsplit with hL | hA | hB | hR
           · exact hposOrig (y := y) (m := m) (by
-              unfold Batteries.RBNode.Path.withList
+              unfold RBTree.RBNode.Path.withList
               simp [hL])
           · exact hposOrig (y := y) (m := m) (by
-              unfold Batteries.RBNode.Path.withList
+              unfold RBTree.RBNode.Path.withList
               simp [hA])
           · exact hposOrig (y := y) (m := m) (by
-              unfold Batteries.RBNode.Path.withList
+              unfold RBTree.RBNode.Path.withList
               simp [hB])
           · exact hposOrig (y := y) (m := m) (by
-              unfold Batteries.RBNode.Path.withList
+              unfold RBTree.RBNode.Path.withList
               simp [hR])
       | succ k1 =>
           have hsplit :
@@ -2679,22 +2672,22 @@ theorem eraseOneNative_preserves_positive {t : PsumCountRBMap}
                 (y, m) = (x, k1 + 1) ∨
                 (y, m) ∈ b.toList ∨
                 (y, m) ∈ path.listR := by
-            simpa [Batteries.RBNode.Path.withList,
+            simpa [RBTree.RBNode.Path.withList,
               eraseOneNativeBranchList] using hbranch
           rcases hsplit with hL | hA | hDec | hB | hR
           · exact hposOrig (y := y) (m := m) (by
-              unfold Batteries.RBNode.Path.withList
+              unfold RBTree.RBNode.Path.withList
               simp [hL])
           · exact hposOrig (y := y) (m := m) (by
-              unfold Batteries.RBNode.Path.withList
+              unfold RBTree.RBNode.Path.withList
               simp [hA])
           · cases hDec
             omega
           · exact hposOrig (y := y) (m := m) (by
-              unfold Batteries.RBNode.Path.withList
+              unfold RBTree.RBNode.Path.withList
               simp [hB])
           · exact hposOrig (y := y) (m := m) (by
-              unfold Batteries.RBNode.Path.withList
+              unfold RBTree.RBNode.Path.withList
               simp [hR])
 
 /-- If counted-map lower-bound search fails, no expanded active value lies at
@@ -2705,24 +2698,24 @@ theorem lowerBound?_eq_none_no_le {target : ℝ} {t : PsumCountRBMap}
   intro y hy hyle
   rcases exists_entry_of_mem_activeList hy with ⟨ky, hyEntry, _hypos⟩
   have hyTree :
-      Batteries.RBSet.Mem (cmp := Ordering.byKey Prod.fst psumRealCmp)
+      RBTree.RBSet.Mem (cmp := Ordering.byKey Prod.fst psumRealCmp)
         (y, ky)
-        (t : Batteries.RBSet (ℝ × ℕ)
+        (t : RBTree.RBSet (ℝ × ℕ)
           (Ordering.byKey Prod.fst psumRealCmp)) :=
-    Batteries.RBSet.mem_of_mem_toList
-      (t := (t : Batteries.RBSet (ℝ × ℕ)
+    RBTree.RBSet.mem_of_mem_toList
+      (t := (t : RBTree.RBSet (ℝ × ℕ)
         (Ordering.byKey Prod.fst psumRealCmp))) hyEntry
   have hcmp : psumRealCmp target y ≠ .lt :=
     psumRealCmp_ne_lt_iff_ge.2 hyle
-  have hexists : ∃ z, Batteries.RBSet.lowerBoundP? t
+  have hexists : ∃ z, RBTree.RBSet.lowerBoundP? t
       (fun p : ℝ × ℕ => psumRealCmp target p.1) = some z :=
-    (Batteries.RBSet.lowerBoundP?_exists
+    (RBTree.RBSet.lowerBoundP?_exists
       (t := t)
       (cut := fun p : ℝ × ℕ => psumRealCmp target p.1)).2
       ⟨(y, ky), hyTree, by simpa using hcmp⟩
   rcases hexists with ⟨z, hz⟩
   have hnone :
-      Batteries.RBSet.lowerBoundP? t
+      RBTree.RBSet.lowerBoundP? t
         (fun p : ℝ × ℕ => psumRealCmp target p.1) = none := by
     simpa [lowerBound?] using h
   rw [hnone] at hz
@@ -2736,24 +2729,24 @@ theorem upperBound?_eq_none_no_ge {target : ℝ} {t : PsumCountRBMap}
   intro y hy hty
   rcases exists_entry_of_mem_activeList hy with ⟨ky, hyEntry, _hypos⟩
   have hyTree :
-      Batteries.RBSet.Mem (cmp := Ordering.byKey Prod.fst psumRealCmp)
+      RBTree.RBSet.Mem (cmp := Ordering.byKey Prod.fst psumRealCmp)
         (y, ky)
-        (t : Batteries.RBSet (ℝ × ℕ)
+        (t : RBTree.RBSet (ℝ × ℕ)
           (Ordering.byKey Prod.fst psumRealCmp)) :=
-    Batteries.RBSet.mem_of_mem_toList
-      (t := (t : Batteries.RBSet (ℝ × ℕ)
+    RBTree.RBSet.mem_of_mem_toList
+      (t := (t : RBTree.RBSet (ℝ × ℕ)
         (Ordering.byKey Prod.fst psumRealCmp))) hyEntry
   have hcmp : psumRealCmp target y ≠ .gt :=
     psumRealCmp_ne_gt_iff_le.2 hty
-  have hexists : ∃ z, Batteries.RBSet.upperBoundP? t
+  have hexists : ∃ z, RBTree.RBSet.upperBoundP? t
       (fun p : ℝ × ℕ => psumRealCmp target p.1) = some z :=
-    (Batteries.RBSet.upperBoundP?_exists
+    (RBTree.RBSet.upperBoundP?_exists
       (t := t)
       (cut := fun p : ℝ × ℕ => psumRealCmp target p.1)).2
       ⟨(y, ky), hyTree, by simpa using hcmp⟩
   rcases hexists with ⟨z, hz⟩
   have hnone :
-      Batteries.RBSet.upperBoundP? t
+      RBTree.RBSet.upperBoundP? t
         (fun p : ℝ × ℕ => psumRealCmp target p.1) = none := by
     simpa [upperBound?] using h
   rw [hnone] at hz
@@ -2879,9 +2872,8 @@ theorem toList_length_le_activeList_length_of_positive
 terms of its number of distinct keys. -/
 theorem depth_le_logBudget (t : PsumCountRBMap) :
     t.1.depth ≤ 2 * Nat.log2 (t.size + 1) := by
-  simpa using
-    (Batteries.RBNode.WF.depth_bound
-      (cmp := Ordering.byKey Prod.fst psumRealCmp) (t := t.1) t.2)
+  exact RBTree.RBNode.WF.depth_bound
+    (cmp := Ordering.byKey Prod.fst psumRealCmp) (t := t.1) t.2
 
 /-- For positive counted maps, the tree depth plus one comparison is bounded by
 the existing per-step Psum logarithmic budget for the expanded active list. -/
@@ -2891,7 +2883,7 @@ theorem depth_succ_le_stepBudget (t : PsumCountRBMap)
   have hdepth := depth_le_logBudget t
   have hdistinct :
       t.size ≤ (activeList t).length := by
-    rw [Batteries.RBMap.size_eq]
+    rw [RBTree.RBMap.size_eq]
     exact toList_length_le_activeList_length_of_positive hpos
   have hstepDistinct :
       t.1.depth + 1 ≤ psumLogSearchStepBudget t.size := by

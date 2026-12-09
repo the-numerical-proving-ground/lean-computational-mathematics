@@ -49,7 +49,7 @@ theorem finiteBumpOverwrite_admissible {ι : Type*}
     (hc : ∀ i, Continuous (cutoff i))
     (h01 : ∀ i x, 0 ≤ cutoff i x ∧ cutoff i x ≤ 1) :
     IsBoundedContinuousField (finiteBumpOverwrite cutoff f g s) := by
-  refine ⟨hg.1.add ((continuous_finset_prod s (fun i _ =>
+  refine ⟨hg.1.add ((continuous_finsetProd s (fun i _ =>
     continuous_const.sub (hc i))).smul (hf.1.sub hg.1)), ?_⟩
   obtain ⟨Cf, hCf⟩ := hf.2
   obtain ⟨Cg, hCg⟩ := hg.2
@@ -57,7 +57,7 @@ theorem finiteBumpOverwrite_admissible {ι : Type*}
   have hp0 : 0 ≤ ∏ i ∈ s, (1 - cutoff i x) :=
     Finset.prod_nonneg (fun i _ => sub_nonneg.mpr (h01 i x).2)
   have hp1 : (∏ i ∈ s, (1 - cutoff i x)) ≤ 1 :=
-    Finset.prod_le_one (fun i _ => sub_nonneg.mpr (h01 i x).2)
+    Finset.prod_le_one₀ (fun i _ => sub_nonneg.mpr (h01 i x).2)
       (fun i _ => sub_le_self _ (h01 i x).1)
   have hpnorm : ‖∏ i ∈ s, (1 - cutoff i x)‖ ≤ 1 := by
     simpa only [Real.norm_eq_abs, abs_of_nonneg hp0] using hp1

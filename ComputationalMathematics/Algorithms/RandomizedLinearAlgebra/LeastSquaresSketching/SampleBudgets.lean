@@ -30,7 +30,7 @@ theorem lsColumnSpace_rank_le_columns {m n : ℕ} (A : Fin m → Fin n → ℝ) 
       rintro _ ⟨j, rfl⟩
       exact augmentedDataVector_mem_span A (fun _ => 0) (Sum.inl j)
   rw [heq]
-  simpa using (finrank_range_le_card (R := ℝ) (fun j : Fin n => euclideanVec (fun i => A i j)))
+  simpa using! (finrank_range_le_card (R := ℝ) (fun j : Fin n => euclideanVec (fun i => A i j)))
 
 /-- The chosen column-space basis has at most the ambient number of rows. -/
 theorem lsColumnSpace_rank_le_rows {m n : ℕ} (A : Fin m → Fin n → ℝ) :

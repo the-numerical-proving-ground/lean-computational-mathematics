@@ -15,7 +15,7 @@ theorem psdQuadraticConvex : psdQuadraticConvexTarget := by
   refine ⟨convex_univ, ?_⟩
   intro x _ y _ a b ha hb hab
   have hsymm : Hᵀ = H := by
-    simpa [Matrix.conjTranspose] using hH.isHermitian.eq
+    simpa [Matrix.conjTranspose] using! hH.isHermitian.eq
   have hcross : x ⬝ᵥ (H *ᵥ y) = y ⬝ᵥ (H *ᵥ x) := by
     calc
       x ⬝ᵥ (H *ᵥ y) = (x ᵥ* H) ⬝ᵥ y := Matrix.dotProduct_mulVec x H y

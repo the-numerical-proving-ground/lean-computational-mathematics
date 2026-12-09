@@ -51,7 +51,6 @@ theorem isOrderedFiniteRiemannChain_of_affine_fronts_ae_space
     (fun j => centers j + rightSpeed j * horizon) count
     (fun j hj => by
       have := mul_le_mul_of_nonneg_right (hspeeds j hj) hhorizon
-      dsimp only
       linarith) hinteraction
   apply isOrderedFiniteRiemannChain_of_separated_intervals_ae_space states
     (fun j x => fields j x time)

@@ -59,7 +59,7 @@ theorem binomialRandom_graphDegreeSum_mean
       fun G => ∑ w : Fin n, graphAdjIndicator v w G := by
     funext G
     simp [graphDegreeSum, graphAdjIndicator]
-  rw [hpoint, MeasureTheory.integral_finset_sum Finset.univ]
+  rw [hpoint, MeasureTheory.integral_finsetSum Finset.univ]
   · calc
       (∑ w : Fin n,
           ∫ G : SimpleGraph (Fin n), graphAdjIndicator v w G
@@ -70,7 +70,7 @@ theorem binomialRandom_graphDegreeSum_mean
             by_cases hvw : v = w
             · subst w
               simp [graphAdjIndicator]
-            · rw [if_neg hvw, binomialRandom_graphAdjIndicator_mean p hvw]
+            · rw [ite_eq_right hvw, binomialRandom_graphAdjIndicator_mean p hvw]
       _ = (Finset.univ.erase v).sum (fun _w => (p : ℝ)) := by
         calc
           (∑ w : Fin n, if v = w then 0 else (p : ℝ)) =

@@ -2,9 +2,9 @@ import Mathlib.Algebra.BigOperators.Field
 import Mathlib.Algebra.BigOperators.Group.Finset.Basic
 import Mathlib.Algebra.Order.BigOperators.Group.Finset
 import Mathlib.Analysis.SpecialFunctions.Pow.Real
-import Mathlib.Data.Complex.Basic
-import Mathlib.Data.Real.Basic
-import Mathlib.Data.Real.Sqrt
+import Mathlib.Basic.Complex.Basic
+import Mathlib.Basic.Real.Basic
+import Mathlib.Analysis.Real.Sqrt
 import Mathlib.LinearAlgebra.Matrix.Block
 import Mathlib.LinearAlgebra.Matrix.NonsingularInverse
 import Mathlib.LinearAlgebra.Matrix.Rank
@@ -144,9 +144,9 @@ lemma scaled_border_mass_normwise {m : ℕ}
           (if a i = 0 then 0 else δ i / Real.sqrt (a i)) := by
       refine Finset.sum_congr rfl fun i _ => ?_
       by_cases hi : a i = 0
-      · rw [if_pos hi, hnz i hi]
+      · rw [ite_eq_left hi, hnz i hi]
         simp
-      · rw [if_neg hi]
+      · rw [ite_eq_right hi]
         have hi' := lt_of_le_of_ne (ha i) (Ne.symm hi)
         have hsi := Real.sqrt_pos.mpr hi'
         field_simp
@@ -163,9 +163,9 @@ lemma scaled_border_mass_normwise {m : ℕ}
         ∑ i : Fin m, (if a i = 0 then 0 else δ i ^ 2 / a i) := by
       refine Finset.sum_congr rfl fun i _ => ?_
       by_cases hi : a i = 0
-      · rw [if_pos hi, if_pos hi]
+      · rw [ite_eq_left hi, ite_eq_left hi]
         norm_num
-      · rw [if_neg hi, if_neg hi, div_pow, Real.sq_sqrt (ha i)]
+      · rw [ite_eq_right hi, ite_eq_right hi, div_pow, Real.sq_sqrt (ha i)]
     rw [hL, hR] at h
     calc (∑ i : Fin m, (y i * Real.sqrt (a i)) *
           (if a i = 0 then 0 else δ i / Real.sqrt (a i))) ^ 2
@@ -282,8 +282,8 @@ theorem stage_border_mass_from_full {n : ℕ}
         refine Finset.sum_le_sum_of_subset_of_nonneg
           (Finset.subset_univ _) fun i _ _ => ?_
         by_cases hi : a i = 0
-        · rw [if_pos hi]
-        · rw [if_neg hi]
+        · rw [ite_eq_left hi]
+        · rw [ite_eq_right hi]
           have := lt_of_le_of_ne (ha i) (Ne.symm hi)
           positivity
 

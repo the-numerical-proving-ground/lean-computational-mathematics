@@ -38,7 +38,7 @@ theorem computedResidualSafetyTerm_cond_norm_identity
     infNormVec (ComputedResidualImage fp n A A_inv y b) =
       infNorm (fun i j =>
         A_inv i j * ComputedResidualSafetyTerm fp n A y b j) := by
-  simpa [ComputedResidualImage] using
+  simpa [ComputedResidualImage] using!
     cond_norm_identity n hn A_inv
       (ComputedResidualSafetyTerm fp n A y b)
       (computedResidualSafetyTerm_nonneg fp n A y b hn1)

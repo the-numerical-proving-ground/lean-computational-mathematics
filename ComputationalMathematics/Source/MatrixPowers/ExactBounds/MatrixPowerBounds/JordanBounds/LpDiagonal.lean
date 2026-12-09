@@ -1,5 +1,5 @@
 import Mathlib.Algebra.BigOperators.Group.Finset.Basic
-import Mathlib.Data.Real.Basic
+import Mathlib.Basic.Real.Basic
 import Mathlib.Tactic.Ring
 import ComputationalMathematics.Analysis.LinearOperators.MatrixPowers.JordanScaling.Complex
 import ComputationalMathematics.Analysis.LinearOperators.MatrixPowers.LpBounds.ComplexDiagonal
@@ -406,7 +406,7 @@ theorem lower_lp_diagonalizable (n : ℕ) (hn : 0 < n)
         ∑ l : Fin n, X_inv j l * X l j := rfl
     have h2 : cIdMatrix n j j = 1 := by
       unfold cIdMatrix
-      rw [if_pos rfl]
+      rw [ite_eq_left rfl]
     rw [h1, h2] at h
     exact h
   have hxne : ∃ i, x i ≠ 0 := by

@@ -186,14 +186,8 @@ theorem vectorQuadraticValue_signUnitVectorFamily {n : ℕ}
       ⟪EuclideanSpace.single k (x i).value,
         EuclideanSpace.single k (x j).value⟫_ℝ =
         (x i).value * (x j).value := by
-    rw [PiLp.inner_apply]
-    classical
-    rw [Finset.sum_eq_single k]
-    · simpa [EuclideanSpace.single_apply] using
-        (RCLike.inner_apply' (x i).value (x j).value)
-    · intro b _hb hbk
-      simp [EuclideanSpace.single_apply, hbk]
-    · simp
+    rw [EuclideanSpace.inner_single_left]
+    simp
   rw [hinner]
   ring
 

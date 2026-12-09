@@ -2,8 +2,8 @@ import Mathlib.Algebra.BigOperators.Group.Finset.Basic
 import Mathlib.Algebra.BigOperators.Ring.Finset
 import Mathlib.Algebra.Order.BigOperators.Group.Finset
 import Mathlib.Analysis.Asymptotics.Lemmas
-import Mathlib.Data.Real.Basic
-import Mathlib.Data.Real.Sqrt
+import Mathlib.Basic.Real.Basic
+import Mathlib.Analysis.Real.Sqrt
 import Mathlib.LinearAlgebra.Matrix.SchurComplement
 import Mathlib.Logic.Equiv.Fin.Basic
 import Mathlib.Tactic.Abel
@@ -692,7 +692,7 @@ theorem dhs_block_back_fixed_rows_spec_from_upper_rows_and
   · intro i j s t
     by_cases hji : j = i
     · subst j
-      simp only [DeltaU, if_pos]
+      simp only [DeltaU, ite_eq_left]
       calc
         |DeltaDiag i s t| ≤ maxEntryNorm hr (DeltaDiag i) :=
           entry_le_maxEntryNorm hr (DeltaDiag i) s t
@@ -700,7 +700,7 @@ theorem dhs_block_back_fixed_rows_spec_from_upper_rows_and
           Finset.le_sup' (fun k => maxEntryNorm hr (DeltaDiag k))
             (Finset.mem_univ i)
         _ ≤ upperPerturbBound + diagPerturbBound := by linarith
-    · simp only [DeltaU, if_neg hji]
+    · simp only [DeltaU, ite_eq_right hji]
       calc
         |DeltaUpper i j s t| ≤ upperPerturbBound :=
           hUpper.entry_bound i j s t

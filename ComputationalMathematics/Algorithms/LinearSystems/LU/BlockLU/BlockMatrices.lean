@@ -1,6 +1,6 @@
 import Mathlib.Algebra.BigOperators.Group.Finset.Basic
 import Mathlib.Algebra.Order.BigOperators.Group.Finset
-import Mathlib.Data.Real.Basic
+import Mathlib.Basic.Real.Basic
 import Mathlib.Tactic.NormNum
 import ComputationalMathematics.Analysis.MatrixAlgebra
 import ComputationalMathematics.Analysis.MatrixNorms.EntrywiseMaximum

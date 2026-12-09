@@ -103,7 +103,7 @@ theorem rowDiagDominant_firstSchurComplement {m : ℕ}
   have hpivotRow : pivotTail ≤ ‖A 0 0‖ := by
     have h := hDD (0 : Fin (m + 1))
     rw [Fin.sum_univ_succ] at h
-    simpa [pivotTail] using h
+    simpa [pivotTail] using! h
   have hratioTail : ratio * pivotTail ≤ ‖A i.succ 0‖ := by
     calc
       ratio * pivotTail ≤ ratio * ‖A 0 0‖ :=

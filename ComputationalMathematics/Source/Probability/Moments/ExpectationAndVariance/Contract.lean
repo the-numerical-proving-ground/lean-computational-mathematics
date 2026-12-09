@@ -61,8 +61,7 @@ theorem expectation_variance_spec
   have hXc :
       MemLp (fun ω =>
         X ω - NumStability.HDP.Scalar.Preliminaries.expectation μ X) 2 μ := by
-    simpa using
-      hX.sub (memLp_const (NumStability.HDP.Scalar.Preliminaries.expectation μ X))
+    exact hX.sub (memLp_const (NumStability.HDP.Scalar.Preliminaries.expectation μ X))
   exact hXc.integrable_sq
 
 end NumStability.HDP.Contract

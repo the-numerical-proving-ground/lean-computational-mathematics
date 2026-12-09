@@ -126,7 +126,7 @@ private theorem primitive_left_deriv {N : ℕ}
   let a := burgersActionFace origin width j.val
   let q := burgersActionState old j.val
   have hd : HasDerivAt (fun z : ℝ => burgersInitialPrimitive old origin width a + q * (z - a)) q y := by
-    simpa only [mul_one, sub_zero] using
+    simpa only [mul_one, sub_zero] using!
       ((((hasDerivAt_id y).sub_const a).const_mul q).const_add (burgersInitialPrimitive old origin width a))
   apply hd.congr_of_eventuallyEq
   filter_upwards [eventually_gt_nhds hy.1, eventually_lt_nhds hy.2] with z hzlo hzhi
@@ -142,7 +142,7 @@ private theorem primitive_right_deriv {N : ℕ}
   let a := burgersActionFace origin width j.val
   let q := burgersActionState old (j.val + 1)
   have hd : HasDerivAt (fun z : ℝ => burgersInitialPrimitive old origin width a + q * (z - a)) q y := by
-    simpa only [mul_one, sub_zero] using
+    simpa only [mul_one, sub_zero] using!
       ((((hasDerivAt_id y).sub_const a).const_mul q).const_add (burgersInitialPrimitive old origin width a))
   apply hd.congr_of_eventuallyEq
   filter_upwards [eventually_gt_nhds hy.1, eventually_lt_nhds hy.2] with z hzlo hzhi

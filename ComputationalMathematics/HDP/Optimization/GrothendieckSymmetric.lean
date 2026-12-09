@@ -67,6 +67,7 @@ theorem bilinearValue_polarization_of_isSymm
   norm_num
   ring
 
+open scoped MatrixOrder in
 /-- For a positive-semidefinite matrix, an absolute quadratic bound on sign
 vectors already implies the corresponding absolute bilinear bound on two sign
 vectors. This is the positive-semidefinite branch of the reduction
@@ -77,7 +78,8 @@ theorem bilinearValue_abs_le_one_of_posSemidef
     (x y : Fin n → ℝ) (hx : IsSignVector x) (hy : IsSignVector y) :
     |bilinearValue A x y| ≤ 1 := by
   classical
-  obtain ⟨B, hB⟩ := Matrix.posSemidef_iff_eq_conjTranspose_mul_self.mp hA
+  obtain ⟨B, hB⟩ := CStarAlgebra.nonneg_iff_eq_star_mul_self.mp hA.nonneg
+  rw [Matrix.star_eq_conjTranspose] at hB
   let w : (Fin n → ℝ) → EuclideanSpace ℝ (Fin n) :=
     fun z => WithLp.toLp 2 (Matrix.mulVec B z)
   have hvalue : ∀ a b, bilinearValue A a b = ⟪w a, w b⟫_ℝ := by

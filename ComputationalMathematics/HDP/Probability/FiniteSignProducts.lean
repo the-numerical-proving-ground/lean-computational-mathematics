@@ -1,7 +1,7 @@
 import Mathlib.Algebra.Order.BigOperators.Ring.Finset
 import Mathlib.Algebra.Ring.Parity
 import Mathlib.Data.Bool.Basic
-import Mathlib.Data.Real.Basic
+import Mathlib.Basic.Real.Basic
 import Mathlib.MeasureTheory.Constructions.Pi
 import Mathlib.MeasureTheory.Measure.Real
 import Mathlib.Probability.ProbabilityMassFunction.Constructions
@@ -89,7 +89,7 @@ theorem boolean_complement_orbit_mass (ι : Type u) [Fintype ι]
     have hflip : (fun i ↦ !(s i)) = s := by
       funext i
       exact isEmptyElim i
-    rw [if_pos hzero, hflip, Set.pair_eq_singleton, hsingle]
+    rw [ite_eq_left hzero, hflip, Set.pair_eq_singleton, hsingle]
     simp
   · obtain ⟨i⟩ : Nonempty ι := Fintype.card_pos_iff.mp (Nat.pos_of_ne_zero hzero)
     have hne : s ≠ (fun j ↦ !(s j)) := by
@@ -98,7 +98,7 @@ theorem boolean_complement_orbit_mass (ι : Type u) [Fintype ι]
     have hsum := sum_measureReal_singleton (μ := ν)
       ({s, fun j ↦ !(s j)} : Finset (ι → Bool))
     rw [Finset.sum_pair hne] at hsum
-    rw [if_neg hzero]
+    rw [ite_eq_right hzero]
     calc
       ν.real ({s, fun j ↦ !(s j)} : Set (ι → Bool)) =
           ν.real {s} + ν.real {fun j ↦ !(s j)} := by

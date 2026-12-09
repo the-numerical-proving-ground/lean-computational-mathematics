@@ -95,14 +95,14 @@ theorem bipartiteUnitMaximum_eq_coordinate_sum {m n : ℕ}
 
 theorem standardNormal_id_memLp_two :
     MemLp (fun x : ℝ ↦ x) 2 standardNormalLaw := by
-  simpa [standardNormalLaw] using
+  simpa [standardNormalLaw] using!
     (ProbabilityTheory.memLp_id_gaussianReal'
       (μ := (0 : ℝ)) (v := (1 : ℝ≥0)) 2 (by norm_num))
 
 theorem standardNormalRestrictedId_memLp (s : Set ℝ)
     (hs : MeasurableSet s) :
     MemLp (s.indicator fun x : ℝ ↦ x) 2 standardNormalLaw :=
-  standardNormal_id_memLp_two.indicator hs
+  standardNormal_id_memLp_two.indicator hs.nullMeasurableSet
 
 /-- The identity random variable restricted to a measurable event, viewed in
 the standard-normal `L²` space. This is the common producer for both pieces of
@@ -137,12 +137,12 @@ theorem standardNormalRestrictedIdLp_norm_sq (s : Set ℝ)
 /-- The bounded part `x 1_{|x| ≤ R}` of a standard normal variable. -/
 noncomputable def standardNormalBodyLp (R : ℝ) : Lp ℝ 2 standardNormalLaw :=
   standardNormalRestrictedIdLp {x : ℝ | |x| ≤ R}
-    (measurableSet_le measurable_abs measurable_const)
+    (measurableSet_le continuous_abs.measurable measurable_const)
 
 /-- The tail part `x 1_{|x| > R}` of a standard normal variable. -/
 noncomputable def standardNormalTailLp (R : ℝ) : Lp ℝ 2 standardNormalLaw :=
   standardNormalRestrictedIdLp {x : ℝ | |x| > R}
-    (measurableSet_lt measurable_const measurable_abs)
+    (measurableSet_lt measurable_const continuous_abs.measurable)
 
 theorem standardNormalBodyLp_norm_sq (R : ℝ) :
     ‖standardNormalBodyLp R‖ ^ 2 =
@@ -279,13 +279,13 @@ noncomputable def standardNormalBodyLpOfHasLaw
     {Ω : Type*} [MeasurableSpace Ω] {μ : Measure Ω} (X : Ω → ℝ)
     (hX : HasLaw X standardNormalLaw μ) (R : ℝ) : Lp ℝ 2 μ :=
   standardNormalRestrictedIdLpOfHasLaw X hX {x : ℝ | |x| ≤ R}
-    (measurableSet_le measurable_abs measurable_const)
+    (measurableSet_le continuous_abs.measurable measurable_const)
 
 noncomputable def standardNormalTailLpOfHasLaw
     {Ω : Type*} [MeasurableSpace Ω] {μ : Measure Ω} (X : Ω → ℝ)
     (hX : HasLaw X standardNormalLaw μ) (R : ℝ) : Lp ℝ 2 μ :=
   standardNormalRestrictedIdLpOfHasLaw X hX {x : ℝ | |x| > R}
-    (measurableSet_lt measurable_const measurable_abs)
+    (measurableSet_lt measurable_const continuous_abs.measurable)
 
 theorem standardNormalBodyLpOfHasLaw_norm_le_one
     {Ω : Type*} [MeasurableSpace Ω] {μ : Measure Ω} (X : Ω → ℝ)
@@ -348,7 +348,7 @@ theorem gaussianUnitMarginalBodyLp_coe_ae {d : ℕ}
   unfold gaussianUnitMarginalBodyLp standardNormalBodyLpOfHasLaw
   exact standardNormalRestrictedIdLpOfHasLaw_coe_ae _
     (gaussianUnitMarginal_hasLaw u) _
-    (measurableSet_le measurable_abs measurable_const)
+    (measurableSet_le continuous_abs.measurable measurable_const)
 
 theorem gaussianUnitMarginalTailLp_coe_ae {d : ℕ}
     (u : NumStability.HDP.Vector.SubGaussian.UnitDirection d) (R : ℝ) :
@@ -359,7 +359,7 @@ theorem gaussianUnitMarginalTailLp_coe_ae {d : ℕ}
   unfold gaussianUnitMarginalTailLp standardNormalTailLpOfHasLaw
   exact standardNormalRestrictedIdLpOfHasLaw_coe_ae _
     (gaussianUnitMarginal_hasLaw u) _
-    (measurableSet_lt measurable_const measurable_abs)
+    (measurableSet_lt measurable_const continuous_abs.measurable)
 
 theorem gaussianUnitMarginalBody_add_tail_coe_ae {d : ℕ}
     (u : NumStability.HDP.Vector.SubGaussian.UnitDirection d) (R : ℝ) :
@@ -428,9 +428,9 @@ theorem integrable_bilinearValue_l2
     Integrable
       (fun ω ↦ bilinearValue A (fun i ↦ U i ω) (fun j ↦ V j ω)) μ := by
   unfold bilinearValue
-  apply integrable_finset_sum
+  apply integrable_finsetSum
   intro i _hi
-  apply integrable_finset_sum
+  apply integrable_finsetSum
   intro j _hj
   have hmul := (Lp.memLp (U i)).integrable_mul (Lp.memLp (V j))
   simpa only [Pi.mul_apply, mul_assoc] using hmul.const_mul (A i j)

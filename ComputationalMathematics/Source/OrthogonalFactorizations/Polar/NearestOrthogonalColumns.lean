@@ -55,7 +55,7 @@ theorem gramSchmidtOrthonormalColumns_of_isOrthogonal {n : Nat}
     {Q : Fin n -> Fin n -> Real} (hQ : IsOrthogonal n Q) :
     GramSchmidtOrthonormalColumns Q := by
   intro i j
-  simpa [GramSchmidtOrthonormalColumns, rectangularGram, idMatrix] using
+  simpa [GramSchmidtOrthonormalColumns, rectangularGram, idMatrix] using!
     hQ.col_orthonormal i j
 
 /-- A diagonal table whose entries are bounded by `c` has Euclidean
@@ -204,7 +204,7 @@ theorem completedRightGramPolar_nearest_rectOpNorm2 {m n : Nat}
   have hVorth : IsOrthogonal n V := by
     simpa [V] using rectRightGramEigenbasis_isOrthogonal A
   have hVtorth : IsOrthogonal n Vt := by
-    simpa [Vt, V, finiteTranspose, matTranspose] using hVorth.transpose
+    simpa [Vt, V, finiteTranspose, matTranspose] using! hVorth.transpose
   have hVtcols : GramSchmidtOrthonormalColumns Vt :=
     gramSchmidtOrthonormalColumns_of_isOrthogonal hVtorth
   have hVtV : matMul n Vt V = idMatrix n := by
@@ -236,7 +236,7 @@ theorem completedRightGramPolar_nearest_rectOpNorm2 {m n : Nat}
     have hlnorm : vecNorm2 l = 1 := by
       have hdiag := hL a a
       unfold GramSchmidtOrthonormalColumns rectangularGram at hdiag
-      simpa [l, idMatrix, vecNorm2, vecNorm2Sq, pow_two] using
+      simpa [l, idMatrix, vecNorm2, vecNorm2Sq, pow_two] using!
         congrArg Real.sqrt hdiag
     have hQvnorm : vecNorm2 (rectMatMulVec Q v) = 1 := by
       rw [vecNorm2_rectMatMulVec_eq_of_orthonormal hQ, hvnorm]
@@ -396,7 +396,7 @@ theorem completedRightGramPolar_nearest_frobNormRect {m n : Nat}
     have hlsq : vecNorm2Sq l = 1 := by
       have hdiag := hL a a
       simpa [l, GramSchmidtOrthonormalColumns, rectangularGram,
-        vecNorm2Sq, idMatrix, pow_two] using hdiag
+        vecNorm2Sq, idMatrix, pow_two] using! hdiag
     have hvnorm : vecNorm2 v = 1 := by
       simpa [v, V] using hVorth.column_vecNorm2_eq_one a
     have hqvaction : qv = rectMatMulVec Q v := by
@@ -459,11 +459,11 @@ theorem completedRightGramPolar_nearest_frobNormRect {m n : Nat}
     exact Finset.sum_le_sum fun a _ => hcol a
   have hEinv :
       frobNormSqRect (matMulRect m n n E V) = frobNormSqRect E := by
-    simpa [matMulRect, matMulRectRight] using
+    simpa [matMulRect, matMulRectRight] using!
       frobNormSqRect_orthogonal_right E V hVorth
   have hFinv :
       frobNormSqRect (matMulRect m n n F V) = frobNormSqRect F := by
-    simpa [matMulRect, matMulRectRight] using
+    simpa [matMulRect, matMulRectRight] using!
       frobNormSqRect_orthogonal_right F V hVorth
   have hsq : frobNormSqRect E <= frobNormSqRect F := by
     rw [hEinv, hFinv] at hsqTrans

@@ -67,7 +67,7 @@ theorem canonicalSignedNoise_columns_hasLaw (m n : ℕ) :
     refine ⟨(by fun_prop), ?_⟩
     simpa only [Measure.infinitePi_eq_pi, NumStability.standardGaussianVectorMeasure] using
       Measure.infinitePi_map_curry (fun _j : Fin n ↦ fun _i : Fin m ↦ gaussianReal 0 1)
-  simpa only [X, Function.comp_def, MeasurableEquiv.curry_apply] using
+  simpa only [X, Function.comp_def, MeasurableEquiv.curry_apply] using!
     hCurry.fun_comp hFlat
 
 
@@ -104,7 +104,7 @@ theorem canonicalSignedNoise_average_hasLaw {m n : ℕ} (hm : 0 < m) :
       (Measure.pi fun _j : Fin n ↦ gaussianReal 0 (Real.toNNReal ((m : ℝ)⁻¹)))
       (Measure.pi fun _j : Fin n ↦ NumStability.standardGaussianVectorMeasure m) := by
     have hMeas : Measurable (fun cols : Fin n → (Fin m → ℝ) ↦ fun j ↦ avg (cols j)) :=
-      measurable_pi_lambda _ (fun j ↦ hAvgMeas.comp (measurable_pi_apply j))
+      Measurable.of_eval (fun j ↦ hAvgMeas.comp (measurable_pi_apply j))
     refine ⟨hMeas.aemeasurable, ?_⟩
     rw [Measure.pi_map_pi (fun _j ↦ hAvgMeas.aemeasurable)]
     congr 1
@@ -130,7 +130,7 @@ theorem canonicalSignedNoise_normalized_average_isStandardNormal {m n : ℕ}
         gaussianReal 0 (Real.toNNReal ((m : ℝ)⁻¹))) := by
     have hMeas : Measurable
         (fun g : Fin n → ℝ ↦ fun j ↦ Real.sqrt (m : ℝ) * g j) :=
-      measurable_pi_lambda _ (fun j ↦ measurable_const.mul (measurable_pi_apply j))
+      Measurable.of_eval (fun j ↦ measurable_const.mul (measurable_pi_apply j))
     refine ⟨hMeas.aemeasurable, ?_⟩
     unfold NumStability.standardGaussianVectorMeasure
     rw [Measure.pi_map_pi (fun _j ↦

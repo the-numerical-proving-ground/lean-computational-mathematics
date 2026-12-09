@@ -25,8 +25,8 @@ theorem constantCoefficientSystem_add_at {ι : Type*} [Fintype ι]
   rcases h₁ with ⟨q₁t, q₁x, h₁t, h₁x, h₁zero⟩
   rcases h₂ with ⟨q₂t, q₂x, h₂t, h₂x, h₂zero⟩
   refine ⟨q₁t + q₂t, q₁x + q₂x, ?_, ?_, ?_⟩
-  · simpa only using h₁t.add h₂t
-  · simpa only using h₁x.add h₂x
+  · simpa only using! h₁t.add h₂t
+  · simpa only using! h₁x.add h₂x
   · rw [Matrix.mulVec_add]
     calc
       q₁t + q₂t + (A.mulVec q₁x + A.mulVec q₂x) =

@@ -147,7 +147,7 @@ theorem cnWholeLineUpdate_eq_tsum_stepKernel (data : ℤ → ℝ)
     · subst site
       simp [cnWholeLineStepKernel]
     · have hoffset : observation - site ≠ 0 := sub_ne_zero.mpr (Ne.symm hsite)
-      simp only [cnWholeLineStepKernel, if_neg hoffset, if_neg hsite, sub_zero]
+      simp only [cnWholeLineStepKernel, ite_eq_right hoffset, ite_eq_right hsite, sub_zero]
       ring
   rw [hpoint, ((summable_cnWholeLineResolvent_integrand data hdata observation).mul_left
     (2 : ℝ)).tsum_sub (hasSum_ite_eq observation (data observation)).summable,

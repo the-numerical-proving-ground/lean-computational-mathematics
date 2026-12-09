@@ -247,7 +247,6 @@ theorem twoOnes_recursive_runningBudget_halfBiased :
         InsertionScheduleTree.leafCount]
   rw [hshape, hvector]
   norm_num [SumTree.runningErrorBudget, SumTree.eval, halfBiasedAddModel]
-  exact abs_of_nonneg (Nat.cast_nonneg 3)
 
 /-- Formal semantic discrepancy: the objective proved hard by Kao--Wang is
 not the rounded objective for an arbitrary standard-model

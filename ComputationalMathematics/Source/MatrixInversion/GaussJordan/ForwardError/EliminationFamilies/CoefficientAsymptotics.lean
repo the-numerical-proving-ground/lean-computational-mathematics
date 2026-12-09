@@ -35,7 +35,7 @@ private theorem gammaUnitCoefficient_family_isBigO_one
     (fun t => matrixInverseGammaUnitCoefficient (fp t) k)
       =O[l] (fun _ : ι => (1 : ℝ)) := by
   simpa only [gammaUnitCoefficientScalar,
-    matrixInverseGammaUnitCoefficient, Function.comp_apply] using
+    matrixInverseGammaUnitCoefficient, Function.comp_apply] using!
     (gammaUnitCoefficientScalar_isBigO_one k).comp_tendsto hu
 
 private theorem gammaQuadraticCoefficient_family_isBigO_one
@@ -44,7 +44,7 @@ private theorem gammaQuadraticCoefficient_family_isBigO_one
     (fun t => gammaQuadraticCoefficient (fp t) k)
       =O[l] (fun _ : ι => (1 : ℝ)) := by
   simpa only [gammaQuadraticCoefficientScalar,
-    gammaQuadraticCoefficient, Function.comp_apply] using
+    gammaQuadraticCoefficient, Function.comp_apply] using!
     (gammaQuadraticCoefficientScalar_isBigO_one k).comp_tendsto hu
 
 /-- With dimension fixed, `gamma_k` is `O(u)` along every model family whose
@@ -112,7 +112,7 @@ private theorem one_add_gamma_pow_sub_one_family_isBigO_unit
   have hsum :
       (fun t => ∑ r ∈ Finset.range p, (1 + gamma (fp t) k) ^ r)
         =O[l] (fun _ : ι => (1 : ℝ)) := by
-    apply Asymptotics.IsBigO.sum
+    apply Asymptotics.IsBigO.fun_sum
     intro r hr
     simpa only [one_pow] using hbase.pow r
   have heq :
@@ -163,7 +163,7 @@ theorem gje_c3_quadratic_remainder_family_isBigO_unit_sq
         =O[l] (fun t => (fp t).u ^ 2) := by
     simpa only [pow_two, mul_assoc] using
       (hu_refl.mul hpow_sub).const_mul_left (3 : ℝ)
-  simpa only [gje_c3_quadratic_remainder, matrixInverseGammaRem, mul_assoc] using
+  simpa only [gje_c3_quadratic_remainder, matrixInverseGammaRem, mul_assoc] using!
     (hfirst.add hsecond).const_mul_left ((n : ℝ) - 1)
 
 private theorem gjeResidualS2_family_isBigOOne
@@ -180,7 +180,7 @@ private theorem gjeResidualS2_family_isBigOOne
     (matrixFamily_abs_isBigOOne hX) hUx
   have hLXUx := matrixFamily_mul_vectorFamily_isBigOOne
     (matrixFamily_abs_isBigOOne hL) hXUx
-  simpa only [gjeResidualS2, absMatrix, absVec] using hLXUx
+  simpa only [gjeResidualS2, absMatrix, absVec] using! hLXUx
 
 private theorem gjeResidualS22_family_isBigOOne
     {ι : Type*} {l : Filter ι} (n : ℕ)
@@ -198,7 +198,7 @@ private theorem gjeResidualS22_family_isBigOOne
     (matrixFamily_abs_isBigOOne hX) hXUx
   have hLXXUx := matrixFamily_mul_vectorFamily_isBigOOne
     (matrixFamily_abs_isBigOOne hL) hXXUx
-  simpa only [gjeResidualS22, absMatrix, absVec] using hLXXUx
+  simpa only [gjeResidualS22, absMatrix, absVec] using! hLXXUx
 
 private theorem gjeResidualS23_family_isBigOOne
     {ι : Type*} {l : Filter ι} (n : ℕ)
@@ -213,7 +213,7 @@ private theorem gjeResidualS23_family_isBigOOne
     (matrixFamily_abs_isBigOOne hX) hXy
   have hLXXy := matrixFamily_mul_vectorFamily_isBigOOne
     (matrixFamily_abs_isBigOOne hL) hXXy
-  simpa only [gjeResidualS23, absMatrix, absVec] using hLXXy
+  simpa only [gjeResidualS23, absMatrix, absVec] using! hLXXy
 
 /-- The explicit residual remainder used in the concrete theorem is
 entrywise `O(u^2)` when every varying matrix and vector source object is
@@ -290,7 +290,7 @@ private theorem gjeForwardRaw_family_isBigOOne
   have hXy := matrixFamily_mul_vectorFamily_isBigOOne hX
     (vectorFamily_abs_isBigOOne hy)
   intro i
-  simpa only [gjeForwardRaw, absMatrix, absVec] using
+  simpa only [gjeForwardRaw, absMatrix, absVec] using!
     (hXUz i).add (hXy i)
 
 private theorem gjeForwardT1_family_isBigOOne
@@ -307,7 +307,7 @@ private theorem gjeForwardT1_family_isBigOOne
     (matrixFamily_abs_isBigOOne hL) hUx
   have hALUx := matrixFamily_mul_vectorFamily_isBigOOne
     (matrixFamily_abs_isBigOOne hA) hLUx
-  simpa only [gjeForwardT1, absMatrix, absVec] using hALUx
+  simpa only [gjeForwardT1, absMatrix, absVec] using! hALUx
 
 private theorem gjeForwardT2_family_isBigOOne
     {ι : Type*} {l : Filter ι} (n : ℕ)
@@ -319,7 +319,7 @@ private theorem gjeForwardT2_family_isBigOOne
   have hUx := matrixFamily_mul_vectorFamily_isBigOOne
     (matrixFamily_abs_isBigOOne hU) (vectorFamily_abs_isBigOOne hx)
   have hXUx := matrixFamily_mul_vectorFamily_isBigOOne hX hUx
-  simpa only [gjeForwardT2, absMatrix, absVec] using hXUx
+  simpa only [gjeForwardT2, absMatrix, absVec] using! hXUx
 
 private theorem gjeForwardQ1_family_isBigOOne
     {ι : Type*} {l : Filter ι} (n : ℕ)
@@ -339,7 +339,7 @@ private theorem gjeForwardQ1_family_isBigOOne
     (matrixFamily_abs_isBigOOne hL) hUraw
   have hALUraw := matrixFamily_mul_vectorFamily_isBigOOne
     (matrixFamily_abs_isBigOOne hA) hLUraw
-  simpa only [gjeForwardQ1, absMatrix] using hALUraw
+  simpa only [gjeForwardQ1, absMatrix] using! hALUraw
 
 private theorem gjeForwardQ2_family_isBigOOne
     {ι : Type*} {l : Filter ι} (n : ℕ)
@@ -352,7 +352,7 @@ private theorem gjeForwardQ2_family_isBigOOne
   have hUraw := matrixFamily_mul_vectorFamily_isBigOOne
     (matrixFamily_abs_isBigOOne hU) hraw
   have hXUraw := matrixFamily_mul_vectorFamily_isBigOOne hX hUraw
-  simpa only [gjeForwardQ2, absMatrix] using hXUraw
+  simpa only [gjeForwardQ2, absMatrix] using! hXUraw
 
 private theorem gjeForwardUinvCorrection_family_isBigOOne
     {ι : Type*} {l : Filter ι} (n : ℕ)
@@ -370,7 +370,7 @@ private theorem gjeForwardUinvCorrection_family_isBigOOne
   have hUUinvUx := matrixFamily_mul_vectorFamily_isBigOOne
     (matrixFamily_abs_isBigOOne hU) hUinvUx
   have hXUUinvUx := matrixFamily_mul_vectorFamily_isBigOOne hX hUUinvUx
-  simpa only [gjeForwardUinvCorrection, absMatrix, absVec] using hXUUinvUx
+  simpa only [gjeForwardUinvCorrection, absMatrix, absVec] using! hXUUinvUx
 
 /-- The literal higher-order expression, including the explicit
 `|Uhat^-1|` replacement correction, is entrywise `O(u^2)` under explicit

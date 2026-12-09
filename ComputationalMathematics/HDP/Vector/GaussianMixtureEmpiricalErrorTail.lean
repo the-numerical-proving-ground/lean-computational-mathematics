@@ -54,7 +54,7 @@ theorem exists_canonicalSampleCovarianceDeviation_signal_noise_tail :
   have hNoiseTail : μ.real noiseBad ≤ 2 * Real.exp (-(t ^ 2)) := by
     simpa only [μ, noiseBad, delta] using hCovariance hm hn ht
   have hAverageTail : μ.real averageBad ≤ 2 * Real.exp (-(t ^ 2)) := by
-    simpa only [μ, averageBad, r, signedNoiseMean] using hAverage hm hn ht
+    simpa only [μ, averageBad, r, signedNoiseMean] using! hAverage hm hn ht
   have hSubset : ∀ᵐ ω ∂μ, ω ∈ failure → ω ∈ noiseBad ∪ averageBad := by
     filter_upwards [canonicalSampleCovariance_error_norm_le_ae hm mean] with ω hω
     intro hf

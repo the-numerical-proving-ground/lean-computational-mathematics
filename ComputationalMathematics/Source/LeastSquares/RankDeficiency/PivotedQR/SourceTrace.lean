@@ -149,13 +149,13 @@ theorem sourcePivotedStoredQRSwapSeq_fix_prefix
       subst j
       exact Nat.lt_irrefl k hj
     have hqge : k ≤ q.val := by
-      simpa [q, col] using householderActiveMaxPivotColumn_ge row col
+      simpa [q, col] using! householderActiveMaxPivotColumn_ge row col
         (fl_sourcePivotedStoredQRMatrixSeq fp hmn A k)
     have hjq : j ≠ q := by
       intro h
       subst j
       omega
-    simp only [sourcePivotedStoredQRSwapSeq, dif_pos hk]
+    simp only [sourcePivotedStoredQRSwapSeq, dite_eq_left hk]
     exact Equiv.swap_apply_of_ne_of_ne hjc hjq
   · simp [sourcePivotedStoredQRSwapSeq, hk]
 /-- Executed source-trace swaps map the active suffix into itself. -/
@@ -170,9 +170,9 @@ theorem sourcePivotedStoredQRSwapSeq_maps_active
     let q := householderActiveMaxPivotColumn row col
       (fl_sourcePivotedStoredQRMatrixSeq fp hmn A k)
     have hqge : k ≤ q.val := by
-      simpa [q, col] using householderActiveMaxPivotColumn_ge row col
+      simpa [q, col] using! householderActiveMaxPivotColumn_ge row col
         (fl_sourcePivotedStoredQRMatrixSeq fp hmn A k)
-    simp only [sourcePivotedStoredQRSwapSeq, dif_pos hk]
+    simp only [sourcePivotedStoredQRSwapSeq, dite_eq_left hk]
     by_cases hjc : j = col
     · subst j
       rw [Equiv.swap_apply_left]
@@ -217,7 +217,7 @@ theorem sourcePivotedStoredQRRawVector_zero_prefix
     (A : Fin m → Fin n → ℝ) (k : ℕ) (hk : k < n)
     (i : Fin m) (hi : i.val < k) :
     sourcePivotedStoredQRRawVector fp hmn A k i = 0 := by
-  simp only [sourcePivotedStoredQRRawVector, dif_pos hk]
+  simp only [sourcePivotedStoredQRRawVector, dite_eq_left hk]
   exact householderTrailingActiveVector_zero_prefix m
     (pivotedQRActiveRow hmn k hk)
     (fun r => sourcePivotedStoredQRSwappedPanel fp hmn A k r
@@ -311,7 +311,7 @@ theorem sourcePivotedStoredQRAlpha_abs_eq_sigma
     |sourcePivotedStoredQRAlpha fp hmn A k| =
       sourcePivotedStoredQRSigma fp hmn A k := by
   simp only [sourcePivotedStoredQRAlpha, sourcePivotedStoredQRSigma,
-    dif_pos hk]
+    dite_eq_left hk]
   rw [show householderTrailingColumnNorm2Sq
       (pivotedQRActiveRow hmn k hk)
       (sourcePivotedStoredQRSwappedPanel fp hmn A k)
@@ -433,7 +433,7 @@ theorem sourcePivotedStoredQRPseq_pivot_column_shape
   have hvEq : sourcePivotedStoredQRRawVector fp hmn A k = v := by
     simp [sourcePivotedStoredQRRawVector, hk, halphaEq, v, row, col, As, x]
   simpa [sourcePivotedStoredQRPseq, sourcePivotedStoredQRBeta,
-    hvEq, row, col, As, x, alpha, halphaEq, pivotedQRActiveRow] using hshape
+    hvEq, row, col, As, x, alpha, halphaEq, pivotedQRActiveRow] using! hshape
 /-- The explicit local compact-operation budget for a source-stored matrix
 stage.  Copied entries and the exactly stored pivot column have zero budget. -/
 noncomputable def sourcePivotedStoredQRComponentBudget
@@ -579,7 +579,7 @@ theorem sourcePivotedStoredQREseq_abs_le_componentBudget
             sourcePivotedStoredQRComponentBudget fp hmn A k i j
         simpa [fl_householderCoxHighamStoredPanelStep, hjPrev, hiPrev,
           hjPivot, sourcePivotedStoredQRComponentBudget, v, beta, As]
-          using hraw
+          using! hraw
 /-- Norm form of the source matrix component-budget bound. -/
 theorem sourcePivotedStoredQREseq_norm_le_componentBudget
     (fp : FPModel) {m n : ℕ} (hmn : n ≤ m)
@@ -839,7 +839,7 @@ theorem sourcePivotedStoredQRRhsComponentBudget_nonneg
     0 ≤ sourcePivotedStoredQRRhsComponentBudget fp hmn A b k i := by
   by_cases hi : i.val < k
   · simp [sourcePivotedStoredQRRhsComponentBudget, hi]
-  · simp only [sourcePivotedStoredQRRhsComponentBudget, if_neg hi]
+  · simp only [sourcePivotedStoredQRRhsComponentBudget, ite_eq_right hi]
     exact householderCompactComponentBudget_nonneg fp m
       (sourcePivotedStoredQRRawVector fp hmn A k)
       (sourcePivotedStoredQRBeta fp hmn A k)

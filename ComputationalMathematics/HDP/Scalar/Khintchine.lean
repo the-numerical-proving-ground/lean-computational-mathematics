@@ -71,9 +71,9 @@ theorem weightedIndependentCenteredUnitVariance_secondMoment
     intro i
     simpa [Y, hVariance i] using variance_const_mul (a i) (X i) μ
   have hSumLp : MemLp (fun ω => ∑ i, Y i ω) 2 μ :=
-    memLp_finset_sum Finset.univ fun i _ => hYLp i
+    memLp_finsetSum Finset.univ fun i _ => hYLp i
   have hSumCenter : (∫ ω, ∑ i, Y i ω ∂μ) = 0 := by
-    rw [integral_finset_sum]
+    rw [integral_finsetSum]
     · simp [Y, integral_const_mul, hCenter]
     · intro i _
       exact (hYLp i).integrable one_le_two
@@ -110,7 +110,7 @@ theorem sqrt_coefficientEnergy_le_lpNorm
       lpNorm (fun ω => ∑ i, a i * X i ω) p μ := by
   let S : Ω → ℝ := fun ω => ∑ i, a i * X i ω
   have hSumTwo : MemLp S 2 μ :=
-    memLp_finset_sum Finset.univ fun i _ => by
+    memLp_finsetSum Finset.univ fun i _ => by
       simpa [S] using (hX i).const_mul (a i)
   have hSecond : (∫ ω, S ω ^ 2 ∂μ) = ∑ i, a i ^ 2 := by
     simpa [S] using weightedIndependentCenteredUnitVariance_secondMoment
@@ -123,10 +123,9 @@ theorem sqrt_coefficientEnergy_le_lpNorm
       simpa only [Real.rpow_two, sq_abs] using hSecond]
     norm_num [Real.sqrt_eq_rpow]
   have hmonoE : eLpNorm S 2 μ ≤ eLpNorm S p μ :=
-    eLpNorm_le_eLpNorm_of_exponent_le hp hSumTwo.aestronglyMeasurable
+    eLpNorm_le_eLpNorm_of_exponent_le hp
   have hmono : lpNorm S 2 μ ≤ lpNorm S p μ := by
-    rw [← toReal_eLpNorm hSumTwo.aestronglyMeasurable,
-      ← toReal_eLpNorm hSumP.aestronglyMeasurable]
+    simp only [← toReal_eLpNorm]
     exact ENNReal.toReal_mono hSumP.eLpNorm_ne_top hmonoE
   simpa [S, hnormTwo] using hmono
 
@@ -298,7 +297,7 @@ theorem independentSubGaussianKhintchine :
       (by
         have hSp : MemLp (fun ω => ∑ i, a i * X i ω)
             (ENNReal.ofReal p) μ := by
-          apply memLp_finset_sum Finset.univ
+          apply memLp_finsetSum Finset.univ
           intro i _
           have hXiP : MemLp (X i) (ENNReal.ofReal p) μ := by
             have hFinite : PsiTwoGauge μ (X i) < ∞ :=

@@ -1,6 +1,6 @@
 import Mathlib.Algebra.BigOperators.Group.Finset.Basic
 import Mathlib.Algebra.Order.BigOperators.Group.Finset
-import Mathlib.Data.Real.Basic
+import Mathlib.Basic.Real.Basic
 import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.Ring
 import ComputationalMathematics.Algorithms.LinearSystems.Cholesky.Factorization.Spec
@@ -407,7 +407,7 @@ theorem all_solutions_inverse_coordinates_of_full_row_rank_exact_qr
       (fun j : Fin m =>
         ∑ i : Fin m,
           R i j * matMulVec m (nonsingInv m (matTranspose R)) b i) = b := by
-    simpa [matMulVec, matTranspose] using
+    simpa [matMulVec, matTranspose] using!
       matMulVec_of_isRightInverse
         (matTranspose R) (nonsingInv m (matTranspose R)) hInv.2 b
   exact all_solutions_of_full_row_rank_exact_qr
@@ -446,7 +446,7 @@ theorem inverse_coordinates_unique_min_norm_of_full_row_rank_exact_qr
       (fun j : Fin m =>
         ∑ i : Fin m,
           R i j * matMulVec m (nonsingInv m (matTranspose R)) b i) = b := by
-    simpa [matMulVec, matTranspose] using
+    simpa [matMulVec, matTranspose] using!
       matMulVec_of_isRightInverse
         (matTranspose R) (nonsingInv m (matTranspose R)) hInv.2 b
   exact unique_min_norm_of_full_row_rank_exact_qr

@@ -2,7 +2,7 @@ import Mathlib.Algebra.BigOperators.Fin
 import Mathlib.Algebra.BigOperators.Group.Finset.Basic
 import Mathlib.Algebra.BigOperators.Ring.Finset
 import Mathlib.Algebra.Order.BigOperators.Group.Finset
-import Mathlib.Data.Real.Basic
+import Mathlib.Basic.Real.Basic
 import Mathlib.LinearAlgebra.Matrix.Block
 import Mathlib.LinearAlgebra.Matrix.NonsingularInverse
 import Mathlib.Tactic.FieldSimp
@@ -186,7 +186,9 @@ private lemma linpackYSteps_solves {n : ℕ} {U : Fin n → Fin n → ℝ}
           rw [hstep]
           rw [linpackYSteps_stable U sgn k (Nat.le_of_succ_le hk) _ m (by omega)]
           rw [Function.update_of_ne]
-          intro heq; have := congr_arg Fin.val heq; simp only at this; omega
+          intro heq
+          have hval_eq := congrArg Fin.val heq
+          omega
         rw [hym]
       rw [hval, hpart]
       -- `U jk jk * ((s − p jk)/U jk jk) + p jk = s ∈ {±1}`.

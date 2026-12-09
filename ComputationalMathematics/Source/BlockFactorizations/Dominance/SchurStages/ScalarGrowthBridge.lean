@@ -274,7 +274,7 @@ private theorem lu_reduced_tail_eq_trailing_product {r s : ℕ}
     have hxFin :
         (⟨x.val, hxlt⟩ : Fin (r + s)) =
           Fin.castAdd s x := Fin.ext rfl
-    simp only [dif_pos hxlt]
+    simp only [dite_eq_left hxlt]
     rw [hxFin]
   rw [← hprefix]
   ring
@@ -353,7 +353,7 @@ private theorem leadingBlock_det_ne_zero_of_lu_det_ne_zero {r s : ℕ}
     (hLU : LUFactSpec (r + s) A L U) (hdet : Matrix.det A ≠ 0) :
     Matrix.det (leadingBlock A) ≠ 0 := by
   have hpiv : ∀ i : Fin (r + s), U i i ≠ 0 :=
-    hLU.det_ne_zero_iff_U_diag_ne_zero.mp (by simpa using hdet)
+    hLU.det_ne_zero_iff_U_diag_ne_zero.mp (by simpa using! hdet)
   have hprod :
       (∏ i : Fin r,
         U (Fin.castLE (Nat.le_add_right r s) i)
@@ -363,7 +363,7 @@ private theorem leadingBlock_det_ne_zero_of_lu_det_ne_zero {r s : ℕ}
       exact hpiv (Fin.castLE (Nat.le_add_right r s) i))
   rw [← LUFactSpec_leadingSubmatrix_det_eq_prod_U_diag
     hLU (Nat.le_add_right r s)] at hprod
-  simpa [leadingBlock, leadFin, Matrix.submatrix_apply] using hprod
+  simpa [leadingBlock, leadFin, Matrix.submatrix_apply] using! hprod
 
 private theorem blockMatrixFlatFin_lower_leading_trailing_zero {m r : ℕ}
     {A L U : Fin m → Fin m → Matrix (Fin r) (Fin r) ℝ}

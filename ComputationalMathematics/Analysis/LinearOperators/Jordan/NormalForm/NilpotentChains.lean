@@ -145,11 +145,11 @@ theorem toMatrix_cycBasis_cycShift (k : ℕ) (i j : Fin k) :
   by_cases h : (j : ℕ) + 1 < k
   · rw [cycBasis_repr_mk_pow_lt k ((j : ℕ) + 1) h i]
     by_cases h2 : (i : ℕ) = (j : ℕ) + 1
-    · rw [if_pos h2, if_pos h2.symm]
-    · rw [if_neg h2, if_neg (fun hh => h2 hh.symm)]
+    · rw [ite_eq_left h2, ite_eq_left h2.symm]
+    · rw [ite_eq_right h2, ite_eq_right (fun hh => h2 hh.symm)]
   · have hjk : (j : ℕ) + 1 = k := by omega
     have hne : ¬ ((i : ℕ) = (j : ℕ) + 1) := by omega
-    rw [if_neg hne]; conv_lhs => rw [hjk, cyc_mk_X_pow_self]
+    rw [ite_eq_right hne]; conv_lhs => rw [hjk, cyc_mk_X_pow_self]
     rw [map_zero, Finsupp.zero_apply]
 
 /-- The **reversed** monomial basis `X^{k-1}, …, X, 1` of `ℂ[X] ⧸ (Xᵏ)`.  In this
@@ -174,8 +174,8 @@ theorem toMatrix_cycBasisRev_cycShift (k : ℕ) :
   rw [cycBasisRev, toMatrix_reindex_cyc, toMatrix_cycBasis_cycShift, jordanBlockNil]
   simp only [Matrix.of_apply, Fin.revPerm_symm, Fin.revPerm_apply, Fin.val_rev]
   by_cases h : (j : ℕ) = (i : ℕ) + 1
-  · rw [if_pos h, if_pos]; omega
-  · rw [if_neg h, if_neg]; omega
+  · rw [ite_eq_left h, ite_eq_left]; omega
+  · rw [ite_eq_right h, ite_eq_right]; omega
 
 /-! ## The ℂ[X]-module of a nilpotent operator, and its PID decomposition -/
 
@@ -288,7 +288,7 @@ theorem toMatrix_jordanBasisFin_eq_blockDiagonal :
   rw [Matrix.blockDiagonal'_apply]
   by_cases h : i = j
   · subst h
-    rw [dif_pos rfl]
+    rw [dite_eq_left rfl]
     have happ : ((Pi.basis (fun i => cycBasisRev (kk i))) ⟨i, b⟩) i = cycBasisRev (kk i) b := by
       rw [Pi.basis_apply, Pi.single_eq_same]
     rw [happ]
@@ -296,7 +296,7 @@ theorem toMatrix_jordanBasisFin_eq_blockDiagonal :
       (cycShift_apply _ _).symm
     rw [hlx, ← LinearMap.toMatrix_apply, toMatrix_cycBasisRev_cycShift]
     simp
-  · rw [dif_neg h]
+  · rw [dite_eq_right h]
     have happ : ((Pi.basis (fun i => cycBasisRev (kk i))) ⟨j, b⟩) i = 0 := by
       rw [Pi.basis_apply]
       exact Pi.single_eq_of_ne (M := fun i => CycQuot (kk i)) h _

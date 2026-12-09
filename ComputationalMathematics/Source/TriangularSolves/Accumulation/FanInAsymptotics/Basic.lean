@@ -35,7 +35,9 @@ theorem gammaUnitCoefficient_continuousAt_zero (n : ℕ) :
   unfold triangularGammaUnitCoefficient
   exact continuousAt_const.div
     (continuousAt_const.sub (continuousAt_const.mul continuousAt_id))
-    (by norm_num)
+    (by
+      change 1 - (n : ℝ) * 0 ≠ 0
+      norm_num)
 
 /-- With the operation count fixed, `gamma_n` is uniformly `O(u)` along a
 vanishing-roundoff family. -/
@@ -47,7 +49,7 @@ theorem gamma_family_isBigO_unit
   have hcoeff :
       (fun t => triangularGammaUnitCoefficient n (fp t).u) =O[l]
         (fun _ : ι => (1 : ℝ)) := by
-    simpa only [Function.comp_apply] using
+    simpa only [Function.comp_apply] using!
       (gammaUnitCoefficient_continuousAt_zero n).tendsto.isBigO_one
         ℝ |>.comp_tendsto hu
   simpa only [gamma_eq_unit_mul_coefficient, mul_one] using

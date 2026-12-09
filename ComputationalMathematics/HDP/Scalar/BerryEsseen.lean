@@ -18,6 +18,7 @@ import Mathlib.MeasureTheory.Measure.IntegralCharFun
 import Mathlib.MeasureTheory.Measure.Lebesgue.Integral
 import Mathlib.MeasureTheory.Measure.WithDensity
 import Mathlib.Probability.CDF
+import ComputationalMathematics.Analysis.Probability.MathlibCompatibility
 
 /-!
 # Berry--Esseen foundations
@@ -318,7 +319,7 @@ theorem integrable_standardNormal_id :
     Integrable (fun y : ℝ => y)
       NumStability.HDP.Scalar.LimitTheorems.standardNormalLaw := by
   rw [NumStability.HDP.Scalar.LimitTheorems.standardNormalLaw]
-  simpa only [id_eq] using
+  simpa only [id_eq] using!
     ((ProbabilityTheory.memLp_id_gaussianReal
       (μ := (0 : ℝ)) (v := (1 : ℝ≥0)) 1).integrable (by norm_num))
 
@@ -897,7 +898,7 @@ theorem norm_charFun_sub_eq_abs_mul_charFunDiscrepancyQuotient
     (mu nu : Measure ℝ) {t : ℝ} (ht : t ≠ 0) :
     ‖MeasureTheory.charFun mu t - MeasureTheory.charFun nu t‖ =
       |t| * charFunDiscrepancyQuotient mu nu t := by
-  rw [charFunDiscrepancyQuotient, if_neg ht]
+  rw [charFunDiscrepancyQuotient, ite_eq_right ht]
   field_simp [abs_ne_zero.mpr ht]
 
 /-- Universal large-frequency bound obtained only from the unit norm of
@@ -909,7 +910,7 @@ theorem charFunDiscrepancyQuotient_le_two_div_abs
   by_cases ht : t = 0
   · subst t
     simp [charFunDiscrepancyQuotient]
-  · rw [charFunDiscrepancyQuotient, if_neg ht]
+  · rw [charFunDiscrepancyQuotient, ite_eq_right ht]
     apply div_le_div_of_nonneg_right _ (abs_nonneg t)
     calc
       ‖MeasureTheory.charFun μ t - MeasureTheory.charFun ν t‖ ≤
@@ -1051,15 +1052,15 @@ theorem hasDerivAt_standardNormalSteinLower (x z : ℝ) :
       (z * standardNormalSteinLower x z +
         (1 - cdf NumStability.HDP.Scalar.LimitTheorems.standardNormalLaw x)) z := by
   have hinner : HasDerivAt (fun y : ℝ => y ^ 2 / 2) z z := by
-    convert ((hasDerivAt_id z).pow 2).div_const 2 using 1; simp
+    convert! ((hasDerivAt_id z).pow 2).div_const 2 using 1 <;> norm_num [id] <;> ring
   have hexp : HasDerivAt (fun y : ℝ => Real.exp (y ^ 2 / 2))
       (Real.exp (z ^ 2 / 2) * z) z := by
-    convert (Real.hasDerivAt_exp (z ^ 2 / 2)).comp z hinner using 1
+    convert! (Real.hasDerivAt_exp (z ^ 2 / 2)).comp z hinner using 1
   have h :=
     (((hexp.const_mul (Real.sqrt (2 * Real.pi))).mul
       (hasDerivAt_standardNormalCDF z)).mul_const
         (1 - cdf NumStability.HDP.Scalar.LimitTheorems.standardNormalLaw x))
-  convert h using 1
+  convert! h using 1
   · rw [sqrt_two_pi_mul_exp_half_sq_mul_standardNormalPDF]
     unfold standardNormalSteinLower
     ring
@@ -1070,15 +1071,15 @@ theorem hasDerivAt_standardNormalSteinUpper (x z : ℝ) :
       (z * standardNormalSteinUpper x z -
         cdf NumStability.HDP.Scalar.LimitTheorems.standardNormalLaw x) z := by
   have hinner : HasDerivAt (fun y : ℝ => y ^ 2 / 2) z z := by
-    convert ((hasDerivAt_id z).pow 2).div_const 2 using 1; simp
+    convert! ((hasDerivAt_id z).pow 2).div_const 2 using 1 <;> norm_num [id] <;> ring
   have hexp : HasDerivAt (fun y : ℝ => Real.exp (y ^ 2 / 2))
       (Real.exp (z ^ 2 / 2) * z) z := by
-    convert (Real.hasDerivAt_exp (z ^ 2 / 2)).comp z hinner using 1
+    convert! (Real.hasDerivAt_exp (z ^ 2 / 2)).comp z hinner using 1
   have honeSub := (hasDerivAt_const z 1).sub (hasDerivAt_standardNormalCDF z)
   have h :=
     (((hexp.const_mul (Real.sqrt (2 * Real.pi))).mul_const
       (cdf NumStability.HDP.Scalar.LimitTheorems.standardNormalLaw x)).mul honeSub)
-  convert h using 1
+  convert! h using 1
   unfold standardNormalSteinUpper
   have hcancel := sqrt_two_pi_mul_exp_half_sq_mul_standardNormalPDF z
   calc
@@ -1111,11 +1112,11 @@ noncomputable def standardNormalSteinSolution (x z : ℝ) : ℝ :=
 
 theorem standardNormalSteinSolution_of_le {x z : ℝ} (hz : z ≤ x) :
     standardNormalSteinSolution x z = standardNormalSteinLower x z := by
-  simp only [standardNormalSteinSolution, if_pos hz]
+  simp only [standardNormalSteinSolution, ite_eq_left hz]
 
 theorem standardNormalSteinSolution_of_lt {x z : ℝ} (hz : x < z) :
     standardNormalSteinSolution x z = standardNormalSteinUpper x z := by
-  simp only [standardNormalSteinSolution, if_neg (not_le.mpr hz)]
+  simp only [standardNormalSteinSolution, ite_eq_right (not_le.mpr hz)]
 
 theorem continuous_standardNormalSteinSolution (x : ℝ) :
     Continuous (standardNormalSteinSolution x) := by
@@ -1217,10 +1218,10 @@ theorem deriv_standardNormalSteinSolution_sub_mul
       standardNormalHalfLineSteinTarget x z := by
   rcases lt_or_gt_of_ne hz with hzx | hxz
   · rw [(hasDerivAt_standardNormalSteinSolution_of_lt hzx).deriv]
-    simp only [standardNormalHalfLineSteinTarget, if_pos hzx.le]
+    simp only [standardNormalHalfLineSteinTarget, ite_eq_left hzx.le]
     ring
   · rw [(hasDerivAt_standardNormalSteinSolution_of_gt hxz).deriv]
-    simp only [standardNormalHalfLineSteinTarget, if_neg (not_le.mpr hxz)]
+    simp only [standardNormalHalfLineSteinTarget, ite_eq_right (not_le.mpr hxz)]
     ring
 
 /-- Almost-everywhere Stein identity in the Lebesgue form used for integration
@@ -1528,7 +1529,7 @@ theorem abs_standardNormalSteinDerivative_le_one (x z : ℝ) :
     |standardNormalSteinDerivative x z| ≤ 1 := by
   unfold standardNormalSteinDerivative standardNormalHalfLineSteinTarget
   by_cases hzx : z ≤ x
-  · simp only [if_pos hzx]
+  · simp only [ite_eq_left hzx]
     by_cases hz0 : z = 0
     · subst z
       simp only [zero_mul, zero_add]
@@ -1552,7 +1553,7 @@ theorem abs_standardNormalSteinDerivative_le_one (x z : ℝ) :
             (sub_nonneg.mpr (cdf_le_one standardNormalLaw x))
         rw [abs_of_nonneg hnonneg]
         linarith
-  · simp only [if_neg hzx]
+  · simp only [ite_eq_right hzx]
     by_cases hz0 : z = 0
     · subst z
       simp only [zero_mul, zero_add, abs_neg]
@@ -1697,6 +1698,7 @@ theorem integrable_mul_standardNormalSteinSolution
     (measurable_id.mul
       (continuous_standardNormalSteinSolution x).measurable).aestronglyMeasurable
   exact ae_of_all nu fun z => by
+    change ‖z * standardNormalSteinSolution x z‖ ≤ C * |z|
     rw [Real.norm_eq_abs, abs_mul,
       abs_of_nonneg (standardNormalSteinSolution_nonneg x z)]
     dsimp [C]
@@ -1764,7 +1766,7 @@ theorem integral_comp_standardNormalSteinDerivative_sub_mul_eq_cdf_sub
   have hLawFirst : Integrable (fun z : ℝ => |z|) law := by
     change Integrable (fun z : ℝ => |z|) (Measure.map Y mu)
     rw [integrable_map_measure (by fun_prop) hY]
-    simpa only [Function.comp_apply] using hfirst
+    simpa only [Function.comp_apply] using! hfirst
   have h := integral_standardNormalSteinDerivative_sub_mul_eq_cdf_sub
     law x hLawFirst
   have hDerivMeas := measurable_standardNormalSteinDerivative x
@@ -1830,7 +1832,7 @@ theorem normalizedCenteredIidLeaveOneOut_memLp
     MemLp (normalizedCenteredIidLeaveOneOut X N i) 2 mu := by
   have hs : MemLp
       (fun omega => ∑ j ∈ (Finset.range (N + 1)).erase i.1, X j omega) 2 mu :=
-    memLp_finset_sum ((Finset.range (N + 1)).erase i.1) (fun j _ => hX j)
+    memLp_finsetSum ((Finset.range (N + 1)).erase i.1) (fun j _ => hX j)
   exact hs.const_mul (Real.sqrt (N + 1 : ℝ))⁻¹
 
 theorem indepFun_normalizedCenteredIidLeaveOneOut
@@ -1841,7 +1843,7 @@ theorem indepFun_normalizedCenteredIidLeaveOneOut
     IndepFun (X i.1) (normalizedCenteredIidLeaveOneOut X N i) mu := by
   have hi : i.1 ∉ (Finset.range (N + 1)).erase i.1 := by simp
   have hind :=
-    (hIndep.indepFun_finset_sum_of_notMem₀ hX hi).symm
+    (hIndep.indepFun_finsetSum_of_notMem₀ hX hi).symm
   have hcomp := hind.comp measurable_id
     (show Measurable (fun y : ℝ => (Real.sqrt (N + 1 : ℝ))⁻¹ * y) by fun_prop)
   change IndepFun (X i.1)
@@ -1889,10 +1891,10 @@ theorem integral_sq_normalizedCenteredIidLeaveOneOut_eq
   let S : Omega → ℝ := fun omega => ∑ j ∈ s, X j omega
   have hS : MemLp S 2 mu := by
     dsimp only [S]
-    exact memLp_finset_sum s (fun j _ => hX j)
+    exact memLp_finsetSum s (fun j _ => hX j)
   have hSMean : ∫ omega, S omega ∂mu = 0 := by
     dsimp only [S]
-    rw [integral_finset_sum]
+    rw [integral_finsetSum]
     · simp only [hMean, Finset.sum_const_zero]
     · intro j _
       exact (hX j).integrable (by norm_num)
@@ -2126,16 +2128,16 @@ theorem map_normalizedCenteredIidLeaveOneOut_eq_map_mul_normalizedPrefix
     Measure.map (normalizedCenteredIidLeaveOneOut X N i) mu =
         Measure.map (fun omega => a * U omega) mu := by rw [hWiFun]
     _ = Measure.map (fun y : ℝ => a * y) (Measure.map U mu) := by
-      simpa only [Function.comp_apply] using
+      simpa only [Function.comp_apply] using!
         (haMeas.map_map_of_aemeasurable hU).symm
     _ = Measure.map (fun y : ℝ => a * y) (Measure.map V mu) := by
       rw [hMapUV]
     _ = Measure.map (fun omega => a * V omega) mu := by
-      simpa only [Function.comp_apply] using
+      simpa only [Function.comp_apply] using!
         haMeasV.map_map_of_aemeasurable hV
     _ = Measure.map (fun omega => c * P omega) mu := by rw [hPFun]
     _ = Measure.map (fun y : ℝ => c * y) (Measure.map P mu) := by
-      simpa only [Function.comp_apply] using
+      simpa only [Function.comp_apply] using!
         (hcMeas.map_map_of_aemeasurable hP).symm
 
 /-- The leave-one-out Kolmogorov error is bounded by the preceding normalized
@@ -2337,7 +2339,7 @@ theorem integral_normalizedCenteredIidSum_mul_steinSolution_eq_leaveOneOut
     funext omega
     dsimp only [W, normalizedCenteredIidSum]
     rw [mul_assoc, Finset.sum_mul]
-  rw [hpoint, integral_const_mul, integral_finset_sum]
+  rw [hpoint, integral_const_mul, integral_finsetSum]
   · congr 1
     apply Finset.sum_congr rfl
     intro i _
@@ -2395,22 +2397,22 @@ theorem abs_standardNormalHalfLineSteinTarget_sub_le_crossing
   unfold standardNormalHalfLineSteinTarget
   by_cases ha : a ≤ x
   · by_cases hb : b ≤ x
-    · simp only [if_pos ha, if_pos hb, sub_self, abs_zero]
+    · simp only [ite_eq_left ha, ite_eq_left hb, sub_self, abs_zero]
       exact Set.indicator_nonneg (fun _ _ => zero_le_one) x
     · have hmem : x ∈ uIcc a b :=
         Set.mem_uIcc.mpr (Or.inl ⟨ha, (le_of_not_ge hb)⟩)
-      rw [if_neg hb, if_pos ha, Set.indicator_of_mem hmem]
+      rw [ite_eq_right hb, ite_eq_left ha, Set.indicator_of_mem hmem]
       rw [show -cdf standardNormalLaw x -
           (1 - cdf standardNormalLaw x) = (-1 : ℝ) by ring]
       norm_num
   · by_cases hb : b ≤ x
     · have hmem : x ∈ uIcc a b :=
         Set.mem_uIcc.mpr (Or.inr ⟨hb, (le_of_not_ge ha)⟩)
-      rw [if_pos hb, if_neg ha, Set.indicator_of_mem hmem]
+      rw [ite_eq_left hb, ite_eq_right ha, Set.indicator_of_mem hmem]
       rw [show (1 - cdf standardNormalLaw x) -
           -cdf standardNormalLaw x = (1 : ℝ) by ring]
       norm_num
-    · simp only [if_neg ha, if_neg hb, sub_self, abs_zero]
+    · simp only [ite_eq_right ha, ite_eq_right hb, sub_self, abs_zero]
       exact Set.indicator_nonneg (fun _ _ => zero_le_one) x
 
 /-- If adding `y` crosses the threshold `x`, then the starting point lies in
@@ -2446,17 +2448,17 @@ theorem abs_standardNormalHalfLineSteinTarget_add_sub_le_indicator_Ioc_of_nonneg
   unfold standardNormalHalfLineSteinTarget
   by_cases hw : w ≤ x
   · by_cases hwy : w + y ≤ x
-    · simp only [if_pos hw, if_pos hwy, sub_self, abs_zero]
+    · simp only [ite_eq_left hw, ite_eq_left hwy, sub_self, abs_zero]
       exact Set.indicator_nonneg (fun _ _ => zero_le_one) w
     · have hmem : w ∈ Ioc (x - y) x := ⟨by linarith, hw⟩
-      rw [if_neg hwy, if_pos hw, Set.indicator_of_mem hmem]
+      rw [ite_eq_right hwy, ite_eq_left hw, Set.indicator_of_mem hmem]
       rw [show -cdf standardNormalLaw x -
           (1 - cdf standardNormalLaw x) = (-1 : ℝ) by ring]
       norm_num
   · have hwy : ¬w + y ≤ x := by
       intro h
       exact hw (by linarith)
-    simp only [if_neg hw, if_neg hwy, sub_self, abs_zero]
+    simp only [ite_eq_right hw, ite_eq_right hwy, sub_self, abs_zero]
     exact Set.indicator_nonneg (fun _ _ => zero_le_one) w
 
 /-- For a nonpositive increment, a change in the half-line target forces the
@@ -2470,15 +2472,15 @@ theorem abs_standardNormalHalfLineSteinTarget_add_sub_le_indicator_Ioc_of_nonpos
   unfold standardNormalHalfLineSteinTarget
   by_cases hw : w ≤ x
   · have hwy : w + y ≤ x := by linarith
-    simp only [if_pos hw, if_pos hwy, sub_self, abs_zero]
+    simp only [ite_eq_left hw, ite_eq_left hwy, sub_self, abs_zero]
     exact Set.indicator_nonneg (fun _ _ => zero_le_one) w
   · by_cases hwy : w + y ≤ x
     · have hmem : w ∈ Ioc x (x - y) := ⟨lt_of_not_ge hw, by linarith⟩
-      rw [if_pos hwy, if_neg hw, Set.indicator_of_mem hmem]
+      rw [ite_eq_left hwy, ite_eq_right hw, Set.indicator_of_mem hmem]
       rw [show (1 - cdf standardNormalLaw x) -
           -cdf standardNormalLaw x = (1 : ℝ) by ring]
       norm_num
-    · simp only [if_neg hw, if_neg hwy, sub_self, abs_zero]
+    · simp only [ite_eq_right hw, ite_eq_right hwy, sub_self, abs_zero]
       exact Set.indicator_nonneg (fun _ _ => zero_le_one) w
 
 theorem indicator_Ioc_sub_le_of_nonneg
@@ -3353,7 +3355,7 @@ theorem hasDerivAt_standardNormalPDF (x : ℝ) :
     HasDerivAt (ProbabilityTheory.gaussianPDFReal 0 1)
       (-x * ProbabilityTheory.gaussianPDFReal 0 1 x) x := by
   have hinner : HasDerivAt (fun y : ℝ => -(y - 0) ^ 2 / (2 * (1 : ℝ))) (-x) x := by
-    convert (((hasDerivAt_id x).sub_const 0).pow 2).neg.div_const (2 * 1) using 1
+    convert! (((hasDerivAt_id x).sub_const 0).pow 2).neg.div_const (2 * 1) using 1
     simp; ring
   have hexp : HasDerivAt
       (fun y : ℝ => Real.exp (-(y - 0) ^ 2 / (2 * (1 : ℝ))))
@@ -3367,7 +3369,7 @@ theorem hasDerivAt_standardNormalPDF_deriv (x : ℝ) :
     HasDerivAt
       (fun y => -y * ProbabilityTheory.gaussianPDFReal 0 1 y)
       ((x ^ 2 - 1) * ProbabilityTheory.gaussianPDFReal 0 1 x) x := by
-  convert (hasDerivAt_id x).neg.mul (hasDerivAt_standardNormalPDF x) using 1
+  convert! (hasDerivAt_id x).neg.mul (hasDerivAt_standardNormalPDF x) using 1
   simp; ring
 
 theorem contDiff_three_standardNormalCDF :
@@ -3456,9 +3458,9 @@ theorem iteratedDeriv_one_affine_standardNormalPDF (a y t : ℝ) :
         ProbabilityTheory.gaussianPDFReal 0 1 (a + y * t)) := by
   rw [show 1 = 0 + 1 by norm_num, iteratedDeriv_succ', iteratedDeriv_zero]
   have hinner : HasDerivAt (fun u : ℝ => a + y * u) y t := by
-    convert (hasDerivAt_const t a).add ((hasDerivAt_id t).const_mul y) using 1
+    convert! (hasDerivAt_const t a).add ((hasDerivAt_id t).const_mul y) using 1
     simp
-  convert ((hasDerivAt_standardNormalPDF (a + y * t)).comp t hinner).deriv using 1
+  convert! ((hasDerivAt_standardNormalPDF (a + y * t)).comp t hinner).deriv using 1
   ring
 
 theorem iteratedDeriv_two_affine_standardNormalPDF (a y t : ℝ) :
@@ -3476,11 +3478,11 @@ theorem iteratedDeriv_two_affine_standardNormalPDF (a y t : ℝ) :
     exact iteratedDeriv_one_affine_standardNormalPDF a y u
   rw [hfirst]
   have hinner : HasDerivAt (fun u : ℝ => a + y * u) y t := by
-    convert (hasDerivAt_const t a).add ((hasDerivAt_id t).const_mul y) using 1
+    convert! (hasDerivAt_const t a).add ((hasDerivAt_id t).const_mul y) using 1
     simp
   have hpdf :=
     (hasDerivAt_standardNormalPDF_deriv (a + y * t)).comp t hinner
-  convert hpdf.const_mul y |>.deriv using 1; ring
+  convert! hpdf.const_mul y |>.deriv using 1; ring
 
 theorem abs_iteratedDeriv_two_affine_standardNormalPDF_le (a y t : ℝ) :
     |iteratedDeriv 2
@@ -3524,7 +3526,8 @@ theorem standardNormalPDF_linear_remainder (a y : ℝ) :
   have hg : ContDiff ℝ 2 g := contDiff_two_standardNormalPDF.comp (by fun_prop)
   obtain ⟨t, _ht, hrem⟩ :=
     taylor_mean_remainder_lagrange_iteratedDeriv
-      (f := g) (n := 1) (x₀ := 0) (x := 1) zero_lt_one hg.contDiffOn
+      (f := g) (n := 1) (x₀ := 0) (x := 1) (by norm_num) hg.contDiffOn
+  rw [uIcc_of_le (show (0 : ℝ) ≤ 1 by norm_num)] at hrem
   have hpoly := taylorWithinEval_one_affine_standardNormalPDF a y
   have hbound := abs_iteratedDeriv_two_affine_standardNormalPDF_le a y t
   have hdiv : |iteratedDeriv 2 g t| / 2 ≤
@@ -3539,11 +3542,7 @@ theorem standardNormalPDF_linear_remainder (a y : ℝ) :
       simp only [g, mul_one]
     _ = |iteratedDeriv 2 g t| / 2 := by
       rw [hrem]
-      norm_num [Nat.factorial]
-      rw [abs_div, abs_mul]
-      change |iteratedDeriv 2 g t| * |(1 : ℝ)| / |(2 : ℝ)| =
-        |iteratedDeriv 2 g t| / 2
-      simp
+      norm_num [Nat.factorial, abs_div]
     _ ≤ ((3 * (Real.sqrt (2 * Real.pi))⁻¹) * |y| ^ 2) / 2 := hdiv
     _ = ((3 * (Real.sqrt (2 * Real.pi))⁻¹) / 2) * |y| ^ 2 := by ring
 
@@ -3722,9 +3721,9 @@ theorem iteratedDeriv_one_affine_standardNormalCDF (a y t : ℝ) :
       y * ProbabilityTheory.gaussianPDFReal 0 1 (a + y * t) := by
   rw [show 1 = 0 + 1 by norm_num, iteratedDeriv_succ', iteratedDeriv_zero]
   have hinner : HasDerivAt (fun u : ℝ => a + y * u) y t := by
-    convert (hasDerivAt_const t a).add ((hasDerivAt_id t).const_mul y) using 1
+    convert! (hasDerivAt_const t a).add ((hasDerivAt_id t).const_mul y) using 1
     simp
-  convert ((hasDerivAt_standardNormalCDF (a + y * t)).comp t hinner).deriv using 1
+  convert! ((hasDerivAt_standardNormalCDF (a + y * t)).comp t hinner).deriv using 1
   ring
 
 theorem iteratedDeriv_two_affine_standardNormalCDF (a y t : ℝ) :
@@ -3741,10 +3740,10 @@ theorem iteratedDeriv_two_affine_standardNormalCDF (a y t : ℝ) :
     exact iteratedDeriv_one_affine_standardNormalCDF a y u
   rw [hfirst]
   have hinner : HasDerivAt (fun u : ℝ => a + y * u) y t := by
-    convert (hasDerivAt_const t a).add ((hasDerivAt_id t).const_mul y) using 1
+    convert! (hasDerivAt_const t a).add ((hasDerivAt_id t).const_mul y) using 1
     simp
   have hpdf := (hasDerivAt_standardNormalPDF (a + y * t)).comp t hinner
-  convert hpdf.const_mul y |>.deriv using 1; ring
+  convert! hpdf.const_mul y |>.deriv using 1; ring
 
 theorem iteratedDeriv_three_affine_standardNormalCDF (a y t : ℝ) :
     iteratedDeriv 3
@@ -3761,11 +3760,11 @@ theorem iteratedDeriv_three_affine_standardNormalCDF (a y t : ℝ) :
     exact iteratedDeriv_two_affine_standardNormalCDF a y u
   rw [hsecond]
   have hinner : HasDerivAt (fun u : ℝ => a + y * u) y t := by
-    convert (hasDerivAt_const t a).add ((hasDerivAt_id t).const_mul y) using 1
+    convert! (hasDerivAt_const t a).add ((hasDerivAt_id t).const_mul y) using 1
     simp
   have hpdf :=
     (hasDerivAt_standardNormalPDF_deriv (a + y * t)).comp t hinner
-  convert hpdf.const_mul (y ^ 2) |>.deriv using 1; ring
+  convert! hpdf.const_mul (y ^ 2) |>.deriv using 1; ring
 
 theorem abs_iteratedDeriv_three_affine_standardNormalCDF_le (a y t : ℝ) :
     |iteratedDeriv 3
@@ -3819,7 +3818,8 @@ theorem standardNormalCDF_quadratic_remainder (a y : ℝ) :
     contDiff_three_standardNormalCDF.comp (by fun_prop)
   obtain ⟨t, _ht, hrem⟩ :=
     taylor_mean_remainder_lagrange_iteratedDeriv
-      (f := g) (n := 2) (x₀ := 0) (x := 1) zero_lt_one hg.contDiffOn
+      (f := g) (n := 2) (x₀ := 0) (x := 1) (by norm_num) hg.contDiffOn
+  rw [uIcc_of_le (show (0 : ℝ) ≤ 1 by norm_num)] at hrem
   have hpoly := taylorWithinEval_two_affine_standardNormalCDF a y
   have hbound := abs_iteratedDeriv_three_affine_standardNormalCDF_le a y t
   have hdiv : |iteratedDeriv 3 g t| / 6 ≤
@@ -3835,11 +3835,7 @@ theorem standardNormalCDF_quadratic_remainder (a y : ℝ) :
       simp only [g, mul_one]
     _ = |iteratedDeriv 3 g t| / 6 := by
       rw [hrem]
-      norm_num [Nat.factorial]
-      rw [abs_div, abs_mul]
-      change |iteratedDeriv 3 g t| * |(1 : ℝ)| / |(6 : ℝ)| =
-        |iteratedDeriv 3 g t| / 6
-      simp
+      norm_num [Nat.factorial, abs_div]
     _ ≤ ((3 * (Real.sqrt (2 * Real.pi))⁻¹) * |y| ^ 3) / 6 := hdiv
     _ = ((3 * (Real.sqrt (2 * Real.pi))⁻¹) / 6) * |y| ^ 3 := by ring
 
@@ -4179,7 +4175,7 @@ theorem integral_standardNormalSteinCrossingSet_section_le_concentrationFunction
       rw [hint]
       have h := measureReal_Ioc_le_concentrationFunction nu
         (scale * (-v)) x
-      simpa [abs_of_neg hv] using h
+      simpa [abs_of_neg hv, sub_eq_add_neg] using! h
     · have hfun :
         (fun w => (standardNormalSteinCrossingSet x scale).indicator
           (fun _ : ℝ × ℝ => (1 : ℝ)) (w, v)) =
@@ -4380,11 +4376,11 @@ theorem integral_sq_mul_standardNormalSteinCrossingSet_leaveOneOut_le
   have hlaw2 : Integrable (fun v : ℝ => v ^ 2)
       (Measure.map (X i.1) mu) := by
     rw [integrable_map_measure (by fun_prop) (hX i.1).aemeasurable]
-    simpa only [Function.comp_apply] using hbase2
+    simpa only [Function.comp_apply] using! hbase2
   have hlaw3 : Integrable (fun v : ℝ => |v| ^ 3)
       (Measure.map (X i.1) mu) := by
     rw [integrable_map_measure (by fun_prop) (hX i.1).aemeasurable]
-    simpa only [Function.comp_apply] using hbase3
+    simpa only [Function.comp_apply] using! hbase3
   have h := integral_sq_mul_standardNormalSteinCrossingSet_comp_le
     (normalizedCenteredIidLeaveOneOut X N i) (X i.1)
     hLeave.aemeasurable (hX i.1).aemeasurable hind.symm hlaw2 hlaw3 x
@@ -4473,7 +4469,7 @@ theorem integral_standardNormalSteinCrossingSet_leaveOneOut_le
       ((hX i.1).integrable (by norm_num)).norm
   have hlaw : Integrable (fun v : ℝ => |v|) (Measure.map (X i.1) mu) := by
     rw [integrable_map_measure (by fun_prop) (hX i.1).aemeasurable]
-    simpa only [Function.comp_apply] using hbase
+    simpa only [Function.comp_apply] using! hbase
   have h := integral_standardNormalSteinCrossingSet_comp_le
     (normalizedCenteredIidLeaveOneOut X N i) (X i.1)
     hLeave.aemeasurable (hX i.1).aemeasurable hind.symm hlaw x
@@ -4576,7 +4572,7 @@ theorem integral_abs_standardNormalSteinDerivative_sum_sub_leaveOneOut_le
     (show Measurable (fun v : ℝ => |v|) by fun_prop)
   have hindAbs : IndepFun (fun omega => |Wi omega| + C)
       (fun omega => |X i.1 omega|) mu := by
-    simpa only [Wi, Function.comp_apply] using hindAbs0
+    simpa only [Wi, Function.comp_apply] using! hindAbs0
   have hprod : Integrable
       ((fun omega => |Wi omega| + C) * fun omega => |X i.1 omega|) mu :=
     hindAbs.integrable_mul hA hXiAbs
@@ -4602,7 +4598,7 @@ theorem integral_abs_standardNormalSteinDerivative_sum_sub_leaveOneOut_le
   have hLeft : Integrable (fun omega =>
       |standardNormalSteinDerivative x (W omega) -
         standardNormalSteinDerivative x (Wi omega)|) mu := by
-    simpa only [Real.norm_eq_abs] using
+    simpa only [Real.norm_eq_abs] using!
       ((integrable_standardNormalSteinDerivative_comp W hW.aemeasurable x).sub
         (integrable_standardNormalSteinDerivative_comp Wi hLeave.aemeasurable x)).norm
   have hPoint : ∀ omega,
@@ -4692,7 +4688,7 @@ theorem integrable_normalizedSummand_steinIntervalRemainder_components
     (measurable_standardNormalSteinDerivative x)
   have hindA : IndepFun (fun omega => (X i.1 omega) ^ 2)
       (fun omega => standardNormalSteinDerivative x (Wi omega)) mu := by
-    simpa only [Wi, Function.comp_apply] using hindA0
+    simpa only [Wi, Function.comp_apply] using! hindA0
   have hA0 : Integrable (fun omega => (X i.1 omega) ^ 2 *
       standardNormalSteinDerivative x (Wi omega)) mu :=
     hindA.integrable_mul hXiSq hDWi
@@ -4890,7 +4886,7 @@ theorem integral_abs_normalizedSummand_steinIntervalRemainder_le
     (show Measurable (fun v : ℝ => |v| ^ 3) by fun_prop)
   have hindCube : IndepFun (fun omega => |Wi omega| + C)
       (fun omega => |X i.1 omega| ^ 3) mu := by
-    simpa only [Wi, Function.comp_apply] using hindCube0
+    simpa only [Wi, Function.comp_apply] using! hindCube0
   have hprod : Integrable
       ((fun omega => |Wi omega| + C) *
         fun omega => |X i.1 omega| ^ 3) mu :=
@@ -6114,7 +6110,7 @@ theorem exists_quadratic_remainder_cdf_conv_scaledStandardNormal
     have harg : Measurable (fun z : ℝ => (a - z) / σ) := by fun_prop
     have hmeas := (ProbabilityTheory.measurable_gaussianPDFReal 0 1).comp harg
     refine Integrable.of_bound (by
-      simpa only [c1] using (hmeas.div_const σ).aestronglyMeasurable)
+      simpa only [c1] using! (hmeas.div_const σ).aestronglyMeasurable)
       ((Real.sqrt (2 * Real.pi))⁻¹ / σ) ?_
     exact ae_of_all kappa fun z => by
       rw [Real.norm_eq_abs, abs_div, abs_of_pos hσ,
@@ -6124,7 +6120,7 @@ theorem exists_quadratic_remainder_cdf_conv_scaledStandardNormal
     have harg : Measurable (fun z : ℝ => (a - z) / σ) := by fun_prop
     have hpdf := (ProbabilityTheory.measurable_gaussianPDFReal 0 1).comp harg
     refine Integrable.of_bound (by
-      simpa only [c2] using
+      simpa only [c2] using!
         ((harg.neg.mul hpdf).div_const (2 * σ ^ 2)).aestronglyMeasurable)
       ((2 * (Real.sqrt (2 * Real.pi))⁻¹) / |2 * σ ^ 2|) ?_
     exact ae_of_all kappa fun z => by
@@ -6387,7 +6383,7 @@ theorem abs_cdfLowerError_map_mul_standardNormal_conv_le_of_cancellations
   simpa only [cdfLowerError_eq_upper_swap] using
     abs_cdfUpperError_map_mul_standardNormal_conv_le_of_cancellations
       nu mu hσ
-      (by simpa only [cdfLowerError_eq_upper_swap] using he)
+      (by simpa only [cdfLowerError_eq_upper_swap] using! he)
       (by simpa only [cdfLowerError_eq_upper_swap] using he1)
       (by simpa only [cdfLowerError_eq_upper_swap] using he2)
       (by simpa only [cdfLowerError_eq_upper_swap] using hzero)
@@ -6480,7 +6476,7 @@ theorem abs_cdfLowerError_gaussianReal_conv_le_integral
         ∫ z, |cdfLowerError mu nu z| := by
   simpa only [cdfLowerError_eq_upper_swap] using
     abs_cdfUpperError_gaussianReal_conv_le_integral nu mu hv
-      (by simpa only [cdfLowerError_eq_upper_swap] using he) x
+      (by simpa only [cdfLowerError_eq_upper_swap] using! he) x
 
 /-- Coefficient of the preceding normalized sum in one Gaussian replacement
 step. -/
@@ -6552,7 +6548,7 @@ theorem integrable_id_map_mul_real (mu : Measure ℝ) (c : ℝ)
     (hmu1 : Integrable (fun y : ℝ => y) mu) :
     Integrable (fun y : ℝ => y) (Measure.map (fun z : ℝ => c * z) mu) := by
   rw [integrable_map_measure (by fun_prop) (by fun_prop)]
-  simpa only [Function.comp_apply] using hmu1.const_mul c
+  simpa only [Function.comp_apply] using! hmu1.const_mul c
 
 /-- The first moment of a scalar pushforward. -/
 theorem integral_id_map_mul_real (mu : Measure ℝ) (c : ℝ) :
@@ -6828,7 +6824,7 @@ theorem eLpNorm_id_conv_le (mu nu : Measure ℝ)
     eLpNorm ((fun z : ℝ × ℝ => z.1) + fun z => z.2) 3 (mu.prod nu) ≤
         eLpNorm (fun z : ℝ × ℝ => z.1) 3 (mu.prod nu) +
           eLpNorm (fun z : ℝ × ℝ => z.2) 3 (mu.prod nu) := by
-      exact eLpNorm_add_le (by fun_prop) (by fun_prop) (by norm_num)
+      exact eLpNorm_add_le (by norm_num)
     _ = _ := by
       rw [show (fun z : ℝ × ℝ => z.1) = (fun y : ℝ => y) ∘ Prod.fst by rfl,
         show (fun z : ℝ × ℝ => z.2) = (fun y : ℝ => y) ∘ Prod.snd by rfl,
@@ -6848,9 +6844,7 @@ theorem lpNorm_id_conv_le (mu nu : Measure ℝ)
     unfold Measure.conv
     rw [memLp_map_measure_iff (by fun_prop) (by fun_prop)]
     exact (hmu3.comp_fst nu).add (hnu3.comp_snd mu)
-  rw [← toReal_eLpNorm hconv.aestronglyMeasurable,
-    ← toReal_eLpNorm hmu3.aestronglyMeasurable,
-    ← toReal_eLpNorm hnu3.aestronglyMeasurable,
+  rw [← toReal_eLpNorm, ← toReal_eLpNorm, ← toReal_eLpNorm,
     ← ENNReal.toReal_add hmu3.eLpNorm_ne_top hnu3.eLpNorm_ne_top]
   exact ENNReal.toReal_mono (ENNReal.add_ne_top.2
     ⟨hmu3.eLpNorm_ne_top, hnu3.eLpNorm_ne_top⟩)
@@ -6861,10 +6855,10 @@ scalar pushforward. -/
 theorem lpNorm_id_map_mul_real (mu : Measure ℝ) (c : ℝ) :
     lpNorm (fun y : ℝ => y) 3 (Measure.map (fun z : ℝ => c * z) mu) =
       |c| * lpNorm (fun y : ℝ => y) 3 mu := by
-  rw [← toReal_eLpNorm (p := (3 : ℝ≥0∞)) (by fun_prop),
+  rw [← toReal_eLpNorm (p := (3 : ℝ≥0∞)),
     eLpNorm_map_measure (by fun_prop) (by fun_prop)]
   change (eLpNorm (c • (fun y : ℝ => y)) 3 mu).toReal = _
-  rw [eLpNorm_const_smul, ENNReal.toReal_mul, toReal_eLpNorm (by fun_prop)]
+  rw [eLpNorm_const_smul, ENNReal.toReal_mul, toReal_eLpNorm]
   simp [Real.norm_eq_abs]
 
 /-- Quantitative third-moment-root envelope for one Gaussian
@@ -8013,6 +8007,7 @@ theorem IsStandardizedThirdMomentLaw.abs_cdfUpperError_normalizedGaussianStepLaw
     rw [NumStability.HDP.Scalar.LimitTheorems.standardNormalLaw,
       ProbabilityTheory.gaussianReal_map_const_mul]
     simp only [mul_zero, mul_one, v]
+    rfl
   have hnuMapId : Integrable (fun z : ℝ => z)
       (Measure.map (fun z : ℝ => a * z) nu) :=
     integrable_id_map_mul_real nu a h.integrable_id
@@ -8028,7 +8023,7 @@ theorem IsStandardizedThirdMomentLaw.abs_cdfUpperError_normalizedGaussianStepLaw
     have hgammaAbs : Integrable (fun z : ℝ => |z|)
         (Measure.map (fun z : ℝ => a * z) gamma) := by
       simpa only [Real.norm_eq_abs] using hgammaMapId.norm
-    simpa only [cdfUpperError] using
+    simpa only [cdfUpperError] using!
       integrable_cdf_sub_cdf_of_firstMoments _ _ hnuAbs hgammaAbs
   have hgauss := abs_cdfUpperError_gaussianReal_conv_le_integral
     (Measure.map (fun z : ℝ => a * z) nu)
@@ -8674,7 +8669,7 @@ theorem integral_centeredCDF_eq_neg_integral_id
   have hswap : Integrable
       (Function.uncurry (fun x y : ℝ => centeredCDFKernel y x))
         (volume.prod mu) := by
-    simpa only [Function.uncurry_apply_pair, Function.comp_apply] using hprod.swap
+    simpa only [Function.uncurry_apply_pair, Function.comp_apply] using! hprod.swap
   rw [integral_integral_swap hswap]
   simpa only [integral_centeredCDFKernel_eq_neg] using
     (integral_neg (μ := mu) (f := fun y : ℝ => y))
@@ -8708,7 +8703,7 @@ theorem integral_id_mul_centeredCDF_eq_neg_half_secondMoment
   have hswap : Integrable
       (Function.uncurry (fun x y : ℝ =>
         x * centeredCDFKernel y x)) (volume.prod mu) := by
-    simpa only [Function.uncurry_apply_pair, Function.comp_apply] using hprod.swap
+    simpa only [Function.uncurry_apply_pair, Function.comp_apply] using! hprod.swap
   rw [integral_integral_swap hswap]
   simp_rw [integral_id_mul_centeredCDFKernel, integral_div, integral_neg]
 
@@ -8741,7 +8736,7 @@ theorem integral_abs_sq_mul_abs_centeredCDF_le
   have hswap : Integrable
       (Function.uncurry (fun x y : ℝ =>
         |x| ^ 2 * ‖centeredCDFKernel y x‖)) (volume.prod mu) := by
-    simpa only [Function.uncurry_apply_pair, Function.comp_apply] using
+    simpa only [Function.uncurry_apply_pair, Function.comp_apply] using!
       habsprod.swap
   have hright : Integrable (fun x =>
       ∫ y, |x| ^ 2 * ‖centeredCDFKernel y x‖ ∂mu) :=
@@ -8843,9 +8838,10 @@ theorem integral_abs_sq_mul_abs_cdf_sub_cdf_le
       (sq_nonneg |x|)
   have hgapMeas : AEStronglyMeasurable
       (fun x => |x| ^ 2 * |cdf mu x - cdf nu x|) :=
-    (((measurable_id.abs.pow_const 2).mul
-      (((monotone_cdf mu).measurable.sub
-        (monotone_cdf nu).measurable).abs))).aestronglyMeasurable
+    ((continuous_abs.measurable.pow_const 2).mul
+      (continuous_abs.measurable.comp
+        ((monotone_cdf mu).measurable.sub
+          (monotone_cdf nu).measurable))).aestronglyMeasurable
   have hgap : Integrable
       (fun x => |x| ^ 2 * |cdf mu x - cdf nu x|) := by
     apply (hmuW.add hnuW).mono' hgapMeas
@@ -8881,9 +8877,10 @@ theorem integrable_abs_sq_mul_abs_cdf_sub_cdf
   have hnuW : Integrable (fun x => |x| ^ 2 * |centeredCDF nu x|) := by
     simpa only [Real.norm_eq_abs, abs_mul, abs_pow] using hnuSigned.norm
   apply (hmuW.add hnuW).mono'
-  · exact (((measurable_id.abs.pow_const 2).mul
-      (((monotone_cdf mu).measurable.sub
-        (monotone_cdf nu).measurable).abs))).aestronglyMeasurable
+  · exact ((continuous_abs.measurable.pow_const 2).mul
+      (continuous_abs.measurable.comp
+        ((monotone_cdf mu).measurable.sub
+          (monotone_cdf nu).measurable))).aestronglyMeasurable
   · exact ae_of_all _ fun x => by
       rw [Real.norm_eq_abs, abs_of_nonneg
         (mul_nonneg (sq_nonneg |x|) (abs_nonneg _))]
@@ -8924,9 +8921,9 @@ theorem integral_abs_restrict_abs_ge_le_inv_sq_mul
       (fun x => (R ^ 2)⁻¹ * (|x| ^ 2 * |f x|)) :=
     hweighted.const_mul _
   have hleft : IntegrableOn (fun x => |f x|) s := by
-    apply hmajor.integrableOn.mono' hf.abs.aestronglyMeasurable
+    apply hmajor.integrableOn.mono' (continuous_abs.measurable.comp hf).aestronglyMeasurable
     refine ae_restrict_of_forall_mem hs fun x hx => ?_
-    simpa only [Real.norm_eq_abs, abs_abs] using hpoint hx
+    simpa only [Function.comp_apply, Real.norm_eq_abs, abs_abs] using! hpoint hx
   calc
     (∫ x in {x : ℝ | R ≤ |x|}, |f x|) = ∫ x in s, |f x| := rfl
     _ ≤ ∫ x in s, (R ^ 2)⁻¹ * (|x| ^ 2 * |f x|) := by
@@ -8958,7 +8955,7 @@ theorem integral_abs_cdfUpperError_restrict_abs_lt_le
     have hnu : Integrable (fun x => cdf nu x)
         (volume.restrict (Ioo (-R) R)) :=
       integrable_cdf_comp nu _ measurable_id
-    simpa only [cdfUpperError, Real.norm_eq_abs] using (hmu.sub hnu).norm
+    simpa only [cdfUpperError, Real.norm_eq_abs] using! (hmu.sub hnu).norm
   have hright : IntegrableOn
       (fun _x : ℝ => kolmogorovDistance mu nu) (Ioo (-R) R) :=
     integrableOn_const (by simp)
@@ -9207,7 +9204,7 @@ theorem fourier_centeredCDF
   have hswap : Integrable
       (Function.uncurry (fun x y : ℝ => normalizedFourierPhase w x *
         (centeredCDFKernel y x : ℂ))) (volume.prod mu) := by
-    simpa only [Function.uncurry_apply_pair, Function.comp_apply] using hprod.swap
+    simpa only [Function.uncurry_apply_pair, Function.comp_apply] using! hprod.swap
   rw [integral_integral_swap hswap]
   simp_rw [integral_normalizedFourierPhase_mul_centeredCDFKernel hw]
   have hphaseInt : Integrable (normalizedFourierPhase w) mu := by
@@ -9311,7 +9308,7 @@ theorem norm_fourier_cdf_sub_cdf_eq_charFunDiscrepancyQuotient
   have ht : -2 * Real.pi * w ≠ 0 :=
     mul_ne_zero (mul_ne_zero (by norm_num) Real.pi_ne_zero) hw
   rw [fourier_cdf_sub_cdf mu nu hmu1 hnu1 hw,
-    charFunDiscrepancyQuotient, if_neg ht, norm_div, norm_mul,
+    charFunDiscrepancyQuotient, ite_eq_right ht, norm_div, norm_mul,
     Complex.norm_real, Complex.norm_I, mul_one, Real.norm_eq_abs]
   congr 1
   rw [show -2 * Real.pi * w = -(2 * Real.pi * w) by ring, abs_neg]
@@ -9385,7 +9382,7 @@ theorem charFunDiscrepancyQuotient_uniformSmoothingKernel_conv_le
       2 * δ⁻¹ * (|t| ^ 2)⁻¹ := by
   letI : IsProbabilityMeasure (uniformSmoothingKernel δ) :=
     uniformSmoothingKernel_isProbabilityMeasure hδ
-  rw [charFunDiscrepancyQuotient, if_neg ht,
+  rw [charFunDiscrepancyQuotient, ite_eq_right ht,
     norm_charFun_uniformSmoothingKernel_conv_sub μ ν hδ]
   have htd : t * δ ≠ 0 := mul_ne_zero ht hδ.ne'
   have hsinc := abs_sinc_le_inv_abs htd
@@ -9516,11 +9513,15 @@ theorem norm_le_integral_norm_fourier
     (f : ℝ → ℂ) (hf : Integrable f) (hFourier : Integrable (𝓕 f))
     {x : ℝ} (hcont : ContinuousAt f x) :
     ‖f x‖ ≤ ∫ t : ℝ, ‖𝓕 f t‖ := by
-  rw [← hf.fourierInv_fourier_eq hFourier hcont, Real.fourierInv_eq]
-  exact (norm_integral_le_integral_norm
-    (μ := volume) (fun t : ℝ => 𝐞 (inner ℝ t x) • (𝓕 f) t)).trans_eq <| by
-      apply integral_congr_ae
-      exact ae_of_all volume fun t => Circle.norm_smul _ _
+  let g : ℝ → ℂ := fun t => 𝐞 (inner ℝ t x) • (𝓕 f) t
+  have hg : f x = ∫ t, g t := by
+    rw [← hf.fourierInv_fourier_eq hFourier hcont]
+    exact Real.fourierInv_eq (𝓕 f) x
+  have hnorm : (∫ t, ‖g t‖) = ∫ t : ℝ, ‖𝓕 f t‖ := by
+    apply integral_congr_ae
+    exact ae_of_all volume fun t => Circle.norm_smul _ _
+  rw [hg, ← hnorm]
+  exact norm_integral_le_integral_norm g
 
 /-- Fourier inversion bounds the pointwise CDF gap between two uniformly
 smoothed laws by the globally integrable, normalized characteristic-function
@@ -9854,7 +9855,7 @@ theorem integral_Icc_mul_rexp_neg_sq_div_two
   have hsubset : Ici T ⊆ Ioi (0 : ℝ) := by
     intro t ht
     exact lt_of_lt_of_le hT ht
-  have hdiff := integral_diff measurableSet_Ici hf.integrableOn hsubset
+  have hdiff := setIntegral_sdiff measurableSet_Ici hf.integrableOn hsubset
   have hset : Ioi (0 : ℝ) \ Ici T = Ioo (0 : ℝ) T := by
     ext t
     simp only [mem_diff, mem_Ioi, mem_Ici, mem_Ioo]
@@ -9989,7 +9990,7 @@ theorem IsStandardizedThirdMomentLaw.abs_cdfUpperError_normalizedGaussianStepLaw
   have hgamma3 : Integrable (fun z : ℝ => |z| ^ 3) gammaScaled :=
     integrable_abs_cube_map_mul_real gamma a integrable_standardNormal_abs_cube
   have he : Integrable (cdfUpperError nuScaled gammaScaled) := by
-    simpa only [cdfUpperError] using
+    simpa only [cdfUpperError] using!
       integrable_cdf_sub_cdf_of_firstMoments _ _ hnuAbs hgammaAbs
   have he1 : Integrable (fun z => z * cdfUpperError nuScaled gammaScaled z) := by
     have hnuC := integrable_id_mul_centeredCDF nuScaled hnu2
@@ -10354,7 +10355,7 @@ theorem norm_cexp_mul_I_sub_quadratic_le_sharp (y : ℝ) :
   let R : ℝ → ℂ := fun x =>
     f x - 1 - x * Complex.I + (((x ^ 2 : ℝ) : ℂ) / 2)
   have hf (x : ℝ) : HasDerivAt f (f x * Complex.I) x := by
-    convert
+    convert!
       ((Complex.ofRealCLM.hasDerivAt (x := x)).mul_const Complex.I).cexp
         using 1
     change Complex.exp ((x : ℂ) * Complex.I) * Complex.I =
@@ -10366,17 +10367,17 @@ theorem norm_cexp_mul_I_sub_quadratic_le_sharp (y : ℝ) :
       rw [mul_assoc, Complex.I_mul_I]
       ring
     have hone : HasDerivAt (fun z : ℝ => (z : ℂ)) 1 x := by
-      convert Complex.ofRealCLM.hasDerivAt (x := x) using 1
+      convert! Complex.ofRealCLM.hasDerivAt (x := x) using 1
     convert (hfi.sub_const Complex.I).add hone using 1
   have hR (x : ℝ) : HasDerivAt R (f1 x) x := by
     have hxi : HasDerivAt (fun z : ℝ => (z : ℂ) * Complex.I) Complex.I x := by
-      convert (Complex.ofRealCLM.hasDerivAt (x := x)).mul_const Complex.I using 1
+      convert! (Complex.ofRealCLM.hasDerivAt (x := x)).mul_const Complex.I using 1
       change Complex.I = Complex.ofRealCLM 1 * Complex.I
       rw [Complex.ofRealCLM_apply]
       norm_num
     have hx2 : HasDerivAt
         (fun z : ℝ => (((z ^ 2 : ℝ) : ℂ) / 2)) (x : ℂ) x := by
-      convert (((hasDerivAt_id x).pow 2).ofReal_comp).div_const 2 using 1
+      convert! (((hasDerivAt_id x).pow 2).ofReal_comp).div_const 2 using 1
       norm_num
     convert (((hf x).sub_const 1).sub hxi).add hx2 using 1
   have hf2cont : Continuous f2 := by
@@ -10554,6 +10555,7 @@ theorem norm_integral_cexp_mul_I_sub_quadratic_le
     _ = 4 * |u| ^ 3 * ∫ ω, |X ω| ^ 3 ∂μ := by
       rw [integral_const_mul]
 
+set_option maxHeartbeats 800000 in
 /-- A centered unit-second-moment characteristic function differs from its
 quadratic Taylor polynomial by at most one sixth of the cubic third-moment
 term. This is the sharp Taylor input for the Berry--Esseen chain. -/
@@ -11204,9 +11206,13 @@ theorem abs_rexp_neg_sub_one_add_le_half_sq {x : ℝ} (hx : 0 ≤ x) :
   let R : ℝ → ℝ := fun z => Real.exp (-z) - 1 + z
   let d : ℝ → ℝ := fun z => 1 - Real.exp (-z)
   have hR (z : ℝ) : HasDerivAt R (d z) z := by
-    have he := (Real.hasDerivAt_exp (-z)).comp z (hasDerivAt_neg z)
-    convert (he.sub_const 1).add (hasDerivAt_id z) using 1
-    dsimp only [R, d]; ring
+    have he : HasDerivAt (fun w : ℝ => Real.exp (-w)) (Real.exp (-z) * -1) z :=
+      (Real.hasDerivAt_exp (-z)).comp z (hasDerivAt_neg z)
+    have hs : HasDerivAt R (Real.exp (-z) * -1 + 1) z :=
+      (he.sub_const 1).add (hasDerivAt_id z)
+    convert hs using 1
+    dsimp only [d]
+    ring
   have hdcont : Continuous d := by
     dsimp only [d]
     fun_prop
@@ -11416,7 +11422,7 @@ theorem charFunDiscrepancyQuotient_normalizedCenteredIidSum_le
   by_cases ht0 : t = 0
   · subst t
     simp [charFunDiscrepancyQuotient]
-  · rw [charFunDiscrepancyQuotient, if_neg ht0]
+  · rw [charFunDiscrepancyQuotient, ite_eq_right ht0]
     exact div_le_div_of_nonneg_right
       (norm_charFun_normalizedCenteredIidSum_sub_standardNormalLaw_le
         X hX hIndep hIdent hMean hSecond N ht)
@@ -12392,7 +12398,7 @@ theorem charFunDiscrepancyQuotient_normalizedCenteredIidSum_le_damped
   by_cases ht0 : t = 0
   · subst t
     simp [charFunDiscrepancyQuotient]
-  · rw [charFunDiscrepancyQuotient, if_neg ht0]
+  · rw [charFunDiscrepancyQuotient, ite_eq_right ht0]
     exact div_le_div_of_nonneg_right
       (norm_charFun_normalizedCenteredIidSum_sub_standardNormalLaw_le_damped
         X hX hIndep hIdent hMean hSecond N ht hsmall)
@@ -12478,7 +12484,7 @@ theorem charFunDiscrepancyQuotient_normalizedCenteredIidSum_le_damped_sharp
   by_cases ht0 : t = 0
   · subst t
     simp [charFunDiscrepancyQuotient]
-  · rw [charFunDiscrepancyQuotient, if_neg ht0]
+  · rw [charFunDiscrepancyQuotient, ite_eq_right ht0]
     exact div_le_div_of_nonneg_right
       (norm_charFun_normalizedCenteredIidSum_sub_standardNormalLaw_le_damped_sharp
         X hX hIndep hIdent hMean hSecond N ht hsmall)
@@ -12624,7 +12630,7 @@ theorem charFunDiscrepancyQuotient_normalizedCenteredIidSum_le_damped_tunable
   by_cases ht0 : t = 0
   · subst t
     simp [charFunDiscrepancyQuotient]
-  · rw [charFunDiscrepancyQuotient, if_neg ht0]
+  · rw [charFunDiscrepancyQuotient, ite_eq_right ht0]
     exact div_le_div_of_nonneg_right
       (norm_charFun_normalizedCenteredIidSum_sub_standardNormalLaw_le_damped_tunable
         X hX hIndep hIdent hMean hSecond N hc ht hsmall)
@@ -14144,7 +14150,7 @@ theorem integrable_scaledStandardNormal_id (σ : ℝ) :
       (Measure.map (fun z : ℝ => σ * z)
         NumStability.HDP.Scalar.LimitTheorems.standardNormalLaw) := by
   rw [integrable_map_measure (by fun_prop) (by fun_prop)]
-  simpa only [Function.comp_apply] using integrable_standardNormal_id.const_mul σ
+  exact integrable_standardNormal_id.const_mul σ
 
 theorem integrable_abs_scaledStandardNormal (σ : ℝ) :
     Integrable (fun y : ℝ => |y|)
@@ -14585,7 +14591,7 @@ theorem kolmogorovDistance_normalizedCenteredIidSum_succ_le_replacement_markov
   have hlast3 : Integrable (fun y : ℝ => |y| ^ 3) lastLaw := by
     dsimp only [lastLaw]
     rw [integrable_map_measure (by fun_prop) (hX (N + 1)).aemeasurable]
-    simpa only [Function.comp_apply, Real.norm_eq_abs] using
+    simpa only [Real.norm_eq_abs] using!
       (hX (N + 1)).integrable_norm_pow (by norm_num)
   have hlastMean : (∫ y, y ∂lastLaw) = 0 := by
     dsimp only [lastLaw]
@@ -14659,7 +14665,7 @@ theorem kolmogorovDistance_normalizedCenteredIidSum_succ_le_replacement_markov_h
   have hlast3 : Integrable (fun y : ℝ => |y| ^ 3) lastLaw := by
     dsimp only [lastLaw]
     rw [integrable_map_measure (by fun_prop) (hX (N + 1)).aemeasurable]
-    simpa only [Function.comp_apply, Real.norm_eq_abs] using
+    simpa only [Real.norm_eq_abs] using!
       (hX (N + 1)).integrable_norm_pow (by norm_num)
   have hlastMean : (∫ y, y ∂lastLaw) = 0 := by
     dsimp only [lastLaw]
@@ -14946,8 +14952,8 @@ theorem prawitzCotFactor_neg (t : ℝ) :
   by_cases ht : t = 0
   · subst t
     simp [prawitzCotFactor]
-  · rw [prawitzCotFactor, prawitzCotFactor, if_neg ht,
-      if_neg (neg_ne_zero.mpr ht), Real.cot_eq_cos_div_sin,
+  · rw [prawitzCotFactor, prawitzCotFactor, ite_eq_right ht,
+      ite_eq_right (neg_ne_zero.mpr ht), Real.cot_eq_cos_div_sin,
       Real.cot_eq_cos_div_sin]
     have harg : Real.pi * -t = -(Real.pi * t) := by ring
     rw [harg, Real.cos_neg, Real.sin_neg]
@@ -15012,7 +15018,7 @@ theorem prawitzCotFactor_eq_one_add_mul_tsum
       ∑' n : ℕ,
         (1 / (u - ((n : ℝ) + 1)) + 1 / (u + ((n : ℝ) + 1))) := by
   have h := real_cot_series_rep hu0 hu1
-  rw [prawitzCotFactor, if_neg hu0.ne']
+  rw [prawitzCotFactor, ite_eq_right hu0.ne']
   rw [show Real.pi * u * Real.cot (Real.pi * u) =
     u * (Real.pi * Real.cot (Real.pi * u)) by ring]
   rw [eq_add_of_sub_eq h]
@@ -15257,11 +15263,11 @@ theorem centeredHalfLineStep_le_prawitzVaalerMajorant (x : ℝ) :
     centeredHalfLineStep x ≤ prawitzVaalerMajorant x := by
   by_cases hxpos : 0 < x
   · rw [centeredHalfLineStep, prawitzVaalerMajorant,
-      if_pos hxpos, if_neg (not_lt_of_ge hxpos.le)]
+      ite_eq_left hxpos, ite_eq_right (not_lt_of_ge hxpos.le)]
     linarith [prawitzVaalerPositiveRemainder_nonneg hxpos]
   · by_cases hxneg : x < 0
     · rw [centeredHalfLineStep, prawitzVaalerMajorant,
-        if_neg hxpos, if_pos hxneg, if_pos hxneg]
+        ite_eq_right hxpos, ite_eq_left hxneg, ite_eq_left hxneg]
       linarith [prawitzVaalerNegativeRemainder_nonneg (neg_pos.mpr hxneg)]
     · have hx : x = 0 := by linarith
       subst x
@@ -15287,7 +15293,7 @@ theorem abs_one_sub_mul_prawitzCotFactor_le_two
     nlinarith [mul_pos Real.pi_pos (sub_pos.mpr hu1)]
   have hSin : 0 < Real.sin (Real.pi * u) :=
     Real.sin_pos_of_pos_of_lt_pi hArg0 hArgPi
-  rw [prawitzCotFactor, if_neg hu0', Real.cot_eq_cos_div_sin]
+  rw [prawitzCotFactor, ite_eq_right hu0', Real.cot_eq_cos_div_sin]
   have hFormula :
       |(1 - u) * (Real.pi * u *
           (Real.cos (Real.pi * u) / Real.sin (Real.pi * u)))| =
@@ -15364,12 +15370,12 @@ theorem prawitzSmoothingFilter_neg (t : ℝ) :
       (starRingEnd ℂ) (prawitzSmoothingFilter t) := by
   by_cases ht : |t| < 1
   · rw [prawitzSmoothingFilter, prawitzSmoothingFilter,
-      if_pos ht, if_pos (by simpa only [abs_neg] using ht),
+      ite_eq_left ht, ite_eq_left (by simpa only [abs_neg] using ht),
       abs_neg, prawitzCotFactor_neg]
     apply Complex.ext <;> simp
   · have ht' : ¬ |-t| < 1 := by simpa only [abs_neg] using ht
     rw [prawitzSmoothingFilter, prawitzSmoothingFilter,
-      if_neg ht, if_neg ht']
+      ite_eq_right ht, ite_eq_right ht']
     simp
 
 theorem measurable_prawitzSmoothingFilter :
@@ -15392,7 +15398,7 @@ theorem prawitzSmoothingFilter_re_of_mem_Ico
     {u : ℝ} (hu0 : 0 ≤ u) (hu1 : u < 1) :
     (prawitzSmoothingFilter u).re =
       (1 - u) * prawitzCotFactor u + u := by
-  rw [prawitzSmoothingFilter, if_pos (by simpa [abs_of_nonneg hu0] using hu1),
+  rw [prawitzSmoothingFilter, ite_eq_left (by simpa [abs_of_nonneg hu0] using hu1),
     abs_of_nonneg hu0]
   simp
 
@@ -15401,7 +15407,7 @@ theorem prawitzSmoothingFilter_im_of_mem_Ico
     {u : ℝ} (hu0 : 0 ≤ u) (hu1 : u < 1) :
     (prawitzSmoothingFilter u).im =
       -((1 - u) * Real.pi * u) := by
-  rw [prawitzSmoothingFilter, if_pos (by simpa [abs_of_nonneg hu0] using hu1),
+  rw [prawitzSmoothingFilter, ite_eq_left (by simpa [abs_of_nonneg hu0] using hu1),
     abs_of_nonneg hu0]
   simp
 
@@ -15441,7 +15447,7 @@ theorem prawitzCotFactor_nonneg_of_mem_Ioc_half
     nlinarith [Real.pi_pos]
   have hcos : 0 ≤ Real.cos (Real.pi * u) :=
     Real.cos_nonneg_of_neg_pi_div_two_le_of_le (by linarith [Real.pi_pos]) hxHalf
-  rw [prawitzCotFactor, if_neg hu0.ne', Real.cot_eq_cos_div_sin]
+  rw [prawitzCotFactor, ite_eq_right hu0.ne', Real.cot_eq_cos_div_sin]
   positivity
 
 /-- The positive first-half cotangent factor is at most its removable value
@@ -15454,7 +15460,7 @@ theorem prawitzCotFactor_le_one_of_mem_Ioo_half
     nlinarith [Real.pi_pos]
   have htanPos := Real.tan_pos_of_pos_of_lt_pi_div_two hx0 hxHalf
   have htan := Real.le_tan hx0.le hxHalf
-  rw [prawitzCotFactor, if_neg hu0.ne', ← Real.tan_inv_eq_cot,
+  rw [prawitzCotFactor, ite_eq_right hu0.ne', ← Real.tan_inv_eq_cot,
     ← div_eq_mul_inv, div_le_one htanPos]
   exact htan
 
@@ -15464,7 +15470,7 @@ theorem prawitzCotFactor_le_one_of_mem_Ioc_half
     {u : ℝ} (hu0 : 0 < u) (huHalf : u ≤ 1 / 2) :
     prawitzCotFactor u ≤ 1 := by
   rcases huHalf.eq_or_lt with rfl | huHalf
-  · rw [prawitzCotFactor, if_neg (by norm_num : (1 / 2 : ℝ) ≠ 0)]
+  · rw [prawitzCotFactor, ite_eq_right (by norm_num : (1 / 2 : ℝ) ≠ 0)]
     rw [show Real.pi * (1 / 2 : ℝ) = Real.pi / 2 by ring,
       Real.cot_eq_cos_div_sin]
     simp
@@ -15486,7 +15492,7 @@ theorem cos_pi_mul_le_prawitzCotFactor_of_mem_Ioc_half
       (by linarith [Real.pi_pos]) hxHalf
   have hsinx : Real.sin (Real.pi * u) ≤ Real.pi * u :=
     Real.sin_le hx0.le
-  rw [prawitzCotFactor, if_neg hu0.ne', Real.cot_eq_cos_div_sin]
+  rw [prawitzCotFactor, ite_eq_right hu0.ne', Real.cot_eq_cos_div_sin]
   rw [show Real.pi * u *
       (Real.cos (Real.pi * u) / Real.sin (Real.pi * u)) =
       (Real.pi * u * Real.cos (Real.pi * u)) /
@@ -15510,7 +15516,7 @@ theorem prawitzCotFactor_nonpos_of_half_le
     Real.sin_pos_of_pos_of_lt_pi hx0 hxPi
   have hcos : Real.cos (Real.pi * u) ≤ 0 :=
     Real.cos_nonpos_of_pi_div_two_le_of_le hxHalf (by linarith [Real.pi_pos])
-  rw [prawitzCotFactor, if_neg hu0.ne', Real.cot_eq_cos_div_sin]
+  rw [prawitzCotFactor, ite_eq_right hu0.ne', Real.cot_eq_cos_div_sin]
   exact mul_nonpos_of_nonneg_of_nonpos hx0.le
     (div_nonpos_of_nonpos_of_nonneg hcos hsin.le)
 
@@ -15520,7 +15526,7 @@ theorem one_sub_mul_prawitzCotFactor_eq
     (1 - u) * prawitzCotFactor u =
       -u * prawitzCotFactor (1 - u) := by
   have hOne : 1 - u ≠ 0 := sub_ne_zero.mpr hu1.ne'
-  rw [prawitzCotFactor, if_neg hu0.ne', prawitzCotFactor, if_neg hOne]
+  rw [prawitzCotFactor, ite_eq_right hu0.ne', prawitzCotFactor, ite_eq_right hOne]
   have hcot : Real.cot (Real.pi * (1 - u)) =
       -Real.cot (Real.pi * u) := by
     rw [show Real.pi * (1 - u) = Real.pi - Real.pi * u by ring,
@@ -15680,7 +15686,7 @@ theorem norm_prawitzSmoothingFilter_le_seven
     {u : ℝ} (hu0 : 0 ≤ u) (hu1 : u < 1) :
     ‖prawitzSmoothingFilter u‖ ≤ 7 := by
   have habs : |u| = u := abs_of_nonneg hu0
-  rw [prawitzSmoothingFilter, if_pos (by simpa [habs] using hu1), habs]
+  rw [prawitzSmoothingFilter, ite_eq_left (by simpa [habs] using hu1), habs]
   let a : ℝ := (1 - u) * prawitzCotFactor u + u
   let b : ℝ := (1 - u) * Real.pi * u
   have ha : |a| ≤ 3 := by
@@ -15717,7 +15723,7 @@ theorem abs_im_prawitzSmoothingFilter_le
     {u : ℝ} (hu0 : 0 ≤ u) (hu1 : u < 1) :
     |(prawitzSmoothingFilter u).im| ≤ Real.pi * u := by
   have habs : |u| = u := abs_of_nonneg hu0
-  rw [prawitzSmoothingFilter, if_pos (by simpa [habs] using hu1), habs]
+  rw [prawitzSmoothingFilter, ite_eq_left (by simpa [habs] using hu1), habs]
   simp only [Complex.sub_im, Complex.ofReal_im, Complex.mul_im,
     Complex.ofReal_re, Complex.I_im, Complex.I_re, zero_mul, mul_one,
     zero_sub, abs_neg, add_zero]
@@ -16230,10 +16236,9 @@ theorem prawitzInversion_charFun_dirac_translate (T x y : ℝ) :
       prawitzInversion T
         (MeasureTheory.charFun (Measure.dirac (y - x))) 0 := by
   unfold prawitzInversion
-  congr 1
-  apply integral_congr_ae
-  exact ae_of_all _ fun t =>
-    symmetricPrawitzPVIntegrand_charFun_dirac_translate T x y t
+  exact congrArg (fun z : ℂ => (Complex.I / (2 * Real.pi : ℝ)) * z)
+    (integral_congr_ae (ae_of_all _ fun t =>
+      symmetricPrawitzPVIntegrand_charFun_dirac_translate T x y t))
 
 /-- The deterministic Prawitz point kernel, normalized so its argument is the
 displacement from the CDF evaluation point. -/
@@ -16389,7 +16394,7 @@ theorem prawitzUnitPointIntegrand_eq_explicit
   simp only [mul_zero, neg_zero, Complex.ofReal_zero, zero_mul,
     Complex.exp_zero, one_mul]
   rw [prawitzSmoothingFilter,
-    if_pos (by simpa [abs_of_pos hu0] using hu1), abs_of_pos hu0,
+    ite_eq_left (by simpa [abs_of_pos hu0] using hu1), abs_of_pos hu0,
     Complex.exp_ofReal_mul_I]
   simp only [Complex.mul_im, Complex.sub_re, Complex.ofReal_re,
     Complex.mul_re, Complex.I_re, mul_zero, Complex.I_im, mul_one,
@@ -16414,7 +16419,7 @@ theorem prawitzUnitPointIntegrand_neg_two_pi_eq
   rw [prawitzUnitPointIntegrand_eq_explicit (-2 * Real.pi * x) hu0 hu1]
   rw [show -2 * Real.pi * x * u = -(2 * Real.pi * x * u) by ring,
     Real.cos_neg, Real.sin_neg]
-  rw [prawitzCotFactor, if_neg hu0.ne']
+  rw [prawitzCotFactor, ite_eq_right hu0.ne']
   unfold prawitzCotangentSineIntegrand
   field_simp [Real.pi_ne_zero, hu0.ne']
   ring
@@ -16608,7 +16613,7 @@ theorem summable_integral_norm_prawitzCotSeriesTerm (x : ℝ) :
       ∫ u in Icc (0 : ℝ) 1, ‖prawitzCotSeriesTerm x n u‖) := by
   have hs : Summable (fun n : ℕ => 4 / ((n : ℝ) + 1) ^ 2) := by
     have h := (summable_prawitzInverseSquareTail (0 : ℝ)).mul_left 4
-    simpa using h
+    simpa only [zero_add, div_eq_mul_inv, one_mul] using h
   exact Summable.of_nonneg_of_le
     (fun n => integral_nonneg fun _ => norm_nonneg _)
     (fun n => integral_norm_prawitzCotSeriesTerm_le x n) hs
@@ -16723,7 +16728,7 @@ theorem symmetricPrawitzPVIntegrand_charFun_dirac_zero
     simp
   have him : (prawitzSmoothingFilter u).im =
       -(1 - u) * Real.pi * u := by
-    rw [prawitzSmoothingFilter, if_pos (by simpa [abs_of_pos hu0] using hu1)]
+    rw [prawitzSmoothingFilter, ite_eq_left (by simpa [abs_of_pos hu0] using hu1)]
     simp only [abs_of_pos hu0, Complex.sub_im, Complex.ofReal_im,
       Complex.mul_im, Complex.ofReal_re, Complex.I_im, Complex.I_re,
       zero_mul, mul_one, add_zero, zero_sub]
@@ -16765,7 +16770,7 @@ theorem integral_symmetricPrawitzPVIntegrand_charFun_dirac_zero :
         _ = (∫ _u : ℝ in 0..1, (1 : ℝ)) -
             (∫ u : ℝ in 0..1, u) :=
           intervalIntegral.integral_sub
-            intervalIntegral.intervalIntegrable_const
+            intervalIntegrable_const
             intervalIntegral.intervalIntegrable_id
         _ = (1 : ℝ) - 1 / 2 := by
           rw [integral_one, integral_id]
@@ -16909,7 +16914,7 @@ theorem tendsto_integral_sin_mul_atTop_of_integrable
   · funext w
     simp only [Function.comp_apply]
     have hInt : Integrable (fun v : ℝ => 𝐞 (-(v * w)) • fc v) := by
-      simpa only [real_inner_comm] using
+      simpa only [real_inner_comm] using!
         ((Real.fourierIntegral_convergent_iff w).2 hfc)
     change (∫ v : ℝ, Real.sin (2 * Real.pi * v * w) * f v) =
       -RCLike.im (∫ v : ℝ, 𝐞 (-(v * w)) • fc v)
@@ -17077,7 +17082,7 @@ theorem tendsto_tsum_integral_prawitzCotSeriesTerm_atTop :
       atTop (𝓝 0) := by
   have hs : Summable (fun n : ℕ => 4 / ((n : ℝ) + 1) ^ 2) := by
     have h := (summable_prawitzInverseSquareTail (0 : ℝ)).mul_left 4
-    simpa using h
+    simpa only [zero_add, div_eq_mul_inv, one_mul] using h
   have h := tendsto_tsum_of_dominated_convergence hs
     tendsto_integral_prawitzCotSeriesTerm_atTop
     (Eventually.of_forall fun x n => norm_integral_prawitzCotSeriesTerm_le x n)
@@ -17116,9 +17121,10 @@ theorem integral_two_mul_one_sub_mul_cos
   have hF (u : ℝ) :
       HasDerivAt F (2 * (1 - u) * Real.cos (z * u)) u := by
     have hlin : HasDerivAt (fun v : ℝ => 1 - v) (-1) u := by
-      convert (hasDerivAt_const u 1).sub (hasDerivAt_id u) using 1; ring
+      simpa only [zero_sub] using!
+        (hasDerivAt_const u (1 : ℝ)).sub (hasDerivAt_id u)
     have harg : HasDerivAt (fun v : ℝ => z * v) z u :=
-      by convert (hasDerivAt_id u).const_mul z using 1; simp
+      by simpa only [mul_one] using! (hasDerivAt_id u).const_mul z
     have hsin : HasDerivAt (fun v : ℝ => Real.sin (z * v))
         (Real.cos (z * u) * z) u :=
       (Real.hasDerivAt_sin (z * u)).comp u harg
@@ -17126,8 +17132,9 @@ theorem integral_two_mul_one_sub_mul_cos
         (-Real.sin (z * u) * z) u :=
       (Real.hasDerivAt_cos (z * u)).comp u harg
     have h := ((hlin.mul hsin).div_const z).sub (hcos.div_const (z ^ 2))
-    convert h.const_mul 2 using 1
-    dsimp only [F]; field_simp [hz]; ring
+    convert! h.const_mul 2 using 1
+    field_simp [hz]
+    ring
   have hInt : IntervalIntegrable
       (fun u : ℝ => 2 * (1 - u) * Real.cos (z * u)) volume 0 1 :=
     (by fun_prop : Continuous fun u : ℝ =>
@@ -17290,10 +17297,9 @@ theorem prawitzCotangentSineIntegrand_add_one_sub (x : ℝ) {u : ℝ}
           Real.cos (2 * Real.pi * x * u + Real.pi * u) := by
     rw [Real.two_mul_cos_mul_cos]
     rw [show Real.pi * u - (2 * Real.pi * x * u + Real.pi * u) =
-        -(2 * Real.pi * x * u) by ring,
-      Real.cos_neg]
-    congr 1
-    ring_nf
+        -(2 * Real.pi * x * u) by ring, Real.cos_neg,
+      show Real.pi * u + (2 * Real.pi * x * u + Real.pi * u) =
+        2 * Real.pi * (x + 1) * u by ring]
   rw [hcos, ← mul_sub, htrig]
   simp only [div_eq_mul_inv]
   ring_nf
@@ -17387,7 +17393,7 @@ theorem integral_prawitzCotangentSineIntegrand_one :
     calc
       _ = (∫ _u : ℝ in 0..1, (1 : ℝ)) - ∫ u : ℝ in 0..1, u := by
         rw [intervalIntegral.integral_sub
-          intervalIntegral.intervalIntegrable_const
+          intervalIntegrable_const
           intervalIntegral.intervalIntegrable_id]
       _ = 1 / 2 := by rw [integral_one, integral_id]; norm_num
   rw [hone, integral_one_sub_mul_cos
@@ -17452,7 +17458,7 @@ theorem tendsto_integral_cos_mul_atTop_of_integrable
   funext w
   simp only [Function.comp_apply]
   have hInt : Integrable (fun v : ℝ => 𝐞 (-(v * w)) • fc v) := by
-    simpa only [real_inner_comm] using
+    simpa only [real_inner_comm] using!
       ((Real.fourierIntegral_convergent_iff w).2 hfc)
   change (∫ v : ℝ, Real.cos (2 * Real.pi * v * w) * f v) =
     RCLike.re (∫ v : ℝ, 𝐞 (-(v * w)) • fc v)
@@ -17644,7 +17650,7 @@ theorem tendsto_integral_prawitzCotBaseIntegrand_add_sub_atTop (x : ℝ) :
           funext u
           by_cases hu : u ∈ Icc (0 : ℝ) 1 <;> simp [hu]]
     rw [integral_indicator measurableSet_Icc]
-  simpa only [integral_Icc_eq_integral_Ioc,
+  simpa only [Function.comp_apply, id_eq, integral_Icc_eq_integral_Ioc,
     ← intervalIntegral.integral_of_le (by norm_num : (0 : ℝ) ≤ 1)] using hset.symm
 
 /-- The removable base integral converges to one half along the positive
@@ -17742,8 +17748,9 @@ theorem continuousAt_prawitzInverseSquareTail_zero :
       simpa using htailOne
     exact ContinuousAt.comp' (f := fun x : ℝ => x + 1) htailOne' hadd
   have hinv : ContinuousAt (fun x : ℝ => 1 / (x + 1) ^ 2) 0 := by
+    have hne : ((0 : ℝ) + 1) ^ 2 ≠ 0 := by norm_num
     exact continuousAt_const.div
-      ((continuousAt_id.add continuousAt_const).pow 2) (by norm_num)
+      ((continuousAt_id.add continuousAt_const).pow 2) hne
   rw [show prawitzInverseSquareTail = fun x : ℝ =>
       1 / (x + 1) ^ 2 + prawitzInverseSquareTail (x + 1) by
     funext x
@@ -17915,10 +17922,10 @@ theorem prawitzPointKernel_add_neg (z : ℝ) :
       if z = 0 then 1 else 2 * (1 - Real.cos z) / z ^ 2 := by
   by_cases hz : z = 0
   · subst z
-    rw [if_pos rfl, neg_zero, prawitzPointKernel_zero]
+    rw [ite_eq_left rfl, neg_zero, prawitzPointKernel_zero]
     field_simp
     norm_num
-  · rw [if_neg hz, prawitzPointKernel_eq_integral_unitPointIntegrand,
+  · rw [ite_eq_right hz, prawitzPointKernel_eq_integral_unitPointIntegrand,
       prawitzPointKernel_eq_integral_unitPointIntegrand]
     rw [← MeasureTheory.integral_add
       (integrableOn_prawitzUnitPointIntegrand z)
@@ -17957,7 +17964,7 @@ theorem prawitzVaalerPositiveRemainder_add_negative_eq_pointKernel
       2 * (prawitzPointKernel 1 (-2 * Real.pi * x) +
         prawitzPointKernel 1 (2 * Real.pi * x)) := by
   have hkernel := prawitzPointKernel_add_neg (-2 * Real.pi * x)
-  rw [if_neg (by positivity : -2 * Real.pi * x ≠ 0)] at hkernel
+  rw [ite_eq_right (by positivity : -2 * Real.pi * x ≠ 0)] at hkernel
   rw [show -(-2 * Real.pi * x) = 2 * Real.pi * x by ring] at hkernel
   rw [hkernel]
   rw [show Real.cos (-2 * Real.pi * x) = Real.cos (2 * (Real.pi * x)) by
@@ -17988,10 +17995,10 @@ theorem prawitzVaalerMajorant_eq_pointKernel_of_positive
     prawitzVaalerMajorant x =
       2 * prawitzPointKernel 1 (-2 * Real.pi * x) := by
   by_cases hxpos : 0 < x
-  · rw [prawitzVaalerMajorant, if_pos hxpos]
+  · rw [prawitzVaalerMajorant, ite_eq_left hxpos]
     linarith [hpos x hxpos]
   · by_cases hxneg : x < 0
-    · rw [prawitzVaalerMajorant, if_neg hxpos, if_pos hxneg]
+    · rw [prawitzVaalerMajorant, ite_eq_right hxpos, ite_eq_left hxneg]
       have hy : 0 < -x := neg_pos.mpr hxneg
       have hneg := prawitzVaalerNegativeRemainder_eq_pointKernel_of_positive
         hy (hpos (-x) hy)
@@ -18042,14 +18049,14 @@ theorem centeredHalfLineStep_scaled_eq_cdfKernel
       have hnum : 0 ≤ -T * (y - x) :=
         mul_nonneg_of_nonpos_of_nonpos (by linarith) (sub_nonpos.mpr hy)
       exact not_lt.mpr (div_nonneg hnum (by positivity))
-    rw [centeredHalfLineStep, if_neg harg]
+    rw [centeredHalfLineStep, ite_eq_right harg]
     simp [hy]
     norm_num
   · have hy' : x < y := lt_of_not_ge hy
     have harg : -T * (y - x) / (2 * Real.pi) < 0 := by
       exact div_neg_of_neg_of_pos
         (mul_neg_of_neg_of_pos (by linarith) (sub_pos.mpr hy')) (by positivity)
-    rw [centeredHalfLineStep, if_pos harg]
+    rw [centeredHalfLineStep, ite_eq_left harg]
     simp [hy]
 
 /-- The exact Prawitz point kernel majorizes the centered lower-ray
@@ -18396,9 +18403,8 @@ theorem integrable_prod_prawitzDiracPairedIntegrand
   · exact ae_of_all mu fun y => by
       have hDirac : Integrable (fun z : ℝ => |z|) (Measure.dirac y) :=
         integrable_dirac (by simp)
-      simpa only [prawitzDiracPairedIntegrand] using
-        integrableOn_symmetricPrawitzPVIntegrand_charFun
-          (Measure.dirac y) hDirac hT x
+      exact integrableOn_symmetricPrawitzPVIntegrand_charFun
+        (Measure.dirac y) hDirac hT x
   · let B : ℝ → ℝ := fun y =>
       T * (2 * (7 * (|x| + |y|) + Real.pi / T))
     have hB : Integrable B mu := by
@@ -18420,9 +18426,8 @@ theorem integrable_prod_prawitzDiracPairedIntegrand
         (volume.restrict (Icc 0 T)) := by
       have hDirac : Integrable (fun z : ℝ => |z|) (Measure.dirac y) :=
         integrable_dirac (by simp)
-      simpa only [prawitzDiracPairedIntegrand] using
-        integrableOn_symmetricPrawitzPVIntegrand_charFun
-          (Measure.dirac y) hDirac hT x
+      exact integrableOn_symmetricPrawitzPVIntegrand_charFun
+        (Measure.dirac y) hDirac hT x
     have hConst : Integrable
         (fun _t : ℝ => 2 * (7 * (|x| + |y|) + Real.pi / T))
         (volume.restrict (Icc 0 T)) := integrable_const _
@@ -18596,9 +18601,8 @@ theorem integral_prawitzInversion_charFun_dirac
     _ = (Complex.I / (2 * Real.pi : ℝ)) *
         ∫ t, symmetricPrawitzPVIntegrand T
           (MeasureTheory.charFun mu) x t ∂(volume.restrict (Icc 0 T)) := by
-      congr 1
-      apply integral_congr_ae
-      exact ae_of_all _ fun t => integral_prawitzDiracPairedIntegrand mu T x t
+      exact congrArg (fun v : ℂ => (Complex.I / (2 * Real.pi : ℝ)) * v)
+        (integral_congr_ae (ae_of_all _ (integral_prawitzDiracPairedIntegrand mu T x)))
 
 /-- The forward Prawitz point-kernel expectation is the real part of the
 Prawitz inversion of the law. -/
@@ -18759,7 +18763,7 @@ theorem tendsto_truncatedPrawitzInversion_of_integrableOn
       · rintro ⟨hte, htT⟩
         exact ⟨⟨hepsilon.le.trans hte, htT⟩,
           fun ht => (ht.2.trans_le hte).false⟩
-    rw [← hdiff, integral_diff measurableSet_Ico hInt hsub]
+    rw [← hdiff, setIntegral_sdiff measurableSet_Ico hInt hsub]
     rw [setIntegral_indicator measurableSet_Icc,
       inter_eq_left.mpr hsub]
   simpa only [truncatedPrawitzInversion, prawitzInversion, g] using
@@ -18826,7 +18830,7 @@ theorem norm_prawitzPVIntegrand_charFun_sub_eq
     ring
   rw [hEq, norm_div, norm_mul, norm_mul,
     Complex.norm_exp_ofReal_mul_I, one_mul, Complex.norm_real,
-    Real.norm_eq_abs, charFunDiscrepancyQuotient, if_neg ht]
+    Real.norm_eq_abs, charFunDiscrepancyQuotient, ite_eq_right ht]
   ring
 
 /-- The scaled Prawitz filter retains the uniform unit-window bound throughout
@@ -19163,7 +19167,7 @@ theorem integral_norm_scaledPrawitzSmoothingFilter_mul_discrepancy_le_twoCutoff
   have hgStrong : StronglyMeasurable g := by
     dsimp only [g]
     exact ((measurable_scaledPrawitzSmoothingFilter T).norm.mul
-      (measurable_const.div measurable_abs)).stronglyMeasurable
+      (measurable_const.div continuous_abs.measurable)).stronglyMeasurable
   have hgTail : IntegrableOn g (Ioc T₀ T) := by
     have hconst : IntegrableOn (fun _ : ℝ => 14 / T₀) (Ioc T₀ T) :=
       integrableOn_const measure_Ioc_lt_top.ne
@@ -19411,7 +19415,7 @@ theorem integral_norm_prawitzSmoothingFilter_div_le_endpoint
         have hu0 : u ≠ 0 := ne_of_gt (ha.trans_le hu.1)
         field_simp
       rw [hcongr, intervalIntegral.integral_const_mul,
-        intervalIntegral.integral_sub hinv intervalIntegral.intervalIntegrable_const,
+        intervalIntegral.integral_sub hinv intervalIntegrable_const,
         integral_one_div_of_pos ha zero_lt_one,
         integral_one]
     _ = _ := rfl
@@ -19533,7 +19537,7 @@ theorem norm_prawitzInversion_charFun_sub_le_integral_discrepancy
   have hnu := integrableOn_symmetricPrawitzPVIntegrand_charFun
     nu hnu1 hT x
   have hd : IntegrableOn d (Icc 0 T) := by
-    simpa only [d] using hmu.sub hnu
+    simpa only [d] using! hmu.sub hnu
   have hq : IntegrableOn q (Icc 0 T) := by
     simpa only [q] using
       integrableOn_norm_scaledPrawitzSmoothingFilter_mul_discrepancy
@@ -19860,6 +19864,7 @@ theorem sincFourthKernel_rightShiftedMoment_le :
               rw [Real.norm_eq_abs]))).norm hInt
       intro y
       exact (abs_sub _ _).trans_eq <| by
+        change |sincFourthTailRadius| + |y| = sincFourthTailRadius + |y|
         rw [abs_of_pos sincFourthTailRadius_pos]
     _ = sincFourthShiftedMomentBound := by
       simp [integral_add (integrable_const _) integrable_abs_sincFourthKernel,
@@ -20292,7 +20297,7 @@ theorem integral_cexp_mul_sincFourthWeight_eq_density (s : ℝ) :
     _ = (2 * Real.pi) • ∫ w : ℝ, g ((2 * Real.pi) * w) :=
       integral_eq_mul_integral_comp_mul_left g Real.two_pi_pos
     _ = (2 * Real.pi) • 𝓕 (𝓕⁻ fourfoldUniformDensityComplex) (-s) := by
-      congr 1
+      apply congrArg (fun z : ℂ => (2 * Real.pi) • z)
       rw [Real.fourier_eq']
       apply integral_congr_ae
       exact ae_of_all volume fun w => by
@@ -20309,7 +20314,8 @@ theorem integral_cexp_mul_sincFourthWeight_eq_density (s : ℝ) :
         norm_num
         ring
     _ = (2 * Real.pi) • fourfoldUniformDensityComplex (-s) := by
-      rw [fourier_fourierInv_fourfoldUniformDensityComplex]
+      exact congrArg (fun z : ℂ => (2 * Real.pi) • z)
+        (congrFun fourier_fourierInv_fourfoldUniformDensityComplex (-s))
 
 theorem charFun_sincFourthKernel (s : ℝ) :
     MeasureTheory.charFun sincFourthKernel s =
@@ -20372,7 +20378,7 @@ theorem prawitzPointKernel_add_neg_eq_sinc_sq (z : ℝ) :
   by_cases hz : z = 0
   · subst z
     simp [Real.sinc]
-  · rw [if_neg hz, Real.sinc, if_neg (div_ne_zero hz (by norm_num))]
+  · rw [ite_eq_right hz, Real.sinc, ite_eq_right (div_ne_zero hz (by norm_num))]
     have hrewrite : z = 2 * (z / 2) := by ring
     rw [hrewrite, Real.cos_two_mul]
     field_simp [hz]
@@ -20751,14 +20757,16 @@ theorem hasDerivAt_prawitzOffDiagonalHalfProfile
           (-2 / x ^ 3 - 4 * prawitzInverseCubeTail x + 2 / x ^ 2)) x := by
   have hsinArg : HasDerivAt (fun y : ℝ => Real.sin (Real.pi * y))
       (Real.pi * Real.cos (Real.pi * x)) x := by
-    convert (Real.hasDerivAt_sin (Real.pi * x)).comp x
-      ((hasDerivAt_const x Real.pi).mul (hasDerivAt_id x)) using 1; ring
+    have hscale : HasDerivAt (fun y : ℝ => Real.pi * y) Real.pi x := by
+      simpa only [id_eq, mul_one] using! (hasDerivAt_id x).const_mul Real.pi
+    simpa only [Function.comp_def, mul_comm] using!
+      (Real.hasDerivAt_sin (Real.pi * x)).comp x hscale
   have hsin : HasDerivAt (fun y : ℝ => Real.sin (Real.pi * y) / Real.pi)
       (Real.cos (Real.pi * x)) x := by
     convert hsinArg.div_const Real.pi using 1
     field_simp [Real.pi_ne_zero]
   have hInv : HasDerivAt (fun y : ℝ => 1 / y) (-1 / x ^ 2) x := by
-    simpa only [one_div] using (hasDerivAt_id x).inv hx.ne'
+    simpa only [one_div] using! (hasDerivAt_id x).inv hx.ne'
   have hInvSq : HasDerivAt (fun y : ℝ => 1 / y ^ 2) (-2 / x ^ 3) x := by
     have h := hInv.pow 2
     convert h using 1
@@ -21465,7 +21473,7 @@ theorem integral_cexp_mul_sincSquareWeight_eq_density (s : ℝ) :
     _ = (2 * Real.pi) • ∫ w : ℝ, g ((2 * Real.pi) * w) :=
       integral_eq_mul_integral_comp_mul_left g Real.two_pi_pos
     _ = (2 * Real.pi) • 𝓕 (𝓕⁻ twofoldUniformDensityComplex) (-s) := by
-      congr 1
+      apply congrArg (fun z : ℂ => (2 * Real.pi) • z)
       rw [Real.fourier_eq']
       apply integral_congr_ae
       exact ae_of_all volume fun w => by
@@ -21482,7 +21490,8 @@ theorem integral_cexp_mul_sincSquareWeight_eq_density (s : ℝ) :
         norm_num
         ring
     _ = (2 * Real.pi) • twofoldUniformDensityComplex (-s) := by
-      rw [fourier_fourierInv_twofoldUniformDensityComplex]
+      exact congrArg (fun z : ℂ => (2 * Real.pi) • z)
+        (congrFun fourier_fourierInv_twofoldUniformDensityComplex (-s))
 
 /-- The exact Lebesgue mass of the sinc-squared Fejér profile. -/
 theorem integral_sincSquareWeight :
@@ -22459,7 +22468,7 @@ theorem exists_prawitzGaussianCosineRemainder_isMaxOn_Icc
     ∃ x ∈ Icc a b, ∀ y ∈ Icc a b,
       prawitzGaussianCosineRemainder T y ≤
         prawitzGaussianCosineRemainder T x := by
-  simpa only [IsMaxOn] using
+  simpa only [IsMaxOn] using!
     isCompact_Icc.exists_isMaxOn (nonempty_Icc.mpr hab)
       (continuous_prawitzGaussianCosineRemainder T).continuousOn
 
@@ -22626,17 +22635,18 @@ theorem charFun_normalizedCenteredIidSum_sub_standardNormalLaw_eq_pow
       X hX hIndep hIdent N t]
   have hcf := NumStability.HDP.Scalar.LimitTheorems.charFun_probabilityLaw
     (X 0) (hX 0).aemeasurable (t / Real.sqrt (N + 1 : ℝ))
-  rw [hcf]
-  congr 2
-  · apply integral_congr_ae
-    filter_upwards with omega
-    congr 1
+  rw [hcf, Complex.ofReal_exp]
+  have hIntegral :
+      (∫ ω, Complex.exp
+        (((t / Real.sqrt (N + 1 : ℝ) * X 0 ω : ℝ) : ℂ) * Complex.I) ∂mu) =
+      ∫ ω, Complex.exp ((t / Real.sqrt (N + 1 : ℝ) : ℝ) * X 0 ω * Complex.I) ∂mu := by
+    apply integral_congr_ae
+    filter_upwards with ω
     push_cast
-    ring
-  · rw [Complex.ofReal_exp]
-    congr 1
-    push_cast
-    ring
+    rfl
+  rw [hIntegral]
+  push_cast
+  rfl
 
 /-- The zero-phase Prawitz difference is the scaled filter times the raw
 characteristic-function discrepancy, divided by the real frequency. -/
@@ -23020,7 +23030,7 @@ theorem prawitzPhasePreservingRemainder_eq_integral_phaseCoordinates
       mu NumStability.HDP.Scalar.LimitTheorems.standardNormalLaw
       hmu1 integrable_abs_standardNormalLaw hT x
   have hP : IntegrableOn P (Icc (0 : ℝ) T) := by
-    simpa only [P] using hz.const_mul (Complex.I / (Real.pi : ℝ))
+    simpa only [P] using! hz.const_mul (Complex.I / (Real.pi : ℝ))
   have hG : IntegrableOn G (Icc (0 : ℝ) T) := by
     apply Continuous.integrableOn_Icc
     dsimp only [G]
@@ -23091,7 +23101,7 @@ theorem integrableOn_prawitzPhaseCoordinateIntegrand
       mu NumStability.HDP.Scalar.LimitTheorems.standardNormalLaw
       hmu1 integrable_abs_standardNormalLaw hT x
   have hP : IntegrableOn P (Icc (0 : ℝ) T) := by
-    simpa only [P] using hz.const_mul (Complex.I / (Real.pi : ℝ))
+    simpa only [P] using! hz.const_mul (Complex.I / (Real.pi : ℝ))
   have hG : IntegrableOn G (Icc (0 : ℝ) T) := by
     apply Continuous.integrableOn_Icc
     dsimp only [G]
@@ -23160,7 +23170,7 @@ theorem prawitzPhasePreservingRemainder_normalizedCenteredIidSum_eq_integral_tay
   have hLaw1 : Integrable (fun y : ℝ => |y|) law := by
     change Integrable (fun y : ℝ => |y|) (Measure.map Y mu)
     rw [integrable_map_measure (by fun_prop) hY.aemeasurable]
-    simpa only [Function.comp_apply, Real.norm_eq_abs] using
+    simpa only [Function.comp_apply, Real.norm_eq_abs] using!
       (hY.integrable (by norm_num)).norm
   rw [prawitzPhasePreservingRemainder_eq_integral_phaseCoordinates
     law hLaw1 hT x]
@@ -23217,7 +23227,7 @@ theorem tendsto_prawitzPhasePreservingRemainder_atTop
   have hre := Complex.continuous_re.continuousAt.tendsto.comp hphase
   have hgauss := tendsto_prawitzGaussianCosineRemainder_atTop T
   simpa only [prawitzPhasePreservingRemainder, mul_zero,
-    Complex.zero_re, zero_add] using hre.add hgauss
+    Complex.zero_re, zero_add] using! hre.add hgauss
 
 /-- The phase-preserving forward Prawitz remainder also vanishes in the
 negative spatial tail. -/
@@ -23250,7 +23260,7 @@ theorem tendsto_prawitzPhasePreservingRemainder_atBot
   have hre := Complex.continuous_re.continuousAt.tendsto.comp hphase
   have hgauss := tendsto_prawitzGaussianCosineRemainder_atBot T
   simpa only [prawitzPhasePreservingRemainder, mul_zero,
-    Complex.zero_re, zero_add] using hre.add hgauss
+    Complex.zero_re, zero_add] using! hre.add hgauss
 
 /-- A continuous real function vanishing in both tails has an
 epsilon-accurate global upper bound given by a maximum on a symmetric compact
@@ -23357,7 +23367,7 @@ theorem prawitzGaussianCosineRemainder_eq_full_sub_tail_sub_correction
     have hsubset : Ici T ⊆ Ioi (0 : ℝ) := by
       intro t ht
       exact lt_of_lt_of_le hT ht
-    have hdiff := integral_diff measurableSet_Ici hf.integrableOn hsubset
+    have hdiff := setIntegral_sdiff measurableSet_Ici hf.integrableOn hsubset
     have hset : Ioi (0 : ℝ) \ Ici T = Ioo (0 : ℝ) T := by
       ext t
       simp only [mem_diff, mem_Ioi, mem_Ici, mem_Ioo]
@@ -23450,7 +23460,7 @@ theorem prawitzGaussianCosineRemainder_zero
   have hsubset : Ici T ⊆ Ioi (0 : ℝ) := by
     intro t ht
     exact lt_of_lt_of_le hT ht
-  have hdiff := integral_diff measurableSet_Ici hgauss.integrableOn hsubset
+  have hdiff := setIntegral_sdiff measurableSet_Ici hgauss.integrableOn hsubset
   have hset : Ioi (0 : ℝ) \ Ici T = Ioo (0 : ℝ) T := by
     ext t
     simp only [mem_diff, mem_Ioi, mem_Ici, mem_Ioo]
@@ -23509,7 +23519,7 @@ theorem one_div_lt_prawitzGaussianCosineRemainder_zero
       ← intervalIntegral.integral_of_le (by norm_num : (0 : ℝ) ≤ 1)]
     dsimp only [p]
     rw [intervalIntegral.integral_sub
-      intervalIntegral.intervalIntegrable_const (h2.div_const 2),
+      intervalIntegrable_const (h2.div_const 2),
       intervalIntegral.integral_div, integral_one, integral_pow]
     norm_num
   have hsmall : 5 / 6 ≤ ∫ t in Icc (0 : ℝ) 1, f t := by
@@ -23523,7 +23533,7 @@ theorem one_div_lt_prawitzGaussianCosineRemainder_zero
       (ae_of_all (volume.restrict (Icc (0 : ℝ) T)) fun t => by
         dsimp only [f]
         positivity)
-      hsubset.eventuallyLE)
+      (Filter.Eventually.of_forall fun _ hx => hsubset hx))
   have hcorr : 1 - Real.exp (-(T ^ 2) / 2) ≤ 1 := by
     linarith [Real.exp_pos (-(T ^ 2) / 2)]
   rw [prawitzGaussianCosineRemainder_zero hT]
@@ -24382,9 +24392,9 @@ theorem cdf_sub_standardNormalCDF_le_prawitzPhasePreservingRemainder
         (Icc (0 : ℝ) T) :=
       (integrable_pairedPrawitzReflectionFrequencyIntegrand
         NumStability.HDP.Scalar.LimitTheorems.standardNormalLaw hT x).integrableOn
-    simpa only [F] using hP.add hR
+    simpa only [F] using! hP.add hR
   have hP : IntegrableOn P (Icc (0 : ℝ) T) := by
-    simpa only [P] using
+    simpa only [P] using!
       (integrableOn_prawitzPVIntegrand_charFun_sub
         mu NumStability.HDP.Scalar.LimitTheorems.standardNormalLaw
         hmu1 integrable_abs_standardNormalLaw hT x).const_mul
@@ -24608,7 +24618,7 @@ theorem charFunDiscrepancyQuotient_reflectedLaw
   unfold charFunDiscrepancyQuotient
   by_cases ht : t = 0
   · simp [ht]
-  · rw [if_neg ht, if_neg ht, charFun_reflectedLaw, charFun_reflectedLaw,
+  · rw [ite_eq_right ht, ite_eq_right ht, charFun_reflectedLaw, charFun_reflectedLaw,
       MeasureTheory.charFun_neg, MeasureTheory.charFun_neg,
       ← map_sub, Complex.norm_conj]
 
@@ -25083,7 +25093,7 @@ theorem integrableOn_midpointCorrectedPrawitzJointIntegrand
       (((4 * Real.pi / T * midpointCDFDifference mu nu x : ℝ) : ℂ) *
         Complex.I)) (Icc 0 T) :=
     integrableOn_const (by simp [Real.volume_Icc])
-  simpa only [midpointCorrectedPrawitzJointIntegrand] using
+  simpa only [midpointCorrectedPrawitzJointIntegrand] using!
     (hForward.sub hReflected).add hConstant
 
 /-- Exact one-integral form of the off-diagonal Prawitz imbalance.  The
@@ -25137,7 +25147,6 @@ theorem integral_prawitzSlackImbalanceOffDiagonal_sub_eq_re_jointSignedIntegral
     rw [Measure.real, Real.volume_Icc,
       ENNReal.toReal_ofReal (sub_nonneg.mpr hT.le)]
     simp only [sub_zero]
-    rfl
   rw [integral_prawitzSlackImbalanceOffDiagonal_sub_eq_re_inversionDifferences_sub_two_mul_midpointCDFDifference
       mu nu hmu1 hnu1 hT x,
     re_prawitzInversion_charFun_sub_eq_signedIntegral mu nu hmu1 hnu1 hT x,
@@ -25365,12 +25374,12 @@ theorem integral_midpointRayKernel
   have hClosedInt :
       (∫ y, (Iic x).indicator (fun _ : ℝ => (1 : ℝ)) y ∂mu) =
         mu.real (Iic x) := by
-    simpa only [Pi.one_apply] using
+    simpa only [Pi.one_apply] using!
       (integral_indicator_one (μ := mu) measurableSet_Iic)
   have hOpenInt :
       (∫ y, (Iio x).indicator (fun _ : ℝ => (1 : ℝ)) y ∂mu) =
         mu.real (Iio x) := by
-    simpa only [Pi.one_apply] using
+    simpa only [Pi.one_apply] using!
       (integral_indicator_one (μ := mu) measurableSet_Iio)
   change (∫ y, (((Iic x).indicator (fun _ : ℝ => (1 : ℝ)) y) +
     ((Iio x).indicator (fun _ : ℝ => (1 : ℝ)) y)) / 2 ∂mu) = _
@@ -26063,7 +26072,7 @@ theorem reversePrawitzPhasePreservingRemainder_eq_integral_phaseCoordinates
         NumStability.HDP.Scalar.LimitTheorems.standardNormalLaw
         integrable_abs_standardNormalLaw) hT (-x)
   have hP : IntegrableOn P (Icc (0 : ℝ) T) := by
-    simpa only [P] using hz.const_mul (Complex.I / (Real.pi : ℝ))
+    simpa only [P] using! hz.const_mul (Complex.I / (Real.pi : ℝ))
   have hG : IntegrableOn G (Icc (0 : ℝ) T) := by
     apply Continuous.integrableOn_Icc
     dsimp only [G]
@@ -26152,7 +26161,7 @@ theorem integrableOn_reversePrawitzPhaseCoordinateIntegrand
         NumStability.HDP.Scalar.LimitTheorems.standardNormalLaw
         integrable_abs_standardNormalLaw) hT (-x)
   have hP : IntegrableOn P (Icc (0 : ℝ) T) := by
-    simpa only [P] using hz.const_mul (Complex.I / (Real.pi : ℝ))
+    simpa only [P] using! hz.const_mul (Complex.I / (Real.pi : ℝ))
   have hG : IntegrableOn G (Icc (0 : ℝ) T) := by
     apply Continuous.integrableOn_Icc
     dsimp only [G]
@@ -26216,7 +26225,7 @@ theorem prawitzPhasePreservingRemainders_normalizedCenteredIidSum_add_eq_integra
   have hLaw1 : Integrable (fun y : ℝ => |y|) law := by
     change Integrable (fun y : ℝ => |y|) (Measure.map Y mu)
     rw [integrable_map_measure (by fun_prop) hY.aemeasurable]
-    simpa only [Function.comp_apply, Real.norm_eq_abs] using
+    simpa only [Function.comp_apply, Real.norm_eq_abs] using!
       (hY.integrable (by norm_num)).norm
   rw [prawitzPhasePreservingRemainder_eq_integral_phaseCoordinates
       law hLaw1 hT x,
@@ -26293,7 +26302,7 @@ theorem prawitzPhasePreservingRemainders_normalizedCenteredIidSum_sub_eq_integra
   have hLaw1 : Integrable (fun y : ℝ => |y|) law := by
     change Integrable (fun y : ℝ => |y|) (Measure.map Y mu)
     rw [integrable_map_measure (by fun_prop) hY.aemeasurable]
-    simpa only [Function.comp_apply, Real.norm_eq_abs] using
+    simpa only [Function.comp_apply, Real.norm_eq_abs] using!
       (hY.integrable (by norm_num)).norm
   rw [prawitzPhasePreservingRemainder_eq_integral_phaseCoordinates
       law hLaw1 hT x,
@@ -26375,7 +26384,7 @@ theorem reversePrawitzPhasePreservingRemainder_normalizedCenteredIidSum_eq_integ
   have hLaw1 : Integrable (fun y : ℝ => |y|) law := by
     change Integrable (fun y : ℝ => |y|) (Measure.map Y mu)
     rw [integrable_map_measure (by fun_prop) hY.aemeasurable]
-    simpa only [Function.comp_apply, Real.norm_eq_abs] using
+    simpa only [Function.comp_apply, Real.norm_eq_abs] using!
       (hY.integrable (by norm_num)).norm
   rw [reversePrawitzPhasePreservingRemainder_eq_integral_phaseCoordinates
     law hLaw1 hT x]
@@ -26460,7 +26469,7 @@ theorem tendsto_reversePrawitzPhasePreservingRemainder_atTop
           (𝓝 ((Complex.I / (Real.pi : ℝ)) * 0)))
   have hre := Complex.continuous_re.continuousAt.tendsto.comp hphase
   simpa only [reversePrawitzPhasePreservingRemainder, mul_zero,
-    Complex.zero_re, zero_add] using
+    Complex.zero_re, zero_add] using!
       hre.add (tendsto_prawitzGaussianCosineRemainder_atTop T)
 
 /-- The reflected reverse phase-preserving remainder also vanishes in the
@@ -26510,7 +26519,7 @@ theorem tendsto_reversePrawitzPhasePreservingRemainder_atBot
           (𝓝 ((Complex.I / (Real.pi : ℝ)) * 0)))
   have hre := Complex.continuous_re.continuousAt.tendsto.comp hphase
   simpa only [reversePrawitzPhasePreservingRemainder, mul_zero,
-    Complex.zero_re, zero_add] using
+    Complex.zero_re, zero_add] using!
       hre.add (tendsto_prawitzGaussianCosineRemainder_atBot T)
 
 /-- The reflected reverse signed integrand has the positive-frequency phase
@@ -26617,9 +26626,9 @@ theorem standardNormalCDF_sub_cdf_le_reversePrawitzPhasePreservingRemainder
         (Icc (0 : ℝ) T) :=
       (integrable_pairedPrawitzReflectionFrequencyIntegrand
         NumStability.HDP.Scalar.LimitTheorems.standardNormalLaw hT x).integrableOn
-    simpa only [F] using hP.add hR
+    simpa only [F] using! hP.add hR
   have hP : IntegrableOn P (Icc (0 : ℝ) T) := by
-    simpa only [P] using
+    simpa only [P] using!
       (integrableOn_prawitzPVIntegrand_charFun_sub
         (reflectedLaw mu)
         (reflectedLaw NumStability.HDP.Scalar.LimitTheorems.standardNormalLaw)
@@ -26756,7 +26765,7 @@ theorem cdfGap_normalizedCenteredIidSum_le_taylorPhaseIntegrals
   have hLaw1 : Integrable (fun y : ℝ => |y|) law := by
     change Integrable (fun y : ℝ => |y|) (Measure.map Y mu)
     rw [integrable_map_measure (by fun_prop) hY.aemeasurable]
-    simpa only [Function.comp_apply, Real.norm_eq_abs] using
+    simpa only [Function.comp_apply, Real.norm_eq_abs] using!
       (hY.integrable (by norm_num)).norm
   have hEnvelope :=
     cdfGap_le_prawitzPhasePreservingRemainders_add_abs_sub
@@ -26939,7 +26948,7 @@ theorem cdfGap_normalizedCenteredIidSum_le_simplifiedTaylorPhaseIntegrals
   have hLaw1 : Integrable (fun y : ℝ => |y|) law := by
     change Integrable (fun y : ℝ => |y|) (Measure.map Y mu)
     rw [integrable_map_measure (by fun_prop) hY.aemeasurable]
-    simpa only [Function.comp_apply, Real.norm_eq_abs] using
+    simpa only [Function.comp_apply, Real.norm_eq_abs] using!
       (hY.integrable (by norm_num)).norm
   have hEnvelope :=
     cdfGap_le_prawitzPhasePreservingRemainders_add_abs_sub
@@ -27212,7 +27221,7 @@ theorem exists_normalizedCenteredIidSum_bidirectionalPrawitzPhase_compact_bound
   have hLaw1 : Integrable (fun y : ℝ => |y|) law := by
     change Integrable (fun y : ℝ => |y|) (Measure.map Y mu)
     rw [integrable_map_measure (by fun_prop) hY.aemeasurable]
-    simpa only [Function.comp_apply, Real.norm_eq_abs] using
+    simpa only [Function.comp_apply, Real.norm_eq_abs] using!
       (hY.integrable (by norm_num)).norm
   obtain ⟨Rf, xf, hRf, hxf, hFmax, hFglobal⟩ :=
     exists_prawitzPhasePreservingRemainder_compact_max_le_global
@@ -27704,7 +27713,7 @@ theorem integral_charFunDiscrepancyQuotient_normalizedCenteredIidSum_cutoff_le
     exact setIntegral_mono_set hqS
       (ae_of_all (volume.restrict S) fun t =>
         charFunDiscrepancyQuotient_nonneg law target t)
-      hJS.eventuallyLE
+      (Filter.Eventually.of_forall fun _ hx => hJS hx)
   calc
     (∫ t in Icc
         (-(berryEsseenFrequencyCutoff
@@ -27774,7 +27783,7 @@ theorem integral_charFunDiscrepancyQuotient_normalizedCenteredIidSum_sharpCutoff
     exact setIntegral_mono_set hqS
       (ae_of_all (volume.restrict S) fun t =>
         charFunDiscrepancyQuotient_nonneg law target t)
-      hJS.eventuallyLE
+      (Filter.Eventually.of_forall fun _ hx => hJS hx)
   calc
     (∫ t in Icc
         (-(sharpBerryEsseenFrequencyCutoff
@@ -27801,10 +27810,10 @@ theorem one_le_thirdAbsoluteMoment_of_secondMoment_eq_one
     (hSecond : ∫ omega, X omega ^ 2 ∂mu = 1) :
     1 ≤ ∫ omega, |X omega| ^ 3 ∂mu := by
   have hmonoE : eLpNorm X 2 mu ≤ eLpNorm X 3 mu :=
-    eLpNorm_le_eLpNorm_of_exponent_le (by norm_num) hX.aestronglyMeasurable
+    eLpNorm_le_eLpNorm_of_exponent_le (by norm_num)
   have hmono : lpNorm X 2 mu ≤ lpNorm X 3 mu := by
-    rw [← toReal_eLpNorm hX.aestronglyMeasurable,
-      ← toReal_eLpNorm hX.aestronglyMeasurable]
+    rw [← toReal_eLpNorm,
+      ← toReal_eLpNorm]
     exact ENNReal.toReal_mono hX.eLpNorm_ne_top hmonoE
   have hnorm2 : lpNorm X 2 mu = 1 := by
     rw [lpNorm_eq_integral_norm_rpow_toReal (by norm_num) (by norm_num)
@@ -28304,7 +28313,7 @@ theorem cdf_sub_standardNormalCDF_normalizedCenteredIidSum_le_signedPrawitz_tuna
   have hLaw1 : Integrable (fun y : ℝ => |y|) law := by
     change Integrable (fun y : ℝ => |y|) (Measure.map Y mu)
     rw [integrable_map_measure (by fun_prop) hY.aemeasurable]
-    simpa only [Function.comp_apply, Real.norm_eq_abs] using
+    simpa only [Function.comp_apply, Real.norm_eq_abs] using!
       (hY.integrable (by norm_num)).norm
   have hF : IntegrableOn F (Icc (0 : ℝ) T) := by
     have hLaw := integrableOn_symmetricPrawitzPVIntegrand_charFun
@@ -28322,7 +28331,7 @@ theorem cdf_sub_standardNormalCDF_normalizedCenteredIidSum_le_signedPrawitz_tuna
       simpa only [target] using
         (integrable_pairedPrawitzReflectionFrequencyIntegrand
           NumStability.HDP.Scalar.LimitTheorems.standardNormalLaw hT x).integrableOn
-    simpa only [F] using hP.add hR
+    simpa only [F] using! hP.add hR
   have hg : IntegrableOn g (Icc (0 : ℝ) T) := by
     exact (by fun_prop : Continuous g).integrableOn_Icc
   have hFre : IntegrableOn (fun t => (F t).re) (Icc (0 : ℝ) T) :=
@@ -28435,7 +28444,7 @@ theorem cdf_sub_standardNormalCDF_normalizedCenteredIidSum_le_signedPrawitz_tuna
   have hLaw1 : Integrable (fun y : ℝ => |y|) law := by
     change Integrable (fun y : ℝ => |y|) (Measure.map Y mu)
     rw [integrable_map_measure (by fun_prop) hY.aemeasurable]
-    simpa only [Function.comp_apply, Real.norm_eq_abs] using
+    simpa only [Function.comp_apply, Real.norm_eq_abs] using!
       (hY.integrable (by norm_num)).norm
   have hF : IntegrableOn F (Icc (0 : ℝ) T) := by
     have hLaw := integrableOn_symmetricPrawitzPVIntegrand_charFun
@@ -28453,7 +28462,7 @@ theorem cdf_sub_standardNormalCDF_normalizedCenteredIidSum_le_signedPrawitz_tuna
       simpa only [target] using
         (integrable_pairedPrawitzReflectionFrequencyIntegrand
           NumStability.HDP.Scalar.LimitTheorems.standardNormalLaw hT x).integrableOn
-    simpa only [F] using hP.add hR
+    simpa only [F] using! hP.add hR
   have hg : IntegrableOn g (Icc (0 : ℝ) T) :=
     (by fun_prop : Continuous g).integrableOn_Icc
   have hr : IntegrableOn r (Icc (0 : ℝ) T) := by
@@ -28462,7 +28471,7 @@ theorem cdf_sub_standardNormalCDF_normalizedCenteredIidSum_le_signedPrawitz_tuna
     unfold prawitzFejerFrequencyWeight
     fun_prop
   have hgr : IntegrableOn (fun t => g t + r t) (Icc (0 : ℝ) T) := by
-    simpa only [Pi.add_apply] using hg.add hr
+    simpa only [Pi.add_apply] using! hg.add hr
   have hFre : IntegrableOn (fun t => (F t).re) (Icc (0 : ℝ) T) :=
     Integrable.re hF
   have hwindow : Icc (-T) T ⊆
@@ -28631,7 +28640,7 @@ theorem integral_charFunDiscrepancyQuotient_normalizedCenteredIidSum_maximalShar
     exact setIntegral_mono_set hqS
       (ae_of_all (volume.restrict S) fun t =>
         charFunDiscrepancyQuotient_nonneg law target t)
-      hJS.eventuallyLE
+      (Filter.Eventually.of_forall fun _ hx => hJS hx)
   calc
     (∫ t in Icc
         (-(maximalSharpBerryEsseenFrequencyCutoff
@@ -28700,7 +28709,7 @@ theorem integral_norm_scaledPrawitzSmoothingFilter_mul_discrepancy_normalizedCen
   have hLaw1 : Integrable (fun x : ℝ => |x|) law := by
     change Integrable (fun x : ℝ => |x|) (Measure.map Y mu)
     rw [integrable_map_measure (by fun_prop) hY.aemeasurable]
-    simpa only [Function.comp_apply, Real.norm_eq_abs] using
+    simpa only [Function.comp_apply, Real.norm_eq_abs] using!
       (hY.integrable (by norm_num)).norm
   have hweighted :=
     integral_norm_scaledPrawitzSmoothingFilter_mul_discrepancy_le_const
@@ -28722,7 +28731,7 @@ theorem integral_norm_scaledPrawitzSmoothingFilter_mul_discrepancy_normalizedCen
     exact setIntegral_mono_set hqJ
       (ae_of_all (volume.restrict J) fun t =>
         charFunDiscrepancyQuotient_nonneg law target t)
-      hsubset.eventuallyLE
+      (Filter.Eventually.of_forall fun _ hx => hsubset hx)
   have hlocal :=
     integral_charFunDiscrepancyQuotient_normalizedCenteredIidSum_maximalSharpCutoff_le
       X hX hIndep hIdent hMean hSecond hN
@@ -28783,7 +28792,7 @@ theorem kolmogorovDistance_normalizedCenteredIidSum_le_prawitz_maximalSharp
   have hLaw1 : Integrable (fun x : ℝ => |x|) law := by
     change Integrable (fun x : ℝ => |x|) (Measure.map Y mu)
     rw [integrable_map_measure (by fun_prop) hY.aemeasurable]
-    simpa only [Function.comp_apply, Real.norm_eq_abs] using
+    simpa only [Function.comp_apply, Real.norm_eq_abs] using!
       (hY.integrable (by norm_num)).norm
   have hsmooth := kolmogorovDistance_standardNormal_le_prawitz law hLaw1 hT
   have hlocal :=
@@ -28853,7 +28862,7 @@ theorem integral_norm_scaledPrawitzSmoothingFilter_mul_discrepancy_normalizedCen
   have hLaw1 : Integrable (fun x : ℝ => |x|) law := by
     change Integrable (fun x : ℝ => |x|) (Measure.map Y mu)
     rw [integrable_map_measure (by fun_prop) hY.aemeasurable]
-    simpa only [Function.comp_apply, Real.norm_eq_abs] using
+    simpa only [Function.comp_apply, Real.norm_eq_abs] using!
       (hY.integrable (by norm_num)).norm
   have hweighted :=
     integral_norm_scaledPrawitzSmoothingFilter_mul_discrepancy_le_const
@@ -28874,7 +28883,7 @@ theorem integral_norm_scaledPrawitzSmoothingFilter_mul_discrepancy_normalizedCen
     exact setIntegral_mono_set hqJ
       (ae_of_all (volume.restrict J) fun t =>
         charFunDiscrepancyQuotient_nonneg law target t)
-      hsubset.eventuallyLE
+      (Filter.Eventually.of_forall fun _ hx => hsubset hx)
   have hlocal :=
     integral_charFunDiscrepancyQuotient_normalizedCenteredIidSum_tunableWindow_le
       X hX hIndep hIdent hMean hSecond hc hN
@@ -28884,7 +28893,7 @@ theorem integral_norm_scaledPrawitzSmoothingFilter_mul_discrepancy_normalizedCen
       (ae_of_all (volume.restrict
           (tunableNormalizedThirdMomentWindow c rho N)) fun t =>
         charFunDiscrepancyQuotient_nonneg law target t)
-      hJS.eventuallyLE
+      (Filter.Eventually.of_forall fun _ hx => hJS hx)
   have hC : 0 ≤ 1 + Real.pi ^ 2 / 32 := by positivity
   change (∫ t in Icc 0 T,
       ‖scaledPrawitzSmoothingFilter T t‖ * q t) ≤ _
@@ -28946,7 +28955,7 @@ theorem kolmogorovDistance_normalizedCenteredIidSum_le_prawitz_tunable
   have hLaw1 : Integrable (fun x : ℝ => |x|) law := by
     change Integrable (fun x : ℝ => |x|) (Measure.map Y mu)
     rw [integrable_map_measure (by fun_prop) hY.aemeasurable]
-    simpa only [Function.comp_apply, Real.norm_eq_abs] using
+    simpa only [Function.comp_apply, Real.norm_eq_abs] using!
       (hY.integrable (by norm_num)).norm
   have hsmooth := kolmogorovDistance_standardNormal_le_prawitz law hLaw1 hT
   have hlocal :=
@@ -29018,7 +29027,7 @@ theorem integral_norm_scaledPrawitzSmoothingFilter_mul_discrepancy_normalizedCen
   have hLaw1 : Integrable (fun x : ℝ => |x|) law := by
     change Integrable (fun x : ℝ => |x|) (Measure.map Y mu)
     rw [integrable_map_measure (by fun_prop) hY.aemeasurable]
-    simpa only [Function.comp_apply, Real.norm_eq_abs] using
+    simpa only [Function.comp_apply, Real.norm_eq_abs] using!
       (hY.integrable (by norm_num)).norm
   have hfilter :=
     integral_norm_scaledPrawitzSmoothingFilter_mul_discrepancy_local_le_const
@@ -29039,12 +29048,12 @@ theorem integral_norm_scaledPrawitzSmoothingFilter_mul_discrepancy_normalizedCen
     exact setIntegral_mono_set hqJ
       (ae_of_all (volume.restrict J) fun t =>
         charFunDiscrepancyQuotient_nonneg law target t)
-      hsubset.eventuallyLE
+      (Filter.Eventually.of_forall fun _ hx => hsubset hx)
   have hJwindow : (∫ t in J, q t) ≤ ∫ t in S, q t := by
     exact setIntegral_mono_set hqS
       (ae_of_all (volume.restrict S) fun t =>
         charFunDiscrepancyQuotient_nonneg law target t)
-      hJS.eventuallyLE
+      (Filter.Eventually.of_forall fun _ hx => hJS hx)
   have habsorbed :=
     integral_charFunDiscrepancyQuotient_normalizedCenteredIidSum_tunableWindow_le_absorbed
       X hX hIndep hIdent hMean hSecond hc hN
@@ -29116,7 +29125,7 @@ theorem integral_norm_scaledPrawitzSmoothingFilter_mul_discrepancy_normalizedCen
   have hLaw1 : Integrable (fun x : ℝ => |x|) law := by
     change Integrable (fun x : ℝ => |x|) (Measure.map Y mu)
     rw [integrable_map_measure (by fun_prop) hY.aemeasurable]
-    simpa only [Function.comp_apply, Real.norm_eq_abs] using
+    simpa only [Function.comp_apply, Real.norm_eq_abs] using!
       (hY.integrable (by norm_num)).norm
   have hsplit :=
     integral_norm_scaledPrawitzSmoothingFilter_mul_discrepancy_le_twoCutoff
@@ -29141,12 +29150,12 @@ theorem integral_norm_scaledPrawitzSmoothingFilter_mul_discrepancy_normalizedCen
     exact setIntegral_mono_set hqJ
       (ae_of_all (volume.restrict J) fun t =>
         charFunDiscrepancyQuotient_nonneg law target t)
-      hsubset.eventuallyLE
+      (Filter.Eventually.of_forall fun _ hx => hsubset hx)
   have hJwindow : (∫ t in J, q t) ≤ ∫ t in S, q t := by
     exact setIntegral_mono_set hqS
       (ae_of_all (volume.restrict S) fun t =>
         charFunDiscrepancyQuotient_nonneg law target t)
-      hJS.eventuallyLE
+      (Filter.Eventually.of_forall fun _ hx => hJS hx)
   have habsorbed :=
     integral_charFunDiscrepancyQuotient_normalizedCenteredIidSum_tunableWindow_le_absorbed
       X hX hIndep hIdent hMean hSecond hc hN
@@ -29251,7 +29260,7 @@ theorem integral_norm_scaledPrawitzSmoothingFilter_mul_discrepancy_normalizedCen
   have hLaw1 : Integrable (fun x : ℝ => |x|) law := by
     change Integrable (fun x : ℝ => |x|) (Measure.map Y mu)
     rw [integrable_map_measure (by fun_prop) hY.aemeasurable]
-    simpa only [Function.comp_apply, Real.norm_eq_abs] using
+    simpa only [Function.comp_apply, Real.norm_eq_abs] using!
       (hY.integrable (by norm_num)).norm
   have hsplit :=
     integral_norm_scaledPrawitzSmoothingFilter_mul_discrepancy_split
@@ -29387,7 +29396,7 @@ theorem kolmogorovDistance_normalizedCenteredIidSum_le_prawitz_tunableNested
   have hLaw1 : Integrable (fun x : ℝ => |x|) law := by
     change Integrable (fun x : ℝ => |x|) (Measure.map Y mu)
     rw [integrable_map_measure (by fun_prop) hY.aemeasurable]
-    simpa only [Function.comp_apply, Real.norm_eq_abs] using
+    simpa only [Function.comp_apply, Real.norm_eq_abs] using!
       (hY.integrable (by norm_num)).norm
   have hsmooth :=
     kolmogorovDistance_standardNormal_le_prawitz law hLaw1 hTOuter
@@ -29458,7 +29467,7 @@ theorem kolmogorovDistance_normalizedCenteredIidSum_le_prawitz_tunable_twoCutoff
   have hLaw1 : Integrable (fun x : ℝ => |x|) law := by
     change Integrable (fun x : ℝ => |x|) (Measure.map Y mu)
     rw [integrable_map_measure (by fun_prop) hY.aemeasurable]
-    simpa only [Function.comp_apply, Real.norm_eq_abs] using
+    simpa only [Function.comp_apply, Real.norm_eq_abs] using!
       (hY.integrable (by norm_num)).norm
   have hsmooth := kolmogorovDistance_standardNormal_le_prawitz law hLaw1 hT
   have hlocal :=
@@ -30040,7 +30049,7 @@ theorem kolmogorovDistance_normalizedCenteredIidSum_le_explicit
   have hLaw1 : Integrable (fun x : ℝ => |x|) law := by
     change Integrable (fun x : ℝ => |x|) (Measure.map Y mu)
     rw [integrable_map_measure (by fun_prop) hY.aemeasurable]
-    simpa only [Function.comp_apply, Real.norm_eq_abs] using
+    simpa only [Function.comp_apply, Real.norm_eq_abs] using!
       (hY.integrable (by norm_num)).norm
   have hsmooth := kolmogorovDistance_standardNormal_le_scaledSincFourthKernel
     law hLaw1 hT
@@ -30102,7 +30111,7 @@ theorem kolmogorovDistance_normalizedCenteredIidSum_le_explicit_sharp
   have hLaw1 : Integrable (fun x : ℝ => |x|) law := by
     change Integrable (fun x : ℝ => |x|) (Measure.map Y mu)
     rw [integrable_map_measure (by fun_prop) hY.aemeasurable]
-    simpa only [Function.comp_apply, Real.norm_eq_abs] using
+    simpa only [Function.comp_apply, Real.norm_eq_abs] using!
       (hY.integrable (by norm_num)).norm
   have hsmooth := kolmogorovDistance_standardNormal_le_scaledSincFourthKernel
     law hLaw1 hT
@@ -30166,7 +30175,7 @@ theorem kolmogorovDistance_normalizedCenteredIidSum_le_explicit_maximalSharp
   have hLaw1 : Integrable (fun x : ℝ => |x|) law := by
     change Integrable (fun x : ℝ => |x|) (Measure.map Y mu)
     rw [integrable_map_measure (by fun_prop) hY.aemeasurable]
-    simpa only [Function.comp_apply, Real.norm_eq_abs] using
+    simpa only [Function.comp_apply, Real.norm_eq_abs] using!
       (hY.integrable (by norm_num)).norm
   have hsmooth := kolmogorovDistance_standardNormal_le_scaledSincFourthKernel
     law hLaw1 hT

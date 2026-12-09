@@ -28,7 +28,7 @@ import Mathlib.Analysis.ODE.Gronwall
 import Mathlib.Analysis.SpecialFunctions.ExpDeriv
 import Mathlib.Analysis.SpecialFunctions.Log.Deriv
 import Mathlib.Data.Matrix.Mul
-import Mathlib.Data.Real.Basic
+import Mathlib.Basic.Real.Basic
 import Mathlib.MeasureTheory.Function.JacobianOneDim
 import Mathlib.MeasureTheory.Integral.IntervalIntegral.AbsolutelyContinuousFun
 import Mathlib.MeasureTheory.Measure.Lebesgue.EqHaar
@@ -63,7 +63,7 @@ theorem trueCellAverage_backwardSlope_error_le
   let avg := fun c => oneDimensionalCellAverage f (c-width/2) (c+width/2)
   let face := (f (center+width/2)-f (center-width/2))/width
   have hlip : LipschitzWith ⟨K,hK⟩ f' :=
-    LipschitzWith.of_dist_le_mul (fun x y => by simpa only [Real.dist_eq] using hLip x y)
+    LipschitzWith.of_dist_le_mul (fun x y => by simpa only [Real.dist_eq] using! hLip x y)
   have hfaces := oneDimensionalCellAverage_sub_center_le_of_lipschitz
     f' K center width hK hw hlip.continuous hLip
   rw [oneDimensionalCellAverage_derivativeProfile_eq_faceSlope
@@ -100,7 +100,7 @@ theorem trueCellAverage_forwardSlope_error_le
   let avg := fun c => oneDimensionalCellAverage f (c-width/2) (c+width/2)
   let face := (f (center+width/2)-f (center-width/2))/width
   have hlip : LipschitzWith ⟨K,hK⟩ f' :=
-    LipschitzWith.of_dist_le_mul (fun x y => by simpa only [Real.dist_eq] using hLip x y)
+    LipschitzWith.of_dist_le_mul (fun x y => by simpa only [Real.dist_eq] using! hLip x y)
   have hfaces := oneDimensionalCellAverage_sub_center_le_of_lipschitz
     f' K center width hK hw hlip.continuous hLip
   rw [oneDimensionalCellAverage_derivativeProfile_eq_faceSlope

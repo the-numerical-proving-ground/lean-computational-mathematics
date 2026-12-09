@@ -449,7 +449,6 @@ theorem doubleRounding_direct_double_rounds_to_predecessor :
   have hb_value : b = (1 : ℝ) := by
     norm_num [b, fmt, ieeeDoubleFormat, normalizedValue, signValue, betaR,
       minNormalMantissa, zpow_neg]
-    rfl
   have hstrict : a < x ∧ x < b := by
     rw [ha_value, hb_value]
     exact ⟨doubleRounding_double_predecessor_lt_source, doubleRounding_source_lt_one⟩
@@ -560,7 +559,6 @@ theorem doubleRounding_double_rounds_extended_midpoint_to_one :
   have hb_value : b = (1 : ℝ) := by
     norm_num [b, fmt, ieeeDoubleFormat, normalizedValue, signValue, betaR,
       minNormalMantissa, zpow_neg]
-    rfl
   have hstrict : a < x ∧ x < b := by
     rw [ha_value, hb_value]
     norm_num [x, zpow_neg]

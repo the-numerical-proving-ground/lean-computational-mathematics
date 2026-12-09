@@ -181,7 +181,7 @@ theorem signedHadamardUniformRowTraceProbability_joint_geometry_of_sample_count
       (Q ω) hQ hm hd hs hLpos hε hδhalf hcap hbudgetLower
     have hinter := R.eventProb_inter_ge_one_sub_add _ _
       ((δ / 2) / 2) ((δ / 2) / 2) hu hl
-    convert hinter using 1; ring
+    convert hinter using 1 <;> first | rfl | ring
   have hjoint := P.prod_eventProb_inter_dependent_ge_one_sub_add R E F
     (δ / 2) (δ / 2) (by linarith) hpre hconditional
   have hjoint' : 1 - δ ≤ (P.prod R).eventProb {z | z.1 ∈ E ∧ z.2 ∈ F z.1} := by

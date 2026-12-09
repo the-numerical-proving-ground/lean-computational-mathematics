@@ -1,7 +1,7 @@
 import Mathlib.Algebra.BigOperators.Group.Finset.Basic
 import Mathlib.Algebra.BigOperators.Ring.Finset
 import Mathlib.Algebra.Order.BigOperators.Group.Finset
-import Mathlib.Data.Real.Basic
+import Mathlib.Basic.Real.Basic
 import Mathlib.LinearAlgebra.Matrix.Orthogonal
 import Mathlib.Tactic.FieldSimp
 import Mathlib.Tactic.Linarith
@@ -372,7 +372,7 @@ theorem methodCStageMixedResidual_lead_lead (fp : FPModel) (m : ℕ)
     methodCStageU, methodCStageX, methodCStageL,
     Fin.addCases_left, Fin.addCases_right,
     Finset.univ_unique, Finset.sum_singleton]
-  simp only [if_pos]
+  simp only [ite_eq_left]
   ring_nf
 
 /-- The actual top-right block of the assembled mixed residual is the local row
@@ -395,7 +395,7 @@ theorem methodCStageMixedResidual_lead_trailing (fp : FPModel) (m : ℕ)
     methodCStageU, methodCStageX, methodCStageL,
     Fin.addCases_left, Fin.addCases_right,
     Finset.univ_unique, Finset.sum_singleton]
-  rw [if_neg hne, sub_zero]
+  rw [ite_eq_right hne, sub_zero]
   simp only [mul_zero, zero_add]
   have hFub :
       ∑ q : Fin m, u12 q * (∑ p : Fin m, X22 q p * L22 p j) =
@@ -433,7 +433,7 @@ theorem methodCStageMixedResidual_trailing_lead (fp : FPModel) (m : ℕ)
     methodCStageU, methodCStageX, methodCStageL,
     Fin.addCases_left, Fin.addCases_right,
     Finset.univ_unique, Finset.sum_singleton]
-  rw [if_neg hne, sub_zero]
+  rw [ite_eq_right hne, sub_zero]
   ring_nf
 
 /-- The actual trailing block of the assembled mixed residual is unchanged by
@@ -1259,7 +1259,7 @@ theorem methodCInv_mixed_residual (fp : FPModel) (N : ℕ)
         rfl
       have hresult := hcomp i j
       simpa only [methodCStageMixedResidual,
-        methodCStageAbsProduct, hUeq, hXeq, hLeq] using hresult
+        methodCStageAbsProduct, hUeq, hXeq, hLeq] using! hresult
 
 /-- whole-loop Method C.**
 

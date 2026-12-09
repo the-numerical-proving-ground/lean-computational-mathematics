@@ -114,7 +114,7 @@ theorem exactPivotedQRSwapSeq_fix_prefix {m n s : ℕ}
       intro h
       subst j
       omega
-    simp only [exactPivotedQRSwapSeq, dif_pos hk]
+    simp only [exactPivotedQRSwapSeq, dite_eq_left hk]
     exact Equiv.swap_apply_of_ne_of_ne hjc hjp
   · simp [exactPivotedQRSwapSeq, hk]
 /-- Executed exact-stage swaps map the active column suffix to itself. -/
@@ -131,7 +131,7 @@ theorem exactPivotedQRSwapSeq_maps_active {m n s : ℕ}
       simpa [pivot, col] using
         householderActiveMaxPivotColumn_ge row col
           (exactPivotedQRMatrixSeq hsm hsn A k)
-    simp only [exactPivotedQRSwapSeq, dif_pos hk]
+    simp only [exactPivotedQRSwapSeq, dite_eq_left hk]
     by_cases hjc : j = col
     · subst j
       rw [Equiv.swap_apply_left]
@@ -148,7 +148,7 @@ theorem exactPivotedQRRawVector_zero_prefix {m n s : ℕ}
     (hsm : s ≤ m) (hsn : s ≤ n) (A : Fin m → Fin n → ℝ)
     (k : ℕ) (hk : k < s) (i : Fin m) (hi : i.val < k) :
     exactPivotedQRRawVector hsm hsn A k i = 0 := by
-  simp only [exactPivotedQRRawVector, dif_pos hk]
+  simp only [exactPivotedQRRawVector, dite_eq_left hk]
   exact householderTrailingActiveVector_zero_prefix m
     ⟨k, lt_of_lt_of_le hk hsm⟩
     (fun r => exactPivotedQRSwappedPanel hsm hsn A k r

@@ -2,8 +2,8 @@ import Mathlib.Algebra.BigOperators.Group.Finset.Basic
 import Mathlib.Algebra.BigOperators.Ring.Finset
 import Mathlib.Algebra.Order.BigOperators.Group.Finset
 import Mathlib.Analysis.Asymptotics.Lemmas
-import Mathlib.Data.Real.Basic
-import Mathlib.Data.Real.Sqrt
+import Mathlib.Basic.Real.Basic
+import Mathlib.Analysis.Real.Sqrt
 import Mathlib.LinearAlgebra.Matrix.SchurComplement
 import Mathlib.Logic.Equiv.Fin.Basic
 import Mathlib.Tactic.Abel
@@ -185,7 +185,7 @@ theorem blockInfNorm_not_le_blockMaxNorm_counterexample :
 theorem infNorm_matrix_mul_le {r : ℕ} (hr : 0 < r)
     (A B : Matrix (Fin r) (Fin r) ℝ) :
     infNorm (A * B) ≤ infNorm A * infNorm B := by
-  simpa [matMul, Matrix.mul_apply] using
+  simpa [matMul, Matrix.mul_apply] using!
     (infNorm_matMul_le hr (fun i j => A i j) (fun i j => B i j))
 
 /-- Aggregate column-mass budget after multiplying every active lower block by

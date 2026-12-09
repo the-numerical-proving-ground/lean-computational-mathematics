@@ -744,7 +744,7 @@ theorem backSub_anyOrder_row_error (fp : FPModel) (n : ℕ)
   · intro q
     exact le_trans (hη q) (gamma_mono fp hm1_le hn)
   · rw [hrow i]
-    simpa [backSubAnyOrderRowTerms, a, x, hm] using heq
+    simpa [backSubAnyOrderRowTerms, a, x, hm] using! heq
 
 /-- upper-triangular arbitrary-order form.**
 
@@ -870,8 +870,8 @@ theorem backSub_backward_error_anyOrder (fp : FPModel) (n : ℕ)
           ΔU i ⟨i.val + 1 + q.val, hbound q⟩ =
             U i ⟨i.val + 1 + q.val, hbound q⟩ * η_data i q := by
         simp only [ΔU]
-        rw [dif_neg (by omega : ¬(i.val + 1 + q.val = i.val)),
-          dif_pos (by omega : i.val < i.val + 1 + q.val)]
+        rw [dite_eq_right (by omega : ¬(i.val + 1 + q.val = i.val)),
+          dite_eq_left (by omega : i.val < i.val + 1 + q.val)]
         have hidx :
             (⟨(⟨i.val + 1 + q.val, hbound q⟩ : Fin n).val - (i.val + 1), by
                 change i.val + 1 + q.val - (i.val + 1) < n - i.val - 1
@@ -938,7 +938,7 @@ theorem forwardSub_anyOrder_row_error (fp : FPModel) (n : ℕ)
   · intro q
     exact le_trans (hη q) (gamma_mono fp hm1_le hn)
   · rw [hrow i]
-    simpa [forwardSubAnyOrderRowTerms, a, x, hm] using heq
+    simpa [forwardSubAnyOrderRowTerms, a, x, hm] using! heq
 
 /-- lower-triangular arbitrary-order form.**
 
@@ -1056,8 +1056,8 @@ theorem forwardSub_backward_error_anyOrder (fp : FPModel) (n : ℕ)
           ΔL i ⟨q.val, hbound q⟩ =
             L i ⟨q.val, hbound q⟩ * η_data i q := by
         simp only [ΔL]
-        rw [dif_neg (by omega : ¬(q.val = i.val)),
-          dif_pos (by omega : q.val < i.val)]
+        rw [dite_eq_right (by omega : ¬(q.val = i.val)),
+          dite_eq_left (by omega : q.val < i.val)]
       rw [hΔ]
       ring
 

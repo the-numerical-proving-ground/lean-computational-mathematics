@@ -2,8 +2,8 @@ import Mathlib.Algebra.BigOperators.Group.Finset.Basic
 import Mathlib.Algebra.BigOperators.Ring.Finset
 import Mathlib.Algebra.Order.BigOperators.Group.Finset
 import Mathlib.Analysis.Asymptotics.Lemmas
-import Mathlib.Data.Real.Basic
-import Mathlib.Data.Real.Sqrt
+import Mathlib.Basic.Real.Basic
+import Mathlib.Analysis.Real.Sqrt
 import Mathlib.LinearAlgebra.Matrix.SchurComplement
 import Mathlib.Logic.Equiv.Fin.Basic
 import Mathlib.Tactic.Abel
@@ -383,7 +383,7 @@ theorem r11inv_rectOpNorm2Le_of_A11inv_cholesky_block
   have hTT :=
     rectOpNorm2Le_finiteTranspose_of_rectOpNorm2Le
       (finiteTranspose R11inv) (Real.sqrt_nonneg normAinv) hT
-  simpa [finiteTranspose] using hTT
+  simpa [finiteTranspose] using! hTT
 
 /-- proof route:
     combine the full inverse principal-block bound with the inverse Cholesky

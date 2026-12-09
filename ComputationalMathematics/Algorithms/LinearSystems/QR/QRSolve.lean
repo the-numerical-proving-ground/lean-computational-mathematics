@@ -12,8 +12,8 @@
 --
 -- Combining these yields the overall backward error.
 
-import Mathlib.Data.Real.Basic
-import Mathlib.Data.Real.Sqrt
+import Mathlib.Basic.Real.Basic
+import Mathlib.Analysis.Real.Sqrt
 import Mathlib.Algebra.BigOperators.Group.Finset.Basic
 import Mathlib.Algebra.Order.BigOperators.Group.Finset
 import Mathlib.Tactic.Linarith
@@ -482,7 +482,7 @@ theorem householder_qr_rhs_panel_backward_cons {m p : ℕ}
         _ = matMulVec (m + 1) (idMatrix (m + 1)) Eta i := by
             rw [hPPt]
         _ = Eta i := by
-            simpa using congr_fun (idMatrix_mulVec (m + 1) Eta) i
+            simpa using! congr_fun (idMatrix_mulVec (m + 1) Eta) i
     have hyEta :
         (fun i => y i + ΔtailFull i) =
           matMulVec (m + 1) P (fun k => b k + Δb k) := by
@@ -612,7 +612,7 @@ theorem householder_qr_rhs_panel_backward_cons_sqrt {m p : ℕ}
         _ = matMulVec (m + 1) (idMatrix (m + 1)) Eta i := by
             rw [hPPt]
         _ = Eta i := by
-            simpa using congr_fun (idMatrix_mulVec (m + 1) Eta) i
+            simpa using! congr_fun (idMatrix_mulVec (m + 1) Eta) i
     have hyEta :
         (fun i => y i + ΔtailFull i) =
           matMulVec (m + 1) P (fun k => b k + Δb k) := by
@@ -737,7 +737,7 @@ theorem householder_qr_rhs_panel_explicit_backward_cons {m p : ℕ}
         _ = matMulVec (m + 1) (idMatrix (m + 1)) Eta i := by
             rw [hPPt]
         _ = Eta i := by
-            simpa using congr_fun (idMatrix_mulVec (m + 1) Eta) i
+            simpa using! congr_fun (idMatrix_mulVec (m + 1) Eta) i
     have hyEta :
         (fun i => y i + ΔtailFull i) =
           matMulVec (m + 1) P (fun k => b k + Δb k) := by
@@ -870,7 +870,7 @@ theorem householder_qr_rhs_panel_explicit_backward_cons_sqrt {m p : ℕ}
         _ = matMulVec (m + 1) (idMatrix (m + 1)) Eta i := by
             rw [hPPt]
         _ = Eta i := by
-            simpa using congr_fun (idMatrix_mulVec (m + 1) Eta) i
+            simpa using! congr_fun (idMatrix_mulVec (m + 1) Eta) i
     have hyEta :
         (fun i => y i + ΔtailFull i) =
           matMulVec (m + 1) P (fun k => b k + Δb k) := by
@@ -1175,7 +1175,7 @@ theorem householder_qr_panel_solve_backward_cons {m p : ℕ}
         _ = matMulVec (m + 1) (idMatrix (m + 1)) Etab i := by
             rw [hPPt]
         _ = Etab i := by
-            simpa using congr_fun (idMatrix_mulVec (m + 1) Etab) i
+            simpa using! congr_fun (idMatrix_mulVec (m + 1) Etab) i
     have hyEta :
         (fun i => y i + Δtailb i) =
           matMulVec (m + 1) P (fun k => b k + Δb k) := by

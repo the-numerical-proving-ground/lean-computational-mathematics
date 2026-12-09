@@ -727,10 +727,10 @@ theorem neumaierFF_backward_error_alternate_compensated_bound
         ∑ i : Fin n, v i * (1 + μ i) := by
   have hcanon :=
     fl_recursiveResidualCorrectedSum_backward_error_alternate_compensated_bound
-      (kahanFF_model fmt) n v (by simpa using hsmall)
+      (kahanFF_model fmt) n v (by simpa using! hsmall)
   rw [neumaierFF_sum_eq_recursiveResidualCorrectedSum
     fmt hbeta ht n v hstep]
-  simpa using hcanon
+  simpa using! hcanon
 
 /-! ## Genuine finite-operation executor
 

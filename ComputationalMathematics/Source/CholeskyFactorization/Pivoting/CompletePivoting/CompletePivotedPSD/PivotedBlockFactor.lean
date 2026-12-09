@@ -2,9 +2,9 @@ import Mathlib.Algebra.BigOperators.Field
 import Mathlib.Algebra.BigOperators.Group.Finset.Basic
 import Mathlib.Algebra.Order.BigOperators.Group.Finset
 import Mathlib.Analysis.SpecialFunctions.Pow.Real
-import Mathlib.Data.Complex.Basic
-import Mathlib.Data.Real.Basic
-import Mathlib.Data.Real.Sqrt
+import Mathlib.Basic.Complex.Basic
+import Mathlib.Basic.Real.Basic
+import Mathlib.Analysis.Real.Sqrt
 import Mathlib.LinearAlgebra.Matrix.Block
 import Mathlib.LinearAlgebra.Matrix.NonsingularInverse
 import Mathlib.LinearAlgebra.Matrix.Rank
@@ -145,7 +145,7 @@ theorem gram_schur_zero {r s : ℕ}
     apply hdetprod
     rw [Matrix.det_mul, Matrix.det_transpose, hz, mul_zero]
   have hdetZ : Matrix.det (Z1 : Matrix (Fin r) (Fin r) ℝ) ≠ 0 := by
-    simpa using hdetZof
+    simpa using! hdetZof
   let Z1inv := nonsingInv r Z1
   have hInv : IsInverse r Z1 Z1inv :=
     isInverse_nonsingInv_of_det_ne_zero r Z1 hdetZ
@@ -319,21 +319,21 @@ theorem actualSchur_eq_perturbedSchur (fp : FPModel) {r s : ℕ}
       (rectMatMul (finiteTranspose R11) R11 : Matrix (Fin r) (Fin r) ℝ) ≠ 0 := by
     have hmul : (Matrix.of R11) * Matrix.of (nonsingInv r R11) = 1 := by
       ext i j
-      simpa [Matrix.mul_apply] using hRinv.2 i j
+      simpa [Matrix.mul_apply] using! hRinv.2 i j
     have hdetRof : Matrix.det (Matrix.of R11) ≠ 0 := by
       intro hz
       have hd := congrArg Matrix.det hmul
       rw [Matrix.det_mul, hz, zero_mul, Matrix.det_one] at hd
       norm_num at hd
     have hdetR : Matrix.det (R11 : Matrix (Fin r) (Fin r) ℝ) ≠ 0 := by
-      simpa using hdetRof
+      simpa using! hdetRof
     have heq : Matrix.of (rectMatMul (finiteTranspose R11) R11) =
         (Matrix.of R11).transpose * Matrix.of R11 := by ext i j; rfl
     have hdetGramOf : Matrix.det
         (Matrix.of (rectMatMul (finiteTranspose R11) R11)) ≠ 0 := by
       rw [heq, Matrix.det_mul, Matrix.det_transpose]
       exact mul_ne_zero hdetRof hdetRof
-    simpa using hdetGramOf
+    simpa using! hdetGramOf
   have hcancel := gram_schur_zero R11 R12 hdetGram
   change S = _
   rw [h11, h12, h21, h22]
@@ -371,7 +371,7 @@ theorem actual_inverse_resolvent (fp : FPModel) {r s : ℕ}
     isInverse_nonsingInv_of_det_ne_zero r _ (by simpa [A11] using hdetA11)
   have hM : M * A11 = 1 := by
     ext i j
-    simpa [M, A11, Matrix.mul_apply] using hMpred.1 i j
+    simpa [M, A11, Matrix.mul_apply] using! hMpred.1 i j
   obtain ⟨h11F, _h12F, _h21F, _h22F⟩ :=
     actual_block_equations fp A
   let R11 := actualR11 fp A
@@ -379,7 +379,7 @@ theorem actual_inverse_resolvent (fp : FPModel) {r s : ℕ}
   have hdetRof : Matrix.det (Matrix.of R11) ≠ 0 := by
     have hmul : Matrix.of R11 * Matrix.of (nonsingInv r R11) = 1 := by
       ext i j
-      simpa [Matrix.mul_apply, R11] using hRinv.2 i j
+      simpa [Matrix.mul_apply, R11] using! hRinv.2 i j
     intro hz
     have hd := congrArg Matrix.det hmul
     rw [Matrix.det_mul, hz, zero_mul, Matrix.det_one] at hd
@@ -401,7 +401,7 @@ theorem actual_inverse_resolvent (fp : FPModel) {r s : ℕ}
         (Matrix.of (block11 A + block11 E)) ≠ 0 := by
       rw [hmat]
       exact hdetGram
-    simpa using hdetPertOf
+    simpa using! hdetPertOf
   have hXpred : IsInverse r
       (block11 A + block11 E)
       (nonsingInv r
@@ -409,7 +409,7 @@ theorem actual_inverse_resolvent (fp : FPModel) {r s : ℕ}
     isInverse_nonsingInv_of_det_ne_zero r _ hdetPert
   have hX : (A11 + E11) * X = 1 := by
     ext i j
-    simpa [A11, E11, X, Matrix.mul_apply] using hXpred.2 i j
+    simpa [A11, E11, X, Matrix.mul_apply] using! hXpred.2 i j
   exact schur_resolvent_from_inverses M X A11 E11 hM hX
 
 /-- The scalar last step of the proof, stated for a whole roundoff
@@ -592,7 +592,7 @@ theorem scalar_absorption_family {ι : Type*} {l : Filter ι}
         (mul_nonneg hCG hut0)
     have hu3 : u t ^ 3 ≤ u t ^ 2 := by
       have hs := mul_le_mul_of_nonneg_left (hu1 t) (sq_nonneg (u t))
-      convert hs using 1; ring
+      convert hs using 1 <;> first | rfl | ring
     calc
       g t * rho t ≤ (CG * u t) * (CR * u t ^ 2) := h1
       _ = CG * CR * u t ^ 3 := by ring
@@ -809,11 +809,11 @@ theorem blocks_opNorm2Le {r s : ℕ}
   have h21sum := rectOpNorm2Le_sumInr_sumInl_of_finiteOpNorm2Le Esum hsum
   refine ⟨?_, ?_, ?_, ?_⟩
   · apply opNorm2Le_of_finiteOpNorm2Le
-    simpa [Esum, esum, block11] using h11sum
-  · simpa [Esum, esum, block12] using h12sum
-  · simpa [Esum, esum, block21] using h21sum
+    simpa [Esum, esum, block11] using! h11sum
+  · simpa [Esum, esum, block12] using! h12sum
+  · simpa [Esum, esum, block21] using! h21sum
   · apply opNorm2Le_of_finiteOpNorm2Le
-    simpa [Esum, esum, block22] using h22sum
+    simpa [Esum, esum, block22] using! h22sum
 
 /-- The rectangular row representation of the trailing matrix is a zero
 left-column padding of `actualSchur`; hence it has the same
@@ -957,7 +957,7 @@ theorem actual_inverse_complexOp2_le {r s : ℕ}
     ext i j
     have hs := actual_inverse_resolvent fp A hA11 hr1 hsuccess
     have hij := congrFun (congrFun hs i) j
-    simpa [E, M, E11, X, matMul, Matrix.mul_apply] using hij
+    simpa [E, M, E11, X, matMul, Matrix.mul_apply] using! hij
   have hXupperCert : opNorm2Le X (μ + μ * e * xnorm) := by
     have hadd := opNorm2Le_add M
       (fun i j => -matMul r (matMul r M E11) X i j)

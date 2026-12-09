@@ -9,10 +9,10 @@ import Mathlib.Analysis.Calculus.LocalExtr.Basic
 import Mathlib.Analysis.InnerProductSpace.NormPow
 import Mathlib.Analysis.InnerProductSpace.Rayleigh
 import Mathlib.Analysis.Normed.Algebra.GelfandFormula
-import Mathlib.Analysis.Seminorm
+import Mathlib.Analysis.Normed.Module.Seminorm.Basic
 import Mathlib.Analysis.SpecialFunctions.Sqrt
 import Mathlib.Data.Fintype.BigOperators
-import Mathlib.Data.Real.Basic
+import Mathlib.Basic.Real.Basic
 import Mathlib.LinearAlgebra.Matrix.Irreducible.Defs
 import Mathlib.Order.Fin.Basic
 import Mathlib.Tactic.FieldSimp
@@ -55,7 +55,7 @@ theorem hasDerivAt_abs_rpow_sub_two_mul_self (p x : ℝ) (hx : x ≠ 0) :
     have hpow := habs.rpow_const
       (p := p - 2) (Or.inl (abs_ne_zero.mpr hx))
     have h := hpow.mul (hasDerivAt_id x)
-    convert h using 1
+    convert h using 1 <;> try rfl
     have habspos : 0 < |x| := abs_pos.mpr hx
     have hx_eq : x = -|x| := by rw [abs_of_neg hxneg]; ring
     rw [hx_eq]
@@ -76,7 +76,7 @@ theorem hasDerivAt_abs_rpow_sub_two_mul_self (p x : ℝ) (hx : x ≠ 0) :
     have hpow := habs.rpow_const
       (p := p - 2) (Or.inl (abs_ne_zero.mpr hx))
     have h := hpow.mul (hasDerivAt_id x)
-    convert h using 1
+    convert h using 1 <;> try rfl
     have habspos : 0 < |x| := abs_pos.mpr hx
     have hx_eq : x = |x| := by rw [abs_of_pos hxpos]
     rw [hx_eq]

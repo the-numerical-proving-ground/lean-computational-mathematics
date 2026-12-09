@@ -55,11 +55,11 @@ theorem burgersSelectedField_left_of_waveSpeed
     simp [riemannData, hx]
   have htpos : 0 < time := lt_of_le_of_ne htime (Ne.symm ht0)
   by_cases horder : left ≤ right
-  · simp only [burgersLeftWaveSpeed, if_pos horder] at hx
-    simp only [burgersSelectedField, if_pos horder,
-      burgersRarefactionGlobalCandidate, if_neg (not_le_of_gt htpos)]
+  · simp only [burgersLeftWaveSpeed, ite_eq_left horder] at hx
+    simp only [burgersSelectedField, ite_eq_left horder,
+      burgersRarefactionGlobalCandidate, ite_eq_right (not_le_of_gt htpos)]
     exact burgersRarefactionForward_leftRegion left right x time horder htpos hx.le
-  · simp only [burgersLeftWaveSpeed, if_neg horder] at hx
+  · simp only [burgersLeftWaveSpeed, ite_eq_right horder] at hx
     simp [burgersSelectedField, horder, travelingWave, riemannData,
       sub_neg.mpr hx]
 
@@ -75,11 +75,11 @@ theorem burgersSelectedField_right_of_waveSpeed
     simp [riemannData, not_lt.mpr hx]
   have htpos : 0 < time := lt_of_le_of_ne htime (Ne.symm ht0)
   by_cases horder : left ≤ right
-  · simp only [burgersRightWaveSpeed, if_pos horder] at hx
-    simp only [burgersSelectedField, if_pos horder,
-      burgersRarefactionGlobalCandidate, if_neg (not_le_of_gt htpos)]
+  · simp only [burgersRightWaveSpeed, ite_eq_left horder] at hx
+    simp only [burgersSelectedField, ite_eq_left horder,
+      burgersRarefactionGlobalCandidate, ite_eq_right (not_le_of_gt htpos)]
     exact burgersRarefactionForward_rightRegion left right x time horder htpos hx
-  · simp only [burgersRightWaveSpeed, if_neg horder] at hx
+  · simp only [burgersRightWaveSpeed, ite_eq_right horder] at hx
     simp [burgersSelectedField, horder, travelingWave, riemannData,
       not_lt.mpr (sub_nonneg.mpr hx)]
 
@@ -92,15 +92,15 @@ theorem burgersSelectedField_left_of_closed_characteristic_cone
     (htime : 0 < time) (hx : x ≤ -bound * time) :
     burgersSelectedField left right x time = left := by
   by_cases horder : left ≤ right
-  · simp only [burgersSelectedField, if_pos horder,
-      burgersRarefactionGlobalCandidate, if_neg (not_le_of_gt htime)]
+  · simp only [burgersSelectedField, ite_eq_left horder,
+      burgersRarefactionGlobalCandidate, ite_eq_right (not_le_of_gt htime)]
     exact burgersRarefactionForward_leftRegion left right x time horder htime
       (hx.trans (mul_le_mul_of_nonneg_right hl.1 htime.le))
   · have hspeed : -bound < (left + right) / 2 := by
       have : right < left := lt_of_not_ge horder
       linarith [hl.1, hr.1]
     apply burgersSelectedField_left_of_waveSpeed left right x time htime.le
-    simp only [burgersLeftWaveSpeed, if_neg horder]
+    simp only [burgersLeftWaveSpeed, ite_eq_right horder]
     exact hx.trans_lt (mul_lt_mul_of_pos_right hspeed htime)
 
 end NumStability

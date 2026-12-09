@@ -33,7 +33,7 @@ theorem memLp2_centeredCoordinate (courant : ℝ) (u : lp (fun _ : ℤ => ℝ) 2
   have hforward := memLp2_integerTranslate 1 u
   have hbackward := memLp2_integerTranslate (-1) u
   have h := (lp.memℓp u).sub ((hforward.sub hbackward).const_smul (courant / 2))
-  simpa only [Pi.sub_apply, Pi.smul_apply, smul_eq_mul, sub_eq_add_neg] using h
+  simpa only [Pi.sub_apply, Pi.smul_apply, smul_eq_mul, sub_eq_add_neg] using! h
 
 /-- A centered step as a literal square-summable coordinate function. -/
 noncomputable def centeredPointwiseL2Step (courant : ℝ) (u : lp (fun _ : ℤ => ℝ) 2) :

@@ -8,7 +8,7 @@
 -- types, attributes and proofs are preserved exactly; private names carry
 -- only the approved P0005 module-prefix normalization.
 
-import Mathlib.Data.Real.Basic
+import Mathlib.Basic.Real.Basic
 import Mathlib.Tactic
 import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.Ring

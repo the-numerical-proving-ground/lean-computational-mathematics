@@ -2,6 +2,7 @@ import ComputationalMathematics.HDP.Probability.FiniteGaussianTranslation
 import ComputationalMathematics.HDP.Vector.GaussianMixtureCanonical
 import Mathlib.Probability.Kernel.Basic
 import Mathlib.Probability.Kernel.Composition.MeasureCompProd
+import ComputationalMathematics.Analysis.Probability.MathlibCompatibility
 
 /-!
 # Joint law of a Boolean latent sign and one Gaussian mixture observation

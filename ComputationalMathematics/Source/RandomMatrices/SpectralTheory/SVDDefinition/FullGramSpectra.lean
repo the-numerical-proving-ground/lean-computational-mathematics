@@ -52,7 +52,7 @@ theorem svd_full_gram_spectra :
   · intro k
     have hsqrt := (Real.sqrt_sq (h.singularValues_nonnegative (Fin.castLE hn k))).symm
     constructor
-    · simpa only [leftEigenvalue, Fin.val_castLE, dif_pos k.isLt] using hsqrt
+    · simpa only [leftEigenvalue, Fin.val_castLE, dite_eq_left k.isLt] using! hsqrt
     · exact hsqrt
 
 end NumStability.HDP.Contract

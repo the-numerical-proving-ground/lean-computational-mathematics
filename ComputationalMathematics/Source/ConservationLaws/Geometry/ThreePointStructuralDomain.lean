@@ -67,7 +67,7 @@ theorem threePointStructuralCorrection :
     refine ⟨site,?_,hlimit⟩
     intro k
     rw [threePoint_readGraphDomain_eq]
-    simpa only [zero_sub,zero_add] using hbound k
+    simpa only [mem_Icc, zero_sub, zero_add] using hbound k
 
 
 end NumStability

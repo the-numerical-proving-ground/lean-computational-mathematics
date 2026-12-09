@@ -49,7 +49,7 @@ private theorem reciprocalDiagonal_left_inverse
     rectMatMul (reciprocalDiagonal sigma)
         (diagMatrix sigma) = idMatrix r := by
   simpa [reciprocalDiagonal, rectMatMul, diagMatrix,
-    finiteMatMul, finiteDiagonal, idMatrix, finiteIdMatrix] using
+    finiteMatMul, finiteDiagonal, idMatrix, finiteIdMatrix] using!
     (finiteMatMul_finiteDiagonal_inv_self hsigma)
 private theorem reciprocalDiagonal_right_inverse
     {r : Nat} (sigma : Fin r -> Real)
@@ -57,7 +57,7 @@ private theorem reciprocalDiagonal_right_inverse
     rectMatMul (diagMatrix sigma)
         (reciprocalDiagonal sigma) = idMatrix r := by
   simpa [reciprocalDiagonal, rectMatMul, diagMatrix,
-    finiteMatMul, finiteDiagonal, idMatrix, finiteIdMatrix] using
+    finiteMatMul, finiteDiagonal, idMatrix, finiteIdMatrix] using!
     (finiteMatMul_finiteDiagonal_self_inv hsigma)
 /--
 for an arbitrary-rank compact SVD

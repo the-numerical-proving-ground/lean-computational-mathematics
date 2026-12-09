@@ -3,7 +3,7 @@
 --  statistical rounding-error model.
 
 import Mathlib.Algebra.BigOperators.Fin
-import Mathlib.Data.Real.Sqrt
+import Mathlib.Analysis.Real.Sqrt
 import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.Ring
 import ComputationalMathematics.Analysis.FiniteProbability

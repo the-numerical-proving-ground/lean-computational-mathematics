@@ -4,7 +4,7 @@ SPDX-License-Identifier: MIT
 
 import Mathlib.LinearAlgebra.Eigenspace.Basic
 import Mathlib.Analysis.Normed.Module.Basic
-import Mathlib.Data.Real.Archimedean
+import Mathlib.Algebra.Order.Archimedean.Real.Basic
 import Mathlib.Algebra.Order.Field.Power
 import Mathlib.Tactic.Linarith
 

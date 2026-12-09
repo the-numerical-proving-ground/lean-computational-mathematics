@@ -284,7 +284,7 @@ theorem sylvester_perturbation_equation_vec (n : Nat)
           matMul n dA dX i j + matMul n dX dB i j) := by
   rw [sylvesterVecCoeff_mulVec_vec]
   ext p
-  simpa [sylvesterOpRect] using
+  simpa [sylvesterOpRect] using!
     sylvester_perturbation_equation n A B C X dA dB dC dX
       hExact hPerturbed p.2 p.1
 
@@ -300,7 +300,7 @@ theorem sylvester_perturbation_first_order_vec (n : Nat)
         dC i j - matMul n dA X i j + matMul n X dB i j) := by
   rw [sylvesterVecCoeff_mulVec_vec]
   ext p
-  simpa [sylvesterOpRect] using
+  simpa [sylvesterOpRect] using!
     sylvester_perturbation_first_order n A B X dA dB dC dX hLin p.2 p.1
 
 

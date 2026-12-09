@@ -25,9 +25,7 @@ theorem canonical_isStandardNormal (n : ℕ) :
     IsStandardNormal
       (NumStability.standardGaussianVectorMeasure n)
       (fun i x ↦ x i) := by
-  simpa using
-    (ProbabilityTheory.HasLaw.id
-      (μ := NumStability.standardGaussianVectorMeasure n))
+  exact ProbabilityTheory.HasLaw.id (μ := NumStability.standardGaussianVectorMeasure n)
 
 /-- A unit linear marginal of the canonical standard-Gaussian vector has
 the one-dimensional standard normal law. -/

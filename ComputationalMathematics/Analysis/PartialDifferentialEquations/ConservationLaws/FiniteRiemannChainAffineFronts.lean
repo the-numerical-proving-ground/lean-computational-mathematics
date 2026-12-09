@@ -59,7 +59,6 @@ theorem isOrderedFiniteRiemannChain_of_affine_fronts_before_horizon
     (fun j => centers j + rightSpeed j * horizon) count
     (fun j hj => by
       have := mul_le_mul_of_nonneg_right (hspeeds j hj) hhorizon
-      dsimp only
       linarith)
     hinteraction
   apply isOrderedFiniteRiemannChain_of_strictly_separated_intervals states profiles

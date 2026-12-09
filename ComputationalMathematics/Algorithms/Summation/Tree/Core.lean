@@ -1,6 +1,6 @@
 -- Algorithms/Summation/Tree.lean
 
-import Mathlib.Data.Real.Basic
+import Mathlib.Basic.Real.Basic
 import Mathlib.Algebra.BigOperators.Group.Finset.Basic
 import Mathlib.Algebra.BigOperators.Fin
 import Mathlib.Algebra.Order.BigOperators.Group.Finset
@@ -204,7 +204,7 @@ theorem statisticalRunningErrorContribution_expectation_eq_zero
     (h : StatisticalRoundingErrorModel P eps u) :
     P.expectationReal
         (statisticalRunningErrorContribution fp t v eps) = 0 := by
-  simpa [statisticalRunningErrorContribution] using
+  simpa [statisticalRunningErrorContribution] using!
     h.expectation_weighted_sum_eq_zero
       (fun i => (computedInternalSums fp t v).get i)
 

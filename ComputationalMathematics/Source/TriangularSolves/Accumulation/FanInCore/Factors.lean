@@ -1,6 +1,6 @@
 import Mathlib.Data.Finset.Max
 import Mathlib.Data.Matrix.Basis
-import Mathlib.Data.Sign.Basic
+import Mathlib.Basic.Sign.Basic
 import Mathlib.LinearAlgebra.Matrix.ToLinearEquiv
 import Mathlib.Order.Interval.Finset.Fin
 import ComputationalMathematics.Algorithms.LU.GrowthFactor
@@ -5414,7 +5414,7 @@ theorem lowerColumnFactor_mul_inverseFactor (n : ℕ)
           lowerColumnInverseFactor, hr, Ne.symm hr]
       · intro hk
         exact (hk (Finset.mem_univ k)).elim
-    · rw [Finset.sum_eq_add_sum_diff_singleton (s := Finset.univ) k
+    · rw [Finset.sum_eq_add_sum_sdiff_singleton (s := Finset.univ) k
           (fun r : Fin n =>
             lowerColumnFactor n L k i r *
               lowerColumnInverseFactor n L k r k) (by simp)]
@@ -5456,7 +5456,7 @@ theorem inverseFactor_mul_lowerColumnFactor (n : ℕ)
         simp [lowerColumnInverseFactor, hr, Ne.symm hr]
       · intro hk
         exact (hk (Finset.mem_univ k)).elim
-    · rw [Finset.sum_eq_add_sum_diff_singleton (s := Finset.univ) k
+    · rw [Finset.sum_eq_add_sum_sdiff_singleton (s := Finset.univ) k
           (fun r : Fin n =>
             lowerColumnInverseFactor n L k i r *
               lowerColumnFactor n L k r k) (by simp)]

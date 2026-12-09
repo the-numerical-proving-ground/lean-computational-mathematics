@@ -42,7 +42,7 @@ private theorem stressVelocity_matrixForm_iff
     simp [stressVelocityMatrix, dotProduct,
       Fin.sum_univ_two] at h0 h1
     refine ⟨-(qt 0), -(qx 0), qt 1, qx 1,
-      by simpa using hst.neg, by simpa using hsx.neg, hvt, hvx, ?_, ?_⟩
+      by simpa using! hst.neg, by simpa using! hsx.neg, hvt, hvx, ?_, ?_⟩
     · nlinarith [h0]
     · nlinarith [h1]
   · rintro ⟨pt, px, ut, ux, hpt, hpx, hut, hux, hpressure, hvelocity⟩
@@ -97,7 +97,7 @@ theorem pSWaveAcousticsStructure : pSWaveAcousticsStructureTarget := by
         simp [stressToPressureSign, pWaveStressVelocityState,
           linearAcousticsState, Matrix.mulVec, dotProduct, Fin.sum_univ_two]
     · simpa [pWaveStressVelocityState, pWaveStressVelocityMatrix,
-        stressVelocityMatrix, linearAcousticsState, one_div] using
+        stressVelocityMatrix, linearAcousticsState, one_div] using!
         (stressVelocity_matrixForm_iff
           (fun ξ τ => planeNormalStress lameLambda shearModulus
             (longitudinalStrain X) ξ τ)
@@ -110,7 +110,7 @@ theorem pSWaveAcousticsStructure : pSWaveAcousticsStructureTarget := by
         simp [stressToPressureSign, shearWaveStressVelocityState,
           linearAcousticsState, Matrix.mulVec, dotProduct, Fin.sum_univ_two]
     · simpa [shearWaveStressVelocityState, shearWaveStressVelocityMatrix,
-        stressVelocityMatrix, linearAcousticsState, one_div] using
+        stressVelocityMatrix, linearAcousticsState, one_div] using!
         (stressVelocity_matrixForm_iff
           (fun ξ τ => planeShearStress shearModulus
             (shearWaveStrain W) ξ τ)

@@ -190,12 +190,12 @@ theorem complexMatrix_infOneNormValue_eq_quadraticUnitMax_of_posDef
     hn hA.posSemidef hd hM
 
 /-- Matrix version of the unit-sphere image norm set in. -/
-def MixedSubordinateMatrixUnitNormSet {n m : ℕ} (να : CVec n → ℝ)
+noncomputable def MixedSubordinateMatrixUnitNormSet {n m : ℕ} (να : CVec n → ℝ)
     (νβ : CVec m → ℝ) (A : CMatrix m n) : Set ℝ :=
   MixedUnitImageNormSet να νβ (complexMatrixVecMul A)
 
 /-- Matrix version of the nonzero-vector ratio set in. -/
-def MixedSubordinateMatrixNonzeroRatioSet {n m : ℕ} (να : CVec n → ℝ)
+noncomputable def MixedSubordinateMatrixNonzeroRatioSet {n m : ℕ} (να : CVec n → ℝ)
     (νβ : CVec m → ℝ) (A : CMatrix m n) : Set ℝ :=
   MixedNonzeroImageRatioSet να νβ (complexMatrixVecMul A)
 
@@ -222,7 +222,7 @@ run_meta do
     discard <| Lean.Meta.getEqnsFor? declName
 
 /-- Matrix version of the source-facing dual-unit real pairing set. -/
-def MixedSubordinateMatrixDualUnitPairingRealSet {n m : ℕ}
+noncomputable def MixedSubordinateMatrixDualUnitPairingRealSet {n m : ℕ}
     (να : CVec n → ℝ) (νβ : CVec m → ℝ) (A : CMatrix m n) : Set ℝ :=
   MixedDualUnitPairingRealSet να νβ (complexMatrixVecMul A)
 
@@ -233,14 +233,14 @@ def IsMaxMixedSubordinateMatrixDualUnitPairingRealValue {n m : ℕ}
 
 /-- Source-facing unit-sphere image set for the matrix `p`-norm notation
     `||A||_p` in. -/
-def ComplexMatrixLpUnitNormSet {m n : ℕ} (p : ℝ≥0∞)
+noncomputable def ComplexMatrixLpUnitNormSet {m n : ℕ} (p : ℝ≥0∞)
     (A : CMatrix m n) : Set ℝ :=
   MixedSubordinateMatrixUnitNormSet
     (complexVecLpNorm (n := n) p) (complexVecLpNorm (n := m) p) A
 
 /-- Source-facing nonzero-vector ratio set for the matrix `p`-norm notation
     `||A||_p` in. -/
-def ComplexMatrixLpNonzeroRatioSet {m n : ℕ} (p : ℝ≥0∞)
+noncomputable def ComplexMatrixLpNonzeroRatioSet {m n : ℕ} (p : ℝ≥0∞)
     (A : CMatrix m n) : Set ℝ :=
   MixedSubordinateMatrixNonzeroRatioSet
     (complexVecLpNorm (n := n) p) (complexVecLpNorm (n := m) p) A

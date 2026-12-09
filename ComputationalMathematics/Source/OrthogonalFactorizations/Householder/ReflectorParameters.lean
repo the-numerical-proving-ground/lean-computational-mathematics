@@ -82,7 +82,7 @@ private lemma TurnbullAitkenInner_self_eq_of_twoNorm_eq
     rw [inner_self_eq_norm_sq_to_K, inner_self_eq_norm_sq_to_K, hnorm]
   change (∑ i : Fin n, inner ℂ (x i) (x i)) =
     ∑ i : Fin n, inner ℂ (y i) (y i) at hinner
-  simpa only [RCLike.inner_apply'] using hinner
+  simpa only [TurnbullAitkenInner, RCLike.inner_apply', starRingEnd_apply] using hinner
 
 private lemma TurnbullAitkenZ_ne_zero
     {n : ℕ} {x y : CVec n} (hopp : x ≠ -y) :
@@ -104,7 +104,7 @@ private lemma TurnbullAitkenInner_self_ne_zero
       inner ℂ (WithLp.toLp (2 : ENNReal) z) (WithLp.toLp (2 : ENNReal) z) ≠ 0 :=
     inner_self_ne_zero.mpr hzLp
   change (∑ i : Fin n, inner ℂ (z i) (z i)) ≠ 0 at hinner
-  simpa only [RCLike.inner_apply'] using hinner
+  simpa only [TurnbullAitkenInner, RCLike.inner_apply', starRingEnd_apply] using hinner
 
 private lemma TurnbullAitken_denominator_identity
     {n : ℕ} {x y : CVec n}

@@ -138,7 +138,6 @@ lemma complexMaxEntryNorm_pos_of_det_ne_zero {n : ℕ} (hn : 0 < n)
     exact hall i j
   letI : Nonempty (Fin n) := ⟨⟨0, hn⟩⟩
   rw [hmat, Matrix.det_zero]
-  exact ⟨⟨0, hn⟩⟩
 
 /-- The source `θ ≤ n` statement over `ℂ`, with the inverse exposed by its
 right-inverse identity. -/
@@ -186,7 +185,7 @@ theorem complex_growth_factor_ge_theta_of_permutedLU {n : ℕ}
           (Nat.succ_pos m) U last last
       have huInv : u⁻¹ = A_inv (tau last) (sigma last) :=
         (eq_inv_of_mul_eq_one_right hprod).symm
-      simpa [complexGrowthFactor] using
+      simpa [complexGrowthFactor] using!
         complexGrowthFactorEntry_ge_inverse_entry_theta
           (Nat.succ_pos m) A A_inv U hA hAinv u
           (norm_pos_iff.mpr hu) huEntry

@@ -217,7 +217,7 @@ theorem measurePreserving_ginibreAbsDetTwoEntryVector :
   have h := hjoin.comp hprod
   convert h using 1
   funext p
-  simpa only [Function.comp_apply, Prod.map_apply] using
+  simpa only [Function.comp_apply, Prod.map_apply] using!
     ginibreAbsDetTwoEntryVector_eq_splitInverse p
 
 /-- The joint absolute determinant is reduced unconditionally to the standard

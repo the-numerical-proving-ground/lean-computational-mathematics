@@ -107,7 +107,7 @@ theorem burgersExactAverage_physicalGradient_error
   have hcont : Continuous q := continuous_iff_continuousAt.mpr (fun x => (hq x).continuousAt)
   have hqXLip : LipschitzWith ⟨K, hK⟩ qX := LipschitzWith.of_dist_le_mul (by
     intro x y
-    simpa only [Real.dist_eq, NNReal.coe_mk] using hLip x y)
+    simpa only [Real.dist_eq, NNReal.coe_mk] using! hLip x y)
   have hqXcont : Continuous qX := hqXLip.continuous
   have hqLip (x y : ℝ) : |q x - q y| ≤ M * |x - y| := by
     have h := Convex.norm_image_sub_le_of_norm_hasDerivWithin_le

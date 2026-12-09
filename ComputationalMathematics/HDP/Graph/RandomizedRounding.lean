@@ -1,6 +1,6 @@
 import ComputationalMathematics.HDP.Optimization.SignQuadratic
 import ComputationalMathematics.HDP.Optimization.VectorQuadratic
-import Mathlib.Data.Real.Sign
+import Mathlib.Basic.Real.Sign
 
 /-!
 # Hyperplane rounding labels

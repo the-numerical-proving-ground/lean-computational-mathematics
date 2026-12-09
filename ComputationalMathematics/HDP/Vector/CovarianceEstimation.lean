@@ -49,7 +49,7 @@ theorem integral_randomSampleCovariance_eq_secondMomentMatrix
   rw [secondMomentMatrix]
   simp only [randomSampleCovariance, sampleCovariance]
   rw [MeasureTheory.integral_const_mul]
-  rw [MeasureTheory.integral_finset_sum]
+  rw [MeasureTheory.integral_finsetSum]
   · simp_rw [heq]
     simp [hm.ne']
   · exact fun i _ ↦ hint i a b

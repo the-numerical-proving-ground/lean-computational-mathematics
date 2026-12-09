@@ -211,18 +211,18 @@ theorem hasFDerivAt_ginibreIncidenceTopRight {n : ℕ}
   have hB (a b : Fin n) :
       HasFDerivAt (fun q' : GinibreIncidenceCoordinates n => q'.1.1.1 a b)
         (BEntry a b) q := by
-    simpa [BEntry, fstBW, fstN, fstQ] using (BEntry a b).hasFDerivAt
+    simpa [BEntry, fstBW, fstN, fstQ] using! (BEntry a b).hasFDerivAt
   have hw (j : Fin n) :
       HasFDerivAt (fun q' : GinibreIncidenceCoordinates n => q'.1.1.2 j)
         (wEntry j) q := by
-    simpa [wEntry, sndBW, fstN, fstQ] using (wEntry j).hasFDerivAt
+    simpa [wEntry, sndBW, fstN, fstQ] using! (wEntry j).hasFDerivAt
   have hb : HasFDerivAt (fun q' : GinibreIncidenceCoordinates n => q'.1.2)
       bEntry q := by
-    simpa [bEntry, sndN, fstQ] using bEntry.hasFDerivAt
+    simpa [bEntry, sndN, fstQ] using! bEntry.hasFDerivAt
   have hy (j : Fin n) :
       HasFDerivAt (fun q' : GinibreIncidenceCoordinates n => q'.2 j)
         (yEntry j) q := by
-    simpa [yEntry, sndQ] using (yEntry j).hasFDerivAt
+    simpa [yEntry, sndQ] using! (yEntry j).hasFDerivAt
   have hwy : HasFDerivAt
       (fun q' : GinibreIncidenceCoordinates n =>
         ∑ j : Fin n, q'.1.1.2 j * q'.2 j)
@@ -234,7 +234,7 @@ theorem hasFDerivAt_ginibreIncidenceTopRight {n : ℕ}
   have hlam : HasFDerivAt ginibreIncidenceEigenvalue
       (bEntry + ∑ j : Fin n,
         (q.1.1.2 j • yEntry j + q.2 j • wEntry j)) q := by
-    simpa [ginibreIncidenceEigenvalue] using hb.add hwy
+    simpa [ginibreIncidenceEigenvalue] using! hb.add hwy
   have hBy : HasFDerivAt
       (fun q' : GinibreIncidenceCoordinates n =>
         ∑ j : Fin n, q'.1.1.1 i j * q'.2 j)
@@ -246,6 +246,8 @@ theorem hasFDerivAt_ginibreIncidenceTopRight {n : ℕ}
     simp [Finset.sum_apply]
   have hcoord := (hlam.mul (hy i)).sub hBy
   convert hcoord using 1
+  · funext q'
+    simp [ginibreIncidenceTopRight, ginibreIncidenceEigenvalue, Matrix.mulVec, dotProduct]
   · apply ContinuousLinearMap.ext
     intro dq
     simp [ginibreIncidenceDerivativeLinearMap, LinearMap.lowerBlock,
@@ -293,7 +295,7 @@ theorem hasFDerivAt_ginibreIncidenceChart {n : ℕ}
     intro dq
     rfl
   rw [hderiv] at hpair
-  simpa [ginibreIncidenceChart] using hpair
+  simpa [ginibreIncidenceChart] using! hpair
 
 theorem fderiv_ginibreIncidenceChart {n : ℕ}
     (q : GinibreIncidenceCoordinates n) :

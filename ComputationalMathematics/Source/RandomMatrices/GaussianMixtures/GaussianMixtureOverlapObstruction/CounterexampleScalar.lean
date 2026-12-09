@@ -98,7 +98,7 @@ lemma tendsto_radius (A : ℝ) (hA : 0 < A) :
     Real.tendsto_log_atTop.comp hcast
   have hsqrt : Tendsto (fun k : ℕ ↦ Real.sqrt (Real.log (2 * (k : ℝ))))
       atTop atTop := Real.tendsto_sqrt_atTop.comp hlog
-  simpa only [radius] using hsqrt.const_mul_atTop hA
+  simpa only [radius] using! hsqrt.const_mul_atTop hA
 
 lemma tendsto_dimension (A c : ℝ) (hA : 0 < A) (hc : 0 < c) :
     Tendsto (dimension A c) atTop atTop := by
@@ -111,7 +111,7 @@ lemma tendsto_dimension (A c : ℝ) (hA : 0 < A) (hc : 0 < c) :
   have harg : Tendsto
       (fun k : ℕ ↦ (radius A k / 2) * Real.rpow (k : ℝ) (1 / c))
       atTop atTop := hrhalf.atTop_mul_atTop₀ hpow
-  simpa only [dimension] using tendsto_nat_floor_atTop.comp harg
+  simpa only [dimension] using! tendsto_nat_floor_atTop.comp harg
 
 /-- The floor dimension eventually dominates the logarithmic exponent appearing
 in the elementary overlap scale `exp (-2 r²)`. -/
@@ -128,7 +128,7 @@ theorem eventually_log_four_add_two_radius_sq_lt_dimension
     have h := ((isLittleO_log_rpow_atTop hp).comp_tendsto
       (tendsto_natCast_atTop_atTop (R := ℝ))).def hd
     simpa only [Function.comp_apply, Real.norm_eq_abs,
-      abs_of_nonneg (Real.rpow_nonneg (Nat.cast_nonneg _) _)] using h
+      abs_of_nonneg (Real.rpow_nonneg (Nat.cast_nonneg _) _)] using! h
   have hpowTop : Tendsto (fun k : ℕ ↦ Real.rpow (k : ℝ) p) atTop atTop :=
     (tendsto_rpow_atTop hp).comp (tendsto_natCast_atTop_atTop (R := ℝ))
   let B : ℝ := Real.log 4 + 2 * A ^ 2 * Real.log 2 + 1

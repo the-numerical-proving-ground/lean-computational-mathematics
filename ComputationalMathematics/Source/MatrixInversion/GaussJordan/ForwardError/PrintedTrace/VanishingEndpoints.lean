@@ -303,7 +303,7 @@ theorem gjeResidualPrintedEnvelopeCorrection_isBigOOne
     (gjePrintedEnvelopeCorrection_isBigOOne F) hUx
   have hLCux := matrixFamily_mul_vectorFamily_isBigOOne
     (matrixFamily_abs_isBigOOne hL) hCux
-  simpa [gjeResidualPrintedEnvelopeCorrection] using hLCux
+  simpa [gjeResidualPrintedEnvelopeCorrection] using! hLCux
 
 theorem gjeSourceResidual1431PrintedRemainder_isBigO_unit_sq
     {iota : Type*} {l : Filter iota} [NeBot l] {n : Nat}

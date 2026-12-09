@@ -2,8 +2,8 @@ import Mathlib.Algebra.BigOperators.Group.Finset.Basic
 import Mathlib.Algebra.BigOperators.Ring.Finset
 import Mathlib.Algebra.Order.BigOperators.Group.Finset
 import Mathlib.Analysis.Asymptotics.Lemmas
-import Mathlib.Data.Real.Basic
-import Mathlib.Data.Real.Sqrt
+import Mathlib.Basic.Real.Basic
+import Mathlib.Analysis.Real.Sqrt
 import Mathlib.LinearAlgebra.Matrix.SchurComplement
 import Mathlib.Logic.Equiv.Fin.Basic
 import Mathlib.Tactic.Abel
@@ -57,14 +57,14 @@ theorem block_lu_one_step_explicit {m r : ℕ}
   · intro i
     by_cases hi : i = 0
     · subst hi; simp [L, blockLUOneStepL]
-    · simp only [L, blockLUOneStepL, dif_neg hi]; exact hS.L_diag (i.pred hi)
+    · simp only [L, blockLUOneStepL, dite_eq_right hi]; exact hS.L_diag (i.pred hi)
   · intro i j hij
     by_cases hi : i = 0
     · subst hi
       have hj : j ≠ 0 := by intro h; subst h; exact lt_irrefl _ hij
       simp [L, blockLUOneStepL, hj]
     · have hj : j ≠ 0 := by intro h; subst h; exact absurd hij (Nat.not_lt_zero _)
-      simp only [L, blockLUOneStepL, dif_neg hi, dif_neg hj]
+      simp only [L, blockLUOneStepL, dite_eq_right hi, dite_eq_right hj]
       exact hS.L_upper_zero _ _ (by
         have := Fin.val_pred j hj; have := Fin.val_pred i hi
         have : i.val ≠ 0 := fun h => hi (Fin.ext h)
@@ -75,7 +75,7 @@ theorem block_lu_one_step_explicit {m r : ℕ}
     · subst hi; exact absurd hij (Nat.not_lt_zero _)
     · by_cases hj : j = 0
       · subst hj; simp [U, blockLUOneStepU, hi]
-      · simp only [U, blockLUOneStepU, dif_neg hi, dif_neg hj]
+      · simp only [U, blockLUOneStepU, dite_eq_right hi, dite_eq_right hj]
         exact hS.U_lower_zero _ _ (by
           have := Fin.val_pred j hj; have := Fin.val_pred i hi
           have : i.val ≠ 0 := fun h => hi (Fin.ext h)
@@ -100,7 +100,7 @@ theorem block_lu_one_step_explicit {m r : ℕ}
       fun p q => by simp [U, blockLUOneStepU, Fin.succ_ne_zero, Fin.pred_succ]
     by_cases hi : i = 0 <;> by_cases hj : j = 0
     · subst hi; subst hj
-      rw [hL0 0, if_pos rfl, hU0 0]
+      rw [hL0 0, ite_eq_left rfl, hU0 0]
       have hzero : ∀ k : Fin m,
           ∑ l : Fin r, L 0 (Fin.succ k) s l * U (Fin.succ k) 0 l t = 0 :=
         fun k => by simp [hL0s k, zeroBlock]
@@ -113,7 +113,7 @@ theorem block_lu_one_step_explicit {m r : ℕ}
           if s = l then A 0 0 l t else 0 by split_ifs <;> simp]
       simp [Finset.mem_univ]
     · subst hi
-      rw [hL0 0, if_pos rfl, hU0 j]
+      rw [hL0 0, ite_eq_left rfl, hU0 j]
       have hzero : ∀ k : Fin m,
           ∑ l : Fin r, L 0 (Fin.succ k) s l * U (Fin.succ k) j l t = 0 :=
         fun k => by simp [hL0s k, zeroBlock]

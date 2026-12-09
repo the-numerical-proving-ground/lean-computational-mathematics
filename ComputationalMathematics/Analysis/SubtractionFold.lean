@@ -3,7 +3,7 @@
 -- Subtraction fold error lemmas, mirroring Summation.lean for fl_sub.
 -- Shared infrastructure for back substitution and forward substitution.
 
-import Mathlib.Data.Real.Basic
+import Mathlib.Basic.Real.Basic
 import Mathlib.Algebra.BigOperators.Group.Finset.Basic
 import Mathlib.Algebra.Order.BigOperators.Group.Finset
 import Mathlib.Algebra.Order.BigOperators.Ring.Finset
@@ -266,7 +266,7 @@ lemma fl_sub_fold_unroll (fp : FPModel) (m : ℕ) (a : Fin m → ℝ) (c : ℝ) 
         · apply Finset.prod_congr rfl; intro k _
           simp only [Fin.val_castSucc, δ, Fin.lastCases_castSucc]
         · simp only [Fin.val_last, δ, Fin.lastCases_last]
-          rw [if_pos (by omega : t.val ≤ m)]
+          rw [ite_eq_left (by omega : t.val ≤ m)]
       -- Step 3: Decompose tail product for the last term
       have hTP_last :
           ∏ k : Fin (m + 1), (if (Fin.last m).val ≤ k.val then (1 + δ k) else 1) =
@@ -276,7 +276,7 @@ lemma fl_sub_fold_unroll (fp : FPModel) (m : ℕ) (a : Fin m → ℝ) (c : ℝ) 
             (if (Fin.last m).val ≤ k.castSucc.val then (1 + δ k.castSucc) else 1)) = 1 := by
           apply Finset.prod_eq_one; intro k _
           simp only [Fin.val_last, Fin.val_castSucc]
-          rw [if_neg (by omega : ¬(m ≤ k.val))]
+          rw [ite_eq_right (by omega : ¬(m ≤ k.val))]
         rw [hprod_one, one_mul]
         simp only [Fin.val_last, le_refl, ite_true, δ, Fin.lastCases_last]
       -- Step 4: Decompose the sum via Fin.sum_univ_castSucc

@@ -713,7 +713,7 @@ lemma complexMatrixColumnMaxLpNorm_absMatrix_eq
   refine Finset.sup_congr rfl ?_
   intro j _hj
   apply congrArg Real.toNNReal
-  simpa [complexAbsMatrix, complexAbsVec] using
+  simpa [complexAbsMatrix, complexAbsVec] using!
     complexVecLpNorm_ofReal_abs_eq (n := m) (p := p) hp
       (fun i : Fin m => A i j)
 
@@ -732,7 +732,7 @@ lemma complexMatrixRowDualMaxLpNorm_absMatrix_eq
   refine Finset.sup_congr rfl ?_
   intro i _hi
   apply congrArg Real.toNNReal
-  simpa [complexAbsMatrix, complexAbsVec] using
+  simpa [complexAbsMatrix, complexAbsVec] using!
     complexVecLpNorm_ofReal_abs_eq (n := n) (p := q) hq
       (fun j : Fin n => A i j)
 
@@ -1034,8 +1034,10 @@ lemma complexMatrixQuadraticForm_cauchy_of_posSemidef {n : ℕ}
     letI : SeminormedAddCommGroup (Fin n → ℂ) := M.toSeminormedAddCommGroup hA
     letI : InnerProductSpace ℂ (Fin n → ℂ) := M.toInnerProductSpace hA
     have h := norm_inner_le_norm (𝕜 := ℂ) v u
-    simpa [norm_eq_sqrt_re_inner, inner, dotProduct_comm, mul_comm, mul_left_comm,
-      mul_assoc] using h
+    change ‖dotProduct (M.mulVec u) (star v)‖ ≤
+      Real.sqrt ((dotProduct (M.mulVec v) (star v)).re) *
+        Real.sqrt ((dotProduct (M.mulVec u) (star u)).re) at h
+    simpa only [dotProduct_comm, mul_comm] using h
   simpa [complexMatrixQuadraticForm, complexMatrixQuadraticFormRe,
     complexMatrixVecMul, Matrix.mulVec, dotProduct] using hcore
 
@@ -1075,24 +1077,14 @@ theorem exists_mixedSubordinateMatrixNormValue_of_bound_nonempty
     (A : CMatrix m n) {C : ℝ}
     (hbound : MixedSubordinateMatrixBound να νβ A C) :
     ∃ c : ℝ, IsMixedSubordinateMatrixNormValue να νβ A c := by
-  let instSrcNAG : NormedAddCommGroup (NormedCVec n να) :=
-    NormedCVec.normedAddCommGroup hα
-  letI : NormedAddCommGroup (NormedCVec n να) := instSrcNAG
-  let instSrcModule : Module ℂ (NormedCVec n να) :=
-    (NormedCVec.equiv n να).module ℂ
-  letI : Module ℂ (NormedCVec n να) := instSrcModule
-  let instSrcNS : NormedSpace ℂ (NormedCVec n να) :=
+  letI : NormedAddCommGroup (NormedCVec n να) :=
+    NormedAddCommGroup.ofCore (𝕜 := ℂ) (NormedCVec.normedSpaceCore hα)
+  letI : NormedSpace ℂ (NormedCVec n να) :=
     NormedSpace.ofCore (𝕜 := ℂ) (NormedCVec.normedSpaceCore hα)
-  letI : NormedSpace ℂ (NormedCVec n να) := instSrcNS
-  let instTgtNAG : NormedAddCommGroup (NormedCVec m νβ) :=
-    NormedCVec.normedAddCommGroup hβ
-  letI : NormedAddCommGroup (NormedCVec m νβ) := instTgtNAG
-  let instTgtModule : Module ℂ (NormedCVec m νβ) :=
-    (NormedCVec.equiv m νβ).module ℂ
-  letI : Module ℂ (NormedCVec m νβ) := instTgtModule
-  let instTgtNS : NormedSpace ℂ (NormedCVec m νβ) :=
+  letI : NormedAddCommGroup (NormedCVec m νβ) :=
+    NormedAddCommGroup.ofCore (𝕜 := ℂ) (NormedCVec.normedSpaceCore hβ)
+  letI : NormedSpace ℂ (NormedCVec m νβ) :=
     NormedSpace.ofCore (𝕜 := ℂ) (NormedCVec.normedSpaceCore hβ)
-  letI : NormedSpace ℂ (NormedCVec m νβ) := instTgtNS
   let instSrcFin : FiniteDimensional ℂ (NormedCVec n να) := by
     let e : CVec n ≃ₗ[ℂ] NormedCVec n να :=
       { toFun := fun x => ⟨x⟩
@@ -1109,12 +1101,12 @@ theorem exists_mixedSubordinateMatrixNormValue_of_bound_nonempty
         intro x y
         apply NormedCVec.ext
         have h := (complexMatrixVecMul_linear A).map_add x.val y.val
-        simpa [complexVecAdd] using h
+        simpa [complexVecAdd] using! h
       map_smul' := by
         intro a x
         apply NormedCVec.ext
         have h := (complexMatrixVecMul_linear A).map_smul a x.val
-        simpa [complexVecSMul] using h }
+        simpa [complexVecSMul] using! h }
   have hLbound : ∀ x : NormedCVec n να, ‖L x‖ ≤ C * ‖x‖ := by
     intro x
     simpa [L, NormedCVec.norm_eq] using hbound x.val

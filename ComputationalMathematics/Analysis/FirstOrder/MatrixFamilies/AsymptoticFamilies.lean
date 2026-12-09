@@ -2,7 +2,7 @@ import Mathlib.Algebra.BigOperators.Group.Finset.Basic
 import Mathlib.Algebra.BigOperators.Ring.Finset
 import Mathlib.Algebra.Order.BigOperators.Group.Finset
 import Mathlib.Analysis.Asymptotics.Lemmas
-import Mathlib.Data.Real.Basic
+import Mathlib.Basic.Real.Basic
 import Mathlib.LinearAlgebra.Matrix.Orthogonal
 import Mathlib.Tactic.FieldSimp
 import Mathlib.Tactic.Linarith
@@ -62,7 +62,7 @@ theorem fixedMatrix_mul_family_isBigOOne {ι : Type*} {l : Filter ι}
     {M : ι → Fin n → Fin n → ℝ} (hM : MatrixFamilyIsBigOOne l M) :
     MatrixFamilyIsBigOOne l (fun t => matMul n A (M t)) := by
   intro i j
-  simpa only [matMul] using
+  simpa only [matMul, Finset.sum_fn] using!
     (Asymptotics.IsBigO.sum (s := Finset.univ) (fun k _ =>
       (hM k j).const_mul_left (A i k)))
 
@@ -73,14 +73,14 @@ theorem family_mul_fixedMatrix_isBigOOne {ι : Type*} {l : Filter ι}
   intro i j
   have hsum := Asymptotics.IsBigO.sum (s := Finset.univ) (fun k _ =>
     (hM i k).const_mul_left (A k j))
-  simpa only [matMul, mul_comm] using hsum
+  simpa only [matMul, Finset.sum_fn, mul_comm] using! hsum
 
 theorem fixedMatrix_mul_vectorFamily_isBigOOne {ι : Type*} {l : Filter ι}
     {n : ℕ} (A : Fin n → Fin n → ℝ) {v : ι → Fin n → ℝ}
     (hv : VectorFamilyIsBigOOne l v) :
     VectorFamilyIsBigOOne l (fun t => matMulVec n A (v t)) := by
   intro i
-  simpa only [matMulVec] using
+  simpa only [matMulVec, Finset.sum_fn] using!
     (Asymptotics.IsBigO.sum (s := Finset.univ) (fun k _ =>
       (hv k).const_mul_left (A i k)))
 
@@ -91,7 +91,7 @@ theorem matrixFamily_mul_fixedVector_isBigOOne {ι : Type*} {l : Filter ι}
   intro i
   have hsum := Asymptotics.IsBigO.sum (s := Finset.univ) (fun k _ =>
     (hM i k).const_mul_left (v k))
-  simpa only [matMulVec, mul_comm] using hsum
+  simpa only [matMulVec, Finset.sum_fn, mul_comm] using! hsum
 
 /-- In fixed finite dimension, entrywise `O(g)` control implies `O(g)`
 control of the matrix infinity norm. -/
@@ -101,12 +101,13 @@ theorem matrixFamily_infNorm_isBigO {ι : Type*} {l : Filter ι} {n : ℕ}
     (fun t => infNorm (M t)) =O[l] g := by
   let total : ι → ℝ := fun t => ∑ i : Fin n, ∑ j : Fin n, |M t i j|
   have htotal : total =O[l] g := by
-    dsimp [total]
-    apply Asymptotics.IsBigO.sum
-    intro i _hi
-    apply Asymptotics.IsBigO.sum
-    intro j _hj
-    simpa only [Real.norm_eq_abs] using (hM i j).norm_left
+    have hrow (i : Fin n) : (fun t => ∑ j : Fin n, |M t i j|) =O[l] g := by
+      simpa only [Finset.sum_fn, Real.norm_eq_abs] using!
+        (Asymptotics.IsBigO.sum (s := Finset.univ)
+          (A := fun (j : Fin n) t => ‖M t i j‖) (fun j _ => (hM i j).norm_left))
+    simpa only [total, Finset.sum_fn] using!
+      (Asymptotics.IsBigO.sum (s := Finset.univ)
+        (A := fun (i : Fin n) t => ∑ j : Fin n, |M t i j|) (fun i _ => hrow i))
   have hnorm_total : (fun t => infNorm (M t)) =O[l] total := by
     apply Asymptotics.IsBigO.of_norm_le
     intro t

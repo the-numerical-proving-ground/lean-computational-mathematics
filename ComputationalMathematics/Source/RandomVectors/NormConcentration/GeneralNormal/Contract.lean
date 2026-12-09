@@ -26,7 +26,7 @@ theorem general_normal_def :
   rw [NumStability.HDP.Vector.Gaussian.covarianceMatrix_eq_mul_transpose_of_hasAffineStandardNormalLaw
     hX]
   have hBtranspose : B.transpose = B := by
-    simpa [Matrix.conjTranspose_eq_transpose_of_trivial] using hBpos.1
+    exact hBpos.1.isSymm.eq
   rw [hBtranspose, hBB]
 
 set_option linter.style.nameCheck false in

@@ -136,7 +136,9 @@ theorem measurable_complexTupleRealBelowCount (n : ℕ) :
   apply Finset.measurable_sum
   intro i hi
   apply Measurable.ite
-  · apply MeasurableSet.inter
+  · change MeasurableSet
+      ({p : (Fin n → ℂ) × ℝ | (p.1 i).im = 0} ∩ {p | (p.1 i).re < p.2})
+    apply MeasurableSet.inter
     · exact measurableSet_eq_fun
         (Complex.measurable_im.comp (measurable_pi_apply i |>.comp measurable_fst))
         measurable_const

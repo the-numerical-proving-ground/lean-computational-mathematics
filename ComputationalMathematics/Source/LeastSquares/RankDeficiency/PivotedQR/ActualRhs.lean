@@ -111,7 +111,7 @@ theorem sourceConstructedPivotedStoredQRPseq_matMulVec_eq_rhsWork
   have hcoord : cp (S i) = work (S i) := by
     change c (S (S i)) =
       (if (S (S i)).val < k then 0 else c (S (S i)))
-    rw [hSinv i, if_neg (Nat.not_lt.mpr hi)]
+    rw [hSinv i, ite_eq_right (Nat.not_lt.mpr hi)]
   have hweighted : ∀ q, v0 q * cp q = v0 q * work q := by
     intro q
     by_cases hq : (S q).val < k
@@ -121,7 +121,7 @@ theorem sourceConstructedPivotedStoredQRPseq_matMulVec_eq_rhsWork
       simp [hv0]
     · change v0 q * c (S q) =
         v0 q * (if (S q).val < k then 0 else c (S q))
-      rw [if_neg hq]
+      rw [ite_eq_right hq]
   have hmask := matMulVec_householder_eq_of_coordinate_weighted_eq
     v0 cp work beta (S i) hcoord hweighted
   rw [show sourceConstructedPivotedStoredQRPseq fp hn hmn A k =
@@ -179,8 +179,8 @@ theorem sourceConstructedPivotedStoredQRRhsEseq_eq_zero_of_input_eq_zero
   funext i
   rw [sourceConstructedPivotedStoredQRRhsEseq,
     fl_sourceConstructedPivotedStoredQRRhsSeq_succ]
-  simp only [fl_sourceConstructedPivotedStoredQRRhsStep, dif_pos hk]
-  rw [dif_pos hx,
+  simp only [fl_sourceConstructedPivotedStoredQRRhsStep, dite_eq_left hk]
+  rw [dite_eq_left hx,
     sourceConstructedPivotedStoredQRPseq_eq_id_of_input_eq_zero
       fp hn hmn A k hx,
     congrFun (matMulVec_id m
@@ -225,15 +225,15 @@ theorem sourceConstructedPivotedStoredQRRhsEseq_active_abs_le_scaled
       sourceConstructedRowSwap, hk]
   have hworkEntry : work (S i) = c i := by
     change (if (S (S i)).val < k then 0 else c (S (S i))) = c i
-    rw [hSinv, if_neg (Nat.not_lt.mpr hi)]
+    rw [hSinv, ite_eq_right (Nat.not_lt.mpr hi)]
   have hv : householderVector hm x (S i) =
       sourceConstructedPivotedStoredQRExactRawVector fp hn hmn A k i := by
     rfl
   rw [sourceConstructedPivotedStoredQRRhsEseq,
     fl_sourceConstructedPivotedStoredQRRhsSeq_succ]
-  simp only [fl_sourceConstructedPivotedStoredQRRhsStep, dif_pos hk]
-  rw [dif_neg hx, if_neg (Nat.not_lt.mpr hi), hwork]
-  simpa [hm, S, x, c, work, v0, beta, hworkEntry, hv] using hraw
+  simp only [fl_sourceConstructedPivotedStoredQRRhsStep, dite_eq_left hk]
+  rw [dite_eq_right hx, ite_eq_right (Nat.not_lt.mpr hi), hwork]
+  simpa [hm, S, x, c, work, v0, beta, hworkEntry, hv] using! hraw
 
 /-! ## Printed `phi` and RHS row scale for the literal trace -/
 noncomputable def sourceConstructedPivotedStoredQRRhsActiveNorm

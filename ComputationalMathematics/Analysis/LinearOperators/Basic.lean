@@ -206,10 +206,10 @@ noncomputable def complexVectorMapLinearMap {n m : ℕ}
   toFun := T
   map_add' := by
     intro x y
-    simpa [complexVecAdd] using hT.map_add x y
+    exact hT.map_add x y
   map_smul' := by
     intro a x
-    simpa [complexVecSMul] using hT.map_smul a x
+    exact hT.map_smul a x
 
 -- Keep lazily generated theorems in their frozen semantic owner.
 run_meta do

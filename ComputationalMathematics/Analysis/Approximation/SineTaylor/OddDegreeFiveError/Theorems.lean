@@ -53,7 +53,7 @@ namespace NumStability
 private theorem summable_sine_odd_terms (x : ℝ) :
     Summable
       (fun n : ℕ => x ^ (2 * n + 1) / (Nat.factorial (2 * n + 1) : ℝ)) := by
-  simpa only [Function.comp_apply] using
+  simpa only [Function.comp_apply] using!
     (Real.summable_pow_div_factorial x).comp_injective
       (by
         intro a b h

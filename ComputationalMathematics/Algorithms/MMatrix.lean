@@ -12,7 +12,7 @@
 -- μ constant.  The asymptotic simplification
 -- μ_i ≤ (n²+n+1)u + O(u²) is not formalized as a separate Big-O theorem.
 
-import Mathlib.Data.Real.Basic
+import Mathlib.Basic.Real.Basic
 import Mathlib.Algebra.BigOperators.Group.Finset.Basic
 import Mathlib.Algebra.Order.BigOperators.Group.Finset
 import Mathlib.Tactic.Linarith

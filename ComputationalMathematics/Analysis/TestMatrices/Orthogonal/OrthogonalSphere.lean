@@ -27,7 +27,7 @@ open scoped RealInnerProductSpace
 
 /-- The Euclidean unit sphere in the coordinate space used by the finite
 standard Gaussian law. -/
-abbrev OrthogonalSphere (n : ℕ) :=
+noncomputable abbrev OrthogonalSphere (n : ℕ) :=
   Metric.sphere (0 : EuclideanSpace ℝ (Fin n)) 1
 
 /-- Orthogonal matrices act on the Euclidean unit sphere. -/
@@ -71,7 +71,7 @@ theorem continuous_orthogonalGroup_smul_orthogonalSphere (n : ℕ) :
   apply (PiLp.continuous_toLp 2 (fun _ : Fin n => ℝ)).comp
   apply continuous_pi
   intro i
-  exact continuous_finset_sum Finset.univ fun j _ =>
+  exact continuous_finsetSum Finset.univ fun j _ =>
     (((continuous_subtype_val.comp continuous_fst).matrix_elem i j).mul
       ((PiLp.continuous_apply 2 (fun _ : Fin n => ℝ) j).comp
         (continuous_subtype_val.comp continuous_snd)))

@@ -128,9 +128,9 @@ theorem burgersFiniteChain_weakTest_spacetime_fullCFL
     rw [hstate]
     simp only [add_mul, Finset.sum_mul, sub_mul]
   have hintFsum : Integrable (fun z => ∑ j ∈ Finset.range count, (P j z - B j z)) :=
-    integrable_finset_sum _ (fun j _ => (hP j).1.sub (hB j).1)
+    integrable_finsetSum _ (fun j _ => (hP j).1.sub (hB j).1)
   have hintIsum : Integrable (fun x => ∑ j ∈ Finset.range count, (IP j x - IB j x)) :=
-    integrable_finset_sum _ (fun j _ => (hP j).2.1.sub (hB j).2.1)
+    integrable_finsetSum _ (fun j _ => (hP j).2.1.sub (hB j).2.1)
   have hintF : Integrable F := ((hB 0).1.add hintFsum).congr
     (Eventually.of_forall (fun z => (hFpoint z).symm))
   have hintI : Integrable I := ((hB 0).2.1.add hintIsum).congr
@@ -140,9 +140,9 @@ theorem burgersFiniteChain_weakTest_spacetime_fullCFL
   rw [show F = (fun z => B 0 z + ∑ j ∈ Finset.range count, (P j z - B j z)) from funext hFpoint,
     show I = (fun x => IB 0 x + ∑ j ∈ Finset.range count, (IP j x - IB j x)) from funext hIpoint,
     integral_add (hB 0).1 hintFsum, integral_add (hB 0).2.1 hintIsum,
-    integral_finset_sum (Finset.range count) (f := fun j z => P j z - B j z)
+    integral_finsetSum (Finset.range count) (f := fun j z => P j z - B j z)
       (fun j _ => (hP j).1.sub (hB j).1),
-    integral_finset_sum (Finset.range count) (f := fun j x => IP j x - IB j x)
+    integral_finsetSum (Finset.range count) (f := fun j x => IP j x - IB j x)
       (fun j _ => (hP j).2.1.sub (hB j).2.1)]
   have hbulk (j : ℕ) : (∫ z, P j z - B j z) = (∫ z, P j z) - (∫ z, B j z) :=
     integral_sub (hP j).1 (hB j).1

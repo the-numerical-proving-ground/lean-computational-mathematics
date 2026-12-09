@@ -63,7 +63,7 @@ theorem burgersFiniteActionPotential_spatial_lipschitz {N : ℕ}
       (fun x => burgersFiniteActionPotential old origin width x time) := by
   apply LipschitzWith.of_dist_le_mul
   intro x y
-  simpa only [Real.dist_eq, NNReal.coe_mk] using
+  simpa only [Real.dist_eq, NNReal.coe_mk] using!
     burgersFiniteActionPotential_abs_sub_le old origin width time x y hwidth htime
 
 /-- The actual selected velocity is the derivative at every spatial

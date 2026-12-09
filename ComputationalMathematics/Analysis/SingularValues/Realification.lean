@@ -149,7 +149,7 @@ lemma opNorm2Le_to_rectOpNorm2Le {n : Nat}
     {A : Fin n -> Fin n -> Real} {c : Real}
     (hA : opNorm2Le A c) : rectOpNorm2Le A c := by
   intro x
-  simpa [opNorm2Le, rectOpNorm2Le, matMulVec, rectMatMulVec] using hA x
+  exact hA x
 
 /-- Rank of a real rectangular matrix through its complexification.  This is
     the rank notion used by the real rectangular wrapper below. -/
@@ -508,7 +508,7 @@ theorem opNorm2Le_complexMatrixOp2_realRectToCMatrix {n : Nat}
       rectOpNorm2Le A (complexMatrixOp2 (realRectToCMatrix A)) :=
     rectOpNorm2Le_of_complexMatrixOp2_realRectToCMatrix_le A le_rfl
   intro x
-  simpa [opNorm2Le, rectOpNorm2Le, matMulVec, rectMatMulVec] using hrect x
+  exact hrect x
 
 theorem realRectToCMatrix_absMatrixRect {m n : Nat}
     (A : Fin m -> Fin n -> Real) :

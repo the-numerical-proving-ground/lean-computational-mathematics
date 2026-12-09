@@ -202,7 +202,7 @@ theorem twoLeftPhysicalCellDomain_eq :
   ext x
   rw [hdomain]
   by_cases h1 : courant = 1
-  · simp only [h1, if_pos]
+  · simp only [h1, ite_eq_left]
     constructor
     · rintro ⟨k, _hk, hc, hx⟩
       have hkzero : k = 0 := by
@@ -220,7 +220,7 @@ theorem twoLeftPhysicalCellDomain_eq :
       ·
         simpa using hx
   · by_cases h2 : courant = 2
-    · simp only [h2, show (2:ℝ) ≠ 1 by norm_num, if_false, if_pos]
+    · simp only [h2, show (2:ℝ) ≠ 1 by norm_num, if_false, ite_eq_left]
       constructor
       · rintro ⟨k, hk, hc, hx⟩
         have hkn : k ≤ n := Nat.lt_succ_iff.mp (Finset.mem_range.mp hk)

@@ -26,8 +26,8 @@ theorem richtmyer_leftExactAverage_hasDerivAt
       ((profile face - profile (face - width)) / width) face := by
   have h := oneDimensionalCellAverage_hasDerivAt_center
     profile width (face - width / 2) hprofile hwidth
-  have hshift : HasDerivAt (fun x : ℝ => x - width / 2) 1 face := by
-    convert (hasDerivAt_id face).sub_const (width / 2) using 1
+  have hshift : HasDerivAt (fun x : ℝ => x - width / 2) 1 face :=
+    (hasDerivAt_id face).sub_const (width / 2)
   have hc := h.comp face hshift
   have heq : (fun x => oneDimensionalCellAverage profile (x - width) x) =
       (fun c => oneDimensionalCellAverage profile
@@ -51,8 +51,8 @@ theorem richtmyer_rightExactAverage_hasDerivAt
       ((profile (face + width) - profile face) / width) face := by
   have h := oneDimensionalCellAverage_hasDerivAt_center
     profile width (face + width / 2) hprofile hwidth
-  have hshift : HasDerivAt (fun x : ℝ => x + width / 2) 1 face := by
-    convert (hasDerivAt_id face).add_const (width / 2) using 1
+  have hshift : HasDerivAt (fun x : ℝ => x + width / 2) 1 face :=
+    (hasDerivAt_id face).add_const (width / 2)
   have hc := h.comp face hshift
   have heq : (fun x => oneDimensionalCellAverage profile x (x + width)) =
       (fun c => oneDimensionalCellAverage profile

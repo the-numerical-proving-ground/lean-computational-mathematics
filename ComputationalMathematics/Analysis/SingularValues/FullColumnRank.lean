@@ -37,7 +37,7 @@ theorem trivial_rectMatMulVec_kernel_iff_last_singularValue_pos {m k : ℕ}
     rw [hAx] at hbound
     have hnormzero : vecNorm2 x = 0 := by
       have hz : vecNorm2 (0 : Fin m → ℝ) = 0 := by
-        simpa using (vecNorm2_zero (n := m))
+        simpa using! (vecNorm2_zero (n := m))
       rw [hz] at hbound
       nlinarith [vecNorm2_nonneg x]
     exact funext ((vecNorm2_eq_zero_iff x).mp hnormzero)

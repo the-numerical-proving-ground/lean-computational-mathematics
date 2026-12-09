@@ -43,7 +43,7 @@ theorem balancedGaussianBitOuter_pairedLift_apply_eq_canonical
       balancedGaussianBitOuter_apply_eq_rademacher side r B
   have hsplit : latentNoiseSampleMeasure (m + 2) (n + 1) A = raw (e '' A) := by
     simpa only [raw, e, side, latentNoiseCoordinateSplitEquiv',
-      latentNoiseCoordinateResidualMeasure] using
+      latentNoiseCoordinateResidualMeasure] using!
       latentNoiseSampleMeasure_apply_split'_outer
         (Fin.last (m + 1)) (0 : Fin (n + 1)) A
   have hevents : raw (F ⁻¹' B) = raw (e '' A) := by
@@ -57,7 +57,8 @@ theorem balancedGaussianBitOuter_pairedLift_apply_eq_canonical
       rcases hw with rfl | rfl <;>
         rw [pairedLift_eq_split_symm] <;> norm_num [F, e, rademacherValue]
     rw [MeasurableEquiv.image_eq_preimage_symm]
-    exact congrArg (fun omega ↦ omega ∈ A) hreassemble
+    change pairedLift m n r (F w).1 (F w).2 ∈ A ↔ e.symm w ∈ A
+    rw [hreassemble]
   exact hbalanced.trans (hevents.trans hsplit.symm)
 
 /-- Every arbitrary data-only predicate-output rule has failure outer measure

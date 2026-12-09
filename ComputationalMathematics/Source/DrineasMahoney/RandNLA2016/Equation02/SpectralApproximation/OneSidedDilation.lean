@@ -66,7 +66,10 @@ theorem sqMagTraceProbability_eventProb_algorithm1ExactSpectralEvent_truncatedTr
       exact_mod_cast Nat.succ_le_of_lt hnat
     have hbeta : 0 ≤ beta := div_nonneg
       (real_exp_sub_self_sub_one_nonneg (theta * L)) (sq_nonneg L)
-    have hV : 0 ≤ V := by dsimp [V]; positivity
+    have hV : 0 ≤ V := by
+      dsimp [V]
+      have hAhat_nonneg := frobNormSqRect_nonneg Ahat
+      positivity
     have hexp : 1 ≤ Real.exp ((s : ℝ) * (beta * V)) :=
       Real.one_le_exp_iff.mpr (by positivity)
     have hB : 1 ≤ B := by dsimp [B]; nlinarith

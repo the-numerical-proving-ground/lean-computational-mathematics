@@ -326,7 +326,7 @@ theorem scaled_gram_det_ne_zero_of_radius
   have hcontract :=
     scaled_product_contraction_of_radius
       A D E q t hq hProduct ht
-  simpa only [seminormalConditionTransferScaledMatrix] using
+  simpa only [seminormalConditionTransferScaledMatrix] using!
     perturbed_gram_det_ne_zero_of_gram_det_ne_zero
       A (fun i j => t * D i j) hdet hcontract.1
       (mul_nonneg (abs_nonneg t) hq) hcontract.2

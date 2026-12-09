@@ -135,7 +135,7 @@ theorem cstarMatrix_spectrum_le_of_le_real_smul_one
     {x : ℝ} (hx : x ∈ spectrum ℝ A) : x ≤ c := by
   have hnon :
       0 ≤ (algebraMap ℝ (CStarMatrix ι ι ℂ) c - A) := by
-    simpa [Algebra.algebraMap_eq_smul_one] using sub_nonneg.mpr hLe
+    simpa [Algebra.algebraMap_eq_smul_one] using! sub_nonneg.mpr hLe
   have hxsub : c - x ∈ ({c} : Set ℝ) - spectrum ℝ A := by
     refine ⟨c, by simp, x, hx, ?_⟩
     ring

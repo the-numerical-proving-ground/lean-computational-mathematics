@@ -1,4 +1,4 @@
-import Mathlib.Data.Real.Basic
+import Mathlib.Basic.Real.Basic
 import ComputationalMathematics.Algorithms.LinearSystems.Underdetermined.MinimumNorm.Pseudoinverse.UnderdeterminedSpec
 import ComputationalMathematics.Analysis.MatrixAlgebra
 import ComputationalMathematics.Analysis.MatrixSpectral
@@ -2424,7 +2424,7 @@ theorem wedin_rectMatMulVec_projection_mul_swapped_mul_projection_eq_zero_of_pro
     have h :=
       wedin_rectMatMulVec_projectionSumSubId_sq_apply_projectionDiff_sq_eigenvector
         P Q hIdemP hIdemQ (1 : ℝ) x hxEig_one
-    simpa [S] using h
+    simpa [S] using! h
   calc
     rectMatMulVec (rectMatMul (rectMatMul P Q) P) x
         = rectMatMulVec (rectMatMul (rectMatMul S S) P) x := by
@@ -2466,7 +2466,7 @@ theorem wedin_rectMatMulVec_projection_swapped_mul_projection_mul_projection_swa
     have h :=
       wedin_rectMatMulVec_projectionSumSubId_sq_apply_projectionDiff_sq_eigenvector
         P Q hIdemP hIdemQ (1 : ℝ) x hxEig_one
-    simpa [S] using h
+    simpa [S] using! h
   calc
     rectMatMulVec (rectMatMul (rectMatMul Q P) Q) x
         = rectMatMulVec (rectMatMul (rectMatMul S S) Q) x := by
@@ -2492,10 +2492,10 @@ theorem wedin_rectMatMulVec_projection_swapped_eq_zero_of_projection_range_compa
       rectMatMulVec (rectMatMul (rectMatMul P Q) P) x = 0) :
     rectMatMulVec Q x = 0 := by
   have hxP_fin : finiteMatVec P x = x := by
-    simpa [finiteMatVec, rectMatMulVec] using hxP
+    simpa [finiteMatVec, rectMatMulVec] using! hxP
   have hPQP_fin :
       finiteMatVec (finiteMatMul (finiteMatMul P Q) P) x = 0 := by
-    simpa [finiteMatVec, rectMatMulVec, finiteMatMul, rectMatMul] using hPQP
+    simpa [finiteMatVec, rectMatMulVec, finiteMatMul, rectMatMul] using! hPQP
   have hP_Qx_zero : finiteMatVec P (finiteMatVec Q x) = 0 := by
     calc
       finiteMatVec P (finiteMatVec Q x)
@@ -2538,7 +2538,7 @@ theorem wedin_rectMatMulVec_projection_swapped_eq_zero_of_projection_range_compa
   have hnorm_zero : vecNorm2 (rectMatMulVec Q x) = 0 := by
     have hsq : vecNorm2 (rectMatMulVec Q x) ^ 2 = 0 := by
       rw [vecNorm2_sq]
-      simpa [finiteVecNorm2Sq_fin, finiteMatVec, rectMatMulVec] using hnormsq_zero
+      simpa [finiteVecNorm2Sq_fin, finiteMatVec, rectMatMulVec] using! hnormsq_zero
     exact sq_eq_zero_iff.mp hsq
   ext i
   exact (vecNorm2_eq_zero_iff (rectMatMulVec Q x)).mp hnorm_zero i
@@ -5193,14 +5193,14 @@ theorem wedin_top_finiteHermitianEigenvalue_projectionDiff_sq_compression_eq_swa
     simp [finiteVecNorm2Sq] at hnorm
   have hxP_eig : rectMatMulVec MP xP = fun i => lambdaP * xP i := by
     have h := finiteMatVec_finiteHermitianEigenvector_eq MP hSymP aP
-    simpa [finiteMatVec, rectMatMulVec, MP, xP, lambdaP] using h
+    simpa [finiteMatVec, rectMatMulVec, MP, xP, lambdaP] using! h
   obtain ⟨yQ, hyQ_ne, _hyQ_range, hyQ_eig⟩ :=
     wedin_exists_projection_swapped_range_projectionDiff_sq_compression_eigenvector_of_projection_range
       P Q hIdemP hIdemQ lambdaP xP
       (by simpa [MP] using hxP_eig) hxP_ne hTopP_ne_zero' hTopP_ne_one'
   have hyQ_eig_finite :
       finiteMatVec MQ yQ = fun i => lambdaP * yQ i := by
-    simpa [finiteMatVec, rectMatMulVec, MQ] using hyQ_eig
+    simpa [finiteMatVec, rectMatMulVec, MQ] using! hyQ_eig
   have hRangeQ :
       lambdaP ∈ Set.range (finiteHermitianEigenvalues MQ hSymQ) :=
     finiteHermitianEigenvalues_mem_range_of_finiteMatVec_eigenvector
@@ -5219,14 +5219,14 @@ theorem wedin_top_finiteHermitianEigenvalue_projectionDiff_sq_compression_eq_swa
     simp [finiteVecNorm2Sq] at hnorm
   have hxQ_eig : rectMatMulVec MQ xQ = fun i => lambdaQ * xQ i := by
     have h := finiteMatVec_finiteHermitianEigenvector_eq MQ hSymQ aQ
-    simpa [finiteMatVec, rectMatMulVec, MQ, xQ, lambdaQ] using h
+    simpa [finiteMatVec, rectMatMulVec, MQ, xQ, lambdaQ] using! h
   obtain ⟨yP, hyP_ne, _hyP_range, hyP_eig⟩ :=
     wedin_exists_projection_range_projectionDiff_sq_compression_eigenvector_of_projection_swapped_range
       P Q hIdemP hIdemQ lambdaQ xQ
       (by simpa [MQ] using hxQ_eig) hxQ_ne hTopQ_ne_zero' hTopQ_ne_one'
   have hyP_eig_finite :
       finiteMatVec MP yP = fun i => lambdaQ * yP i := by
-    simpa [finiteMatVec, rectMatMulVec, MP] using hyP_eig
+    simpa [finiteMatVec, rectMatMulVec, MP] using! hyP_eig
   have hRangeP :
       lambdaQ ∈ Set.range (finiteHermitianEigenvalues MP hSymP) :=
     finiteHermitianEigenvalues_mem_range_of_finiteMatVec_eigenvector
@@ -5507,12 +5507,12 @@ theorem wedin_finiteTrace_compressedGram_eq_projection_trace_sub
   have hcycle₁ :
       finiteTrace (rectMatMul (rectMatMul IQ P) IQ) =
         finiteTrace (rectMatMul IQ (rectMatMul IQ P)) := by
-    simpa [finiteMatMul, rectMatMul] using
+    simpa [finiteMatMul, rectMatMul] using!
       finiteTrace_finiteMatMul_comm (rectMatMul IQ P) IQ
   have hcycle₂ :
       finiteTrace (rectMatMul IQ P) =
         finiteTrace (rectMatMul P IQ) := by
-    simpa [finiteMatMul, rectMatMul] using
+    simpa [finiteMatMul, rectMatMul] using!
       finiteTrace_finiteMatMul_comm IQ P
   have hright :
       finiteTrace (rectMatMul P IQ) =
@@ -5562,7 +5562,7 @@ theorem wedin_finiteTrace_compressedGram_sub_swapped_eq_projection_trace_sub
       Q P hIdemP
   have hQP :
       finiteTrace (rectMatMul Q P) = finiteTrace (rectMatMul P Q) := by
-    simpa [finiteMatMul, rectMatMul] using
+    simpa [finiteMatMul, rectMatMul] using!
       finiteTrace_finiteMatMul_comm Q P
   rw [hP, hQ, hQP]
   ring
@@ -6032,7 +6032,6 @@ theorem wedin_compressedGram_loewnerLe_counterexample :
   · ext i j
     fin_cases i <;> fin_cases j <;> norm_num [Q, rectMatMul]
   · norm_num [P, Q, finiteTrace]
-    rfl
   · intro hLoewner
     let GP : Fin 2 → Fin 2 → ℝ :=
       rectMatMul
@@ -8046,7 +8045,7 @@ theorem wedin_solution_data_domain_null_vecNorm2Sq
   let IQB : Matrix (Fin n) (Fin n) Real := 1 - QB
   let T : Matrix (Fin n) (Fin n) Real := Bplus * A - 1
   have hB2 : Bplus * B * Bplus = Bplus := by
-    simpa [rectMatMul, Matrix.mul_apply] using hB.reproduces_pseudoinverse
+    simpa [rectMatMul, Matrix.mul_apply] using! hB.reproduces_pseudoinverse
   have hQB_sym : IsSymmetricFiniteMatrix QB := by
     intro i j
     simpa [QB, rectMatMul, Matrix.mul_apply] using
@@ -8072,9 +8071,9 @@ theorem wedin_solution_data_domain_null_vecNorm2Sq
       QB hQB_sym hQB_idem
       (rectMatMulVec T x)
   have hQB_T_rect : rectMatMul QB T = Bplus * (A - B) := by
-    simpa [rectMatMul, Matrix.mul_apply] using hQB_T
+    simpa [rectMatMul, Matrix.mul_apply] using! hQB_T
   have hIQB_T_rect : rectMatMul IQB T = -IQB := by
-    simpa [rectMatMul, Matrix.mul_apply] using hIQB_T
+    simpa [rectMatMul, Matrix.mul_apply] using! hIQB_T
   have hfirst :
       rectMatMulVec QB (rectMatMulVec T x) =
         rectMatMulVec (Bplus * (A - B)) x := by
@@ -8088,7 +8087,7 @@ theorem wedin_solution_data_domain_null_vecNorm2Sq
     ext i j
     simp [IQB, idMatrix, Matrix.one_apply]] at hpyth
   rw [hfirst, hsecond] at hpyth
-  simpa [QB, IQB, T, rectMatMul, Matrix.mul_apply] using hpyth.symm
+  simpa [QB, IQB, T, rectMatMul, Matrix.mul_apply] using! hpyth.symm
 /-- Perturbation-sign form of
 `wedin_solution_data_domain_null_vecNorm2Sq`, with `E = B-A` as in
 the statement. -/
@@ -8126,7 +8125,7 @@ theorem wedin_domain_null_projection_factorization
     (1 - Bplus * B) * (Aplus * A) =
       (1 - Bplus * B) * (A - B).transpose * Aplus.transpose := by
   have hB1 : B * Bplus * B = B := by
-    simpa [rectMatMul, Matrix.mul_apply] using hB.reproduces_matrix
+    simpa [rectMatMul, Matrix.mul_apply] using! hB.reproduces_matrix
   have hQB_sym : (Bplus * B).transpose = Bplus * B := by
     ext i j
     change rectMatMul Bplus B j i = rectMatMul Bplus B i j
@@ -8182,13 +8181,13 @@ theorem wedin_pseudoinverse_difference_decomposition
           (1 - A * Aplus) +
         (1 - Bplus * B) * (B - A).transpose * Aplus.transpose * Aplus := by
   have hA1 : A * Aplus * A = A := by
-    simpa [rectMatMul, Matrix.mul_apply] using hA.reproduces_matrix
+    simpa [rectMatMul, Matrix.mul_apply] using! hA.reproduces_matrix
   have hA2 : Aplus * A * Aplus = Aplus := by
-    simpa [rectMatMul, Matrix.mul_apply] using hA.reproduces_pseudoinverse
+    simpa [rectMatMul, Matrix.mul_apply] using! hA.reproduces_pseudoinverse
   have hB1 : B * Bplus * B = B := by
-    simpa [rectMatMul, Matrix.mul_apply] using hB.reproduces_matrix
+    simpa [rectMatMul, Matrix.mul_apply] using! hB.reproduces_matrix
   have hB2 : Bplus * B * Bplus = Bplus := by
-    simpa [rectMatMul, Matrix.mul_apply] using hB.reproduces_pseudoinverse
+    simpa [rectMatMul, Matrix.mul_apply] using! hB.reproduces_pseudoinverse
   have hPA_sym : (A * Aplus).transpose = A * Aplus := by
     ext i j
     change rectMatMul A Aplus j i = rectMatMul A Aplus i j

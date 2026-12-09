@@ -65,8 +65,12 @@ theorem burgersFiniteActionMinimizingFeet_eventually_subset {N : ℕ}
         lt_of_le_of_ne (burgersFiniteActionMinIndex_min old origin width x time k)
           (Ne.symm heq)
       exact ((hC i).eventually_lt (hC k) hlt).mono (fun _ hz => Or.inl hz)
+  have htimeContinuous : ContinuousAt (fun z : ℝ × ℝ => z.2) (x, time) :=
+    continuous_snd.continuousAt
+  have hzeroContinuous : ContinuousAt (fun _ : ℝ × ℝ => (0 : ℝ)) (x, time) :=
+    continuousAt_const
   have hpos : ∀ᶠ z : ℝ × ℝ in 𝓝 (x, time), 0 < z.2 :=
-    continuous_snd.continuousAt.preimage_mem_nhds (Ioi_mem_nhds htime)
+    hzeroContinuous.eventually_lt htimeContinuous htime
   filter_upwards [Filter.eventually_all.mpr hnear, hpos] with z hz htz
   intro y hy
   have hmin := (burgersFiniteActionMinimizingFeet_iff_global_min

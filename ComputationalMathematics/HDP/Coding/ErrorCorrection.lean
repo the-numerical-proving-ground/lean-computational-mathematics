@@ -58,7 +58,7 @@ private theorem coordinate_disagreements_le (r : ℕ) {k : ℕ}
     intro p hp
     simp only [Finset.mem_image] at hp
     obtain ⟨j, hj, rfl⟩ := hp
-    simpa [s, t, repetitionEncode] using hj
+    simpa [s, t, repetitionEncode] using! hj
   have hinj : Function.Injective (fun j : Fin (2 * r + 1) ↦ (j, i)) :=
     fun _ _ h ↦ congrArg Prod.fst h
   calc
@@ -146,7 +146,7 @@ theorem repetitionDecode_correct (r k : ℕ) (x : BinaryWord k)
     repetitionDecode r k y = x := by
   classical
   let h : ∃ x' : BinaryWord k, hammingDist y (repetitionEncode r x') ≤ r := ⟨x, hy⟩
-  rw [repetitionDecode, dif_pos h]
+  rw [repetitionDecode, dite_eq_left h]
   exact repetitionEncode_unique_nearby r y (Classical.choose_spec h) hy
 
 /-! ## Codes from separated codebooks -/
@@ -182,7 +182,7 @@ noncomputable def errorCorrectingCodeOfSeparated {k n r : ℕ}
   corrects := by
     intro x y hy
     let h : ∃ x' : BinaryWord k, hammingDist y (encode x') ≤ r := ⟨x, hy⟩
-    rw [separatedCodeDecode, dif_pos h]
+    rw [separatedCodeDecode, dite_eq_left h]
     exact separatedCode_unique_nearby encode hsep y (Classical.choose_spec h) hy
 
 end NumStability.HDP.Coding

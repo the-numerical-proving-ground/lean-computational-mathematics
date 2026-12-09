@@ -2942,10 +2942,10 @@ theorem continuous_complexMatrixLpNorm
     simpa [νn] using complexVecLpNorm_isComplexVectorNorm (n := n) p
   have hνm : IsComplexVectorNorm νm := by
     simpa [νm] using complexVecLpNorm_isComplexVectorNorm (n := m) p
-  letI : NormedAddCommGroup (NormedCVec n νn) := NormedCVec.normedAddCommGroup hνn
-  letI : NormedAddCommGroup (NormedCVec m νm) := NormedCVec.normedAddCommGroup hνm
-  letI : Module ℂ (NormedCVec n νn) := (NormedCVec.equiv n νn).module ℂ
-  letI : Module ℂ (NormedCVec m νm) := (NormedCVec.equiv m νm).module ℂ
+  letI : NormedAddCommGroup (NormedCVec n νn) :=
+    NormedAddCommGroup.ofCore (𝕜 := ℂ) (NormedCVec.normedSpaceCore hνn)
+  letI : NormedAddCommGroup (NormedCVec m νm) :=
+    NormedAddCommGroup.ofCore (𝕜 := ℂ) (NormedCVec.normedSpaceCore hνm)
   letI : NormedSpace ℂ (NormedCVec n νn) :=
     NormedSpace.ofCore (𝕜 := ℂ) (NormedCVec.normedSpaceCore hνn)
   letI : NormedSpace ℂ (NormedCVec m νm) :=

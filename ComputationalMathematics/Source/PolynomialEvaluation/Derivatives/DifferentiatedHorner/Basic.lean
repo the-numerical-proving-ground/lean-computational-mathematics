@@ -1,4 +1,4 @@
-import Mathlib.Data.Real.Basic
+import Mathlib.Basic.Real.Basic
 import Mathlib.Tactic
 import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.Ring
@@ -222,7 +222,7 @@ theorem hornerTaylorFunctionDesc_one_eq_polyDescDeriv
             | _ + 1 => 0)
       have hderiv :=
         hornerDerivativeDesc_snd_eq_polyDescDeriv alpha (a :: rest)
-      simpa [hornerTaylorFunctionDesc, hornerDerivativeDesc] using
+      simpa [hornerTaylorFunctionDesc, hornerDerivativeDesc] using!
         Eq.trans hfold hderiv
 
 theorem polyDescHigherDeriv_zero_eq_polyDesc
@@ -337,7 +337,7 @@ theorem polyDescHigherDeriv_eq_hornerFormalDerivativeFunctionDesc
         cases j <;> simp [coeff]
       rw [hinit] at h
       simpa [polyDescHigherDeriv, hornerTaylorFunctionDesc,
-        hornerFormalDerivativeFunctionDesc, coeff] using h.symm
+        hornerFormalDerivativeFunctionDesc, coeff] using! h.symm
 
 /-- The independent all-order formal recurrence agrees with the existing
 displayed polynomial at order zero. -/

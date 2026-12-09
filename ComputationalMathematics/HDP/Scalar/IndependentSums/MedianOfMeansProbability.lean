@@ -35,7 +35,8 @@ theorem oddMedian_failure_probability_le
   let I : ℝ → ℝ := B.indicator fun _ => 1
   let W : Fin (2 * k + 1) → Ω → ℝ := fun i => I ∘ Z i
   have hB : MeasurableSet B := by
-    exact measurableSet_Ici.preimage ((measurable_id.sub measurable_const).abs)
+    exact measurableSet_le measurable_const
+      (continuous_abs.comp (continuous_id.sub continuous_const)).measurable
   have hI : Measurable I := measurable_const.indicator hB
   have hW : ∀ i, Measurable (W i) := fun i => hI.comp (hZ i)
   have hIndepW : iIndepFun W μ := hIndep.comp (fun _ => I) (fun _ => hI)

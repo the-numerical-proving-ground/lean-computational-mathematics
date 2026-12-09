@@ -190,13 +190,13 @@ private theorem complexTridiagonalToeplitz_mul_scaling
     ring
   · by_cases hsuper : i.val + 1 = j.val
     · have hsub : ¬j.val + 1 = i.val := by omega
-      simp only [complexTridiagonalToeplitz, if_neg hij, if_pos hsuper,
-        if_neg hsub]
+      simp only [complexTridiagonalToeplitz, ite_eq_right hij, ite_eq_left hsuper,
+        ite_eq_right hsub]
       rw [show j.val = i.val + 1 by omega, pow_succ]
       linear_combination q ^ i.val * heq
     · by_cases hsub : j.val + 1 = i.val
-      · simp only [complexTridiagonalToeplitz, if_neg hij,
-          if_neg hsuper, if_pos hsub]
+      · simp only [complexTridiagonalToeplitz, ite_eq_right hij,
+          ite_eq_right hsuper, ite_eq_left hsub]
         rw [show i.val = j.val + 1 by omega, pow_succ]
         rw [hcq]
         ring

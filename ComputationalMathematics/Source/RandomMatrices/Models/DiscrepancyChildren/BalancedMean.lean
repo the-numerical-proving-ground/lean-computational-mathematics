@@ -122,7 +122,7 @@ private theorem canonical_mean_ordered {k : ℕ} (hk : 0 < k)
       Module.finrank ℝ (Module.End.eigenspace
         (BalancedFinSBM.population k θ.p θ.q).mulVecLin (-(θ.p : ℝ))) from ?_, hdim]
     exact (NumStability.card_filter_symmetric_eigenvalues_eq_finrank
-      (Matrix.isHermitian_iff_isSymmetric.mp hD) finrank_euclideanSpace_fin _).trans
+      (Matrix.isSymmetric_toEuclideanLin_iff.mpr hD) finrank_euclideanSpace_fin _).trans
       (NumStability.finrank_eigenspace_toEuclideanLin_eq_mulVecLin _ _)
   have h0ne : f e0 ≠ -(θ.p : ℝ) := by
     rw [h0]; nlinarith [mul_pos hkR (show (0 : ℝ) < (θ.p : ℝ) + θ.q by linarith)]

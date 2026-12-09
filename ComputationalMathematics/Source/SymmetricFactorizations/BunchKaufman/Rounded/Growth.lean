@@ -101,7 +101,7 @@ theorem omegaOne_le_omegaRow {n : Nat} (hn : 0 < n)
   · have hattain :=
       bunchKaufmanMaxRow_attains_omegaOne_if hn A
     have hspec := rookColumnMax_spec A r i₀
-    rw [if_neg (Ne.symm hri), hA i₀ r] at hspec
+    rw [ite_eq_right (Ne.symm hri), hA i₀ r] at hspec
     have hattain' : |A r i₀| =
         bunchKaufmanOmegaOne hn A := by
       simpa [i₀, r, hri] using hattain
@@ -213,7 +213,7 @@ theorem active_offdiag_le_omegaRow_case3
     have := p.injective heq
     exact Fin.succ_ne_zero i this
   have h := rookColumnMax_spec A r (p i.succ)
-  rw [if_neg hpi] at h
+  rw [ite_eq_right hpi] at h
   change |A (p i.succ) (p 0)| <=
     bunchKaufmanOmegaRow (by omega) A
   rw [hp0]
@@ -646,7 +646,7 @@ theorem case4_active_trailing_first_le_omegaOne
     exact Fin.succ_ne_zero i.succ this
   have h := bunchKaufmanOmegaOne_spec
     (by omega : 0 < n + 2) A (p i.succ.succ)
-  rw [if_neg hpi] at h
+  rw [ite_eq_right hpi] at h
   change |A (p i.succ.succ) (p 0)| <=
     bunchKaufmanOmegaOne (by omega) A
   rw [hp0]
@@ -671,7 +671,7 @@ theorem case4_active_trailing_second_le_omegaRow
     have hval := congrArg Fin.val this
     simp at hval
   have h := rookColumnMax_spec A r (p i.succ.succ)
-  rw [if_neg hpi] at h
+  rw [ite_eq_right hpi] at h
   change |A (p i.succ.succ) (p (Fin.succ 0))| <=
     bunchKaufmanOmegaRow (by omega) A
   rw [hp1]
@@ -1525,7 +1525,7 @@ private theorem flatAbsProduct_le_forty_mul_dimension_mul_roundedStageMax_aux
               40 * ((n + 1 : Nat) : Real) * M :=
             (ih i j).trans
               (mul_le_mul_of_nonneg_left htailM hcoef)
-          exact add_le_add (by simpa [B, W, tau] using hpM) iht)
+          exact add_le_add (by simpa [B, W, tau] using! hpM) iht)
         I J
   | n + 2, _, .case2 A hA hbranch tail => by
       intro hcompleted I J
@@ -1570,7 +1570,7 @@ private theorem flatAbsProduct_le_forty_mul_dimension_mul_roundedStageMax_aux
               40 * ((n + 1 : Nat) : Real) * M :=
             (ih i j).trans
               (mul_le_mul_of_nonneg_left htailM hcoef)
-          exact add_le_add (by simpa [B, W, tau] using hpM) iht)
+          exact add_le_add (by simpa [B, W, tau] using! hpM) iht)
         I J
   | n + 2, _, .case3 A hA hbranch tail => by
       intro hcompleted I J
@@ -1615,7 +1615,7 @@ private theorem flatAbsProduct_le_forty_mul_dimension_mul_roundedStageMax_aux
               40 * ((n + 1 : Nat) : Real) * M :=
             (ih i j).trans
               (mul_le_mul_of_nonneg_left htailM hcoef)
-          exact add_le_add (by simpa [B, W, tau] using hpM) iht)
+          exact add_le_add (by simpa [B, W, tau] using! hpM) iht)
         I J
   | n + 2, _, .case4 A hA hbranch hsecond tail => by
       intro hcompleted I J
@@ -1692,7 +1692,7 @@ private theorem flatAbsProduct_le_forty_mul_dimension_mul_roundedStageMax_aux
           have iht : tail.flatAbsProduct i j <= 40 * (n : Real) * M :=
             (ih i j).trans
               (mul_le_mul_of_nonneg_left htailM (by positivity))
-          exact add_le_add (by simpa [B, W, E, tau] using hpM) iht)
+          exact add_le_add (by simpa [B, W, E, tau] using! hpM) iht)
         I J
   | _, _, .case4Breakdown A hA hbranch hsecond => by
       intro hcompleted

@@ -6,7 +6,7 @@ import Mathlib.Analysis.Calculus.LocalExtr.Basic
 import Mathlib.Analysis.InnerProductSpace.NormPow
 import Mathlib.Analysis.SpecialFunctions.Sqrt
 import Mathlib.Data.Fintype.BigOperators
-import Mathlib.Data.Real.Basic
+import Mathlib.Basic.Real.Basic
 import Mathlib.Order.Fin.Basic
 import Mathlib.Tactic.FieldSimp
 import Mathlib.Tactic.Linarith
@@ -166,7 +166,7 @@ noncomputable def pNormPair_inf {n : ℕ} (hn : 0 < n)
   dq_punit := sign_infNorm_eq_one hn
   holder := holder_inf
   op_bound := fun v => by
-    simpa [PNormPair.yof, matMulVec] using infNormVec_matMulVec_le hn A v
+    simpa [PNormPair.yof, matMulVec] using! infNormVec_matMulVec_le hn A v
 
 /-- The row objective used in the `p=∞` endpoint pigeonhole argument. -/
 noncomputable def infRowValue {n : ℕ}

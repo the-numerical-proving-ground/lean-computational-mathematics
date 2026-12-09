@@ -147,7 +147,7 @@ theorem meanVector_eq_of_hasAffineStandardNormalLaw
         rw [(NumStability.standardGaussianVectorCoordinate_hasLaw n j).integral_eq,
           integral_id_gaussianReal]
       simp only [dotProduct]
-      rw [integral_const, integral_finset_sum]
+      rw [integral_const, integral_finsetSum]
       · simp_rw [integral_const_mul, hz, mul_zero, Finset.sum_const_zero, add_zero]
         simp
       · intro j _
@@ -155,7 +155,7 @@ theorem meanVector_eq_of_hasAffineStandardNormalLaw
           ((NumStability.standardGaussianVectorCoordinate_memLp_two n j).integrable
             (by norm_num)) _
     · exact integrable_const _
-    · exact integrable_finset_sum _ fun j _ =>
+    · exact integrable_finsetSum _ fun j _ =>
         MeasureTheory.Integrable.const_mul
           ((NumStability.standardGaussianVectorCoordinate_memLp_two n j).integrable
             (by norm_num)) _
@@ -184,18 +184,14 @@ theorem covarianceMatrix_eq_mul_transpose_of_hasAffineStandardNormalLaw
   · simp only [affineGaussianMap, Pi.add_apply, Matrix.mulVec, dotProduct]
     have hi : MemLp (fun z : Fin n → ℝ => ∑ k, A i k * z k) 2
         (NumStability.standardGaussianVectorMeasure n) := by
-      convert (memLp_finset_sum' Finset.univ fun k _ =>
+      exact memLp_finsetSum Finset.univ fun k _ =>
         (NumStability.standardGaussianVectorCoordinate_memLp_two n k).const_mul
-          (A i k)) using 1
-      ext z
-      simp
+          (A i k)
     have hj : MemLp (fun z : Fin n → ℝ => ∑ k, A j k * z k) 2
         (NumStability.standardGaussianVectorMeasure n) := by
-      convert (memLp_finset_sum' Finset.univ fun k _ =>
+      exact memLp_finsetSum Finset.univ fun k _ =>
         (NumStability.standardGaussianVectorCoordinate_memLp_two n k).const_mul
-          (A j k)) using 1
-      ext z
-      simp
+          (A j k)
     rw [covariance_const_add_left (hi.integrable (by norm_num)) (m i),
       covariance_const_add_right (hj.integrable (by norm_num)) (m j),
       covariance_fun_sum_fun_sum]
@@ -239,7 +235,7 @@ theorem map_affineGaussianMap_volume
     rfl
   rw [hfun, ← Measure.map_map (by fun_prop) (by fun_prop),
     Real.map_matrix_volume_pi_eq_smul_volume_pi hdet,
-    Measure.map_smul, map_add_left_eq_self]
+    Measure.map_smul _ (by fun_prop), map_add_left_eq_self]
 
 /-- Change of variables for a density transported by an invertible affine
 Gaussian map. -/
@@ -314,7 +310,7 @@ theorem sum_standardize_sq_eq_covariance_quadratic
     rw [← hBB, Matrix.mul_inv_rev]
     simp [Matrix.mul_assoc]
   have hBt : B.transpose = B := by
-    simpa [Matrix.conjTranspose_eq_transpose_of_trivial] using hBpos.1
+    exact hBpos.1
   change (∑ i : Fin n, (y i) ^ 2) = v ⬝ᵥ Matrix.mulVec S⁻¹ v
   have hquad : v ⬝ᵥ Matrix.mulVec S⁻¹ v = y ⬝ᵥ y := by
     calc

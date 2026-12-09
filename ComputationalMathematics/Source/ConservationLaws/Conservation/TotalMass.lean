@@ -2,6 +2,7 @@
 SPDX-License-Identifier: MIT
 -/
 
+import Mathlib.Algebra.BigOperators.GroupWithZero.Action
 import ComputationalMathematics.Analysis.PartialDifferentialEquations.FiniteVolume.FluxDifference
 import Mathlib.Tactic.FieldSimp
 

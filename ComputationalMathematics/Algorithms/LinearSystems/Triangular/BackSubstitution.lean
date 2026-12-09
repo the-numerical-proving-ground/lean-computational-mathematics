@@ -1,4 +1,4 @@
-import Mathlib.Data.Real.Basic
+import Mathlib.Basic.Real.Basic
 import Mathlib.Algebra.BigOperators.Group.Finset.Basic
 import Mathlib.Algebra.Order.BigOperators.Group.Finset
 import Mathlib.Algebra.Order.BigOperators.Ring.Finset
@@ -905,8 +905,8 @@ lemma backSub_row_tight (fp : FPModel) (n : ℕ)
           fl_backSub fp n U b ⟨i.val+1+t.val, hbound t⟩ * Q
       have hφ_eq : φ ⟨i.val+1+t.val, hbound t⟩ = η_vals t := by
         simp only [φ]
-        rw [dif_neg (by omega : ¬(i.val + 1 + t.val = i.val)),
-            dif_pos (by omega : i.val < i.val + 1 + t.val)]
+        rw [dite_eq_right (by omega : ¬(i.val + 1 + t.val = i.val)),
+            dite_eq_left (by omega : i.val < i.val + 1 + t.val)]
         congr 1; ext; simp
       rw [hφ_eq]; ring
 

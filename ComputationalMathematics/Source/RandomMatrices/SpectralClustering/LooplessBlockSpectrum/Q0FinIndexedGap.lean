@@ -102,7 +102,7 @@ theorem ordinary_q0_fin_ordered_top_eq_second_candidate :
         (NumStability.hermitianOrderedEigenbasis hD i) =
         f i • NumStability.hermitianOrderedEigenbasis hD i := by
       have h := NumStability.hermitianOrderedEigenbasis_apply hD i
-      simpa [f] using congrArg (EuclideanSpace.equiv (Fin (2 * k)) ℝ) h
+      simpa [f] using! congrArg (EuclideanSpace.equiv (Fin (2 * k)) ℝ) h
     have hcases := BalancedFinSBM.population_eigenvalue_cases hk θ hpq hv0 heig
     simp only [hqR, add_zero, sub_zero] at hcases
     rcases hcases with h | h | h
@@ -110,11 +110,11 @@ theorem ordinary_q0_fin_ordered_top_eq_second_candidate :
     · exact Or.inl h
     · exact Or.inr h
   have hanti : Antitone f :=
-    (Matrix.isHermitian_iff_isSymmetric.mp hD).eigenvalues_antitone
+    (Matrix.isSymmetric_toEuclideanLin_iff.mpr hD).eigenvalues_antitone
       finrank_euclideanSpace_fin
   have hcount : (Finset.univ.filter fun i : Fin (2 * k) => f i = r).card =
       2 * k - 2 := by
-    change Finset.card {i | (Matrix.isHermitian_iff_isSymmetric.mp hD).eigenvalues
+    change Finset.card {i | (Matrix.isSymmetric_toEuclideanLin_iff.mpr hD).eigenvalues
       finrank_euclideanSpace_fin i = r} = _
     rw [NumStability.card_filter_symmetric_eigenvalues_eq_finrank,
       NumStability.finrank_eigenspace_toEuclideanLin_eq_mulVecLin]

@@ -406,7 +406,7 @@ theorem leverageFactoredInputSampleGram_eq_rightGramCongruence
       leverageRightGramCongruence (rowSampleGram s U samples) C := by
   rw [leverageFactoredInputSampleGram,
     rowSampleSketchWithProb_preconditionColumns_eq]
-  simpa [rowSampleGram] using
+  simpa [rowSampleGram] using!
     rowSketchGram_preconditionColumns_eq_leverageRightGramCongruence
       (rowSampleSketch s U samples) C
 
@@ -465,7 +465,7 @@ theorem leverageRightGramCongruence_smul_finiteIdMatrix_eq_smul_factoredInputGra
       simpa using
         congrFun (congrFun
           (leverageRightGramCongruence_smul_finiteIdMatrix_eq_smul_rowGram C 1) j) k
-    simpa [hgram, idMatrix] using hcong
+    simpa [hgram, idMatrix] using! hcong
   rw [leverageRightGramCongruence_smul_finiteIdMatrix_eq_smul_rowGram]
   ext j k
   rw [hAgram]
@@ -954,7 +954,7 @@ theorem leverage_fl_rowSampleGramDotWithComputedDen_factoredInput_perturb_bound
     fl_rowSketchGramDot_abs_perturb_bound_of_column_budget
       fp B Bhat Cbudget Ebudget hγ hC_nonneg hE_nonneg hB hentry
   simpa [B, Bhat, Cbudget, Ebudget, leverageFactoredInputDenGramBudget,
-    fl_rowSampleGramDotWithComputedDen, leverageFactoredInputSampleGram] using h
+    fl_rowSampleGramDotWithComputedDen, leverageFactoredInputSampleGram] using! h
 
 /-- A two-sided Loewner bound with an arbitrary exact right-hand side is stable
 under an additive Frobenius perturbation; the right-hand side gains `τ I`.
@@ -1061,7 +1061,7 @@ theorem leverage_fl_rowSampleGramDotWithComputedBasisDen_perturb_bound
     fl_rowSketchGramDot_abs_perturb_bound_of_column_budget
       fp B Bhat C E hγ hC_nonneg hE_nonneg hB hentry
   simpa [B, Bhat, C, E, leverageComputedBasisDenGramBudget,
-    fl_rowSampleGramDotWithComputedDen, rowSampleGram] using h
+    fl_rowSampleGramDotWithComputedDen, rowSampleGram] using! h
 
 
 

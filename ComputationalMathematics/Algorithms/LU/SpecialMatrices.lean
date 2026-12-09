@@ -7,7 +7,7 @@
 -- (c) M-matrices: nonneg LU factors → |L||U| = |A|
 -- (d) Sign equivalence: scaling by sign-diagonal preserves optimal growth
 
-import Mathlib.Data.Real.Basic
+import Mathlib.Basic.Real.Basic
 import Mathlib.Algebra.BigOperators.Group.Finset.Basic
 import Mathlib.Algebra.Order.BigOperators.Group.Finset
 import Mathlib.Tactic.Linarith

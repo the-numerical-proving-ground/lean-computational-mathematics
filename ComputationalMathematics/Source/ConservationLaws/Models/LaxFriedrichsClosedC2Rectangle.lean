@@ -122,6 +122,7 @@ theorem laxFriedrichs_c2RectangleReference_positiveTimeUniformResidual
   · exact rectangleReference_contDiffOn_two_interior_classical hreference hq hflux (hbox hcenter).1 (hbox hcenter).2
 
 
+set_option maxHeartbeats 600000 in
 theorem laxFriedrichs_c2RectangleReference_closedTimeRegionalResidual
     {m : ℕ} [NeZero m] (q : ℝ → ℝ → Fin m → ℝ) (flux : (Fin m → ℝ) → Fin m → ℝ)
     (states : Set (Fin m → ℝ)) (L R H a b d left right finish ratio : ℝ)
@@ -191,12 +192,24 @@ theorem laxFriedrichs_c2RectangleReference_closedTimeRegionalResidual
         (continuous_const.prodMk (continuous_id.add continuous_const)).continuousOn
         (fun τ hτ => ⟨Ioo_subset_Icc_self hcenter,
           by change 0 ≤ τ+ratio*width;linarith [hτ.1],by change τ+ratio*width ≤ H;linarith [hτ.2,hfinish.2]⟩)
-    have hresidual : ContinuousOn residual (Icc 0 finish) := by
-      exact (continuousOn_const.smul
-        (((continuousOn_const.smul ((hc _ (Ioo_subset_Icc_self hleft)).add
-          (hc _ (Ioo_subset_Icc_self hright)))).sub
-          (continuousOn_const.smul ((hf _ (Ioo_subset_Icc_self hright)).sub
-            (hf _ (Ioo_subset_Icc_self hleft))))).sub hforward)).norm
+    have haverage : ContinuousOn
+        (fun τ => (1 / 2 : ℝ) • (q (center - width) τ + q (center + width) τ))
+        (Icc 0 finish) :=
+      ((hc _ (Ioo_subset_Icc_self hleft)).add
+        (hc _ (Ioo_subset_Icc_self hright))).const_smul (1 / 2 : ℝ)
+    have hfluxdiff : ContinuousOn
+        (fun τ => (ratio / 2) • (flux (q (center + width) τ) - flux (q (center - width) τ)))
+        (Icc 0 finish) :=
+      ((hf _ (Ioo_subset_Icc_self hright)).sub
+        (hf _ (Ioo_subset_Icc_self hleft))).const_smul (ratio / 2)
+    have herror : ContinuousOn
+        (fun τ => update τ - q center (τ + ratio * width)) (Icc 0 finish) :=
+      (haverage.sub hfluxdiff).sub hforward
+    have hscaled : ContinuousOn
+        (fun τ => (ratio * width)⁻¹ • (update τ - q center (τ + ratio * width)))
+        (Icc 0 finish) :=
+      herror.const_smul (ratio * width)⁻¹
+    have hresidual : ContinuousOn residual (Icc 0 finish) := hscaled.norm
     have hpositive (τ : ℝ) (hτ : τ ∈ Ioc 0 finish) : residual τ ≤ C*width := by
       let oldTime : ℤ → Fin m → ℝ := fun j => q (center+(j:ℝ)*width) τ
       have hl : oldTime (0-1) = q (center-width) τ := by

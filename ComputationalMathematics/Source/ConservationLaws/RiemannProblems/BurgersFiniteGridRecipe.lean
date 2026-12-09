@@ -136,7 +136,7 @@ theorem burgersFiniteGridStep_eq_physicalFluctuationUpdate
       burgersPhysicalFluctuationUpdate duration width
         (old cell.castSucc.castSucc) (old cell.castSucc.succ) (old cell.succ.succ) := by
   simpa only [burgersFiniteGridStep, finiteVolumeCellAverageUpdate,
-    smul_eq_mul, burgersFiniteGridFlux] using
+    smul_eq_mul, burgersFiniteGridFlux] using!
     (burgersPhysicalFluctuations.2
       (old cell.castSucc.castSucc) (old cell.castSucc.succ) (old cell.succ.succ)
       duration width hduration hwidth).symm

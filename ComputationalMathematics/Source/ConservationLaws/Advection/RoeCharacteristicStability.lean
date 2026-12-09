@@ -157,7 +157,7 @@ theorem linearRoe_iterate_physical_difference_bound
   have hcoordinates : ‖C error‖ ≤ ‖forward‖ * B := by
     apply (pi_norm_le_iff_of_nonneg hCB).2
     intro p
-    simpa only [Real.norm_eq_abs] using hcoordinate p
+    simpa only [Real.norm_eq_abs] using! hcoordinate p
   change ‖error‖ ≤ (‖backward‖ * ‖forward‖) * B
   calc
     ‖error‖ = ‖C.symm (C error)‖ := by

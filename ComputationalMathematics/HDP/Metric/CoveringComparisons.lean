@@ -72,7 +72,6 @@ theorem exists_real_internalCover_cardinal_counterexample :
       simp only [K, Set.mem_insert_iff, Set.mem_singleton_iff] at hx
       refine ⟨0, by simp, ?_⟩
       rcases hx with h | h | h <;> subst x <;> norm_num [Real.dist_eq]
-      exact le_rfl
     · simp
   · refine ⟨L, Subset.rfl, ?_, ?_⟩
     · intro x hx
@@ -98,7 +97,6 @@ theorem exists_real_internalCover_cardinal_counterexample :
       rcases hyposL with h | h
       · rw [h] at hposdist
         norm_num [Real.dist_eq] at hposdist
-        exact (not_le_of_gt (by norm_num : (1 : ℝ) < 2) hposdist).elim
       · exact h
     have hLN : L ⊆ N := by
       intro x hx
@@ -156,7 +154,6 @@ theorem coveringNumber_real_three_point_counterexample :
     constructor
     · norm_num [Real.dist_eq]
     · norm_num [Real.dist_eq]
-      exact le_rfl
   have hKnumber :
       _root_.Metric.coveringNumber 1 ({-1, 0, 1} : Set ℝ) = 1 := by
     apply le_antisymm

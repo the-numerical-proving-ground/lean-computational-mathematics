@@ -461,14 +461,14 @@ theorem fixedEigenvaluePerturbationOp2_isLeast
   let B : CMatrix n n := complexShiftMatrix A z
   let R : CMatrix n n := fun i j => resolvent a z i j
   have hMunit : IsUnit M := by
-    simpa [M, a] using hzRes
+    simpa [M, a] using! hzRes
   have hInv : IsComplexMatrixInverse B R := by
     have h := cstarMatrix_ringInverse_isComplexMatrixInverse M hMunit
-    simpa [B, R, M, a, resolvent, cstarMatrix_of_complexShiftMatrix] using h
+    simpa [B, R, M, a, resolvent, cstarMatrix_of_complexShiftMatrix] using! h
   have hleast := singularPerturbationOp2_isLeast hn hInv
   have hRnorm : complexMatrixOp2 R = ‖resolvent a z‖ := by
     have h := cstarMatrix_norm_eq_complexMatrixOp2 R
-    simpa [R] using h.symm
+    simpa [R] using! h.symm
   have hfixed : IsLeast (fixedEigenvaluePerturbationOp2Set A z)
       (complexMatrixOp2 R)⁻¹ := by
     constructor

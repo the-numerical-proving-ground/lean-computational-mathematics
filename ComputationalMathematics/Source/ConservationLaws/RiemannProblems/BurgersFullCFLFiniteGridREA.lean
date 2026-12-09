@@ -44,7 +44,7 @@ theorem burgersFiniteGridREA_rectangleReferenceOn_fullCFL
     (fun j _ => hstates _) hcfl
   refine ⟨?_, ?_, ?_⟩
   · intro time ht
-    simpa only [burgersFiniteGridREA, sub_add_cancel] using
+    simpa only [burgersFiniteGridREA, sub_add_cancel] using!
       (hq.1 time ht).comp_sub_right origin
   · intro x hx
     exact hq.2.1 (x - origin) ⟨by linarith [hx.1], by linarith [hx.2]⟩
@@ -83,7 +83,7 @@ theorem burgersFiniteGridREA_face_profile_fullCFL
     fullCFLGridStates_eq old _ (by omega)
   simpa only [burgersFiniteGridREA, burgersFiniteChain,
     uniformInterface, Int.cast_natCast, add_sub_cancel_left, sub_self,
-    hleft, hright] using hface
+    hleft, hright] using! hface
 
 /-- The actual field's time-averaged physical face flux is exactly the
 compiled finite recipe flux, through the terminal full-CFL equality. -/

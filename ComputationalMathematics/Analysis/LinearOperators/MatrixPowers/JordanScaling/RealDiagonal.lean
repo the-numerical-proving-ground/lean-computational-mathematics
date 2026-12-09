@@ -3,7 +3,7 @@ import Mathlib.Algebra.BigOperators.Ring.Finset
 import Mathlib.Algebra.Order.BigOperators.Group.Finset
 import Mathlib.Analysis.SpecificLimits.Basic
 import Mathlib.Data.Fintype.BigOperators
-import Mathlib.Data.Real.Basic
+import Mathlib.Basic.Real.Basic
 import Mathlib.Tactic.FieldSimp
 import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.Ring
@@ -809,8 +809,8 @@ theorem matPow_diagonal (n : ℕ) (J : Fin n → Fin n → ℝ)
       (fun h => absurd (Finset.mem_univ i) h)]
     rw [ih i j]
     by_cases hij : i = j
-    · rw [if_pos hij, if_pos hij, pow_succ]; ring
-    · rw [if_neg hij, if_neg hij, mul_zero]
+    · rw [ite_eq_left hij, ite_eq_left hij, pow_succ]; ring
+    · rw [ite_eq_right hij, ite_eq_right hij, mul_zero]
 
 /-- Similarity transport of matrix powers: if `X⁻¹AX = J` with two-sided
     inverse data, then `Aᵏ = X Jᵏ X⁻¹`. -/

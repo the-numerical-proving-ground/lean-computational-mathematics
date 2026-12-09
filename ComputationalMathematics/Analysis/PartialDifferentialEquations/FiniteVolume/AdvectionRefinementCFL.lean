@@ -95,7 +95,7 @@ theorem advectionRefinement_courant_le_of_localInitialization
     apply centeredStencilEvolution_localInitialization
       (update n) radius (initialData n) X (width n) (hw n) (hlocal n) f g (n+1) 0
     · exact hinitial n f g hf hg
-    · simpa only [domain,Rn,Int.cast_zero,zero_mul,add_zero,sub_add_eq_sub_sub,add_assoc] using hagree
+    · simpa only [domain,Rn,Int.cast_zero,zero_mul,add_zero,sub_add_eq_sub_sub,add_assoc] using! hagree
   have hlimit : Tendsto Rn atTop (𝓝 ((radius : ℝ)*T/ratio)) :=
     fixedRatioRefinement_cellConeRadius_tendsto T ratio radius hratio
   have hnecessary := convergence_admissible_limiting_closedCone

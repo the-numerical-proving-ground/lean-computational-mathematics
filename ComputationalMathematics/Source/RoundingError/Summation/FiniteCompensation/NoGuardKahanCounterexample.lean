@@ -44,7 +44,6 @@ noncomputable def kahanNoGuardCounterexampleModel : NoGuardFPModel where
         · norm_num
         · rcases hbad₂ with ⟨rfl, rfl⟩
           norm_num [hbad₁, noGuardAddWitness]
-          rfl
       · refine ⟨0, 0, ?_, ?_, ?_⟩
         · norm_num
         · norm_num

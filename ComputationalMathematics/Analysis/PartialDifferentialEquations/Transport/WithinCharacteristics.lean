@@ -55,9 +55,8 @@ theorem linearAdvection_hasDerivWithinAt_characteristic
       htimeUnique.eq_deriv _ ht' ht]
     simpa only [add_comm] using hzero
   have hcurve : HasDerivAt (fun τ : ℝ => (origin + speed * τ, τ)) (speed, 1) t := by
-    convert ((hasDerivAt_const t origin).add ((hasDerivAt_id t).const_mul speed)).prodMk
-      (hasDerivAt_id t) using 1
-    simp
+    simpa only [id_eq, mul_one] using
+      (((hasDerivAt_id t).const_mul speed).const_add origin).prodMk (hasDerivAt_id t)
   simpa only [Function.comp_def, Function.uncurry_apply_pair, hvalue] using
     hF.comp_hasDerivWithinAt (f := fun τ : ℝ => (origin + speed * τ, τ)) t
       hcurve.hasDerivWithinAt hcurveDomain

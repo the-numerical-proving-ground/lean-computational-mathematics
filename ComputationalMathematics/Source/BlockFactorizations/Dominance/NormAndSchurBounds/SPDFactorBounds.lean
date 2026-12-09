@@ -183,14 +183,14 @@ theorem spd_first_step_source_certificates
           ⟨⟨0, Nat.mul_pos (Nat.succ_pos m) hr⟩⟩
         have h := schur_opNorm2Le_of_full_operator_bound
           A11 A21 A22 hFull hSumOp
-        simpa [hSeq] using h
+        simpa [hSeq] using! h
   have hSinvExact : finiteOpNorm2Le
       (nonsingInv (m * r) (blockMatrixFlatFin S))
       (opNorm2 (nonsingInv (r + m * r) F)) := by
     have h := sinv_finiteOpNorm2Le_from_source_posDef_block_inverse
       F A11 A21 A22 hFull hA11block hA12block hA21block hA22block
     rw [← hSeq] at h
-    simpa [nonsingInv] using h
+    simpa [nonsingInv] using! h
   have hSinv : finiteOpNorm2Le
       (nonsingInv (m * r) (blockMatrixFlatFin S)) normAinv :=
     finiteOpNorm2Le_mono _ hFinvRadius hSinvExact
@@ -309,7 +309,7 @@ theorem spd_factor_norm_certificates
           A P (lowerFromMatrixStages S tailInv)
           hc
           (by nlinarith [mul_nonneg (Nat.cast_nonneg m) hc])
-        · simpa [P, c, rectMatMul, Matrix.mul_apply] using hMult
+        · simpa [P, c, rectMatMul, Matrix.mul_apply] using! hMult
         · simpa [S, P, c] using hTailL
       have hL : finiteOpNorm2Le
           (blockMatrixFlatFin

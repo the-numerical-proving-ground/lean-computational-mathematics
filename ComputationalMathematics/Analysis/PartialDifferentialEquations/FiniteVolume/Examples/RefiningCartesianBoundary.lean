@@ -33,7 +33,7 @@ def boundaryPosition (n : ℕ) (pos : Position) : Position := fun d => boundaryI
 `d`-coordinate of `line` to `j`. It is a genuine bounded cell of volume `h n ^ 2` inside
 `region`, whose measured average serves as reference ghost data; the clamp only totalizes
 positions the lookup never reads and encodes no boundary condition. -/
-def boundaryRegion (n : ℕ) (d : Direction) (line : Position) (j : ℤ) : Set Point :=
+noncomputable def boundaryRegion (n : ℕ) (d : Direction) (line : Position) (j : ℤ) : Set Point :=
   CartesianGrid.cellBox (axes n) (boundaryPosition n (Function.update line d j))
 
 theorem boundaryIndex_bounds (n : ℕ) (j : ℤ) :
@@ -128,7 +128,7 @@ noncomputable def coord (n : ℕ) (ghost : Direction → Position → ℤ → St
     have hs : (Function.update cell.val d 0) d = 0 ∧
         Function.update (Function.update cell.val d 0) d (cell.val d) ∈ active n := by
       simp [cell.property]
-    rw [dif_pos hs]
+    rw [dite_eq_left hs]
     congr 1
     apply Subtype.ext
     simp

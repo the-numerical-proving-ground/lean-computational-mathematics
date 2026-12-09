@@ -4967,11 +4967,11 @@ theorem sylvesterOp_sigmaMin_schurDiagonal_of_entrywise_abs_ge (n : Nat)
     calc
       frobNorm (rectMatMul (matTranspose U) (rectMatMul Y V))
           = frobNorm (rectMatMul Y V) := by
-            simpa [rectMatMul, matMul] using
+            simpa [rectMatMul, matMul] using!
               (frobNorm_orthogonal_left (matTranspose U)
                 (rectMatMul Y V) hU.transpose)
       _ = frobNorm Y := by
-            simpa [rectMatMul, matMul] using
+            simpa [rectMatMul, matMul] using!
               (frobNorm_orthogonal_right Y V hV)
   have hYexpand :
       rectMatMul U (rectMatMul Yc (matTranspose V)) = Y := by
@@ -5006,7 +5006,7 @@ theorem sylvesterOp_sigmaMin_schurDiagonal_of_entrywise_abs_ge (n : Nat)
                 (sylvesterOpRect n n (Matrix.diagonal a)
                   (Matrix.diagonal b) Yc)
                 (matTranspose V)) := by
-            simpa [rectMatMul, matMul] using
+            simpa [rectMatMul, matMul] using!
               (frobNorm_orthogonal_left U
                 (rectMatMul
                   (sylvesterOpRect n n (Matrix.diagonal a)
@@ -5015,7 +5015,7 @@ theorem sylvesterOp_sigmaMin_schurDiagonal_of_entrywise_abs_ge (n : Nat)
       _ = frobNorm
             (sylvesterOpRect n n (Matrix.diagonal a)
               (Matrix.diagonal b) Yc) := by
-            simpa [rectMatMul, matMul] using
+            simpa [rectMatMul, matMul] using!
               (frobNorm_orthogonal_right
                 (sylvesterOpRect n n (Matrix.diagonal a)
                   (Matrix.diagonal b) Yc)

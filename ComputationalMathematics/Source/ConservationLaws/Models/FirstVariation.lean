@@ -18,13 +18,13 @@ theorem firstVariation : firstVariationTarget := by
   · intro direction
     have hline : HasDerivAt
         (fun ε : ℝ => (background : Fin m → ℝ) + ε • direction) direction 0 := by
-      simpa only [one_smul] using
+      simpa only [one_smul] using!
         ((hasDerivAt_id (x := (0 : ℝ))).smul_const direction).const_add
           (background : Fin m → ℝ)
     have hbase : (background : Fin m → ℝ) =
         (background : Fin m → ℝ) + (0 : ℝ) • direction := by simp
     have hfluxLine := hflux.comp_hasDerivAt_of_eq 0 hline hbase
-    exact ⟨hline, by simpa only [Function.comp_apply, zero_smul, add_zero] using hfluxLine⟩
+    exact ⟨hline, by simpa only [Function.comp_apply, zero_smul, add_zero] using! hfluxLine⟩
   · rw [conservationLaw_iff_quasilinearAt perturbation (fun state => derivative state)
       (fun _ => derivative) x t qx hqx derivative.hasFDerivAt]
     simp only [IsQuasilinearConservationLawSolutionAt, LinearMap.toMatrix'_mulVec,

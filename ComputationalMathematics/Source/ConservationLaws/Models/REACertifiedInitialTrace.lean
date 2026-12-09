@@ -146,7 +146,7 @@ theorem reaCertifiedBilateral_eq_local_of_ordered_fronts
       (fun j => reaCertifiedLocalField method states hdomain interface (j + 1))
       horizon hfinite x time =
         reaCertifiedLocalField method states hdomain interface (cell + 1) x time := by
-  simp only [bilateralRiemannChainEvolution, dif_pos htime]
+  simp only [bilateralRiemannChainEvolution, dite_eq_left htime]
   exact bilateralRiemannChainAssembly_eq_profile_of_ordered_fronts
     states (fun j => reaCertifiedLocalField method states hdomain interface (j + 1) x time)
     (hfinite x time htime) leftFront rightFront horder hseparate x hleft hright cell hx
@@ -178,7 +178,7 @@ theorem reaCertifiedBilateral_eq_state_of_ordered_fronts
     bilateralRiemannChainEvolution states
       (fun j => reaCertifiedLocalField method states hdomain interface (j + 1))
       horizon hfinite x time = states cell := by
-  simp only [bilateralRiemannChainEvolution, dif_pos htime]
+  simp only [bilateralRiemannChainEvolution, dite_eq_left htime]
   exact bilateralRiemannChainAssembly_eq_state_of_ordered_fronts
     states (fun j => reaCertifiedLocalField method states hdomain interface (j + 1) x time)
     (hfinite x time htime) leftFront rightFront horder hseparate x hleft hright cell hx

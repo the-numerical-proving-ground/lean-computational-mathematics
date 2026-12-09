@@ -2,7 +2,7 @@ import Mathlib.Analysis.CStarAlgebra.Matrix
 import Mathlib.Analysis.Complex.Polynomial.Basic
 import Mathlib.Analysis.InnerProductSpace.LinearMap
 import Mathlib.Analysis.InnerProductSpace.Rayleigh
-import Mathlib.Data.Real.Pointwise
+import Mathlib.Basic.Real.Pointwise
 import Mathlib.FieldTheory.IsAlgClosed.Basic
 import ComputationalMathematics.Analysis.LinearOperators.NumericalRadius.Core.Basic
 
@@ -137,7 +137,7 @@ theorem numericalRadiusCLM_smul (c : ℂ) (T : (EuclideanSpace ℂ (Fin n)) →L
     numericalRadiusCLM (c • T) = ‖c‖ * numericalRadiusCLM T := by
   rw [numericalRadiusCLM, numericalRadiusCLM, Real.mul_iSup_of_nonneg (norm_nonneg c)]
   refine congrArg _ (funext fun x => ?_)
-  have hxx : ((c • T) x) = c • (T x) := ContinuousLinearMap.smul_apply c T x
+  have hxx : ((c • T) x) = c • (T x) := rfl
   rw [hxx, inner_smul_left, norm_mul, RCLike.norm_conj, mul_div_assoc]
 
 /-!

@@ -124,8 +124,16 @@ noncomputable def ginibreSignedGaussianRotation : (ℝ × ℝ) ≃ᵐ (ℝ × �
                   ginibreSignedGaussianRotationScale * (-p.1 + p.2)) =
                 2 * ginibreSignedGaussianRotationScale ^ 2 * p.2 := by ring
             _ = p.2 := by rw [hs]; ring }
-  measurable_toFun := by fun_prop
-  measurable_invFun := by fun_prop
+  measurable_toFun := by
+    change Measurable (fun p : ℝ × ℝ =>
+      (ginibreSignedGaussianRotationScale * (p.1 - p.2),
+        ginibreSignedGaussianRotationScale * (p.1 + p.2)))
+    fun_prop
+  measurable_invFun := by
+    change Measurable (fun p : ℝ × ℝ =>
+      (ginibreSignedGaussianRotationScale * (p.1 + p.2),
+        ginibreSignedGaussianRotationScale * (-p.1 + p.2)))
+    fun_prop
 
 @[simp] theorem ginibreSignedGaussianRotation_apply (p : ℝ × ℝ) :
     ginibreSignedGaussianRotation p =

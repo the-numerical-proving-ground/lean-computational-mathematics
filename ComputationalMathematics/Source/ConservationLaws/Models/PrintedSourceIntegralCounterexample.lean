@@ -41,17 +41,14 @@ theorem printedSourceIntegralTarget_false : ¬ printedSourceIntegralTarget := by
       (∫ x in (0 : ℝ)..1, q x τ) = (1 / 2 : ℝ) + τ := by
     intro τ
     norm_num [q]
-    exact one_mul τ
   have hrate : HasDerivAt (fun τ => ∫ x in (0 : ℝ)..1, q x τ) 1 0 := by
     rw [show (fun τ => ∫ x in (0 : ℝ)..1, q x τ) =
       (fun τ => (1 / 2 : ℝ) + τ) from funext hintegral]
-    convert (hasDerivAt_const (0 : ℝ) (1 / 2 : ℝ)).add (hasDerivAt_id 0) using 1
-    all_goals norm_num
+    exact (hasDerivAt_id (0 : ℝ)).const_add (1 / 2 : ℝ)
   have hprinted := h q flux sourceDensity qt fluxDerivative 0 1 0 1
     (by norm_num) hpoint hrate
   have hbad := hprinted (by simpa [qt] using hrate)
   have hunique := hbad.unique hrate
   norm_num [fluxDerivative, sourceDensity, intervalIntegral.integral_const] at hunique
-  exact (by norm_num : (1 : ℝ) + 1 * 2 ≠ 1) hunique
 
 end NumStability.ConservationLaws

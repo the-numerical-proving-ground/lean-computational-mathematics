@@ -834,7 +834,7 @@ theorem rectRightGramEigenbasis_eigenvector {m n : ℕ}
   have h := hG.mulVec_eigenvectorBasis a
   have hj := congr_fun h j
   simpa [rectRightGramEigenbasis, rectRightGramEigenvalue, hG, Matrix.mulVec,
-    Matrix.IsHermitian.eigenvectorUnitary_apply] using hj
+    Matrix.IsHermitian.eigenvectorUnitary_apply] using! hj
 
 /-- Exact diagonalization of the right Gram by the right-Gram eigenvector table:
 `V^T (A^T A) V` is diagonal with the basis-indexed eigenvalues. -/
@@ -14863,7 +14863,7 @@ free for orthonormal completion. -/
 def rectRightGramOrderedNonzeroTailPartialSet {m n k : ℕ}
     (A : Fin m → Fin n → ℝ) (hk : k ≤ n) :
     Set (Fin k ⊕ rectRightGramOrderedTailIndex hk) :=
-  fun bc =>
+  setOf fun bc =>
     match bc with
     | Sum.inl _ => True
     | Sum.inr c =>
@@ -15595,7 +15595,7 @@ theorem frobNormSq_rectRightGramOrderedTailSingularDiagonal_eq_sum
           (((rectRightGramSelectedIndexSet
             (rectRightGramOrderedTopEmbedding hk))ᶜ).orderEmbOfFin rfl c) ^ 2 := by
   simpa [rectRightGramOrderedTailSingularDiagonal,
-    rectRightGramBasisSVDTailSingularDiagonal] using
+    rectRightGramBasisSVDTailSingularDiagonal] using!
     (frobNormSq_diagonal_eq_sum
       (fun c : rectRightGramOrderedTailIndex hk =>
         rectRightGramBasisSingularValue A
@@ -16399,7 +16399,7 @@ theorem frobNormSq_squareSVDTailDiagonal_eq_sum {r q : ℕ}
     (sigma : Fin (r + q) → ℝ) :
     frobNormSq (squareSVDTailDiagonal (r := r) (q := q) sigma) =
       ∑ c : Fin q, sigma (Fin.natAdd r c) ^ 2 := by
-  simpa [squareSVDTailDiagonal] using
+  simpa [squareSVDTailDiagonal] using!
     (frobNormSq_diagonal_eq_sum
       (fun c : Fin q => sigma (Fin.natAdd r c)))
 

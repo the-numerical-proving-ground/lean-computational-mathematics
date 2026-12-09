@@ -8,8 +8,8 @@
 -- Givens QR gives A + ΔA = Q·R̂ with ‖ΔA‖_F bounded.
 --   For an n×n matrix, r = n(n-1)/2 Givens rotations are used.
 
-import Mathlib.Data.Real.Basic
-import Mathlib.Data.Real.Sqrt
+import Mathlib.Basic.Real.Basic
+import Mathlib.Analysis.Real.Sqrt
 import Mathlib.Algebra.BigOperators.Group.Finset.Basic
 import Mathlib.Algebra.Order.BigOperators.Group.Finset
 import Mathlib.Tactic.Linarith
@@ -285,8 +285,8 @@ theorem fl_givensQRTaskStep_prev_col (fp : FPModel) (m cols : Nat)
   by_cases hzero : B q col = 0
   · simp [fl_givensQRTaskStep, hzero]
   · unfold fl_givensQRTaskStep
-    rw [if_neg hzero]
-    rw [if_pos hj]
+    rw [ite_eq_right hzero]
+    rw [ite_eq_left hj]
 
 @[simp] theorem fl_givensQRTaskStep_target (fp : FPModel) (m cols : Nat)
     (p q : Fin m) (col : Fin cols) (B : Fin m -> Fin cols -> Real) :
@@ -303,18 +303,18 @@ theorem fl_givensQRTaskStep_active_ne_target (fp : FPModel) (m cols : Nat)
     fl_givensQRTaskStep fp m cols p q col B i j =
       fl_givensApplyMatrixRect fp m cols p q (B p col) (B q col) B i j := by
   unfold fl_givensQRTaskStep
-  rw [if_neg hactive]
-  rw [if_neg hj]
+  rw [ite_eq_right hactive]
+  rw [ite_eq_right hj]
   by_cases hi : i = q
-  · rw [if_pos hi]
+  · rw [ite_eq_left hi]
     have hjne : Not (j = col) := by
       cases hnot with
       | inl hine =>
           exact False.elim (hine hi)
       | inr hjne =>
           exact hjne
-    rw [if_neg hjne]
-  · rw [if_neg hi]
+    rw [ite_eq_right hjne]
+  · rw [ite_eq_right hi]
 
 /-- On a previous column whose touched entries are already zero, the
     zero-aware QR task step agrees with the exact Givens rotation. -/
@@ -411,7 +411,7 @@ theorem fl_givensQRTaskStep_sparse_residual_of_prev_pair_zero
           (givensS (B p col) (B q col)) B j hpq hpair.1 hpair.2 i
       rw [hrot]
       dsimp [E]
-      rw [if_pos hjprev]
+      rw [ite_eq_left hjprev]
       ring
     · by_cases htarget : i = q /\ j = col
       · rcases htarget with ⟨hiq, hjcol⟩
@@ -422,8 +422,8 @@ theorem fl_givensQRTaskStep_sparse_residual_of_prev_pair_zero
           givensRotation_constructed_matMulRect_target_zero m cols p q col B hpq
         rw [hrot]
         dsimp [E]
-        rw [if_neg (Nat.lt_irrefl col.val)]
-        rw [if_pos ⟨rfl, rfl⟩]
+        rw [ite_eq_right (Nat.lt_irrefl col.val)]
+        rw [ite_eq_left ⟨rfl, rfl⟩]
         ring
       · have hnot : Not (i = q) \/ Not (j = col) := by
           by_cases hiq : i = q
@@ -437,24 +437,24 @@ theorem fl_givensQRTaskStep_sparse_residual_of_prev_pair_zero
         have hraw_ij := hEraw i j
         rw [hraw_ij]
         dsimp [E]
-        rw [if_neg hjprev]
-        rw [if_neg htarget]
+        rw [ite_eq_right hjprev]
+        rw [ite_eq_right htarget]
   · have hE_le_raw : frobNorm E <= (1 : Real) * frobNorm Eraw := by
       apply frobNorm_le_const_mul_frobNorm_of_entrywise_abs_le
       · norm_num
       · intro i j
         by_cases hjprev : j.val < col.val
         · dsimp [E]
-          rw [if_pos hjprev]
+          rw [ite_eq_left hjprev]
           simp
         · by_cases htarget : i = q /\ j = col
           · dsimp [E]
-            rw [if_neg hjprev]
-            rw [if_pos htarget]
+            rw [ite_eq_right hjprev]
+            rw [ite_eq_left htarget]
             simp
           · dsimp [E]
-            rw [if_neg hjprev]
-            rw [if_neg htarget]
+            rw [ite_eq_right hjprev]
+            rw [ite_eq_right htarget]
             simp
     calc
       frobNorm E <= frobNorm Eraw := by simpa using hE_le_raw
@@ -468,14 +468,14 @@ theorem fl_givensQRTaskStep_sparse_residual_of_prev_pair_zero
   · intro i j hip hiq
     by_cases hjprev : j.val < col.val
     · dsimp [E]
-      rw [if_pos hjprev]
+      rw [ite_eq_left hjprev]
     · by_cases htarget : i = q /\ j = col
       · dsimp [E]
-        rw [if_neg hjprev]
-        rw [if_pos htarget]
+        rw [ite_eq_right hjprev]
+        rw [ite_eq_left htarget]
       · dsimp [E]
-        rw [if_neg hjprev]
-        rw [if_neg htarget]
+        rw [ite_eq_right hjprev]
+        rw [ite_eq_right htarget]
         exact hEraw_rows i j hip hiq
 
 /-- Columnwise residual form of the nonzero branch for one zero-aware QR task
@@ -541,7 +541,7 @@ theorem fl_givensQRTaskStep_columnFrob_residual_of_prev_pair_zero
           (givensS (B p col) (B q col)) B j hpq hpair.1 hpair.2 i
       rw [hrot]
       dsimp [E]
-      rw [if_pos hjprev]
+      rw [ite_eq_left hjprev]
       ring
     · by_cases htarget : i = q /\ j = col
       · rcases htarget with ⟨hiq, hjcol⟩
@@ -552,8 +552,8 @@ theorem fl_givensQRTaskStep_columnFrob_residual_of_prev_pair_zero
           givensRotation_constructed_matMulRect_target_zero m cols p q col B hpq
         rw [hrot]
         dsimp [E]
-        rw [if_neg (Nat.lt_irrefl col.val)]
-        rw [if_pos ⟨rfl, rfl⟩]
+        rw [ite_eq_right (Nat.lt_irrefl col.val)]
+        rw [ite_eq_left ⟨rfl, rfl⟩]
         ring
       · have hnot : Not (i = q) \/ Not (j = col) := by
           by_cases hiq : i = q
@@ -567,8 +567,8 @@ theorem fl_givensQRTaskStep_columnFrob_residual_of_prev_pair_zero
         have hraw_ij := hEraw i j
         rw [hraw_ij]
         dsimp [E]
-        rw [if_neg hjprev]
-        rw [if_neg htarget]
+        rw [ite_eq_right hjprev]
+        rw [ite_eq_right htarget]
   · intro j
     have hE_le_raw_col :
         columnFrob E j <= columnFrob Eraw j := by
@@ -582,16 +582,16 @@ theorem fl_givensQRTaskStep_columnFrob_residual_of_prev_pair_zero
           cases u
           by_cases hjprev : j.val < col.val
           · dsimp [E]
-            rw [if_pos hjprev]
+            rw [ite_eq_left hjprev]
             simp
           · by_cases htarget : i = q /\ j = col
             · dsimp [E]
-              rw [if_neg hjprev]
-              rw [if_pos htarget]
+              rw [ite_eq_right hjprev]
+              rw [ite_eq_left htarget]
               simp
             · dsimp [E]
-              rw [if_neg hjprev]
-              rw [if_neg htarget]
+              rw [ite_eq_right hjprev]
+              rw [ite_eq_right htarget]
               simp
       simpa using hle
     obtain ⟨ΔGj, hΔGj, _hsupp, hΔcol⟩ := hEraw_col j
@@ -610,14 +610,14 @@ theorem fl_givensQRTaskStep_columnFrob_residual_of_prev_pair_zero
   · intro i j hip hiq
     by_cases hjprev : j.val < col.val
     · dsimp [E]
-      rw [if_pos hjprev]
+      rw [ite_eq_left hjprev]
     · by_cases htarget : i = q /\ j = col
       · dsimp [E]
-        rw [if_neg hjprev]
-        rw [if_pos htarget]
+        rw [ite_eq_right hjprev]
+        rw [ite_eq_left htarget]
       · dsimp [E]
-        rw [if_neg hjprev]
-        rw [if_neg htarget]
+        rw [ite_eq_right hjprev]
+        rw [ite_eq_right htarget]
         obtain ⟨ΔGj, _hΔGj, hsupp, hΔcol⟩ := hEraw_col j
         rw [hΔcol i]
         have hrow : forall k : Fin m, ΔGj i k = 0 :=
@@ -1911,8 +1911,8 @@ theorem fl_givensQRStageFold_sequence_backward_error_uniform
       Aseq Pseq stageBudget hstageBudget_nonneg hP hStep
   refine ⟨Q, dA, hQ, ?_, ?_⟩
   · intro i j
-    simpa [Aseq] using hrepr i j
-  · simpa [Aseq, stageBudget, base] using hbound
+    simpa [Aseq] using! hrepr i j
+  · simpa [Aseq, stageBudget, base] using! hbound
 
 /-- Accumulated columnwise backward-error representation for the concrete
     anti-diagonal stage fold.  This is the columnwise analogue of
@@ -2033,9 +2033,9 @@ theorem fl_givensQRStageFold_sequence_columnFrob_backward_error_uniform
       Aseq Pseq stageBudget hstageBudget_nonneg hP hStep
   refine ⟨Q, dA, hQ, ?_, ?_⟩
   · intro i j
-    simpa [Aseq] using hrepr i j
+    simpa [Aseq] using! hrepr i j
   · intro j
-    simpa [Aseq, stageBudget, base] using hbound j
+    simpa [Aseq, stageBudget, base] using! hbound j
 
 /-- Flat-schedule form of the concrete prefix successor equation. -/
 theorem fl_givensQRStageTaskList_prefix_succ_eq_step

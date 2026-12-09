@@ -5552,12 +5552,12 @@ theorem sqMagTraceProbabilityFiniteRealTraceMGFLogBound_rectSelfAdjointDilation_
             (1 : CStarMatrix (Fin m ⊕ Fin n) (Fin m ⊕ Fin n) ℂ)) =
           (((beta * V : ℝ) : ℂ) •
             (1 : CStarMatrix (Fin m ⊕ Fin n) (Fin m ⊕ Fin n) ℂ)) := by
-      ext i j
-      by_cases hij : i = j
-      · subst j
-        simp
-      · simp [hij]
-    simpa [hEq] using h1
+      change (beta : ℂ) • ((V : ℂ) • (1 : CStarMatrix (Fin m ⊕ Fin n) (Fin m ⊕ Fin n) ℂ)) =
+        ((beta * V : ℝ) : ℂ) • (1 : CStarMatrix (Fin m ⊕ Fin n) (Fin m ⊕ Fin n) ℂ)
+      exact (smul_smul (beta : ℂ) (V : ℂ) _).trans
+        (congrArg (fun c : ℂ => c • _) (Complex.ofReal_mul beta V).symm)
+    rw [hEq] at h1
+    exact h1
   have hK :
       CFC.log
           ((sqMagSampleProbability A hden).expectationCStarMatrix
@@ -5699,12 +5699,12 @@ theorem sqMagTraceProbabilityFiniteRealTraceMGFLogBound_neg_rectSelfAdjointDilat
             (1 : CStarMatrix (Fin m ⊕ Fin n) (Fin m ⊕ Fin n) ℂ)) =
           (((beta * V : ℝ) : ℂ) •
             (1 : CStarMatrix (Fin m ⊕ Fin n) (Fin m ⊕ Fin n) ℂ)) := by
-      ext i j
-      by_cases hij : i = j
-      · subst j
-        simp
-      · simp [hij]
-    simpa [hEq] using h1
+      change (beta : ℂ) • ((V : ℂ) • (1 : CStarMatrix (Fin m ⊕ Fin n) (Fin m ⊕ Fin n) ℂ)) =
+        ((beta * V : ℝ) : ℂ) • (1 : CStarMatrix (Fin m ⊕ Fin n) (Fin m ⊕ Fin n) ℂ)
+      exact (smul_smul (beta : ℂ) (V : ℂ) _).trans
+        (congrArg (fun c : ℂ => c • _) (Complex.ofReal_mul beta V).symm)
+    rw [hEq] at h1
+    exact h1
   have hK :
       CFC.log
           (P.expectationCStarMatrix
@@ -5815,12 +5815,12 @@ theorem sqMagTraceProbabilityFiniteRealTraceMGFLogBound_rectSelfAdjointDilation_
             (1 : CStarMatrix (Fin m ⊕ Fin n) (Fin m ⊕ Fin n) ℂ)) =
           (((beta * V : ℝ) : ℂ) •
             (1 : CStarMatrix (Fin m ⊕ Fin n) (Fin m ⊕ Fin n) ℂ)) := by
-      ext i j
-      by_cases hij : i = j
-      · subst j
-        simp
-      · simp [hij]
-    simpa [hEq] using h1
+      change (beta : ℂ) • ((V : ℂ) • (1 : CStarMatrix (Fin m ⊕ Fin n) (Fin m ⊕ Fin n) ℂ)) =
+        ((beta * V : ℝ) : ℂ) • (1 : CStarMatrix (Fin m ⊕ Fin n) (Fin m ⊕ Fin n) ℂ)
+      exact (smul_smul (beta : ℂ) (V : ℂ) _).trans
+        (congrArg (fun c : ℂ => c • _) (Complex.ofReal_mul beta V).symm)
+    rw [hEq] at h1
+    exact h1
   have hK :
       CFC.log
           ((sqMagSampleProbability Ahat hden).expectationCStarMatrix
@@ -5930,12 +5930,12 @@ theorem sqMagTraceProbabilityFiniteRealTraceMGFLogBound_rectSelfAdjointDilation_
             (1 : CStarMatrix (Fin m ⊕ Fin n) (Fin m ⊕ Fin n) ℂ)) =
           (((beta * V : ℝ) : ℂ) •
             (1 : CStarMatrix (Fin m ⊕ Fin n) (Fin m ⊕ Fin n) ℂ)) := by
-      ext i j
-      by_cases hij : i = j
-      · subst j
-        simp
-      · simp [hij]
-    simpa [hEq] using h1
+      change (beta : ℂ) • ((V : ℂ) • (1 : CStarMatrix (Fin m ⊕ Fin n) (Fin m ⊕ Fin n) ℂ)) =
+        ((beta * V : ℝ) : ℂ) • (1 : CStarMatrix (Fin m ⊕ Fin n) (Fin m ⊕ Fin n) ℂ)
+      exact (smul_smul (beta : ℂ) (V : ℂ) _).trans
+        (congrArg (fun c : ℂ => c • _) (Complex.ofReal_mul beta V).symm)
+    rw [hEq] at h1
+    exact h1
   have hK :
       CFC.log
           ((sqMagSampleProbability Ahat hden).expectationCStarMatrix
@@ -6042,12 +6042,12 @@ theorem sqMagTraceProbabilityFiniteRealTraceMGFLogBound_rectSelfAdjointDilation_
             (1 : CStarMatrix (Fin n ⊕ Fin n) (Fin n ⊕ Fin n) ℂ)) =
           (((beta * V : ℝ) : ℂ) •
             (1 : CStarMatrix (Fin n ⊕ Fin n) (Fin n ⊕ Fin n) ℂ)) := by
-      ext i j
-      by_cases hij : i = j
-      · subst j
-        simp
-      · simp [hij]
-    simpa [hEq] using h1
+      change (beta : ℂ) • ((V : ℂ) • (1 : CStarMatrix (Fin n ⊕ Fin n) (Fin n ⊕ Fin n) ℂ)) =
+        ((beta * V : ℝ) : ℂ) • (1 : CStarMatrix (Fin n ⊕ Fin n) (Fin n ⊕ Fin n) ℂ)
+      exact (smul_smul (beta : ℂ) (V : ℂ) _).trans
+        (congrArg (fun c : ℂ => c • _) (Complex.ofReal_mul beta V).symm)
+    rw [hEq] at h1
+    exact h1
   have hK :
       CFC.log
           ((sqMagSampleProbability Ahat hden).expectationCStarMatrix
@@ -6268,12 +6268,12 @@ theorem sqMagTraceProbabilityFiniteRealTraceMGFLogBound_neg_rectSelfAdjointDilat
             (1 : CStarMatrix (Fin m ⊕ Fin n) (Fin m ⊕ Fin n) ℂ)) =
           (((beta * V : ℝ) : ℂ) •
             (1 : CStarMatrix (Fin m ⊕ Fin n) (Fin m ⊕ Fin n) ℂ)) := by
-      ext i j
-      by_cases hij : i = j
-      · subst j
-        simp
-      · simp [hij]
-    simpa [hEq] using h1
+      change (beta : ℂ) • ((V : ℂ) • (1 : CStarMatrix (Fin m ⊕ Fin n) (Fin m ⊕ Fin n) ℂ)) =
+        ((beta * V : ℝ) : ℂ) • (1 : CStarMatrix (Fin m ⊕ Fin n) (Fin m ⊕ Fin n) ℂ)
+      exact (smul_smul (beta : ℂ) (V : ℂ) _).trans
+        (congrArg (fun c : ℂ => c • _) (Complex.ofReal_mul beta V).symm)
+    rw [hEq] at h1
+    exact h1
   have hK :
       CFC.log
           (P.expectationCStarMatrix
@@ -6435,12 +6435,12 @@ theorem sqMagTraceProbabilityFiniteRealTraceMGFLogBound_neg_rectSelfAdjointDilat
             (1 : CStarMatrix (Fin m ⊕ Fin n) (Fin m ⊕ Fin n) ℂ)) =
           (((beta * V : ℝ) : ℂ) •
             (1 : CStarMatrix (Fin m ⊕ Fin n) (Fin m ⊕ Fin n) ℂ)) := by
-      ext i j
-      by_cases hij : i = j
-      · subst j
-        simp
-      · simp [hij]
-    simpa [hEq] using h1
+      change (beta : ℂ) • ((V : ℂ) • (1 : CStarMatrix (Fin m ⊕ Fin n) (Fin m ⊕ Fin n) ℂ)) =
+        ((beta * V : ℝ) : ℂ) • (1 : CStarMatrix (Fin m ⊕ Fin n) (Fin m ⊕ Fin n) ℂ)
+      exact (smul_smul (beta : ℂ) (V : ℂ) _).trans
+        (congrArg (fun c : ℂ => c • _) (Complex.ofReal_mul beta V).symm)
+    rw [hEq] at h1
+    exact h1
   have hK :
       CFC.log
           (P.expectationCStarMatrix
@@ -6591,12 +6591,12 @@ theorem sqMagTraceProbabilityFiniteRealTraceMGFLogBound_neg_rectSelfAdjointDilat
             (1 : CStarMatrix (Fin n ⊕ Fin n) (Fin n ⊕ Fin n) ℂ)) =
           (((beta * V : ℝ) : ℂ) •
             (1 : CStarMatrix (Fin n ⊕ Fin n) (Fin n ⊕ Fin n) ℂ)) := by
-      ext i j
-      by_cases hij : i = j
-      · subst j
-        simp
-      · simp [hij]
-    simpa [hEq] using h1
+      change (beta : ℂ) • ((V : ℂ) • (1 : CStarMatrix (Fin n ⊕ Fin n) (Fin n ⊕ Fin n) ℂ)) =
+        ((beta * V : ℝ) : ℂ) • (1 : CStarMatrix (Fin n ⊕ Fin n) (Fin n ⊕ Fin n) ℂ)
+      exact (smul_smul (beta : ℂ) (V : ℂ) _).trans
+        (congrArg (fun c : ℂ => c • _) (Complex.ofReal_mul beta V).symm)
+    rw [hEq] at h1
+    exact h1
   have hK :
       CFC.log
           (P.expectationCStarMatrix
@@ -7921,7 +7921,7 @@ theorem sqMagTraceProbability_algorithm1ExactAllCopyDiffSpectralEvent_smallEntry
       (m := 1) (n := 2) (s := 1) A L
   have hbad :
       sqMagProb A (0 : Fin 1) (1 : Fin 2) ≤ P.eventProb Eᶜ := by
-    simpa [A, P, E, Set.mem_compl_iff] using
+    simpa [A, P, E, Set.mem_compl_iff] using!
       sqMagTraceProbability_eventProb_not_algorithm1ExactAllCopyDiffSpectralEvent_smallEntry_ge
         L
   have hsplit := P.eventProb_add_eventProb_compl E
@@ -8048,7 +8048,7 @@ theorem sqMagTraceProbability_algorithm1ExactSpectralEvent_all_tiny_smallEntry_d
       (fun samples : ElementwiseTrace 1 2 s => samples) L
   have hbad :
       (sqMagProb A (0 : Fin 1) (1 : Fin 2)) ^ s ≤ P.eventProb Eᶜ := by
-    simpa [A, P, E, Set.mem_compl_iff] using
+    simpa [A, P, E, Set.mem_compl_iff] using!
       sqMagTraceProbability_eventProb_not_algorithm1ExactSpectralEvent_all_tiny_smallEntry_ge
         hs L
   have hsplit := P.eventProb_add_eventProb_compl E
@@ -8242,7 +8242,7 @@ theorem sqMagTraceProbability_eventProb_algorithm1ExactSpectralEvent_all_tiny_sm
       (fun samples : ElementwiseTrace 1 2 s => samples) L
   have hbad :
       pTiny ^ s ≤ P.eventProb Eᶜ := by
-    simpa [A, pTiny, P, E, Set.mem_compl_iff] using
+    simpa [A, pTiny, P, E, Set.mem_compl_iff] using!
       sqMagTraceProbability_eventProb_not_algorithm1ExactSpectralEvent_all_tiny_smallEntry_ge
         hs L
   have hsplit := P.eventProb_add_eventProb_compl E
@@ -10528,6 +10528,7 @@ theorem sqMagTraceProbability_eventProb_algorithm1ExactSpectralEvent_truncatedTr
       exact div_nonneg hnum (sq_nonneg L)
     have hV_nonneg : 0 ≤ V := by
       dsimp [V]
+      have hAhat_nonneg := frobNormSqRect_nonneg Ahat
       positivity
     have hexponent_nonneg : 0 ≤ (s : ℝ) * (beta * V) := by
       positivity
@@ -10745,6 +10746,7 @@ theorem sqMagTraceProbability_eventProb_algorithm1ExactSpectralEvent_truncatedTr
       exact div_nonneg hnum (sq_nonneg L)
     have hV_nonneg : 0 ≤ V := by
       dsimp [V]
+      have hAhat_nonneg := frobNormSqRect_nonneg Ahat
       positivity
     have hexponent_nonneg : 0 ≤ (s : ℝ) * (beta * V) := by
       positivity
@@ -11272,6 +11274,7 @@ theorem sqMagTraceProbability_eventProb_algorithm1ExactSpectralEvent_truncatedTr
       exact div_nonneg hnum (sq_nonneg L)
     have hV_nonneg : 0 ≤ V := by
       dsimp [V]
+      have hAhat_nonneg := frobNormSqRect_nonneg Ahat
       positivity
     have hexponent_nonneg : 0 ≤ (s : ℝ) * (beta * V) := by
       positivity
@@ -12066,7 +12069,7 @@ theorem sqMagTraceProbability_eventProb_algorithm1FlTruncatedSpectralEvent_ge_on
       fl_elementwiseTruncatedTraceResidual_rectOpNorm2Le_of_truncated
         fp tau s A samples (beta := eps / 2) (alpha := eps / 2)
         B hB_nonneg
-        (by simpa [Ahat] using hExact)
+        (by simpa [Ahat] using! hExact)
         hPoint
         (by simpa [tau] using hTruncFrob)
     change rectOpNorm2Le
@@ -12172,7 +12175,7 @@ theorem sqMagTraceProbability_eventProb_algorithm1FlTruncatedSpectralEvent_ge_on
       fl_elementwiseTruncatedTraceResidual_rectOpNorm2Le_of_truncated
         fp tau s A samples (beta := eps / 2) (alpha := eps / 2)
         B hB_nonneg
-        (by simpa [Ahat] using hExact)
+        (by simpa [Ahat] using! hExact)
         hPoint
         (by simpa [tau] using hTruncFrob)
     change rectOpNorm2Le

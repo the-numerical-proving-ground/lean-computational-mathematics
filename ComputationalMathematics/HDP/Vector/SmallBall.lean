@@ -65,7 +65,7 @@ theorem smallBallProbabilityOfLaplace
       {ω | ∑ i, Y i ω ≤ δ * (Fintype.card ι : ℝ)} =
         S ⁻¹' Set.Ici (-(Fintype.card ι : ℝ)) := by
     ext ω
-    rw [Set.mem_setOf_eq, Set.mem_preimage, Set.mem_Ici]
+    rw [Set.mem_ofPred_eq, Set.mem_preimage, Set.mem_Ici]
     rw [hS_formula]
     constructor
     · intro h
@@ -87,7 +87,7 @@ theorem smallBallProbabilityOfLaplace
       (∏ i, ∫ ω, Real.exp (a i * Y i ω) ∂μ) ≤ q ^ Fintype.card ι := by
     calc
       (∏ i, ∫ ω, Real.exp (a i * Y i ω) ∂μ) ≤
-          ∏ _i, q := Finset.prod_le_prod
+          ∏ _i : ι, q := Finset.prod_le_prod₀
             (fun i _ => integral_nonneg_of_ae
               (Filter.Eventually.of_forall (fun ω => le_of_lt (Real.exp_pos _))))
             (fun i _ => by simpa [a] using (hLaplace i).2)
@@ -179,7 +179,7 @@ theorem euclideanNorm_smallBall :
           ε * Real.sqrt (n : ℝ)} =
         {ω | ∑ i : Fin n, Y i ω ≤ δ * (n : ℝ)} := by
     ext ω
-    simp only [Set.mem_setOf_eq]
+    simp only [Set.mem_ofPred_eq]
     have hn0 : (0 : ℝ) ≤ n := by positivity
     have hleft0 : 0 ≤ NumStability.vecNorm2 (fun i => X i ω) := by
       dsimp [NumStability.vecNorm2]

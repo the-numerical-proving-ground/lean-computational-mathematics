@@ -28,8 +28,6 @@ noncomputable def intervalCommon (a : ℝ≥0∞) : Measure ℝ :=
   rw [Real.volume_Icc]
   norm_num
   rw [mul_comm (2 : ℝ≥0∞) a]
-  congr 1
-  exact ENNReal.ofReal_ofNat 2
 
 theorem intervalCommon_le_gaussianReal
     (a : ℝ≥0∞) (mean : ℝ)

@@ -739,7 +739,7 @@ theorem complexMatrixOp2_hasComplexMatrixLpBound {m n : ℕ} (A : CMatrix m n) :
         LinearMap.toContinuousLinearMap) (A : Matrix (Fin m) (Fin n) ℂ)).le_opNorm
       (WithLp.toLp (2 : ENNReal) x)
   rw [h2]
-  simpa [complexMatrixOp2, complexVecLpNorm, complexMatrixVecMul] using h
+  simpa [complexMatrixOp2, complexVecLpNorm, complexMatrixVecMul] using! h
 
 /-- Any local least-bound value for the source-facing matrix `p = 2` norm
     bounds the explicit Euclidean operator `2`-norm. -/

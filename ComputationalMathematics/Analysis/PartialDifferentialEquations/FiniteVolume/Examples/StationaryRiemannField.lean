@@ -86,10 +86,7 @@ theorem stationary_not_rectangle {left right : Fin m → ℝ} (hne : left ≠ ri
   have hb := h.2.2 (-1) 1 0 1
   have hz : (0 : Fin m → ℝ) = left - right := by
     norm_num [stationary, riemannData, intervalIntegral.integral_const] at hb
-    ext j
-    have hj := congrFun hb j
-    change (0 : ℝ) = (1 : ℝ) * left j - (1 : ℝ) * right j at hj
-    simpa using hj
+    exact hb
   exact hne (sub_eq_zero.mp hz.symm)
 
 /-- No extraction error occurs at the interface for this deliberately inexact field. -/

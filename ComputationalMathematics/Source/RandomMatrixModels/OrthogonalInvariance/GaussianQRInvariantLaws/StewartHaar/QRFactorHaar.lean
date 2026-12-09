@@ -3,6 +3,7 @@ import ComputationalMathematics.Analysis.LinearOperators.Jordan.NormalForm.Prima
 import ComputationalMathematics.Source.Arithmetic.IntervalArithmetic.ExactOperations
 import ComputationalMathematics.Source.RandomMatrixModels.OrthogonalInvariance.GaussianQRInvariantLaws.StewartHaar.GaussianQRHaar
 import ComputationalMathematics.Upstream.Lindemann.MonoidAlgebraCompat
+import ComputationalMathematics.Analysis.Probability.MathlibCompatibility
 
 /-!
 Relocated from the historical wave owners the related development under the R09/R10 completion waves; source-tier destination per the reviewed route ledger.
@@ -65,7 +66,7 @@ theorem ae_linearIndependent_standardGaussianColumns_aux (n : ℕ) :
               standardGaussianVectorMeasure_submodule_eq_zero n
                 (Submodule.span ℝ (Set.range v)) hspan)
         filter_upwards [hx] with x hx
-        exact (linearIndependent_fin_cons).2 ⟨hv, hx⟩
+        exact linearIndependent_finCons.2 ⟨hv, hx⟩
       have hmeas := measurableSet_linearIndependent_fin_cons n k
       have houter : ∀ᵐ x : Fin n → ℝ ∂μ,
           ∀ᵐ v : Fin k → (Fin n → ℝ) ∂ν,
@@ -96,7 +97,7 @@ private theorem det_gsColumnsToMatrix_ne_zero_of_linearIndependent
     (hv : LinearIndependent ℝ v) :
     (Matrix.of (gsColumnsToMatrix v)).det ≠ 0 := by
   have hcols : LinearIndependent ℝ (Matrix.of (gsColumnsToMatrix v)).col := by
-    simpa [Matrix.col, gsColumnsToMatrix] using hv
+    simpa [Matrix.col, gsColumnsToMatrix] using! hv
   have hinj : Function.Injective (Matrix.of (gsColumnsToMatrix v)).mulVec :=
     Matrix.mulVec_injective_iff.mpr hcols
   have hunit : IsUnit (Matrix.of (gsColumnsToMatrix v)) :=
@@ -112,7 +113,7 @@ theorem gaussianColumnMatrixMeasure_det_ne_zero_ae (n : ℕ) :
       have hmat : Continuous
           (fun A : RSqMat n => (fun i j => A i j : Matrix (Fin n) (Fin n) ℝ)) := by
         fun_prop
-      simpa only [] using hmat.matrix_det
+      simpa only [] using! hmat.matrix_det
     exact (isClosed_singleton.preimage hdet).isOpen_compl
   unfold gaussianColumnMatrixMeasure
   apply (ae_map_iff (measurable_gsColumnsToMatrix n).aemeasurable hmeas).2

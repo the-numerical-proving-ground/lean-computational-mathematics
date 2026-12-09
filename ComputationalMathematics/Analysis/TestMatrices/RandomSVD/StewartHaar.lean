@@ -81,7 +81,7 @@ theorem stewartTailCastEquiv_measurePreserving (d : ℕ) :
         standardGaussianVectorMeasure (d + 1 - (j.val + 1))))
       (stewartGaussianInputMeasure d) := by
   unfold stewartTailCastEquiv stewartGaussianInputMeasure
-  simpa [StewartGaussianInputs, standardGaussianVectorMeasure] using
+  simpa [StewartGaussianInputs, standardGaussianVectorMeasure] using!
     MeasureTheory.measurePreserving_pi
       (fun j : Fin d => standardGaussianVectorMeasure (d + 1 - (j.val + 1)))
       (fun j : Fin d => standardGaussianVectorMeasure (d - j.val))

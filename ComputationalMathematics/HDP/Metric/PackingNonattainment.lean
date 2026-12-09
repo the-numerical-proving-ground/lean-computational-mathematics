@@ -109,7 +109,7 @@ theorem singleton_cover :
         intro heq
         exact hk (congrArg Point.fst heq)
       simp [pointDist, hx, hk]
-  simpa using ENNReal.ofReal_le_ofReal hbound
+  simpa using! ENNReal.ofReal_le_ofReal hbound
 
 /-- The extended cardinality agrees with the finite block size. -/
 theorem block_encard (k : ℕ) : (block k).encard = (k + 1 : ℕ) := by

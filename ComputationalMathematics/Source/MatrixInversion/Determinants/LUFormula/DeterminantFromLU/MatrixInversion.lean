@@ -1,7 +1,7 @@
 import Mathlib.Algebra.BigOperators.Group.Finset.Basic
 import Mathlib.Algebra.BigOperators.Ring.Finset
 import Mathlib.Algebra.Order.BigOperators.Group.Finset
-import Mathlib.Data.Real.Basic
+import Mathlib.Basic.Real.Basic
 import Mathlib.LinearAlgebra.Matrix.Orthogonal
 import Mathlib.Tactic.FieldSimp
 import Mathlib.Tactic.Linarith
@@ -43,7 +43,7 @@ theorem det_eq_prod_U_diag_of_LUFactSpec
     (hLU : LUFactSpec n A L U) :
     Matrix.det (A : Matrix (Fin n) (Fin n) ℝ) =
       ∏ i : Fin n, U i i := by
-  simpa using hLU.det_eq_prod_U_diag
+  simpa using! hLU.det_eq_prod_U_diag
 
 /-- absolute-value no-pivot
     determinant product form.  The row-interchange parity factor in GEPP is

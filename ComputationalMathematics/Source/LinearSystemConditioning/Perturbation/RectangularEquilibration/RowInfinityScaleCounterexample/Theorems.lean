@@ -6501,7 +6501,6 @@ private lemma literalRowInfCounterexample_infNorm_A_better :
       · norm_num [RectLeftScale,
           literalRowInfCounterexampleBetterScale,
           literalRowInfCounterexampleA, Fin.sum_univ_two]
-        rfl
     · norm_num
   have hge :
       2 ≤ infNormRect
@@ -6627,7 +6626,6 @@ theorem literal_printed_row_inf_scale_counterexample :
         literalRowInfCounterexampleBetterInvScale]
     · norm_num [literalRowInfCounterexampleBetterScale,
         literalRowInfCounterexampleBetterInvScale]
-      rfl
   constructor
   · exact literalRowInfCounterexample_cond_identity
   constructor

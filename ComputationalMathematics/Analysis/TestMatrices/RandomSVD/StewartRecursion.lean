@@ -217,7 +217,7 @@ theorem householderList_split (d : ℕ) (hd : 0 < d)
   congr 1
   apply List.ofFn_inj.mpr
   funext k
-  simpa [Function.comp_def] using
+  simpa [Function.comp_def] using!
     embeddedHouseholder_succ (r + 1) x t k.castSucc
 
 theorem matrixListProduct_tailBlock (d : ℕ)
@@ -226,7 +226,7 @@ theorem matrixListProduct_tailBlock (d : ℕ)
       orthogonalTailBlockMatrix d (matrixListProduct Ps) := by
   induction Ps with
   | nil =>
-      simpa [matrixListProduct] using (orthogonalTailBlockMatrix_one d).symm
+      simpa [matrixListProduct] using! (orthogonalTailBlockMatrix_one d).symm
   | cons P Ps ih =>
       simp only [List.map_cons, matrixListProduct]
       rw [ih]
@@ -260,7 +260,7 @@ theorem stewartRDiagonal_succ (d : ℕ)
     congr 1
     apply Fin.ext
     symm
-    simpa [e] using finCastEquiv_val
+    simpa [e] using! finCastEquiv_val
       (by omega : d - j.val = d + 1 - (j.val + 1))
       (⟨0, by omega⟩ : Fin (d - j.val))
 
@@ -323,7 +323,7 @@ theorem householder_mul_orthogonal {n : ℕ}
   ext i j
   have hdot : (∑ k : Fin n, matMulVec n R v k * R k j) = v j := by
     have hj := congrFun hrecover j
-    simpa [Matrix.mulVec, matMulVec, Matrix.transpose_apply, mul_comm] using hj
+    simpa [Matrix.mulVec, matMulVec, Matrix.transpose_apply, mul_comm] using! hj
   have hleftFactor :
       (∑ k : Fin n,
         beta * matMulVec n R v i * matMulVec n R v k * R k j) =
@@ -585,13 +585,13 @@ theorem stewartFirstSection_tailBlock_equivariant (d : ℕ)
     (stewartHouseholderBeta
       (householderVector (by omega : 0 < d + 1) y))
   have hH : Hx * R = R * Hy := by
-    simpa [R, y, Hx, Hy, matMul] using
+    simpa [R, y, Hx, Hy, matMul] using!
       firstHouseholder_tailBlock_equivariant d E hE x
   have hS : Sx = Sy := by
     simpa [R, y, Sx, Sy] using
       firstSignMatrix_tailBlock_transpose d E hE x
   have hcomm : Sx * R = R * Sx := by
-    simpa [R, Sx, matMul] using
+    simpa [R, Sx, matMul] using!
       firstSignMatrix_commutes_tailBlock d E x
   change (Sx * Hx) * R = R * (Sy * Hy)
   calc
@@ -624,17 +624,17 @@ theorem stewartOrthogonalMatrix_split (d : ℕ) (hd : 0 < d)
       (stewartHouseholderList_orthogonal t)
   have hD : stewartSignDiagonal
       ((stewartInputSplitEquiv d).symm (x, t)) = Sx * BDt := by
-    simpa [Sx, BDt, Dt, matMul] using signDiagonal_split d hd x t
+    simpa [Sx, BDt, Dt, matMul] using! signDiagonal_split d hd x t
   have hP : matrixListProduct
       (stewartHouseholderList ((stewartInputSplitEquiv d).symm (x, t))) =
         Hx * R := by
-    simpa [Hx, R, E, matMul] using householderProduct_split d hd x t
+    simpa [Hx, R, E, matMul] using! householderProduct_split d hd x t
   have hcomm : Sx * BDt = BDt * Sx := by
-    simpa [Sx, BDt, Dt, matMul] using
+    simpa [Sx, BDt, Dt, matMul] using!
       firstSignMatrix_commutes_tailBlock d Dt x
   have hsection : (Sx * Hx) * R = R * Sy := by
     simpa [Sx, Hx, Sy, R, E, y, stewartFirstSectionMatrix,
-      firstEmbeddedHouseholder, matMul] using
+      firstEmbeddedHouseholder, matMul] using!
       stewartFirstSection_tailBlock_equivariant d E hE x
   have hblock : BDt * R =
       orthogonalTailBlockMatrix d (Dt * E) := by
@@ -676,7 +676,6 @@ theorem stewartFirstSectionMatrix_zero (x : Fin 1 → ℝ) :
       field_simp
       ring_nf
       simp [hxpos]
-      exact Nat.cast_one
 
 @[simp] theorem householderSign_idempotent (a : ℝ) :
     householderSign (householderSign a) = householderSign a := by
@@ -748,7 +747,7 @@ theorem stewartOrthogonalGroupOutput_split (d : ℕ)
   apply Subtype.ext
   rw [stewartTailRotateVector_eq_transpose]
   simpa [stewartOrthogonalGroupOutput, orthogonalTailEmbedding,
-    stewartFirstSection, matMul] using
+    stewartFirstSection, matMul] using!
     stewartOrthogonalMatrix_split_all d x t
 
 noncomputable def stewartGaussianFiberProducer (d : ℕ)

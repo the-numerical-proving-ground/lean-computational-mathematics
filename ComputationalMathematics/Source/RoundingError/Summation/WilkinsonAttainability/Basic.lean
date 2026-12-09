@@ -99,7 +99,7 @@ theorem wilkinsonSharpnessVector_toList (t r : ℕ) :
   have hcongr := List.ofFn_congr hlen (List.get l)
   calc
     List.ofFn (wilkinsonSharpnessVector t r) = List.ofFn (List.get l) := by
-      simpa [wilkinsonSharpnessVector, l] using hcongr.symm
+      simpa [wilkinsonSharpnessVector, l] using! hcongr.symm
     _ = l := by
       simp
     _ = wilkinsonSharpnessInput t r := rfl

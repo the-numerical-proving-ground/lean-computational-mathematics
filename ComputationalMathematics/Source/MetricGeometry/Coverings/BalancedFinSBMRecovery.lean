@@ -19,6 +19,7 @@ namespace NumStability.HDP.Contract.BalancedFinSBMRecovery
 
 open NumStability.HDP.Contract
 
+set_option maxHeartbeats 2000000 in
 /-- For the exact balanced independent-Bernoulli stochastic-block law, the
 ordered second empirical eigenvector is, up to sign, within the source scale
 `C /(μ √n)` of the population eigenvector.  The simultaneously stated scaled

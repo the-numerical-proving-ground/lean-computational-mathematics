@@ -2,9 +2,9 @@ import Mathlib.Algebra.BigOperators.Field
 import Mathlib.Algebra.BigOperators.Group.Finset.Basic
 import Mathlib.Algebra.Order.BigOperators.Group.Finset
 import Mathlib.Analysis.SpecialFunctions.Pow.Real
-import Mathlib.Data.Complex.Basic
-import Mathlib.Data.Real.Basic
-import Mathlib.Data.Real.Sqrt
+import Mathlib.Basic.Complex.Basic
+import Mathlib.Basic.Real.Basic
+import Mathlib.Analysis.Real.Sqrt
 import Mathlib.LinearAlgebra.Matrix.Block
 import Mathlib.LinearAlgebra.Matrix.NonsingularInverse
 import Mathlib.LinearAlgebra.Matrix.Rank
@@ -76,11 +76,11 @@ theorem KahanFullR_pivotedCholeskySpec
       product_eq := ?_ }
   · intro i j hji
     by_cases hi : i.val < r
-    · rw [KahanFullR, dif_pos hi]
+    · rw [KahanFullR, dite_eq_left hi]
       exact kahanR_below c s hji
     · simp [KahanFullR, hi]
   · intro i hi
-    rw [KahanFullR, dif_pos hi]
+    rw [KahanFullR, dite_eq_left hi]
     simp only [kahanR]
     exact pow_pos hs _
   · intro i j hi
@@ -195,7 +195,7 @@ theorem KahanA11_det_isUnit
         (KahanLeadCol (r := r) (m := m) j) =
       KahanFullR r m c s
         ⟨i.val, by omega⟩ ⟨j.val, by omega⟩
-    rw [KahanFullR, dif_pos i.isLt]
+    rw [KahanFullR, dite_eq_left i.isLt]
     apply congrArg (kahanR r (r + m) c s i)
     apply Fin.ext
     rfl

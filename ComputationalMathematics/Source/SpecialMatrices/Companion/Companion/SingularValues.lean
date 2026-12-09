@@ -203,7 +203,7 @@ theorem companionGram_eigenvalue_eq_one_or_exceptional
     rw [companionGramFormula_mulVec_apply] at hlast0
     simp only [Pi.smul_apply, smul_eq_mul] at hlast0
     have hcond : ¬ ell.val + 1 < m + 2 := by simp [ell]
-    rw [if_neg hcond] at hlast0
+    rw [ite_eq_right hcond] at hlast0
     rw [show companionReverseCoefficients (m + 2) a ell = a 0 by
       simpa [ell] using companionReverseCoefficients_last m a] at hlast0
     simpa [s, add_zero] using hlast0.symm
@@ -237,7 +237,7 @@ theorem companionGram_eigenvalue_eq_one_or_exceptional
       have hcond : i.val + 1 < m + 2 := by
         rw [fin_add_one_lt_iff_ne_last]
         simpa [ell] using hine
-      rw [if_pos hcond] at hi
+      rw [ite_eq_left hcond] at hi
       simp only [Pi.smul_apply, smul_eq_mul] at hi
       rw [show companionCoefficientMoment (m + 2) a x = s by rfl, hs] at hi
       simp only [mul_zero, zero_add] at hi
@@ -441,7 +441,7 @@ private theorem one_add_companionRankTwoRight_mul_left
       (if (0 : Fin 2) = 1 then 1 else 0) +
           (companionRankTwoRight m a * companionRankTwoLeft m a) 0 1 =
         companionExceptionalCore m a 0 1
-    rw [if_neg (by decide), zero_add]
+    rw [ite_eq_right (by decide), zero_add]
     change
         (∑ x : Fin (m + 2),
           companionReverseCoefficients (m + 2) a x *
@@ -453,7 +453,7 @@ private theorem one_add_companionRankTwoRight_mul_left
       (if (1 : Fin 2) = 0 then 1 else 0) +
           (companionRankTwoRight m a * companionRankTwoLeft m a) 1 0 =
         companionExceptionalCore m a 1 0
-    rw [if_neg (by decide), zero_add]
+    rw [ite_eq_right (by decide), zero_add]
     change
         (∑ x : Fin (m + 2),
           companionLastBasis m x *
@@ -530,12 +530,12 @@ theorem companion_conjTranspose_mul_self_charpoly
   have hlargeShift :
       G.charpoly = (L * R).charpoly.comp (X - C (1 : ℂ)) := by
     rw [← hlargeMatrix]
-    simpa using Matrix.charpoly_sub_scalar (L * R) (-1)
+    simpa [sub_eq_add_neg] using! Matrix.charpoly_sub_scalar (L * R) (-1)
   have hsmallShift :
       (companionExceptionalCore m a).charpoly =
         (R * L).charpoly.comp (X - C (1 : ℂ)) := by
     rw [← hsmallMatrix]
-    simpa using Matrix.charpoly_sub_scalar (R * L) (-1)
+    simpa [sub_eq_add_neg] using! Matrix.charpoly_sub_scalar (R * L) (-1)
   rw [companion_conjTranspose_mul_self]
   change G.charpoly = _
   calc
@@ -781,7 +781,7 @@ theorem companionSquaredSingularValues_count_one
         (if (1 : ℝ) = companionExceptionalSquaredSingularValueMinus m a then 1 else 0) := by
   rw [companionSquaredSingularValues_multiset_eq, Multiset.count_add,
     Multiset.count_replicate]
-  simp only [if_pos]
+  simp only [ite_eq_left]
   change
     m + Multiset.count (1 : ℝ)
         (companionExceptionalSquaredSingularValuePlus m a ::ₘ

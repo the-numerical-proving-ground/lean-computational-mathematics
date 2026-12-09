@@ -5,7 +5,7 @@ SPDX-License-Identifier: MIT
 import Mathlib.Logic.Function.Iterate
 import Mathlib.Data.Int.Cast.Basic
 import Mathlib.Order.Interval.Set.Basic
-import Mathlib.Data.Real.Basic
+import Mathlib.Basic.Real.Basic
 import Mathlib.Tactic
 
 /-!
@@ -34,7 +34,7 @@ theorem centeredStencilEvolution_locality {E : Type*}
     centeredStencilEvolution update left steps i =
       centeredStencilEvolution update right steps i := by
   induction steps generalizing i with
-  | zero => simpa using hagree i (by simp)
+  | zero => simpa using! hagree i (by simp)
   | succ steps ih =>
     simp only [centeredStencilEvolution]
     apply hlocal

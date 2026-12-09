@@ -73,11 +73,11 @@ theorem frobNormRect_orthogonal_conjugation_eq {m n : Nat}
   calc
     frobNormRect (rectMatMul U (rectMatMul M (matTranspose V)))
         = frobNormRect (rectMatMul M (matTranspose V)) := by
-          simpa [matMulRectLeft] using
+          simpa [matMulRectLeft] using!
             frobNormRect_orthogonal_left U
               (rectMatMul M (matTranspose V)) hU
     _ = frobNormRect M := by
-          simpa [matMulRectRight] using
+          simpa [matMulRectRight] using!
             frobNormRect_orthogonal_right M (matTranspose V) hV.transpose
 
 

@@ -120,7 +120,7 @@ theorem normalized_delta_entry_abs_le
   rw [hentry]
   by_cases hij : i = j
   · subst j
-    simp only [idMatrix, if_pos, one_mul]
+    simp only [idMatrix, ite_eq_left, one_mul]
     have houter :
         |v i * v i * theta| ≤
           gamma fp (2 * a + n + 3) * |v i| * |v i| := by
@@ -136,7 +136,7 @@ theorem normalized_delta_entry_abs_le
           |deltaSub i| + |v i * v i * theta| := abs_sub _ _
       _ ≤ fp.u + gamma fp (2 * a + n + 3) * |v i| * |v i| := by
         exact add_le_add (hdeltaSub i) houter
-  · simp only [idMatrix, if_neg hij, zero_mul, zero_add, zero_sub, abs_neg]
+  · simp only [idMatrix, ite_eq_right hij, zero_mul, zero_add, zero_sub, abs_neg]
     rw [abs_mul, abs_mul]
     calc
       |v i| * |v j| * |theta| ≤
@@ -475,7 +475,7 @@ theorem fl_householderConstructApplyMatrixRect_raw_entrywise_error
             (householderBetaFromScale hn x)) A i j| ≤
       fp.u * |A i j| + gamma fp (11 * n + 23) * Real.sqrt 2 *
         |householderVector hn x i| := by
-  simpa [fl_householderApplyMatrixRect, matMulRect] using
+  simpa [fl_householderApplyMatrixRect, matMulRect] using!
     fl_householderConstructApply_raw_entrywise_error fp hn x
       (fun s => A s j) hx (hpivot j) hvalid i
 /-- Matrix-panel row-growth collapse of the concrete computed step. -/
@@ -497,7 +497,7 @@ theorem fl_householderConstructApplyMatrixRect_rowGrowth_entrywise_error
           (householder n (householderVector hn x)
             (householderBetaFromScale hn x)) A i j| ≤
       gammaTilde * alpha i := by
-  simpa [fl_householderApplyMatrixRect, matMulRect] using
+  simpa [fl_householderApplyMatrixRect, matMulRect] using!
     fl_householderConstructApply_rowGrowth_entrywise_error fp hn x
       (fun s => A s j) hx (hpivot j) (alpha i) gammaTilde i
       (halpha i) (hA_row i j) (hv_row i) hfold hvalid
@@ -1302,14 +1302,14 @@ theorem pivotedStoredQRSwapSeq_fix_prefix (fp : FPModel) {m n : ℕ}
       subst j
       exact (Nat.lt_irrefl k hj)
     have hqge : k ≤ q.val := by
-      simpa [q, col] using
+      simpa [q, col] using!
         householderActiveMaxPivotColumn_ge row col
           (fl_pivotedStoredQRMatrixSeq fp hmn A k)
     have hjq : j ≠ q := by
       intro h
       subst j
       omega
-    simp only [pivotedStoredQRSwapSeq, dif_pos hk]
+    simp only [pivotedStoredQRSwapSeq, dite_eq_left hk]
     exact Equiv.swap_apply_of_ne_of_ne hjc hjq
   · simp [pivotedStoredQRSwapSeq, hk]
 /-- Executed stage swaps map the active suffix into itself. -/
@@ -1323,10 +1323,10 @@ theorem pivotedStoredQRSwapSeq_maps_active (fp : FPModel) {m n : ℕ}
     let q := householderActiveMaxPivotColumn row col
       (fl_pivotedStoredQRMatrixSeq fp hmn A k)
     have hqge : k ≤ q.val := by
-      simpa [q, col] using
+      simpa [q, col] using!
         householderActiveMaxPivotColumn_ge row col
           (fl_pivotedStoredQRMatrixSeq fp hmn A k)
-    simp only [pivotedStoredQRSwapSeq, dif_pos hk]
+    simp only [pivotedStoredQRSwapSeq, dite_eq_left hk]
     by_cases hjc : j = col
     · subst j
       rw [Equiv.swap_apply_left]
@@ -1450,7 +1450,7 @@ theorem pivotedStoredQRRawVector_zero_prefix (fp : FPModel) {m n : ℕ}
     (hmn : n ≤ m) (A : Fin m → Fin n → ℝ)
     (k : ℕ) (hk : k < n) (i : Fin m) (hi : i.val < k) :
     pivotedStoredQRRawVector fp hmn A k i = 0 := by
-  simp only [pivotedStoredQRRawVector, dif_pos hk]
+  simp only [pivotedStoredQRRawVector, dite_eq_left hk]
   exact householderTrailingActiveVector_zero_prefix m
     (pivotedQRActiveRow hmn k hk)
     (fun r => pivotedStoredQRSwappedPanel fp hmn A k r
@@ -1580,7 +1580,7 @@ theorem pivotedStoredQRPseq_pivot_column_zero_below (fp : FPModel)
         m row x alpha hpivot_ne
   have hzero :=
     matMulVec_householder_trailingActiveVector_eq_zero_of_pivot_lt
-      m row x alpha halpha hden i (by simpa [row] using hi)
+      m row x alpha halpha hden i (by simpa [row] using! hi)
   simpa [pivotedStoredQRPseq, pivotedStoredQRRawVector,
     pivotedStoredQRBeta, hk, row, col, As, x, T, alpha, v] using hzero
 /-- The individual residual of an executed stage is exactly zero on completed
@@ -1672,7 +1672,7 @@ theorem pivotedStoredQREseq_abs_le_componentBudget (fp : FPModel)
   simp only [pivotedStoredQREseq]
   rw [fl_pivotedStoredQRMatrixSeq_succ_of_lt fp hmn A k hk]
   simpa [pivotedStoredQREseq, pivotedStoredQRPseq,
-    pivotedStoredQRComponentBudget, matMulRect, v, beta, As] using hbound
+    pivotedStoredQRComponentBudget, matMulRect, v, beta, As] using! hbound
 /-- Column-norm form of `pivotedStoredQREseq_abs_le_componentBudget`, obtained
 from the concrete stored-panel forward-error theorem. -/
 theorem pivotedStoredQREseq_norm_le_componentBudget (fp : FPModel)
@@ -1708,7 +1708,7 @@ theorem pivotedStoredQREseq_norm_le_componentBudget (fp : FPModel)
   simp only [pivotedStoredQREseq]
   rw [fl_pivotedStoredQRMatrixSeq_succ_of_lt fp hmn A k hk]
   simpa [pivotedStoredQREseq, pivotedStoredQRPseq,
-    pivotedStoredQRComponentBudget, matMulRect, v, beta, As] using hbound
+    pivotedStoredQRComponentBudget, matMulRect, v, beta, As] using! hbound
 /-- Transporting a zero completed-column residual through `Qacc` remains zero. -/
 theorem pivotedStoredQR_QaccE_completed_column_zero (fp : FPModel)
     {m n : ℕ} (hmn : n ≤ m) (A : Fin m → Fin n → ℝ)
@@ -2267,7 +2267,7 @@ theorem pivotedStoredQRRhs_stageImage_entrywise_le
         (Wave19.Qacc (pivotedStoredQRPseq fp hmn A) (k + 1))
         (pivotedStoredQRRhsEseq fp hmn A b k) i| ≤
       (1 + 4 * ((k : ℝ) + 1)) * gammaTilde * rho i := by
-  simpa [matMulRect, matMulVec] using
+  simpa [matMulRect, matMulVec] using!
     (qacc_rawHouseholder_stageImage_entrywise_le_of_sigma_ordering
       (fun q => pivotedStoredQRRawVector fp hmn A q)
       (fun q => pivotedStoredQRBeta fp hmn A q)

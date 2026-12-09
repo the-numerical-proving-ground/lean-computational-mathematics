@@ -1,7 +1,7 @@
 import Mathlib.Algebra.BigOperators.Group.Finset.Basic
 import Mathlib.Algebra.Order.BigOperators.Group.Finset
 import Mathlib.Data.Fin.Tuple.Sort
-import Mathlib.Data.Real.Basic
+import Mathlib.Basic.Real.Basic
 import Mathlib.LinearAlgebra.Dual.Lemmas
 import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.Ring
@@ -6517,7 +6517,7 @@ theorem rectOpNorm2Le_DeltaB_transpose_of_relativePerturbationBudget
   have htranspose :
       frobNormRect (finiteTranspose DeltaB) ≤ eps * frobNormRect B := by
     simpa [frobNormRect_finiteTranspose] using hbudget.2.2.1
-  simpa [finiteTranspose] using htranspose
+  simpa [finiteTranspose] using! htranspose
 /-- and:
     source full row rank of `B` is preserved by a relative perturbation budget
     whose induced `DeltaBᵀ` radius is strictly below the source transpose
@@ -7240,7 +7240,7 @@ theorem fullRankConditions_of_frobNormRect_bounds_lt_margins
       frobNormRect (fun j : Fin n => fun i : Fin p => DeltaB i j) ≤ cB := by
     have htrans : frobNormRect (finiteTranspose DeltaB) ≤ cB := by
       simpa [frobNormRect_finiteTranspose] using hDeltaB
-    simpa [finiteTranspose] using htrans
+    simpa [finiteTranspose] using! htrans
   have hDeltaBOp :
       rectOpNorm2Le (fun j : Fin n => fun i : Fin p => DeltaB i j) cB :=
     rectOpNorm2Le_of_frobNormRect_le
@@ -9252,16 +9252,18 @@ private theorem continuous_lseConstraintResidual_apply {n p : ℕ}
     (B : Fin p → Fin n → ℝ) (d : Fin p → ℝ) (r : Fin p) :
     Continuous (fun x : Fin n → ℝ => lseConstraintResidual B d x r) := by
   unfold lseConstraintResidual rectMatMulVec
-  exact (continuous_finset_sum _ (fun j _ =>
-    continuous_const.mul (continuous_apply j))).sub continuous_const
+  exact (continuous_finsetSum _ (fun j _ =>
+    (continuous_const : Continuous (fun _ : Fin n → ℝ => B r j)).mul
+      (continuous_apply j))).sub continuous_const
 private theorem continuous_lsObjective {m n : ℕ}
     (A : Fin m → Fin n → ℝ) (b : Fin m → ℝ) :
     Continuous (fun x : Fin n → ℝ => lsObjective A b x) := by
   unfold lsObjective vecNorm2Sq
-  exact continuous_finset_sum _ (fun i _ => (((by
+  exact continuous_finsetSum _ (fun i _ => (((by
     unfold lsResidual rectMatMulVec
-    exact (continuous_finset_sum _ (fun j _ =>
-      continuous_const.mul (continuous_apply j))).sub continuous_const) :
+    exact (continuous_finsetSum _ (fun j _ =>
+      (continuous_const : Continuous (fun _ : Fin n → ℝ => A i j)).mul
+        (continuous_apply j))).sub continuous_const) :
       Continuous (fun x : Fin n → ℝ => lsResidual A b x i)).pow 2))
 /-- If a candidate for the weighted has objective at most `R`,
     then its squared equality-constraint residual is at most `R / mu^2`.
@@ -9363,7 +9365,7 @@ theorem lseWeightedMinimizer_constraintResidual_norm_tendsto_zero_of_inv_mu_sq
   have hsq :=
     lseWeightedMinimizer_constraintResidual_normSq_tendsto_zero_of_inv_mu_sq
       A b B d mu x_mu y hmu hmin hyfeas hInvSq
-  simpa [vecNorm2] using Real.continuous_sqrt.tendsto 0 |>.comp hsq
+  simpa [vecNorm2] using! Real.continuous_sqrt.tendsto 0 |>.comp hsq
 /-- Conditional limiting handoff for the method of weighting after the relation.
     If exact weighted minimizers have a convergent branch and their constraint
     residuals converge to zero, then the branch limit is an exact LSE
@@ -9563,7 +9565,7 @@ theorem gqrSourceBFromBlocks_perturbation_eq {p q : ℕ}
       gqrSourceBFromBlocks Q (fun i j => S i j + DeltaS i j) i j =
         gqrSourceBFromBlocks Q S i j +
           matMulRectRight (gqrBQBlock (q := q) DeltaS) (matTranspose Q) i j := by
-    simpa [gqrSourceBFromBlocks, matMulRectRight, hblock] using hadd
+    simpa [gqrSourceBFromBlocks, matMulRectRight, hblock] using! hadd
   rw [hsum]
   ring
 /-- The source-coordinate constraint perturbation induced by perturbing only
@@ -9666,7 +9668,7 @@ theorem gqrSourceAFromBlocks_L22_perturbation_eq {r p q : ℕ}
         fun i j =>
           matMulRectRight M (matTranspose Q) i j +
             matMulRectRight DeltaM (matTranspose Q) i j := by
-    simpa [matMulRectRight, hblock] using
+    simpa [matMulRectRight, hblock] using!
       (matMulRect_add_left (r + q) (p + q) (p + q)
         M DeltaM (matTranspose Q))
   ext i j

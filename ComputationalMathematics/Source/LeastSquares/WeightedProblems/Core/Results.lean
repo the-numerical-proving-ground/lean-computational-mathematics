@@ -836,7 +836,7 @@ theorem scaled_augmented_condition_extremum
     have heig :
         finiteMatVec (lsScaledAugmentedMatrix alpha A) z =
           fun r => alpha * z r := by
-      simpa [z, finiteMatVec, rectMatMulVec] using heigRect.1
+      simpa [z, finiteMatVec, rectMatMulVec] using! heigRect.1
     have hCinv : finiteOpNorm2Le (Cinv alpha) (opNorm2 (Cinv alpha)) :=
       finiteOpNorm2Le_of_opNorm2Le (Cinv alpha)
         (opNorm2Le_opNorm2 (Cinv alpha))
@@ -1043,7 +1043,7 @@ theorem scaled_augmented_condition_extremum
     have heig :
         finiteMatVec (lsScaledAugmentedMatrix alpha A) z =
           fun r => alpha * z r := by
-      simpa [z, finiteMatVec, rectMatMulVec] using heigRect.1
+      simpa [z, finiteMatVec, rectMatMulVec] using! heigRect.1
     have halphaRecip : alpha⁻¹ ≤ opNorm2 (Cinv alpha) := by
       have h :=
         finiteOpNorm2Le_inverse_abs_recip_eigenvalue_le_of_isLeftInverse

@@ -4,7 +4,7 @@ SPDX-License-Identifier: MIT
 
 import ComputationalMathematics.Source.ConservationLaws.Conservation.CenteredAndLaxFriedrichsFlux
 import Mathlib.Algebra.Order.Archimedean.Basic
-import Mathlib.Data.Real.Archimedean
+import Mathlib.Algebra.Order.Archimedean.Real.Basic
 import Mathlib.Tactic.FinCases
 import Mathlib.Tactic.Ring
 
@@ -33,7 +33,7 @@ theorem centeredPeriodicStep_quarterWave (courant a b : ℝ) :
   funext i
   fin_cases i <;>
     norm_num [centeredPeriodicStep, quarterWave,
-      Fin.add_def, Fin.sub_def] <;> simp [Fin.ext_iff] <;> ring
+      Fin.add_def, Fin.sub_def, Fin.ext_iff] <;> ring
 
 /-- Squared amplitude of the real quarter-wave mode. -/
 def modeEnergy (amplitude : ℝ × ℝ) : ℝ :=

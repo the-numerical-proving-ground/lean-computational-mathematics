@@ -176,8 +176,8 @@ theorem flAasenStep_Hhat_of_col_ne (fp : FPModel) (n : ℕ) (A : Fin n → Fin n
     (i : ℕ) (s : FlAasenState n) (r c : Fin n) (h : c.val ≠ i) :
     (flAasenStep fp n A i s).Hhat r c = s.Hhat r c := by
   by_cases hi : i < n
-  · simp only [flAasenStep, dif_pos hi, if_neg h]
-  · simp only [flAasenStep, dif_neg hi]
+  · simp only [flAasenStep, dite_eq_left hi, ite_eq_right h]
+  · simp only [flAasenStep, dite_eq_right hi]
 
 /-- Stage `i` writes column `i` of `Ĥ` with the computed upper/diagonal/
 subdiagonal values. -/
@@ -187,7 +187,7 @@ theorem flAasenStep_Hhat_write (fp : FPModel) (n : ℕ) (A : Fin n → Fin n →
       = (if r.val < i then aUpperH fp n s i hi r
           else if r.val = i then aHdiag fp n A s i hi
           else if r.val = i + 1 then aHsub fp n A s i hi else 0) := by
-  simp only [flAasenStep, dif_pos hi, if_pos hc]
+  simp only [flAasenStep, dite_eq_left hi, ite_eq_left hc]
 
 /-- Stage `i` leaves `L̂` untouched away from column `i+1` below the first
 subdiagonal. -/
@@ -196,15 +196,15 @@ theorem flAasenStep_Lhat_of_ne (fp : FPModel) (n : ℕ) (A : Fin n → Fin n →
     (h : ¬ (c.val = i + 1 ∧ i + 2 ≤ k.val)) :
     (flAasenStep fp n A i s).Lhat k c = s.Lhat k c := by
   by_cases hi : i < n
-  · simp only [flAasenStep, dif_pos hi, if_neg h]
-  · simp only [flAasenStep, dif_neg hi]
+  · simp only [flAasenStep, dite_eq_left hi, ite_eq_right h]
+  · simp only [flAasenStep, dite_eq_right hi]
 
 /-- Stage `i` writes the `(k, i+1)` multiplier of `L̂` for `k ≥ i+2`. -/
 theorem flAasenStep_Lhat_write (fp : FPModel) (n : ℕ) (A : Fin n → Fin n → ℝ)
     (s : FlAasenState n) (i : ℕ) (hi : i < n) (k c : Fin n)
     (hc : c.val = i + 1) (hk : i + 2 ≤ k.val) :
     (flAasenStep fp n A i s).Lhat k c = aLcol fp n A s i hi k := by
-  simp only [flAasenStep, dif_pos hi, if_pos (And.intro hc hk)]
+  simp only [flAasenStep, dite_eq_left hi, ite_eq_left (And.intro hc hk)]
 
 /-- Stage `i` leaves `T̂` untouched away from the band entries it writes. -/
 theorem flAasenStep_That_of_ne (fp : FPModel) (n : ℕ) (A : Fin n → Fin n → ℝ)
@@ -213,15 +213,15 @@ theorem flAasenStep_That_of_ne (fp : FPModel) (n : ℕ) (A : Fin n → Fin n →
     (h2 : ¬ ((r.val = i + 1 ∧ c.val = i) ∨ (r.val = i ∧ c.val = i + 1))) :
     (flAasenStep fp n A i s).That r c = s.That r c := by
   by_cases hi : i < n
-  · simp only [flAasenStep, dif_pos hi, if_neg h1, if_neg h2]
-  · simp only [flAasenStep, dif_neg hi]
+  · simp only [flAasenStep, dite_eq_left hi, ite_eq_right h1, ite_eq_right h2]
+  · simp only [flAasenStep, dite_eq_right hi]
 
 /-- Stage `i` writes the diagonal `T̂_{i,i} = α̂_i`. -/
 theorem flAasenStep_That_diag (fp : FPModel) (n : ℕ) (A : Fin n → Fin n → ℝ)
     (s : FlAasenState n) (i : ℕ) (hi : i < n) (r c : Fin n)
     (hr : r.val = i) (hc : c.val = i) :
     (flAasenStep fp n A i s).That r c = aTdiag fp n A s i hi := by
-  simp only [flAasenStep, dif_pos hi, if_pos (And.intro hr hc)]
+  simp only [flAasenStep, dite_eq_left hi, ite_eq_left (And.intro hr hc)]
 
 /-- Stage `i` writes the symmetric subdiagonal `T̂_{i+1,i} = T̂_{i,i+1} = β̂_i`. -/
 theorem flAasenStep_That_sub (fp : FPModel) (n : ℕ) (A : Fin n → Fin n → ℝ)
@@ -230,7 +230,7 @@ theorem flAasenStep_That_sub (fp : FPModel) (n : ℕ) (A : Fin n → Fin n → �
     (flAasenStep fp n A i s).That r c = aHsub fp n A s i hi := by
   have h1 : ¬ (r.val = i ∧ c.val = i) := by
     rcases h with ⟨ha, hb⟩ | ⟨ha, hb⟩ <;> omega
-  simp only [flAasenStep, dif_pos hi, if_neg h1, if_pos h]
+  simp only [flAasenStep, dite_eq_left hi, ite_eq_right h1, ite_eq_left h]
 
 /-! ### Structural invariant and structural facts
 
@@ -253,10 +253,10 @@ theorem structInv_init (n : ℕ) : StructInv (flAasenInit n) := by
   · intro d; simp [flAasenInit]
   · intro k c h
     have hne : k ≠ c := by rintro rfl; omega
-    simp only [flAasenInit, if_neg hne]
+    simp only [flAasenInit, ite_eq_right hne]
   · intro k c hc hk
     have hne : k ≠ c := by rintro rfl; exact hk hc
-    simp only [flAasenInit, if_neg hne]
+    simp only [flAasenInit, ite_eq_right hne]
   · intro r c; simp [flAasenInit]
   · intro r c h; simp [flAasenInit]
 
@@ -292,7 +292,7 @@ theorem structInv_step (fp : FPModel) (n : ℕ) (A : Fin n → Fin n → ℝ)
         rintro (⟨e1, e2⟩ | ⟨e1, e2⟩) <;> omega
       rw [flAasenStep_That_of_ne fp n A i s r c h1 h2]
       exact hband r c hbnd
-  · simp only [flAasenStep, dif_neg hi]
+  · simp only [flAasenStep, dite_eq_right hi]
     exact ⟨hd, hu, hf, hsym, hband⟩
 
 /-- Every iterate satisfies the structural invariant. -/
@@ -386,12 +386,12 @@ theorem flAasen_Hhat_eq (fp : FPModel) (n : ℕ) (A : Fin n → Fin n → ℝ) (
 theorem flAasen_Hhat_upper (fp : FPModel) (n : ℕ) (A : Fin n → Fin n → ℝ)
     (i j : Fin n) (hj : j.val < i.val) :
     (flAasen fp n A).Hhat j i = aUpperH fp n (flAasenIter fp n A i.val) i.val i.isLt j := by
-  rw [flAasen_Hhat_eq, if_pos hj]
+  rw [flAasen_Hhat_eq, ite_eq_left hj]
 
 /-- Diagonal `Ĥ` entries expose `aHdiag`. -/
 theorem flAasen_Hhat_diag (fp : FPModel) (n : ℕ) (A : Fin n → Fin n → ℝ) (i : Fin n) :
     (flAasen fp n A).Hhat i i = aHdiag fp n A (flAasenIter fp n A i.val) i.val i.isLt := by
-  rw [flAasen_Hhat_eq, if_neg (lt_irrefl i.val), if_pos rfl]
+  rw [flAasen_Hhat_eq, ite_eq_right (lt_irrefl i.val), ite_eq_left rfl]
 
 /-- Subdiagonal `Ĥ` entries (the pivots) expose `aHsub`. -/
 theorem flAasen_Hhat_subdiag (fp : FPModel) (n : ℕ) (A : Fin n → Fin n → ℝ)
@@ -399,17 +399,17 @@ theorem flAasen_Hhat_subdiag (fp : FPModel) (n : ℕ) (A : Fin n → Fin n → �
     (flAasen fp n A).Hhat ⟨i.val + 1, hnext⟩ i
       = aHsub fp n A (flAasenIter fp n A i.val) i.val i.isLt := by
   rw [flAasen_Hhat_eq,
-    if_neg (by omega : ¬ (i.val + 1 < i.val)),
-    if_neg (by omega : ¬ (i.val + 1 = i.val)), if_pos rfl]
+    ite_eq_right (by omega : ¬ (i.val + 1 < i.val)),
+    ite_eq_right (by omega : ¬ (i.val + 1 = i.val)), ite_eq_left rfl]
 
 /-- **Structural fact:** `Ĥ` is upper Hessenberg. -/
 theorem flAasen_H_upperHessenberg (fp : FPModel) (n : ℕ) (A : Fin n → Fin n → ℝ)
     (r c : Fin n) (h : c.val + 1 < r.val) :
     (flAasen fp n A).Hhat r c = 0 := by
   rw [flAasen_Hhat_eq,
-    if_neg (by omega : ¬ (r.val < c.val)),
-    if_neg (by omega : ¬ (r.val = c.val)),
-    if_neg (by omega : ¬ (r.val = c.val + 1))]
+    ite_eq_right (by omega : ¬ (r.val < c.val)),
+    ite_eq_right (by omega : ¬ (r.val = c.val)),
+    ite_eq_right (by omega : ¬ (r.val = c.val + 1))]
 
 /-- Column `c` of `L̂`, once written at stage `c.val - 1`, is frozen from stage
 `c.val` on. -/
@@ -462,12 +462,12 @@ theorem aHcol_iter_eq_flAasen (fp : FPModel) (n : ℕ) (A : Fin n → Fin n → 
       = if j.val ≤ i.val then (flAasen fp n A).Hhat j i else 0 := by
   unfold aHcol
   by_cases hj1 : j.val < i.val
-  · rw [if_pos hj1, if_pos (le_of_lt hj1), flAasen_Hhat_upper fp n A i j hj1]
+  · rw [ite_eq_left hj1, ite_eq_left (le_of_lt hj1), flAasen_Hhat_upper fp n A i j hj1]
   · by_cases hj2 : j.val = i.val
-    · rw [if_neg hj1, if_pos hj2, if_pos (le_of_eq hj2)]
+    · rw [ite_eq_right hj1, ite_eq_left hj2, ite_eq_left (le_of_eq hj2)]
       have hji : j = i := Fin.ext hj2
       rw [hji, flAasen_Hhat_diag fp n A i]
-    · rw [if_neg hj1, if_neg hj2, if_neg (by omega : ¬ j.val ≤ i.val)]
+    · rw [ite_eq_right hj1, ite_eq_right hj2, ite_eq_right (by omega : ¬ j.val ≤ i.val)]
 
 /-! ### The rounded Aasen recurrences
 
@@ -493,16 +493,16 @@ theorem flAasen_recurrence_diagonal (fp : FPModel) (n : ℕ) (A : Fin n → Fin 
           = (fun j : Fin n => if j.val < i.val then (flAasen fp n A).Lhat i j else 0) := by
     funext j
     by_cases hj : j.val < i.val
-    · rw [if_pos hj, if_pos hj]
+    · rw [ite_eq_left hj, ite_eq_left hj]
       exact flAasenIter_Lhat_eq_flAasen fp n A i j i.val (le_of_lt hj)
-    · rw [if_neg hj, if_neg hj]
+    · rw [ite_eq_right hj, ite_eq_right hj]
   have hY : (fun j => if j.val < i.val then
               aUpperH fp n (flAasenIter fp n A i.val) i.val i.isLt j else 0)
           = (fun j : Fin n => if j.val < i.val then (flAasen fp n A).Hhat j i else 0) := by
     funext j
     by_cases hj : j.val < i.val
-    · rw [if_pos hj, if_pos hj, flAasen_Hhat_upper fp n A i j hj]
-    · rw [if_neg hj, if_neg hj]
+    · rw [ite_eq_left hj, ite_eq_left hj, flAasen_Hhat_upper fp n A i j hj]
+    · rw [ite_eq_right hj, ite_eq_right hj]
   rw [hX, hY]
 
 /-- **Rounded ** (subdiagonal of `A = L̂ Ĥ`). The computed pivot
@@ -517,16 +517,16 @@ theorem flAasen_recurrence_subdiagonal (fp : FPModel) (n : ℕ) (A : Fin n → F
             (fun j => if j.val ≤ i.val then (flAasen fp n A).Hhat j i else 0)) := by
   rw [flAasen_Hhat_subdiag fp n A i hnext]
   unfold aHsub
-  rw [dif_pos hnext]
+  rw [dite_eq_left hnext]
   have hX : (fun j => if j.val ≤ i.val then
               (flAasenIter fp n A i.val).Lhat ⟨i.val + 1, hnext⟩ j else 0)
           = (fun j : Fin n => if j.val ≤ i.val then
               (flAasen fp n A).Lhat ⟨i.val + 1, hnext⟩ j else 0) := by
     funext j
     by_cases hj : j.val ≤ i.val
-    · rw [if_pos hj, if_pos hj]
+    · rw [ite_eq_left hj, ite_eq_left hj]
       exact flAasenIter_Lhat_eq_flAasen fp n A ⟨i.val + 1, hnext⟩ j i.val hj
-    · rw [if_neg hj, if_neg hj]
+    · rw [ite_eq_right hj, ite_eq_right hj]
   have hY : (fun j => aHcol fp n A (flAasenIter fp n A i.val) i.val i.isLt j)
           = (fun j : Fin n => if j.val ≤ i.val then (flAasen fp n A).Hhat j i else 0) := by
     funext j; exact aHcol_iter_eq_flAasen fp n A i j
@@ -550,9 +550,9 @@ theorem flAasen_recurrence_nextColumn (fp : FPModel) (n : ℕ) (A : Fin n → Fi
           = (fun j : Fin n => if j.val ≤ i.val then (flAasen fp n A).Lhat k j else 0) := by
     funext j
     by_cases hj : j.val ≤ i.val
-    · rw [if_pos hj, if_pos hj]
+    · rw [ite_eq_left hj, ite_eq_left hj]
       exact flAasenIter_Lhat_eq_flAasen fp n A k j i.val hj
-    · rw [if_neg hj, if_neg hj]
+    · rw [ite_eq_right hj, ite_eq_right hj]
   have hY : (fun j => aHcol fp n A (flAasenIter fp n A i.val) i.val i.isLt j)
           = (fun j : Fin n => if j.val ≤ i.val then (flAasen fp n A).Hhat j i else 0) := by
     funext j; exact aHcol_iter_eq_flAasen fp n A i j

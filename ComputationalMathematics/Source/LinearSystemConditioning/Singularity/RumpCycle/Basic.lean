@@ -372,7 +372,7 @@ theorem exists_signedMatrix_realizing_cycle
       predecessor (vertex (finRotate k t)) = vertex t := by
     intro t
     dsimp [predecessor]
-    rw [dif_pos ⟨t, rfl⟩]
+    rw [dite_eq_left ⟨t, rfl⟩]
     let u : Fin k := Classical.choose
       (show ∃ u : Fin k,
         vertex (finRotate k u) = vertex (finRotate k t) from ⟨t, rfl⟩)

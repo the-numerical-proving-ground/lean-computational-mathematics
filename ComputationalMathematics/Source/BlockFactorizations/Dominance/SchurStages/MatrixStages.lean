@@ -2,8 +2,8 @@ import Mathlib.Algebra.BigOperators.Group.Finset.Basic
 import Mathlib.Algebra.BigOperators.Ring.Finset
 import Mathlib.Algebra.Order.BigOperators.Group.Finset
 import Mathlib.Analysis.Asymptotics.Lemmas
-import Mathlib.Data.Real.Basic
-import Mathlib.Data.Real.Sqrt
+import Mathlib.Basic.Real.Basic
+import Mathlib.Analysis.Real.Sqrt
 import Mathlib.LinearAlgebra.Matrix.SchurComplement
 import Mathlib.Logic.Equiv.Fin.Basic
 import Mathlib.Tactic.Abel
@@ -526,7 +526,7 @@ theorem
     (pivotInv 0 : Matrix (Fin r) (Fin r) ℝ)
   apply invOf_eq_right_inv
   ext i j
-  simpa [Matrix.mul_apply] using hRight i j
+  simpa [Matrix.mul_apply] using! hRight i j
 
 /-- proof step:
     the first Schur tail in is block-nonsingular when the
@@ -565,16 +565,16 @@ theorem
           pivotInv 0 s l *
             A (0 : Fin ((m + 1) + 1)) (0 : Fin ((m + 1) + 1)) l t =
           if s = t then 1 else 0 := by
-    simpa [hPivot0] using hDiagInv.1
+    simpa [hPivot0] using! hDiagInv.1
   have hInvRight :
       ∀ s t : Fin r,
         ∑ l : Fin r,
           A (0 : Fin ((m + 1) + 1)) (0 : Fin ((m + 1) + 1)) s l *
             pivotInv 0 l t =
           if s = t then 1 else 0 := by
-    simpa [hPivot0] using hDiagInv.2
+    simpa [hPivot0] using! hDiagInv.2
   have hFull : BlockMatrixNonsingular A := by
-    simpa [leadingBlockPrefix] using
+    simpa [leadingBlockPrefix] using!
       hPrefix (m + 1) (Nat.lt_succ_self (m + 1))
   exact
     blockSchur_nonsingular_of_nonsingular_of_first_block_inverse
@@ -616,14 +616,14 @@ theorem
           pivotInv 0 s l *
             A (0 : Fin ((m + 1) + 1)) (0 : Fin ((m + 1) + 1)) l t =
           if s = t then 1 else 0 := by
-    simpa [hPivot0] using hDiagInv.1
+    simpa [hPivot0] using! hDiagInv.1
   have hInvRight :
       ∀ s t : Fin r,
         ∑ l : Fin r,
           A (0 : Fin ((m + 1) + 1)) (0 : Fin ((m + 1) + 1)) s l *
             pivotInv 0 l t =
           if s = t then 1 else 0 := by
-    simpa [hPivot0] using hDiagInv.2
+    simpa [hPivot0] using! hDiagInv.2
   have hLead : LeadingPrincipalBlockNonsingular A := by
     intro p hp
     exact hPrefix p (Nat.lt_trans (Nat.lt_succ_self p) hp)
@@ -668,7 +668,7 @@ theorem
     have hTail :=
       first_schur_tail_blockMatrixNonsingular_of_all_leadingBlockPrefixes_blockDiagDomCol_diagBound_nonpos
         A pivotInv invDiagBound hPrefix hDom hBound hPivot0
-    simpa [leadingBlockPrefix] using hTail
+    simpa [leadingBlockPrefix] using! hTail
 
 /-- proof step:
     tail-level canonical diagonal inverse table for the first
@@ -928,7 +928,7 @@ theorem
     (pivotInv 1 : Matrix (Fin r) (Fin r) ℝ)
   apply invOf_eq_right_inv
   ext i j
-  simpa [Matrix.mul_apply] using hRight i j
+  simpa [Matrix.mul_apply] using! hRight i j
 
 /-- proof step:
     determinant nonsingularity of the stage-1 pivot from a BDD
@@ -1569,7 +1569,7 @@ theorem
   have hPivot0Fn :
       pivotFn 0 =
         nonsingInv r (Afn (0 : Fin (m + 1)) (0 : Fin (m + 1))) := by
-    simpa [Afn, pivotFn] using hPivot0
+    simpa [Afn, pivotFn] using! hPivot0
   have hTailDetFn : ∀ k : ℕ, ∀ hk : k < m,
       Matrix.det
         (schurStageMatrixBlock
@@ -1584,7 +1584,7 @@ theorem
             (blockSchur Afn (pivotFn 0)) (fun q => pivotFn (q + 1)) k
             ⟨k, hk⟩ ⟨k, hk⟩) := by
     intro k hk
-    simpa [Afn, pivotFn] using hTailPivotInv k hk
+    simpa [Afn, pivotFn] using! hTailPivotInv k hk
   have hPivotRightFn :=
     pivot_right_inverse_of_first_schur_tail_pivotInv_eq_nonsingInv_all_leadingBlockPrefixes_blockDiagDomCol_diagBound_nonpos
       Afn pivotFn invDiagBound hPrefixFn hDomPi hBound hPivot0Fn

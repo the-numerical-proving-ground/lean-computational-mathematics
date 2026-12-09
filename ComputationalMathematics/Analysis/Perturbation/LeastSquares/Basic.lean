@@ -1,7 +1,7 @@
 import Mathlib.Algebra.BigOperators.Group.Finset.Basic
 import Mathlib.Algebra.Order.BigOperators.Group.Finset
 import Mathlib.Analysis.Matrix.Spectrum
-import Mathlib.Data.Real.Basic
+import Mathlib.Basic.Real.Basic
 import Mathlib.LinearAlgebra.Matrix.Rank
 import Mathlib.Tactic.FieldSimp
 import Mathlib.Tactic.Linarith
@@ -765,7 +765,7 @@ theorem exists_perturbed_ls_minimizer_of_commonQ_topBlock_fl_backSub_gamma_bound
     have hQtop :
         vecNorm2 (fun i : Fin m => matMulRectLeft Q topΔR i j) =
           vecNorm2 (fun i : Fin m => topΔR i j) := by
-      simpa [matMulRectLeft, matMulVec] using
+      simpa [matMulRectLeft, matMulVec] using!
         vecNorm2_orthogonal Q (fun i : Fin m => topΔR i j) hQ
     have hRcol :
         vecNorm2 (fun i : Fin m => rectTopBlock (m := m) R i j) ≤
@@ -5764,7 +5764,7 @@ theorem not_forall_leadingBlock_upper_det_activeBlockPos_offdiagBudget_implies_r
         ext i j
         fin_cases i <;> fin_cases j <;>
           norm_num [qrLeadingBlock, qrLeadingRow, qrLeadingColumn]
-      simpa [hblock] using diagDominanceCounterexample2_det_ne_zero
+      simpa [hblock] using! diagDominanceCounterexample2_det_ne_zero
   have hactive : ∀ k (hk : k < 2),
       0 < householderActiveBlockNorm2Sq ⟨k, hk⟩ ⟨k, hk⟩ (A_hat k) := by
     intro k hk
@@ -6479,7 +6479,7 @@ theorem qrLeadingStrictUpperRowMaxBudget_entry_le
   classical
   have hi_lt_k : i.val < k :=
     lt_of_lt_of_le hij (Nat.le_of_lt_succ j.isLt)
-  rw [qrLeadingStrictUpperRowMaxBudget, dif_pos hi_lt_k]
+  rw [qrLeadingStrictUpperRowMaxBudget, dite_eq_left hi_lt_k]
   have hmem :
       j ∈ Finset.univ.filter (fun j : Fin (k + 1) => i.val < j.val) := by
     simp only [Finset.mem_filter, Finset.mem_univ, true_and]
@@ -6505,7 +6505,7 @@ theorem qrLeadingStrictUpperRowMaxBudget_le_diag_of_offdiag
       |qrLeadingBlock (A_hat k)
         (Nat.succ_le_iff.mpr (lt_of_lt_of_le hk hmn)) hk i i| := by
   classical
-  rw [qrLeadingStrictUpperRowMaxBudget, dif_pos hi]
+  rw [qrLeadingStrictUpperRowMaxBudget, dite_eq_left hi]
   apply Finset.sup'_le
   intro j hj
   have hij : i.val < j.val := by
@@ -6550,7 +6550,7 @@ theorem storedQRRowMaxDiagDefect_le_budget
     simp [s, p, hi]
   have hs : s.Nonempty := ⟨p, hmem⟩
   unfold storedQRRowMaxDiagDefectBudget
-  rw [dif_pos hs]
+  rw [dite_eq_left hs]
   have hsup :
       (if hp : p.2.val < p.1.val then
         let i' : Fin (p.1.val + 1) := ⟨p.2.val, Nat.lt_succ_of_lt hp⟩
@@ -6599,7 +6599,7 @@ theorem storedQRRowMaxDiagDefectBudget_nonpos_of_diagDominant
     Finset.univ.filter (fun p : Fin n × Fin n => p.2.val < p.1.val)
   unfold storedQRRowMaxDiagDefectBudget
   by_cases hs : s.Nonempty
-  · rw [dif_pos hs]
+  · rw [dite_eq_left hs]
     apply Finset.sup'_le
     intro p hp
     by_cases hi : p.2.val < p.1.val
@@ -6622,7 +6622,7 @@ theorem storedQRRowMaxDiagDefectBudget_nonpos_of_diagDominant
         linarith
       simpa [hi, i] using hterm
     · simp [hi]
-  · rw [dif_neg hs]
+  · rw [dite_eq_right hs]
 /-- Finite scalar defect for the uniform Cox-- stage-budget diagonal
     lower-bound field.
 
@@ -6666,7 +6666,7 @@ theorem storedQRStageDiagLowerDefect_le_budget
     simp [s, p, hi]
   have hs : s.Nonempty := ⟨p, hmem⟩
   unfold storedQRStageDiagLowerDefectBudget
-  rw [dif_pos hs]
+  rw [dite_eq_left hs]
   have hsup :
       (if hp : p.2.val < p.1.val then
         let i' : Fin (p.1.val + 1) := ⟨p.2.val, Nat.lt_succ_of_lt hp⟩
@@ -6736,7 +6736,7 @@ theorem storedQRStageDiagLowerDefectBudget_nonpos_of_stageBudget_le_diag
     Finset.univ.filter (fun p : Fin n × Fin n => p.2.val < p.1.val)
   unfold storedQRStageDiagLowerDefectBudget
   by_cases hs : s.Nonempty
-  · rw [dif_pos hs]
+  · rw [dite_eq_left hs]
     apply Finset.sup'_le
     intro p hp
     by_cases hi : p.2.val < p.1.val
@@ -6750,7 +6750,7 @@ theorem storedQRStageDiagLowerDefectBudget_nonpos_of_stageBudget_le_diag
         linarith
       simpa [hi, i] using hterm
     · simp [hi]
-  · rw [dif_neg hs]
+  · rw [dite_eq_right hs]
 /-- Row-max scalar control also supplies the stage-diagonal scalar condition
     when the uniform stage budget is no larger than the displayed row maximum.
 
@@ -6771,7 +6771,7 @@ theorem storedQRStageDiagLowerDefectBudget_nonpos_of_rowMaxDiagDefectBudget_nonp
     Finset.univ.filter (fun p : Fin n × Fin n => p.2.val < p.1.val)
   unfold storedQRStageDiagLowerDefectBudget
   by_cases hs : s.Nonempty
-  · rw [dif_pos hs]
+  · rw [dite_eq_left hs]
     apply Finset.sup'_le
     intro p hp
     by_cases hi : p.2.val < p.1.val
@@ -6790,7 +6790,7 @@ theorem storedQRStageDiagLowerDefectBudget_nonpos_of_rowMaxDiagDefectBudget_nonp
         linarith
       simpa [hi, i] using hterm
     · simp [hi]
-  · rw [dif_neg hs]
+  · rw [dite_eq_right hs]
 /-- Local diagonal dominance gives the stage-diagonal scalar condition whenever
     the uniform stage budget is bounded by the displayed row maximum.
 
@@ -6848,7 +6848,7 @@ theorem storedQRStageRowMaxComparisonDefect_le_budget
     simp [s, p, hi]
   have hs : s.Nonempty := ⟨p, hmem⟩
   unfold storedQRStageRowMaxComparisonDefectBudget
-  rw [dif_pos hs]
+  rw [dite_eq_left hs]
   have hsup :
       (if hp : p.2.val < p.1.val then
         let i' : Fin (p.1.val + 1) := ⟨p.2.val, Nat.lt_succ_of_lt hp⟩
@@ -6903,7 +6903,7 @@ theorem storedQRStageRowMaxComparisonDefectBudget_nonpos_of_stageBudget_le_rowMa
     Finset.univ.filter (fun p : Fin n × Fin n => p.2.val < p.1.val)
   unfold storedQRStageRowMaxComparisonDefectBudget
   by_cases hs : s.Nonempty
-  · rw [dif_pos hs]
+  · rw [dite_eq_left hs]
     apply Finset.sup'_le
     intro p hp
     by_cases hi : p.2.val < p.1.val
@@ -6919,7 +6919,7 @@ theorem storedQRStageRowMaxComparisonDefectBudget_nonpos_of_stageBudget_le_rowMa
         linarith
       simpa [hi, i] using hterm
     · simp [hi]
-  · rw [dif_neg hs]
+  · rw [dite_eq_right hs]
 /-- Scalar row-max defect plus scalar stage-budget/row-max comparison imply the
     scalar stage-diagonal condition. -/
 theorem storedQRStageDiagLowerDefectBudget_nonpos_of_rowMaxDiagDefectBudget_nonpos_stageRowMaxComparisonDefectBudget_nonpos
@@ -9580,7 +9580,7 @@ theorem storedQRCompactSequenceProductExpr_le_budget
   classical
   unfold storedQRCompactSequenceProductBudget
   by_cases hn : 0 < n
-  · rw [dif_pos hn]
+  · rw [dite_eq_left hn]
     exact
       Finset.le_sup' (s := (Finset.univ : Finset (Fin n)))
         (f := fun k =>
@@ -9608,7 +9608,7 @@ theorem storedQRCompactSequenceProductBudget_lt_one_of_forall_expr_lt
   classical
   unfold storedQRCompactSequenceProductBudget
   by_cases hn : 0 < n
-  · rw [dif_pos hn]
+  · rw [dite_eq_left hn]
     exact
       (Finset.sup'_lt_iff
         (s := (Finset.univ : Finset (Fin n)))
@@ -9617,7 +9617,7 @@ theorem storedQRCompactSequenceProductBudget_lt_one_of_forall_expr_lt
           storedQRCompactSequenceProductExpr hmn fp A_hat b_hat alpha k)
         (a := (1 : ℝ))).mpr
         (fun k _hk => hprod k)
-  · rw [dif_neg hn]
+  · rw [dite_eq_right hn]
     norm_num
 /-- Natural-indexed version of
     `storedQRCompactSequenceProductBudget_lt_one_of_forall_expr_lt`.
@@ -9785,7 +9785,7 @@ theorem storedQRDiagDominantInvFactor_le_budget
   classical
   unfold storedQRDiagDominantInvFactorBudget
   by_cases hn : 0 < n
-  · rw [dif_pos hn]
+  · rw [dite_eq_left hn]
     exact
       Finset.le_sup' (s := (Finset.univ : Finset (Fin n)))
         (f := fun k : Fin n =>
@@ -9809,7 +9809,7 @@ theorem storedQRDiagDominantInvFactorBudget_nonneg
   classical
   unfold storedQRDiagDominantInvFactorBudget
   by_cases hn : 0 < n
-  · rw [dif_pos hn]
+  · rw [dite_eq_left hn]
     let k0 : Fin n := ⟨0, hn⟩
     have hk0_pos :
         0 <
@@ -9831,7 +9831,7 @@ theorem storedQRDiagDominantInvFactorBudget_nonneg
                 (Nat.succ_le_iff.mpr (lt_of_lt_of_le k.isLt hmn)) k.isLt)
               ⟨k.val, Nat.lt_succ_self k.val⟩)
           (Finset.mem_univ k0))
-  · rw [dif_neg hn]
+  · rw [dite_eq_right hn]
 /-- If every diagonal-dominant inverse-budget factor is bounded by a displayed
     scalar, then the canonical finite maximum is bounded by that scalar.
 
@@ -9852,7 +9852,7 @@ theorem storedQRDiagDominantInvFactorBudget_le_of_forall_le
   classical
   unfold storedQRDiagDominantInvFactorBudget
   by_cases hn : 0 < n
-  · rw [dif_pos hn]
+  · rw [dite_eq_left hn]
     exact
       Finset.sup'_le
         (H := (Finset.univ_nonempty_iff.mpr ⟨⟨0, hn⟩⟩))
@@ -9864,7 +9864,7 @@ theorem storedQRDiagDominantInvFactorBudget_le_of_forall_le
         (by
           intro k _hk
           exact hD k)
-  · rw [dif_neg hn]
+  · rw [dite_eq_right hn]
     exact hDmax_nonneg
 /-- Finite maximum of the displayed pivot-column norms used in the stored QR
     compact-product condition.  The value is `0` when there are no pivots. -/
@@ -9886,7 +9886,7 @@ theorem storedQRPivotColumnNorm_le_budget
   classical
   unfold storedQRPivotColumnNormBudget
   by_cases hn : 0 < n
-  · rw [dif_pos hn]
+  · rw [dite_eq_left hn]
     exact
       Finset.le_sup' (s := (Finset.univ : Finset (Fin n)))
         (f := fun k : Fin n =>
@@ -9902,14 +9902,14 @@ theorem storedQRPivotColumnNormBudget_nonneg
   classical
   unfold storedQRPivotColumnNormBudget
   by_cases hn : 0 < n
-  · rw [dif_pos hn]
+  · rw [dite_eq_left hn]
     let k0 : Fin n := ⟨0, hn⟩
     exact
       le_trans (vecNorm2_nonneg (fun i : Fin m => A_hat k0.val i k0))
         (Finset.le_sup' (s := (Finset.univ : Finset (Fin n)))
           (f := fun k => vecNorm2 (fun i : Fin m => A_hat k.val i k))
           (Finset.mem_univ k0))
-  · rw [dif_neg hn]
+  · rw [dite_eq_right hn]
 /-- If every displayed pivot-column norm is bounded by a scalar, then the
     canonical finite maximum of the pivot-column norms is bounded by that
     scalar.
@@ -9926,7 +9926,7 @@ theorem storedQRPivotColumnNormBudget_le_of_forall_le
   classical
   unfold storedQRPivotColumnNormBudget
   by_cases hn : 0 < n
-  · rw [dif_pos hn]
+  · rw [dite_eq_left hn]
     exact
       Finset.sup'_le
         (H := (Finset.univ_nonempty_iff.mpr ⟨⟨0, hn⟩⟩))
@@ -9935,7 +9935,7 @@ theorem storedQRPivotColumnNormBudget_le_of_forall_le
         (by
           intro k _hk
           exact hN k)
-  · rw [dif_neg hn]
+  · rw [dite_eq_right hn]
     exact hNmax_nonneg
 /-- Canonical finite-maximum version of the scalar compact-product smallness
     adapter.
@@ -10341,7 +10341,7 @@ theorem storedQRCompactStepNormBudgetCoeff_le_budget
   classical
   unfold storedQRCompactStepNormBudgetCoeffBudget
   by_cases hn : 0 < n
-  · rw [dif_pos hn]
+  · rw [dite_eq_left hn]
     exact
       Finset.le_sup' (s := (Finset.univ : Finset (Fin n)))
         (f := fun k => storedQRCompactStepNormBudgetCoeff hmn fp A_hat alpha k)
@@ -10359,7 +10359,7 @@ theorem storedQRCompactStepNormBudgetCoeffBudget_nonneg
   classical
   unfold storedQRCompactStepNormBudgetCoeffBudget
   by_cases hn : 0 < n
-  · rw [dif_pos hn]
+  · rw [dite_eq_left hn]
     let k0 : Fin n := ⟨0, hn⟩
     exact
       le_trans
@@ -10368,7 +10368,7 @@ theorem storedQRCompactStepNormBudgetCoeffBudget_nonneg
           (f := fun k =>
             storedQRCompactStepNormBudgetCoeff hmn fp A_hat alpha k)
           (Finset.mem_univ k0))
-  · rw [dif_neg hn]
+  · rw [dite_eq_right hn]
 /-- If every stored-stage reflector-dependent compact norm coefficient is
     bounded by a scalar, then the canonical finite maximum is bounded by that
     scalar.
@@ -10387,7 +10387,7 @@ theorem storedQRCompactStepNormBudgetCoeffBudget_le_of_forall_le
   classical
   unfold storedQRCompactStepNormBudgetCoeffBudget
   by_cases hn : 0 < n
-  · rw [dif_pos hn]
+  · rw [dite_eq_left hn]
     exact
       Finset.sup'_le
         (H := (Finset.univ_nonempty_iff.mpr ⟨⟨0, hn⟩⟩))
@@ -10396,7 +10396,7 @@ theorem storedQRCompactStepNormBudgetCoeffBudget_le_of_forall_le
         (by
           intro k _hk
           exact hC k)
-  · rw [dif_neg hn]
+  · rw [dite_eq_right hn]
     exact hCmax_nonneg
 /-- The canonical finite maximum of stored-stage compact norm coefficients is
     bounded by the explicit Householder scalar factor once each signed stage
@@ -12741,13 +12741,6 @@ theorem not_forall_diagDominant_sourceDen_uCap_implies_uRationalGammaCanonicalSm
     storedQRPivotColumnNormBudget, diagDominantUpperInvBudgetExpr,
     qrLeadingBlock, qrLeadingRow, qrLeadingColumn, vecNorm2, vecNorm2Sq,
     A_hat] at hbad
-  ring_nf at hbad
-  have hnot :
-      ¬ (441 / 2 + 1 * Nat.rawCast 567 + 1 ^ 2 * (729 / 2) : ℝ) < 1 := by
-    intro hlt
-    norm_num at hlt
-    exact (by norm_num : ¬ ((1152 : ℝ) < 1)) hlt
-  exact hnot hbad
 /-- Route-elimination witness for the canonical rational-gamma scalar
     smallness condition when the cap is the actual unit roundoff.
 
@@ -12832,9 +12825,6 @@ theorem not_forall_diagDominant_sourceDen_actualU_implies_uRationalGammaCanonica
     storedQRPivotColumnNormBudget, diagDominantUpperInvBudgetExpr,
     qrLeadingBlock, qrLeadingRow, qrLeadingColumn, vecNorm2, vecNorm2Sq,
     A_hat, fp, FPModel.exactWithUnitRoundoff] at hbad
-  ring_nf at hbad
-  have hnot : ¬ (((12 : ℝ) ^ 2) * 8 < 1) := by norm_num
-  exact hnot hbad
 /-- Route-elimination witness for the actual-unit scalar-smallness condition
     with the concrete signed Householder alpha formula visible.
 
@@ -12941,9 +12931,6 @@ theorem not_forall_diagDominant_signedAlphaDef_sourceDen_actualU_implies_uRation
     storedQRPivotColumnNormBudget, diagDominantUpperInvBudgetExpr,
     qrLeadingBlock, qrLeadingRow, qrLeadingColumn, vecNorm2, vecNorm2Sq,
     A_hat, fp, FPModel.exactWithUnitRoundoff] at hbad
-  ring_nf at hbad
-  have hnot : ¬ (((12 : ℝ) ^ 2) * 8 < 1) := by norm_num
-  exact hnot hbad
 /-- Route-elimination witness for the actual-unit scalar-smallness condition
     after replacing `gammaValid` by the scalar unit-roundoff guard.
 
@@ -13115,9 +13102,6 @@ theorem not_forall_diagDominant_signedAlphaDef_stored_trailing_sequence_actualU_
     storedQRPivotColumnNormBudget, diagDominantUpperInvBudgetExpr,
     qrLeadingBlock, qrLeadingRow, qrLeadingColumn, vecNorm2, vecNorm2Sq,
     A_hat, A0, fp, FPModel.exactWithUnitRoundoff] at hbad
-  ring_nf at hbad
-  have hnot : ¬ (((12 : ℝ) ^ 2) * 8 < 1) := by norm_num
-  exact hnot hbad
 /-- Dimensioned norm-square nonbreakdown for the signed stored-QR stage from
     the repository's leading-block inverse-budget route.
 

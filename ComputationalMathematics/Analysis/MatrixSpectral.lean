@@ -166,7 +166,7 @@ theorem finiteMatrixExp_smul_finiteIdMatrix {ι : Type*}
   ext i j
   letI : IsTopologicalRing (Matrix ι ι ℝ) := Matrix.topologicalRing
   have h := Matrix.exp_diagonal (m := ι) (𝔸 := ℝ) (fun _ : ι => L)
-  simpa [finiteMatrixExp, finiteIdMatrix, Matrix.diagonal, ← Real.exp_eq_exp_ℝ] using
+  simpa [finiteMatrixExp, finiteIdMatrix, Matrix.diagonal, ← Real.exp_eq_exp_ℝ] using!
     congrFun (congrFun h i) j
 
 /-- The trace of the matrix exponential of `L I` is `d exp(L)`.  This is the
@@ -200,7 +200,7 @@ theorem finiteMatrixExp_finiteDiagonal {ι : Type*}
   ext i j
   letI : IsTopologicalRing (Matrix ι ι ℝ) := Matrix.topologicalRing
   have h := Matrix.exp_diagonal (m := ι) (𝔸 := ℝ) v
-  simpa [finiteMatrixExp, finiteDiagonal, Matrix.diagonal, ← Real.exp_eq_exp_ℝ] using
+  simpa [finiteMatrixExp, finiteDiagonal, Matrix.diagonal, ← Real.exp_eq_exp_ℝ] using!
     congrFun (congrFun h i) j
 
 /-- Trace of the matrix exponential of a finite diagonal matrix is the sum of
@@ -413,7 +413,7 @@ theorem finiteMatVec_finiteHermitianEigenvector_eq
     IsSymmetricFiniteMatrix.to_matrix_isHermitian M hM
   have hmul := hherm.mulVec_eigenvectorBasis a
   ext i
-  simpa [finiteMatVec, finiteHermitianEigenvalues, hherm] using
+  simpa [finiteMatVec, finiteHermitianEigenvalues, hherm, Matrix.mulVec, dotProduct] using!
     congrFun hmul i
 
 /-- Any nonzero repository-native eigenvector of a finite real symmetric
@@ -435,7 +435,7 @@ theorem finiteHermitianEigenvalues_mem_range_of_finiteMatVec_eigenvector
     · rw [Module.End.mem_eigenspace_iff]
       ext i
       rw [Matrix.toLin'_apply]
-      simpa [Mmat, finiteMatVec, Matrix.mulVec] using congrFun hxEig i
+      simpa [Mmat, finiteMatVec, Matrix.mulVec, dotProduct] using! congrFun hxEig i
     · exact hx_ne
   have hspec :
       lambda ∈ spectrum ℝ Mmat := by
@@ -799,7 +799,7 @@ theorem finitePSD_iff_finiteHermitianEigenvalues_nonneg
     apply Matrix_posSemidef.to_finitePSD M
     have hherm := IsSymmetricFiniteMatrix.to_matrix_isHermitian M hM
     exact hherm.posSemidef_iff_eigenvalues_nonneg.mpr
-      (by simpa [finiteHermitianEigenvalues] using heigs)
+      (fun i => heigs i)
 
 /-- A nonempty finite symmetric PSD matrix has a locally named largest
     Hermitian eigenvalue, and that largest nonnegative eigenvalue is an

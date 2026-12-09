@@ -180,12 +180,12 @@ theorem complexTridiagonalToeplitz_mulVec_apply
         · have hpNone : ∀ j : Fin n, ¬j.val + 1 = i.val := by
             intro j h
             omega
-          simp_rw [if_neg (hpNone _)]
+          simp_rw [ite_eq_right (hpNone _)]
           simp [hs, hp, ip]
       · have hsNone : ∀ j : Fin n, ¬i.val + 1 = j.val := by
           intro j h
           omega
-        simp_rw [if_neg (hsNone _)]
+        simp_rw [ite_eq_right (hsNone _)]
         by_cases hp : 0 < i.val
         · let im : Fin n := ⟨i.val - 1, by omega⟩
           have hpUnique : ∀ j : Fin n, j.val + 1 = i.val ↔ j = im := by
@@ -204,7 +204,7 @@ theorem complexTridiagonalToeplitz_mulVec_apply
         · have hpNone : ∀ j : Fin n, ¬j.val + 1 = i.val := by
             intro j h
             omega
-          simp_rw [if_neg (hpNone _)]
+          simp_rw [ite_eq_right (hpNone _)]
           simp [hs, hp]
 
 noncomputable def complexToeplitzScaledVector {n : ℕ}
@@ -260,10 +260,10 @@ theorem realProductComplexSqrt_sq (c e : ℝ) :
     realProductComplexSqrt c e * realProductComplexSqrt c e =
       ((c * e : ℝ) : ℂ) := by
   by_cases h : 0 ≤ c * e
-  · simp only [realProductComplexSqrt, if_pos h, ← Complex.ofReal_mul]
+  · simp only [realProductComplexSqrt, ite_eq_left h, ← Complex.ofReal_mul]
     rw [Real.mul_self_sqrt h]
   · have hn : 0 ≤ -(c * e) := le_of_lt (neg_pos.2 (lt_of_not_ge h))
-    simp only [realProductComplexSqrt, if_neg h]
+    simp only [realProductComplexSqrt, ite_eq_right h]
     rw [mul_mul_mul_comm, Complex.I_mul_I, neg_one_mul,
       ← Complex.ofReal_mul, Real.mul_self_sqrt hn, Complex.ofReal_neg]
     simp

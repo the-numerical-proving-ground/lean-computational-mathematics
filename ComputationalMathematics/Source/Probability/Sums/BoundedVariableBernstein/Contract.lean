@@ -30,13 +30,13 @@ theorem bounded_variable_bernstein_effectiveDomain :
     simpa [κ, K] using h
   · intro hKzero t ht
     by_cases htzero : t = 0
-    · rw [if_pos htzero]
+    · rw [ite_eq_left htzero]
       have hprob :
           μ.real {ω | |∑ i, (Fintype.card ι : ℝ)⁻¹ * X i ω| ≥ t} ≤ 1 := by
         rw [Measure.real_def]
         exact ENNReal.toReal_mono ENNReal.one_ne_top prob_le_one
       linarith
-    · rw [if_neg htzero]
+    · rw [ite_eq_right htzero]
       have htpos : 0 < t := lt_of_le_of_ne ht (Ne.symm htzero)
       have hXzero : ∀ i, X i =ᵐ[μ] (fun _ : Ω => (0 : ℝ)) := by
         intro i
@@ -65,7 +65,6 @@ theorem bounded_variable_bernstein_effectiveDomain :
             {ω | |∑ i, (Fintype.card ι : ℝ)⁻¹ * X i ω| ≥ t} =ᵐ[μ]
               (∅ : Set Ω) := by
           filter_upwards [hSumZero] with ω hω
-          apply propext
           change (t ≤ |∑ i, (Fintype.card ι : ℝ)⁻¹ * X i ω|) ↔ False
           rw [hω, abs_zero]
           exact iff_false_intro (not_le_of_gt htpos)

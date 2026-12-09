@@ -49,7 +49,7 @@ theorem linearRiemannLeftTrace
         have hnotlt : ¬ -waveSpeed p < 0 := not_lt.mpr hpos.le
         simp [hnotlt, hpos]
       rw [hdata]
-      simp only [if_pos hs, riemannWave, hstrength]
+      simp only [ite_eq_left hs, riemannWave, hstrength]
       module
     · have hnonneg : 0 ≤ waveSpeed p := le_of_not_gt hs
       have hdata : riemannData (αL p) (αL p) (αR p)
@@ -108,7 +108,7 @@ theorem linearRiemannRightTrace
           (-waveSpeed p) = αL p := by
         simp [riemannData, hneg]
       rw [hdata]
-      simp only [if_pos hs, riemannWave, hstrength]
+      simp only [ite_eq_left hs, riemannWave, hstrength]
       module
     · have hnonpos : waveSpeed p ≤ 0 := le_of_not_gt hs
       have hdata : riemannData (αL p) (αR p) (αR p)
@@ -333,10 +333,10 @@ theorem linearRiemannRightTraceFlux
   apply Finset.sum_congr rfl
   intro p _
   by_cases hs : 0 < waveSpeed p
-  · simp only [if_pos hs, hwave, positiveVelocity,
+  · simp only [ite_eq_left hs, hwave, positiveVelocity,
       max_eq_left hs.le]
   · have hn : waveSpeed p ≤ 0 := le_of_not_gt hs
-    simp only [if_neg hs, Matrix.mulVec_zero, positiveVelocity,
+    simp only [ite_eq_right hs, Matrix.mulVec_zero, positiveVelocity,
       max_eq_right hn, zero_smul]
 
 /-- Left and right pointwise representatives of a stationary Riemann

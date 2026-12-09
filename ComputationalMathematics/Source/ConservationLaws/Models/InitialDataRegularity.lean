@@ -60,7 +60,7 @@ theorem initialDataSolution_contDiffAt
   change ContDiffAt ℝ n (fun z : ℝ × ℝ => R.mulVec
     (fun p => initialCharacteristicVariables eigenbasis initialState
       (z.1 - speeds p * z.2) p)) (X, T)
-  simpa only [Matrix.mulVecLin_apply] using
+  simpa only [Matrix.mulVecLin_apply] using!
     hvector.continuousLinearMap_comp R.mulVecLin.toContinuousLinearMap
 
 /-- Smooth initial data near every backward foot give a smooth constructed

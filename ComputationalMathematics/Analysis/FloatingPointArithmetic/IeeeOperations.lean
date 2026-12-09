@@ -1,5 +1,5 @@
 import Mathlib.Data.Nat.Digits.Lemmas
-import Mathlib.Data.Real.Basic
+import Mathlib.Basic.Real.Basic
 import Mathlib.Tactic.FieldSimp
 import Mathlib.Tactic.Ring
 import ComputationalMathematics.Analysis.FloatingPointArithmetic.Format

@@ -71,10 +71,10 @@ theorem threeWaveEvolution_fan_samples
   have hfeet := threeWaveEvolution_fan_feet speeds origin width time
     htime hs01 hs12 hspread j x hx p
   by_cases hfront : x ≤ uniformInterface origin width j + speeds p * time
-  · rw [if_pos hfront]
+  · rw [ite_eq_left hfront]
     apply uniformReconstruction_eq_of_mem_Ioc origin width hwidth old j
     exact ⟨hfeet.1, by linarith⟩
-  · rw [if_neg hfront]
+  · rw [ite_eq_right hfront]
     apply uniformReconstruction_eq_of_mem_Ioc origin width hwidth old (j + 1)
     simp only [add_sub_cancel_right]
     exact ⟨by linarith [lt_of_not_ge hfront], hfeet.2.le⟩
@@ -129,9 +129,9 @@ theorem threeWaveEvolution_fan_eq_wave_sum
       intro p _
       rw [hsamples p]
       by_cases hp : uniformInterface origin width j + speeds p * time < x
-      · rw [if_neg (not_le.mpr hp), if_pos hp, hwave p]
+      · rw [ite_eq_right (not_le.mpr hp), ite_eq_left hp, hwave p]
         module
-      · rw [if_pos (le_of_not_gt hp), if_neg hp, add_zero]
+      · rw [ite_eq_left (le_of_not_gt hp), ite_eq_right hp, add_zero]
     _ = old j + ∑ p,
         if uniformInterface origin width j + speeds p * time < x
           then riemannWave basis (old j) (old (j + 1)) p else 0 := by
@@ -170,7 +170,7 @@ theorem threeWaveEvolution_gap_eq_state
   apply linearCharacteristic_eq_gapState basis speeds old origin width
     (speeds 0) (speeds 2) time hwidth htime
     (threeWave_ordered_speed_bounds speeds hs01 hs12) (j + 1) x
-  simpa only [add_sub_cancel_right] using hx
+  simpa only [add_sub_cancel_right] using! hx
 
 /-- Equality in the spread bound makes the open gap empty. The fan and gap
 statements therefore retain the nonstrict noninteraction condition at contact. -/

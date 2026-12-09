@@ -33,7 +33,7 @@ private theorem spectral_gap_mul_sin_angle_le_residual
   have hcoord (j : Fin n) :
       b.repr r j = (evals j - evals i) * b.repr v j := by
     have hdiag :=
-      (Matrix.isHermitian_iff_isSymmetric.mp hS).eigenvectorBasis_apply_self_apply
+      (Matrix.isSymmetric_toEuclideanLin_iff.mpr hS).eigenvectorBasis_apply_self_apply
         finrank_euclideanSpace_fin v j
     change b.repr (Matrix.toEuclideanLin S v) j = evals j * b.repr v j at hdiag
     simp only [r, map_sub, map_smul, WithLp.ofLp_sub, WithLp.ofLp_smul,

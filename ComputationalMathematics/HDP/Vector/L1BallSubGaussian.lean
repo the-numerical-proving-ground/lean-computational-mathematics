@@ -58,11 +58,11 @@ theorem coordinate_psiTwoNorm_ge {n : ℕ} (hn : 0 < n) (i : Fin n) :
           {x : Fin n → ℝ | isotropicRadius n / 2 ≤ |X x|} =ᵐ[μ]
             (∅ : Set (Fin n → ℝ)) := by
         filter_upwards [hAE] with x hx
-        change (isotropicRadius n / 2 ≤ |X x|) = False
+        change (isotropicRadius n / 2 ≤ |X x|) ↔ False
         rw [hx, abs_zero]
-        exact propext (iff_false_intro (not_le_of_gt (by
+        exact iff_false_intro (not_le_of_gt (by
           have := isotropicRadius_pos n
-          linarith)))
+          linarith))
       have hzero :
           μ.real {x : Fin n → ℝ | isotropicRadius n / 2 ≤ |X x|} = 0 := by
         rw [Measure.real_def, measure_congr hEvent]

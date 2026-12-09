@@ -31,7 +31,7 @@ theorem uniformModalFrontJump_eq_wave_of_front
   have hindex : ⌈(z - speeds p * time - origin) / width⌉ = j := by
     rw [hfoot]
     simp [uniformInterface, hwidth.ne']
-  simp only [uniformModalFrontJump, hindex, if_pos hz]
+  simp only [uniformModalFrontJump, hindex, ite_eq_left hz]
 
 /-- A finite sum of selected actual modal waves vanishes exactly when every
 selected wave vanishes. This is purely independence of the basis directions. -/

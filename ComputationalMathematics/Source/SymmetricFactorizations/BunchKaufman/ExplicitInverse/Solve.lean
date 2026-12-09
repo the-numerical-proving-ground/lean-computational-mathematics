@@ -564,10 +564,10 @@ theorem flExplicitInverseSolve_backward_error_gamma180
   refine ⟨da, db01, db10, dc, hda, hdb01, hdb10, hdc, ?_, ?_⟩
   · simpa [flExplicitInverseSolve, x, y, s, t, den, n0, n1,
       flExplicitInverseDen, flExplicitInverseMu, prod, mu]
-      using hrow0
+      using! hrow0
   · simpa [flExplicitInverseSolve, x, y, s, t, den, n0, n1,
       flExplicitInverseDen, flExplicitInverseMu, prod, mu]
-      using hrow1
+      using! hrow1
 
 /-- A source-style finite-`u` corollary of the `gamma_180` certificate.
 Under the same explicit smallness guard, `gamma_180 <= 360u`. -/
@@ -811,18 +811,18 @@ theorem flSelectedExplicitInverseSolve_backward_error_gamma180
   · intro i j
     fin_cases i <;> fin_cases j
     · simpa [DeltaE, bunchKaufmanSelectedTwoBlock, i0, r] using hda
-    · simpa [DeltaE, bunchKaufmanSelectedTwoBlock, i0, r] using hdb01
+    · simpa [DeltaE, bunchKaufmanSelectedTwoBlock, i0, r] using! hdb01
     · simpa [DeltaE, bunchKaufmanSelectedTwoBlock, i0, r, hA i0 r]
-        using hdb10
-    · simpa [DeltaE, bunchKaufmanSelectedTwoBlock, i0, r] using hdc
+        using! hdb10
+    · simpa [DeltaE, bunchKaufmanSelectedTwoBlock, i0, r] using! hdc
   · intro p
     fin_cases p
     · rw [Fin.sum_univ_two]
       simpa [DeltaE, bunchKaufmanSelectedTwoBlock,
-        flSelectedExplicitInverseSolve, i0, r] using hrow0
+        flSelectedExplicitInverseSolve, i0, r] using! hrow0
     · rw [Fin.sum_univ_two]
       simpa [DeltaE, bunchKaufmanSelectedTwoBlock,
-        flSelectedExplicitInverseSolve, i0, r, hA i0 r] using hrow1
+        flSelectedExplicitInverseSolve, i0, r, hA i0 r] using! hrow1
 
 /-- Linear finite-`u` form of the selected explicit-inverse certificate.
 This is intentionally `360u`, obtained from `gamma_180`; it is not the
@@ -1081,7 +1081,7 @@ theorem actualExplicitInverseMiddleSolve_backward_error
         | succ k =>
             cases k using Fin.cases with
             | zero =>
-                simpa [flatD, B, middleBlockDiagConsTwo, middleVecConsTwo] using
+                simpa [flatD, B, middleBlockDiagConsTwo, middleVecConsTwo] using!
                   heq (Fin.succ (0 : Fin (n + 1)))
             | succ i =>
                 simpa [flatD, B, middleBlockDiagConsTwo, middleVecConsTwo] using

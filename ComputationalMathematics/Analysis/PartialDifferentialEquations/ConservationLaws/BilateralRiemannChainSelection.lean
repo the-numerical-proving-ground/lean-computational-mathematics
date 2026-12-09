@@ -88,7 +88,7 @@ theorem bilateralRiemannChainEvolution_eq_profile
     (hbefore : ∀ j < cell, fields j x time = states (j + 1))
     (hafter : ∀ j, cell < j → fields j x time = states j) :
     bilateralRiemannChainEvolution states fields horizon hfinite x time = fields cell x time := by
-  simp only [bilateralRiemannChainEvolution, dif_pos htime]
+  simp only [bilateralRiemannChainEvolution, dite_eq_left htime]
   exact bilateralRiemannChainAssembly_eq_profile states _ _ cell hbefore hafter
 
 theorem bilateralRiemannChainEvolution_eq_state
@@ -100,7 +100,7 @@ theorem bilateralRiemannChainEvolution_eq_state
     (hbefore : ∀ j < cell, fields j x time = states (j + 1))
     (hafter : ∀ j, cell ≤ j → fields j x time = states j) :
     bilateralRiemannChainEvolution states fields horizon hfinite x time = states cell := by
-  simp only [bilateralRiemannChainEvolution, dif_pos htime]
+  simp only [bilateralRiemannChainEvolution, dite_eq_left htime]
   exact bilateralRiemannChainAssembly_eq_state states _ _ cell hbefore hafter
 
 end NumStability

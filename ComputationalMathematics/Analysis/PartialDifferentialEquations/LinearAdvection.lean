@@ -52,7 +52,7 @@ theorem travelingWave_hasDerivAt_time_and_space
       HasDerivAt (fun ξ => travelingWave profile speed ξ t) profile' x := by
   constructor
   · have ht : HasDerivAt (fun τ : ℝ => x - speed * τ) (-speed) t := by
-      simpa using
+      simpa using!
         (hasDerivAt_const t x).sub ((hasDerivAt_id t).const_mul speed)
     simpa [travelingWave, Function.comp_def] using hprofile.scomp t ht
   · have hx : HasDerivAt (fun ξ : ℝ => ξ - speed * t) 1 x := by

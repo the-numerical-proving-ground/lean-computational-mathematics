@@ -1541,7 +1541,7 @@ theorem finiteComplexMatrix_intertwiner_maps_mulVec_eigenvector
       rw [← Matrix.mulVec_mulVec]
     _ = Matrix.mulVec X (fun j => mu * w j) := by rw [hw]
     _ = fun i => mu * Matrix.mulVec X w i := by
-      simpa using Matrix.mulVec_smul X mu w
+      exact Matrix.mulVec_smul X mu w
 
 /-- Finite complex-matrix intertwiner eigenpair bridge: if `A * X = X * B`
     and a supplied `B` eigenvector has nonzero image under `X`, then `A`
@@ -1693,7 +1693,7 @@ theorem hasComplexRightEigenvalue_of_similar
         _ = Matrix.mulVec Q (Matrix.mulVec R y) := by
           rw [← Matrix.mulVec_mulVec]
     rw [hAY, hyR]
-    simpa using Matrix.mulVec_smul Q mu y
+    exact Matrix.mulVec_smul Q mu y
 
 /-- Finite complex block-triangular spectral lift: an eigenvalue of any
     diagonal block of a block-triangular matrix is an eigenvalue of the full

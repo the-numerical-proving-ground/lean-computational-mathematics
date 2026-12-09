@@ -1,5 +1,5 @@
 import Mathlib.Topology.Algebra.InfiniteSum.Basic
-import Mathlib.Data.Real.Basic
+import Mathlib.Basic.Real.Basic
 import Mathlib.Topology.Algebra.Ring.Real
 
 /-!

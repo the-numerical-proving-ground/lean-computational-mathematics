@@ -2,7 +2,7 @@ import Mathlib.Algebra.BigOperators.Group.Finset.Basic
 import Mathlib.Algebra.Order.BigOperators.Group.Finset
 import Mathlib.Analysis.SpecialFunctions.Log.Basic
 import Mathlib.Data.Fin.Tuple.Basic
-import Mathlib.Data.Real.Basic
+import Mathlib.Basic.Real.Basic
 import Mathlib.Tactic.FieldSimp
 import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.Ring
@@ -2898,7 +2898,7 @@ theorem sqMagTraceProbability_eventProb_algorithm1FlSpectralRadius_ge_one_sub_de
         rectOpNorm2Le (fl_elementwiseTraceResidual fp s A samples)
           (eps + frobNormRect B) :=
       fl_elementwiseTraceResidual_rectOpNorm2Le_of_exact
-        fp s A samples B (by simpa [Exact] using hExact) hB_nonneg hPoint
+        fp s A samples B (by simpa [Exact] using! hExact) hB_nonneg hPoint
     have hB_radius :
         frobNormRect B ≤
           (n : ℝ) * ((frobNormSqRect A / alpha) * gamma fp (s + 1)) := by

@@ -91,7 +91,7 @@ theorem exists_canonicalEstimatedScale_partition_four_exp_tail_of_noise_norm_uni
   have hcovarianceTail : μ.real covarianceBad ≤ 2 * Real.exp (-(n : ℝ)) := by
     simpa only [μ, covarianceBad, q, delta, rNoise, X,
       NumStability.HDP.Vector.EuclideanSpectralClustering.sampleSecondMoment,
-      populationSecondMoment] using (hcovariance hm hn mean)
+      populationSecondMoment] using! (hcovariance hm hn mean)
   have hidealTail : μ.real idealBad ≤ Real.exp (-(n : ℝ)) := by
     have htail := canonicalIdealMarginErrorCount_union_tail
       hm mean hmean (ε := epsilon / 2) (by positivity)

@@ -5,7 +5,7 @@ import Mathlib.Analysis.Calculus.Deriv.Add
 import Mathlib.Analysis.Calculus.LocalExtr.Basic
 import Mathlib.Analysis.SpecialFunctions.Sqrt
 import Mathlib.Data.Fintype.BigOperators
-import Mathlib.Data.Real.Basic
+import Mathlib.Basic.Real.Basic
 import Mathlib.Tactic.FieldSimp
 import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.Ring
@@ -54,7 +54,7 @@ lemma normalize2_two :
     intro h
     have hh := congrFun h (0 : Fin 1)
     norm_num at hh
-  rw [normalize2, if_neg hne]
+  rw [normalize2, ite_eq_right hne]
   funext i
   simp [vecNorm2, vecNorm2Sq]
 
@@ -84,7 +84,7 @@ lemma normalize2_one :
     intro h
     have hh := congrFun h (0 : Fin 1)
     norm_num at hh
-  rw [normalize2, if_neg hne]
+  rw [normalize2, ite_eq_right hne]
   funext i
   simp [vecNorm2, vecNorm2Sq]
 

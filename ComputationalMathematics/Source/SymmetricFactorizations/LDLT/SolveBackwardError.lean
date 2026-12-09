@@ -175,7 +175,7 @@ theorem fl_diagonal_solve_backward_error (fp : FPModel) (n : ℕ)
   · intro i j
     by_cases hij : i = j
     · subst hij; simpa using hΔdiag_bound i
-    · simp only [if_neg hij, abs_zero]
+    · simp only [ite_eq_right hij, abs_zero]
       exact mul_nonneg (gamma_nonneg fp hval) (abs_nonneg _)
   · intro p
     -- only the diagonal `q = p` term survives
@@ -183,7 +183,7 @@ theorem fl_diagonal_solve_backward_error (fp : FPModel) (n : ℕ)
     · simpa using hΔdiag_eq p
     · intro q _ hqp
       have hDpq : D p q = 0 := hDoff p q (fun h => hqp h.symm)
-      simp only [hDpq, if_neg (show ¬ (p = q) from fun h => hqp h.symm), add_zero, zero_mul]
+      simp only [hDpq, ite_eq_right (show ¬ (p = q) from fun h => hqp h.symm), add_zero, zero_mul]
     · intro hp; exact absurd (Finset.mem_univ p) hp
 
 /-! ## Part 2a — block-diagonal middle-solve assembly
@@ -336,14 +336,14 @@ theorem middleBlockDiagConsTwo_solve_assemble {n : ℕ}
     · refine Fin.cases ?_ (fun jTail => ?_) j
       · simpa [middleBlockDiagConsTwo] using hheadBound 0 0
       · refine Fin.cases ?_ (fun _ => ?_) jTail
-        · simpa [middleBlockDiagConsTwo] using hheadBound 0 1
+        · simpa [middleBlockDiagConsTwo] using! hheadBound 0 1
         · change |(0 : ℝ)| ≤ gammaMid * |(0 : ℝ)|
           simp
     · refine Fin.cases ?_ (fun iTail2 => ?_) iTail
       · refine Fin.cases ?_ (fun jTail => ?_) j
-        · simpa [middleBlockDiagConsTwo] using hheadBound 1 0
+        · simpa [middleBlockDiagConsTwo] using! hheadBound 1 0
         · refine Fin.cases ?_ (fun _ => ?_) jTail
-          · simpa [middleBlockDiagConsTwo] using hheadBound 1 1
+          · simpa [middleBlockDiagConsTwo] using! hheadBound 1 1
           · change |(0 : ℝ)| ≤ gammaMid * |(0 : ℝ)|
             simp
       · refine Fin.cases ?_ (fun jTail => ?_) j
@@ -358,7 +358,7 @@ theorem middleBlockDiagConsTwo_solve_assemble {n : ℕ}
     · rw [sum_fin_add_two]
       have h0 := hheadEq 0
       rw [Fin.sum_univ_two] at h0
-      simpa [middleBlockDiagConsTwo, middleVecConsTwo] using h0
+      simpa [middleBlockDiagConsTwo, middleVecConsTwo] using! h0
     · refine Fin.cases ?_ (fun i => ?_) pTail
       · rw [sum_fin_add_two]
         have h1 := hheadEq 1
@@ -449,7 +449,7 @@ theorem mixedMiddleDFromSchedule_solve_of_blocks (fp : FPModel) (gammaMid : ℝ)
         | zero => simpa [mixedMiddleDFromSchedule, middleVecConsTwo] using hp
         | succ pTail =>
             cases pTail using Fin.cases with
-            | zero => simpa [mixedMiddleDFromSchedule, middleVecConsTwo] using hp
+            | zero => simpa [mixedMiddleDFromSchedule, middleVecConsTwo] using! hp
             | succ i => simpa [mixedMiddleDFromSchedule, middleVecConsTwo] using hp
 
 /-- The constructor-based mixed middle factor is the named `flMixedD` factor

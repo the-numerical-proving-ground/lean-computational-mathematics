@@ -48,7 +48,7 @@ theorem measure_bilinear_maximum_of_zero_entry_scale
         {ω | u ≤ (0 : ℝ)} := by
     filter_upwards [hA] with ω hω
     change (u ≤ (N ×ˢ M).sup' (hN.product hM)
-      (fun xy ↦ inner ℝ (Matrix.toEuclideanLin (A ω) xy.1) xy.2)) = (u ≤ 0)
+      (fun xy ↦ inner ℝ (Matrix.toEuclideanLin (A ω) xy.1) xy.2)) ↔ (u ≤ 0)
     rw [hω]
     simp
   rw [measure_congr hEvent]

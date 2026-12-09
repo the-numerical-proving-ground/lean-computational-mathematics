@@ -5,7 +5,7 @@ import Mathlib.Analysis.Calculus.Deriv.Add
 import Mathlib.Analysis.Calculus.LocalExtr.Basic
 import Mathlib.Analysis.SpecialFunctions.Sqrt
 import Mathlib.Data.Fintype.BigOperators
-import Mathlib.Data.Real.Basic
+import Mathlib.Basic.Real.Basic
 import Mathlib.Tactic.FieldSimp
 import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.Ring
@@ -89,7 +89,7 @@ lemma holder_two {n : ℕ} (u v : Fin n → ℝ) :
     `‖A v‖₂ ≤ ‖A‖₂ ‖v‖₂`, with `‖A‖₂ = opNorm2 A` the exact ℓ² operator norm. -/
 lemma opBound_two {n : ℕ} (A : Fin n → Fin n → ℝ) (v : Fin n → ℝ) :
     vecNorm2 (fun i => ∑ j : Fin n, A i j * v j) ≤ opNorm2 A * vecNorm2 v := by
-  simpa [matMulVec] using opNorm2Le_opNorm2 A v
+  simpa [matMulVec] using! opNorm2Le_opNorm2 A v
 
 /-- A finite-dimensional scalar function has directional gradient `g` at `x`
 when every line through `x` has derivative `gᵀh` in direction `h`.  This is the
@@ -99,6 +99,7 @@ def HasDirectionalGradientAt {n : ℕ} (f : (Fin n → ℝ) → ℝ)
   ∀ h : Fin n → ℝ, HasDerivAt (fun t : ℝ => f (fun i => x i + t * h i))
     (∑ i : Fin n, g i * h i) 0
 
+set_option maxHeartbeats 600000 in
 /-- Away from zero, the Euclidean norm has directional gradient
 `x / ‖x‖₂ = normalize2 x`. -/
 theorem vecNorm2_hasDirectionalGradientAt {n : ℕ} (hn : 0 < n)
@@ -113,14 +114,10 @@ theorem vecNorm2_hasDirectionalGradientAt {n : ℕ} (hn : 0 < n)
         HasDerivAt (fun t : ℝ => (x i + t * h i) ^ 2) (2 * x i * h i) 0 := by
       intro i _
       have ha : HasDerivAt (fun t : ℝ => x i + t * h i) (h i) 0 := by
-        have ha' := (hasDerivAt_const (x := (0 : ℝ)) (x i)).add
-          ((hasDerivAt_id (𝕜 := ℝ) 0).const_mul (h i))
-        convert ha' using 1
-        · funext t
-          simp only [Pi.add_apply, id_eq]
-          ring
-        · ring
-      simpa using ha.fun_pow 2
+        have hm : HasDerivAt (fun t : ℝ => t * h i) (h i) 0 := by
+          simpa only [id_eq, one_mul] using! (hasDerivAt_id (𝕜 := ℝ) 0).mul_const (h i)
+        simpa only [zero_add] using! (hasDerivAt_const (x := (0 : ℝ)) (x i)).add hm
+      simpa using! ha.fun_pow 2
     convert HasDerivAt.fun_sum hterms using 1
     rw [Finset.mul_sum]
     apply Finset.sum_congr rfl
@@ -135,14 +132,14 @@ theorem vecNorm2_hasDirectionalGradientAt {n : ℕ} (hn : 0 < n)
   have hsqrtAt : HasDerivAt (fun u : ℝ => Real.sqrt u)
       (1 / (2 * Real.sqrt (∑ i : Fin n, x i ^ 2)))
       (∑ i : Fin n, (x i + 0 * h i) ^ 2) := by
-    simpa using Real.hasDerivAt_sqrt hsum_ne
+    simpa only [zero_mul, add_zero] using! Real.hasDerivAt_sqrt hsum_ne
   have hsqrt := hsqrtAt.comp 0 hsq
   change HasDerivAt
     (fun t : ℝ => Real.sqrt (∑ i : Fin n, (x i + t * h i) ^ 2))
     (∑ i : Fin n, normalize2 hn x i * h i) 0
-  convert hsqrt using 1
+  convert hsqrt using 1 <;> try rfl
   unfold normalize2 vecNorm2 vecNorm2Sq
-  rw [if_neg hx]
+  rw [ite_eq_right hx]
   have hsqrtpos : 0 < Real.sqrt (∑ i : Fin n, x i ^ 2) := by
     simpa [vecNorm2, vecNorm2Sq] using hnormpos
   rw [show (∑ i : Fin n,

@@ -30,11 +30,10 @@ theorem quadraticActionEnvelope_spatial_hasDerivAt
     HasDerivAt envelope ((x - foot) / time) x := by
   have haction : HasDerivAt (fun z => potential foot + (z - foot) ^ 2 / (2 * time))
       ((x - foot) / time) x := by
-    convert (hasDerivAt_const x (potential foot)).add
+    convert! (hasDerivAt_const x (potential foot)).add
       ((((hasDerivAt_id x).sub_const foot).pow 2).div_const (2 * time)) using 1
-    simp only [id_eq]
+    norm_num [id_eq]
     field_simp [ne_of_gt htime]
-    ring
   have hlocal : IsLocalMin
       (fun z => potential foot + (z - foot) ^ 2 / (2 * time) - envelope z) x := by
     exact Filter.Eventually.of_forall (fun z => by
@@ -55,18 +54,17 @@ theorem quadraticActionEnvelope_temporal_hasDerivAt
     HasDerivAt envelope (-((x - foot) / time) ^ 2 / 2) time := by
   have haction : HasDerivAt (fun s => potential foot + (x - foot) ^ 2 / (2 * s))
       (-((x - foot) / time) ^ 2 / 2) time := by
-    convert (hasDerivAt_const time (potential foot)).add
+    convert! (hasDerivAt_const time (potential foot)).add
       ((hasDerivAt_const time ((x - foot) ^ 2)).div
         ((hasDerivAt_id time).const_mul 2) (by positivity : 2 * time ≠ 0)) using 1
-    simp only [id_eq]
+    norm_num [id_eq]
     field_simp [ne_of_gt htime]
-    ring
   have hlocal : IsLocalMin
       (fun s => potential foot + (x - foot) ^ 2 / (2 * s) - envelope s) time := by
-    filter_upwards [isOpen_Ioi.mem_nhds htime] with s hs
+    filter_upwards [isOpen_Ioi.mem_nhds (mem_Ioi.mpr htime)] with s hs
     change potential foot + (x - foot) ^ 2 / (2 * time) - envelope time ≤ _
     rw [htouch]
-    linarith [hmajor s hs]
+    linarith [hmajor s (mem_Ioi.mp hs)]
   have hzero := hlocal.hasDerivAt_eq_zero (haction.sub hdiff.hasDerivAt)
   convert hdiff.hasDerivAt using 1
   linarith

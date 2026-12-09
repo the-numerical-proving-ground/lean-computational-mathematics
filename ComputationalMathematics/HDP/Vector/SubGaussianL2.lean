@@ -51,7 +51,7 @@ theorem satisfiesPsiTwoL2Bound_iff_secondMoment
     (memLp_two_iff_integrable_sq (hMeas j).aestronglyMeasurable).mpr (hSq j)
   have hMarginal (x : Fin n → ℝ) :
       MemLp (NumStability.HDP.Vector.linearMarginal X x) 2 μ :=
-    memLp_finset_sum Finset.univ (fun j _ ↦ (hLp j).mul_const (x j))
+    memLp_finsetSum Finset.univ (fun j _ ↦ (hLp j).mul_const (x j))
   unfold SatisfiesPsiTwoL2Bound
   simp only [NumStability.HDP.Scalar.Preliminaries.eLpNorm_two_eq_ofReal_sqrt_integral_sq
     (hMarginal _), NumStability.HDP.Vector.linearMarginal]

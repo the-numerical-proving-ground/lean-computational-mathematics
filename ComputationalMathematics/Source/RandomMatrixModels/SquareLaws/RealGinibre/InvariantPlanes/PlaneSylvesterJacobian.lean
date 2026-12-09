@@ -136,19 +136,19 @@ theorem hasFDerivAt_ginibrePlaneChartTopRight {m : ℕ}
   have hB (a b : Fin m) :
       HasFDerivAt (fun q' : GinibrePlaneChartCoordinates m => q'.1.1.1 a b)
         (BEntry a b) q := by
-    simpa [BEntry, fstBW, fstN, fstQ] using (BEntry a b).hasFDerivAt
+    simpa [BEntry, fstBW, fstN, fstQ] using! (BEntry a b).hasFDerivAt
   have hW (a : Fin 2) (b : Fin m) :
       HasFDerivAt (fun q' : GinibrePlaneChartCoordinates m => q'.1.1.2 a b)
         (WEntry a b) q := by
-    simpa [WEntry, sndBW, fstN, fstQ] using (WEntry a b).hasFDerivAt
+    simpa [WEntry, sndBW, fstN, fstQ] using! (WEntry a b).hasFDerivAt
   have hE (a b : Fin 2) :
       HasFDerivAt (fun q' : GinibrePlaneChartCoordinates m => q'.1.2 a b)
         (EEntry a b) q := by
-    simpa [EEntry, sndN, fstQ] using (EEntry a b).hasFDerivAt
+    simpa [EEntry, sndN, fstQ] using! (EEntry a b).hasFDerivAt
   have hY (a : Fin m) (b : Fin 2) :
       HasFDerivAt (fun q' : GinibrePlaneChartCoordinates m => q'.2 a b)
         (YEntry a b) q := by
-    simpa [YEntry, sndQ] using (YEntry a b).hasFDerivAt
+    simpa [YEntry, sndQ] using! (YEntry a b).hasFDerivAt
   have hWY (a b : Fin 2) : HasFDerivAt
       (fun q' : GinibrePlaneChartCoordinates m =>
         ∑ l : Fin m, q'.1.1.2 a l * q'.2 l b)
@@ -163,7 +163,7 @@ theorem hasFDerivAt_ginibrePlaneChartTopRight {m : ℕ}
         ginibrePlaneChartAction q' a b)
       (EEntry a b + ∑ l : Fin m,
         (q.1.1.2 a l • YEntry l b + q.2 l b • WEntry a l)) q := by
-    simpa [ginibrePlaneChartAction, Matrix.mul_apply] using (hE a b).add (hWY a b)
+    simpa [ginibrePlaneChartAction, Matrix.mul_apply] using! (hE a b).add (hWY a b)
   have hYC : HasFDerivAt
       (fun q' : GinibrePlaneChartCoordinates m =>
         ∑ k : Fin 2, q'.2 i k * ginibrePlaneChartAction q' k j)
@@ -174,6 +174,7 @@ theorem hasFDerivAt_ginibrePlaneChartTopRight {m : ℕ}
           ginibrePlaneChartAction q k j • YEntry i k)) q := by
     convert HasFDerivAt.sum (u := Finset.univ)
       (fun k hk => (hY i k).mul (hC k j)) using 1
+    exact (Finset.sum_fn _ _).symm
   have hBY : HasFDerivAt
       (fun q' : GinibrePlaneChartCoordinates m =>
         ∑ l : Fin m, q'.1.1.1 i l * q'.2 l j)
@@ -185,6 +186,7 @@ theorem hasFDerivAt_ginibrePlaneChartTopRight {m : ℕ}
     simp [Finset.sum_apply]
   have hcoord := hYC.sub hBY
   convert hcoord using 1
+  · rfl
   · apply ContinuousLinearMap.ext
     intro dq
     change
@@ -243,7 +245,7 @@ theorem hasFDerivAt_ginibrePlaneChart {m : ℕ}
     simp [ginibrePlaneChartDerivativeLinearMap, LinearMap.lowerBlock,
       LinearMap.coe_toContinuousLinearMap']
   have hpair' := hderiv ▸ hpair
-  simpa [ginibrePlaneChart] using hpair'
+  simpa [ginibrePlaneChart] using! hpair'
 
 theorem fderiv_ginibrePlaneChart {m : ℕ}
     (q : GinibrePlaneChartCoordinates m) :

@@ -151,7 +151,6 @@ theorem decimalOneDigitTwoExponent_add_ten_four_rounds_to_ten :
     · have hmax : fmt.maxFiniteMagnitude = 90 := by
         norm_num [fmt, decimalOneDigitTwoExponentFormat,
           maxFiniteMagnitude, betaR]
-        rfl
       simpa [x, hmax] using (by norm_num : (14 : ℝ) ≤ 90)
   have hpolicy :
       fmt.sourceRoundToEvenEvidence x (fmt.finiteRoundToEven x) :=
@@ -160,8 +159,6 @@ theorem decimalOneDigitTwoExponent_add_ten_four_rounds_to_ten :
   have hleftCloser : |x - a| < |x - b| := by
     norm_num [x, a, b, fmt, decimalOneDigitTwoExponentFormat,
       normalizedValue, signValue, betaR]
-    change |(4 : ℝ)| < 6
-    norm_num
   have hround : fmt.finiteRoundToEven x = a :=
     fmt.sourceRoundToEvenEvidence_eq_left_of_realOrderAdjacent_strict_between_left_closer
       hpolicy hadj hstrict hleftCloser
@@ -205,7 +202,6 @@ theorem decimalOneDigitTwoExponent_sub_ten_neg_eight_rounds_to_twenty :
     · have hmax : fmt.maxFiniteMagnitude = 90 := by
         norm_num [fmt, decimalOneDigitTwoExponentFormat,
           maxFiniteMagnitude, betaR]
-        rfl
       simpa [x, hmax] using (by norm_num : (18 : ℝ) ≤ 90)
   have hpolicy :
       fmt.sourceRoundToEvenEvidence x (fmt.finiteRoundToEven x) :=
@@ -213,9 +209,6 @@ theorem decimalOneDigitTwoExponent_sub_ten_neg_eight_rounds_to_twenty :
   have hrightCloser : |x - b| < |x - a| := by
     norm_num [x, a, b, fmt, decimalOneDigitTwoExponentFormat,
       normalizedValue, signValue, betaR]
-    change (2 : ℝ) < |(8 : ℝ)|
-    rw [abs_of_pos (by norm_num : (0 : ℝ) < 8)]
-    norm_num
   have hround : fmt.finiteRoundToEven x = b :=
     fmt.sourceRoundToEvenEvidence_eq_right_of_realOrderAdjacent_strict_between_right_closer
       hpolicy hadj hstrict hrightCloser
@@ -505,7 +498,6 @@ theorem decimalOneDigitThreeExponent_mul_one_fifth_three_fifths_rounds_to_one_te
     · have hmax : fmt.maxFiniteMagnitude = 90 := by
         norm_num [fmt, decimalOneDigitThreeExponentFormat,
           maxFiniteMagnitude, betaR]
-        rfl
       simpa [x, hmax] using (by norm_num : (3 / 25 : ℝ) ≤ 90)
   have hpolicy :
       fmt.sourceRoundToEvenEvidence x (fmt.finiteRoundToEven x) :=
@@ -555,7 +547,6 @@ theorem decimalOneDigitThreeExponent_mul_three_fifths_three_rounds_to_two :
     · have hmax : fmt.maxFiniteMagnitude = 90 := by
         norm_num [fmt, decimalOneDigitThreeExponentFormat,
           maxFiniteMagnitude, betaR]
-        rfl
       simpa [x, hmax] using (by norm_num : (9 / 5 : ℝ) ≤ 90)
   have hpolicy :
       fmt.sourceRoundToEvenEvidence x (fmt.finiteRoundToEven x) :=

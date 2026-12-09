@@ -240,12 +240,11 @@ lemma integrable_of_hasLaw_standardNormal
     rw [standardNormalLaw]
     have hm : MemLp (fun y : ℝ => y) (1 : ENNReal)
         (ProbabilityTheory.gaussianReal 0 1) := by
-      simpa only [id_eq] using
+      simpa only [ENNReal.coe_one] using!
         (ProbabilityTheory.memLp_id_gaussianReal
           (μ := (0 : ℝ)) (v := (1 : ℝ≥0)) (1 : ℝ≥0))
     exact hm.integrable (by norm_num)
-  simpa only [Function.id_comp] using
-    (hLaw.measurePreserving hX).integrable_comp_of_integrable hStd
+  exact (hLaw.measurePreserving hX).integrable_comp_of_integrable hStd
 
 /-- The absolute first moment is invariant under transport from a
 standard-normal law. -/

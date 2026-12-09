@@ -28,7 +28,7 @@ theorem ClosureComplexUpperBidiag_mul_apply {N : ℕ}
       have := congrArg Fin.val heq
       simp [is] at this
     simp only [ClosureComplexUpperBidiag]
-    rw [dif_pos h]
+    rw [dite_eq_left h]
     calc
       (∑ x : Fin N,
           (if i = x then u i else if (i : ℕ) + 1 = x then e i else 0) * X x j) =
@@ -39,25 +39,25 @@ theorem ClosureComplexUpperBidiag_mul_apply {N : ℕ}
             intro x _hx
             by_cases hxi : x = i
             · subst x
-              rw [if_pos rfl, if_pos rfl, if_neg (Ne.symm his)]
+              rw [ite_eq_left rfl, ite_eq_left rfl, ite_eq_right (Ne.symm his)]
               simp
             · by_cases hxs : x = is
               · subst x
-                rw [if_neg (Ne.symm his), if_pos rfl, if_neg his, if_pos rfl]
+                rw [ite_eq_right (Ne.symm his), ite_eq_left rfl, ite_eq_right his, ite_eq_left rfl]
                 simp [is]
               · have hval : (i : ℕ) + 1 ≠ (x : ℕ) := by
                   intro heq
                   apply hxs
                   apply Fin.ext
                   simpa [is] using heq.symm
-                rw [if_neg (Ne.symm hxi), if_neg hval, zero_mul,
-                  if_neg hxi, if_neg hxs, zero_add]
+                rw [ite_eq_right (Ne.symm hxi), ite_eq_right hval, zero_mul,
+                  ite_eq_right hxi, ite_eq_right hxs, zero_add]
       _ = u i * X i j + e i * X is j := by
         rw [Finset.sum_add_distrib, Fintype.sum_ite_eq',
           Fintype.sum_ite_eq']
       _ = _ := by rfl
   · simp only [ClosureComplexUpperBidiag]
-    rw [dif_neg h]
+    rw [dite_eq_right h]
     calc
       (∑ x : Fin N,
           (if i = x then u i else if (i : ℕ) + 1 = x then e i else 0) * X x j) =
@@ -71,7 +71,7 @@ theorem ClosureComplexUpperBidiag_mul_apply {N : ℕ}
                 intro heq
                 have hxlt : (i : ℕ) + 1 < N := heq ▸ x.isLt
                 exact h hxlt
-              rw [if_neg (Ne.symm hxi), if_neg hval, zero_mul, if_neg hxi]
+              rw [ite_eq_right (Ne.symm hxi), ite_eq_right hval, zero_mul, ite_eq_right hxi]
       _ = u i * X i j := by rw [Fintype.sum_ite_eq']
       _ = _ := by ring
 
@@ -88,7 +88,7 @@ theorem ClosureComplexUpperBidiag_mulVec_apply {N : ℕ}
       have := congrArg Fin.val heq
       simp [is] at this
     simp only [ClosureComplexUpperBidiag]
-    rw [dif_pos h]
+    rw [dite_eq_left h]
     calc
       (∑ x : Fin N,
           (if i = x then u i else if (i : ℕ) + 1 = x then e i else 0) * z x) =
@@ -99,25 +99,25 @@ theorem ClosureComplexUpperBidiag_mulVec_apply {N : ℕ}
             intro x _hx
             by_cases hxi : x = i
             · subst x
-              rw [if_pos rfl, if_pos rfl, if_neg (Ne.symm his)]
+              rw [ite_eq_left rfl, ite_eq_left rfl, ite_eq_right (Ne.symm his)]
               simp
             · by_cases hxs : x = is
               · subst x
-                rw [if_neg (Ne.symm his), if_pos rfl, if_neg his, if_pos rfl]
+                rw [ite_eq_right (Ne.symm his), ite_eq_left rfl, ite_eq_right his, ite_eq_left rfl]
                 simp [is]
               · have hval : (i : ℕ) + 1 ≠ (x : ℕ) := by
                   intro heq
                   apply hxs
                   apply Fin.ext
                   simpa [is] using heq.symm
-                rw [if_neg (Ne.symm hxi), if_neg hval, zero_mul,
-                  if_neg hxi, if_neg hxs, zero_add]
+                rw [ite_eq_right (Ne.symm hxi), ite_eq_right hval, zero_mul,
+                  ite_eq_right hxi, ite_eq_right hxs, zero_add]
       _ = u i * z i + e i * z is := by
         rw [Finset.sum_add_distrib, Fintype.sum_ite_eq',
           Fintype.sum_ite_eq']
       _ = _ := by rfl
   · simp only [ClosureComplexUpperBidiag]
-    rw [dif_neg h]
+    rw [dite_eq_right h]
     calc
       (∑ x : Fin N,
           (if i = x then u i else if (i : ℕ) + 1 = x then e i else 0) * z x) =
@@ -131,7 +131,7 @@ theorem ClosureComplexUpperBidiag_mulVec_apply {N : ℕ}
                 intro heq
                 have hxlt : (i : ℕ) + 1 < N := heq ▸ x.isLt
                 exact h hxlt
-              rw [if_neg (Ne.symm hxi), if_neg hval, zero_mul, if_neg hxi]
+              rw [ite_eq_right (Ne.symm hxi), ite_eq_right hval, zero_mul, ite_eq_right hxi]
       _ = u i * z i := by rw [Fintype.sum_ite_eq']
       _ = _ := by ring
 
@@ -192,7 +192,7 @@ theorem ClosureComplexUpperBidiagInvEntry_recurrence {N : ℕ}
         · exact hp.2
   have hini : i ∉ Ss := by
     simp [Ss]
-  simp only [ClosureComplexUpperBidiagInvEntry, if_neg hnotji, if_neg hnjs]
+  simp only [ClosureComplexUpperBidiagInvEntry, ite_eq_right hnotji, ite_eq_right hnjs]
   change u i * ((∏ p ∈ S, -e p / u p) * (1 / u j)) +
       e i * ((∏ p ∈ Ss, -e p / u p) * (1 / u j)) = 0
   rw [hsplit, Finset.prod_insert hini]
@@ -213,29 +213,29 @@ theorem ClosureComplexUpperBidiag_mul_invEntries {N : ℕ}
   by_cases hji : (j : ℕ) < i
   · rw [ClosureComplexUpperBidiagInvEntry_below u e i j hji]
     by_cases hi : (i : ℕ) + 1 < N
-    · rw [dif_pos hi]
+    · rw [dite_eq_left hi]
       have hjs : (j : ℕ) < ((⟨(i : ℕ) + 1, hi⟩ : Fin N) : ℕ) := by
         simp
         omega
       rw [ClosureComplexUpperBidiagInvEntry_below u e _ j hjs]
       simp [Matrix.one_apply, Fin.ext_iff]
       omega
-    · rw [dif_neg hi]
+    · rw [dite_eq_right hi]
       simp [Matrix.one_apply, Fin.ext_iff]
       omega
   · by_cases hij : i = j
     · subst j
       rw [ClosureComplexUpperBidiagInvEntry_diag]
       by_cases hi : (i : ℕ) + 1 < N
-      · rw [dif_pos hi]
+      · rw [dite_eq_left hi]
         have hisi : (i : ℕ) < ((⟨(i : ℕ) + 1, hi⟩ : Fin N) : ℕ) := by simp
         rw [ClosureComplexUpperBidiagInvEntry_below u e _ i hisi]
         simp [hu i]
-      · rw [dif_neg hi]
+      · rw [dite_eq_right hi]
         simp [hu i]
     · have hijlt : (i : ℕ) < j := by omega
       have hi : (i : ℕ) + 1 < N := by omega
-      rw [dif_pos hi]
+      rw [dite_eq_left hi]
       have hrec := ClosureComplexUpperBidiagInvEntry_recurrence
         u e hu i j hijlt
       dsimp only at hrec
@@ -583,7 +583,7 @@ theorem Closure_monomial_stageII_eps_bound {n : ℕ}
     ∀ i, ‖ClosureMonomialStageIIEps rm alpha a k i‖ ≤ rm.u := by
   intro i
   by_cases h : k ≤ (i : ℕ) ∧ (i : ℕ) < n
-  · simp only [ClosureMonomialStageIIEps, if_pos h]
+  · simp only [ClosureMonomialStageIIEps, ite_eq_left h]
     exact rm.toScalarRoundModel.addError_bound _ _
   · simp [ClosureMonomialStageIIEps, h, rm.u_nonneg]
 
@@ -592,7 +592,7 @@ theorem Closure_monomial_stageII_delta_bound {n : ℕ}
     ∀ i, ‖ClosureMonomialStageIIDelta rm alpha a k i‖ ≤ rm.u := by
   intro i
   by_cases h : k ≤ (i : ℕ) ∧ (i : ℕ) < n
-  · simp only [ClosureMonomialStageIIDelta, if_pos h]
+  · simp only [ClosureMonomialStageIIDelta, ite_eq_left h]
     exact rm.toScalarRoundModel.mulError_bound _ _
   · simp [ClosureMonomialStageIIDelta, h, rm.u_nonneg]
 

@@ -1,7 +1,7 @@
 import Mathlib.Algebra.BigOperators.Group.Finset.Basic
 import Mathlib.Algebra.BigOperators.Ring.Finset
 import Mathlib.Algebra.Order.BigOperators.Group.Finset
-import Mathlib.Data.Real.Basic
+import Mathlib.Basic.Real.Basic
 import Mathlib.LinearAlgebra.Matrix.Orthogonal
 import Mathlib.Tactic.FieldSimp
 import Mathlib.Tactic.Linarith
@@ -49,7 +49,7 @@ theorem right_residual_eq_mul_left_residual (n : ℕ)
   let XM : Matrix (Fin n) (Fin n) ℝ := X
   have hAAinv : AM * AinvM = 1 := by
     ext i j
-    simpa [AM, AinvM, Matrix.mul_apply] using hRight i j
+    simpa [AM, AinvM, Matrix.mul_apply] using! hRight i j
   have hmat :
       AM * XM - 1 = AM * (XM * AM - 1) * AinvM := by
     calc
@@ -76,7 +76,7 @@ theorem left_residual_eq_mul_right_residual (n : ℕ)
   let XM : Matrix (Fin n) (Fin n) ℝ := X
   have hAinvA : AinvM * AM = 1 := by
     ext i j
-    simpa [AM, AinvM, Matrix.mul_apply] using hLeft i j
+    simpa [AM, AinvM, Matrix.mul_apply] using! hLeft i j
   have hmat :
       XM * AM - 1 = AinvM * (AM * XM - 1) * AM := by
     calc

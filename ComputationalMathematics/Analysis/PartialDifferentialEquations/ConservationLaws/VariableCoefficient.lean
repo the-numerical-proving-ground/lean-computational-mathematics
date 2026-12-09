@@ -47,7 +47,7 @@ theorem RepresentsScalarTransportFlux.state_derivative
   have htest' : HasDerivAt (fun y => flux 0 (y - x)) (coefficient x) (0 + x) := by
     simpa using htest
   have hcomp := htest'.comp 0 ((hasDerivAt_id 0).add_const x)
-  simpa only [Function.comp_def, add_sub_cancel_right, mul_one] using hcomp
+  simpa only [Function.comp_def, add_sub_cancel_right, mul_one] using! hcomp
 
 theorem RepresentsScalarTransportFlux.coefficient_eq
     {coefficient : ℝ → ℝ} {flux : ℝ → ℝ → ℝ}

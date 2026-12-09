@@ -2,9 +2,9 @@ import Mathlib.Algebra.BigOperators.Field
 import Mathlib.Algebra.BigOperators.Group.Finset.Basic
 import Mathlib.Algebra.Order.BigOperators.Group.Finset
 import Mathlib.Analysis.SpecialFunctions.Pow.Real
-import Mathlib.Data.Complex.Basic
-import Mathlib.Data.Real.Basic
-import Mathlib.Data.Real.Sqrt
+import Mathlib.Basic.Complex.Basic
+import Mathlib.Basic.Real.Basic
+import Mathlib.Analysis.Real.Sqrt
 import Mathlib.LinearAlgebra.Matrix.Block
 import Mathlib.LinearAlgebra.Matrix.NonsingularInverse
 import Mathlib.LinearAlgebra.Matrix.Rank
@@ -77,7 +77,7 @@ theorem two_by_two_minor_pos {n : ℕ}
   have hinner : ∀ p : Fin n,
       (∑ q : Fin n, x p * A p q * x q) = x p * A p i * α - x p * A p j := by
     intro p
-    rw [Finset.sum_eq_add_sum_diff_singleton (s := Finset.univ) i
+    rw [Finset.sum_eq_add_sum_sdiff_singleton (s := Finset.univ) i
       (fun q : Fin n => x p * A p q * x q) (by simp)]
     rw [Finset.sum_eq_single j]
     · simp [x, hij.symm]
@@ -94,7 +94,7 @@ theorem two_by_two_minor_pos {n : ℕ}
       (∑ p : Fin n, ∑ q : Fin n, x p * A p q * x q) =
         α ^ 2 * A i i - 2 * α * A i j + A j j := by
     simp_rw [hinner]
-    rw [Finset.sum_eq_add_sum_diff_singleton (s := Finset.univ) i
+    rw [Finset.sum_eq_add_sum_sdiff_singleton (s := Finset.univ) i
       (fun p : Fin n => x p * A p i * α - x p * A p j) (by simp)]
     rw [Finset.sum_eq_single j]
     · simp [x, hij.symm, hSPD.1 j i]

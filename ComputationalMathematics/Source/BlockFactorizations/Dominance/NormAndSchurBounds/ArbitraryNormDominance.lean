@@ -262,7 +262,7 @@ theorem clm_exists_pivotInv_two_sided_of_blockNonsingular_blockDiagDomCol
                     ⟨k, hkTail⟩ ⟨k, hkTail⟩ =
                   schurStageBlock A pivotInv (k + 1)
                     ⟨k + 1, hk⟩ ⟨k + 1, hk⟩ := by
-              simpa [S, clmBlockSchur, pivotInv] using
+              simpa [S, clmBlockSchur, pivotInv] using!
                 (schurStageBlock_tail_shift_generic
                   A pivotInv k ⟨k, hkTail⟩ ⟨k, hkTail⟩)
             rw [← hStage]
@@ -279,7 +279,7 @@ theorem clm_exists_pivotInv_two_sided_of_blockNonsingular_blockDiagDomCol
                     ⟨k, hkTail⟩ ⟨k, hkTail⟩ =
                   schurStageBlock A pivotInv (k + 1)
                     ⟨k + 1, hk⟩ ⟨k + 1, hk⟩ := by
-              simpa [S, clmBlockSchur, pivotInv] using
+              simpa [S, clmBlockSchur, pivotInv] using!
                 (schurStageBlock_tail_shift_generic
                   A pivotInv k ⟨k, hkTail⟩ ⟨k, hkTail⟩)
             rw [← hStage]
@@ -347,7 +347,7 @@ theorem clm_exists_pivotInv_two_sided_of_blockNonsingular_blockDiagDomRow
                     ⟨k, hkTail⟩ ⟨k, hkTail⟩ =
                   schurStageBlock A pivotInv (k + 1)
                     ⟨k + 1, hk⟩ ⟨k + 1, hk⟩ := by
-              simpa [S, clmBlockSchur, pivotInv] using
+              simpa [S, clmBlockSchur, pivotInv] using!
                 (schurStageBlock_tail_shift_generic
                   A pivotInv k ⟨k, hkTail⟩ ⟨k, hkTail⟩)
             rw [← hStage]
@@ -364,7 +364,7 @@ theorem clm_exists_pivotInv_two_sided_of_blockNonsingular_blockDiagDomRow
                     ⟨k, hkTail⟩ ⟨k, hkTail⟩ =
                   schurStageBlock A pivotInv (k + 1)
                     ⟨k + 1, hk⟩ ⟨k + 1, hk⟩ := by
-              simpa [S, clmBlockSchur, pivotInv] using
+              simpa [S, clmBlockSchur, pivotInv] using!
                 (schurStageBlock_tail_shift_generic
                   A pivotInv k ⟨k, hkTail⟩ ⟨k, hkTail⟩)
             rw [← hStage]
@@ -503,7 +503,7 @@ theorem blockRowDominance_schur_and_factor_norm_bounds
     pivot_inverse_bound_of_reciprocal
       stageLower pivotNorm hSource.2
   have hLocal : SchurStageActiveLocalSchurBound stageNorm pivotNorm := by
-    simpa [stageNorm, pivotNorm] using
+    simpa [stageNorm, pivotNorm] using!
       (schurStage_local_schur_bound A pivotInv)
   have hActiveDom : SchurStageActiveRowDom stageNorm stageLower := by
     apply active_row_dominance_of_steps
@@ -534,7 +534,7 @@ theorem blockRowDominance_schur_and_factor_norm_bounds
   refine ⟨pivotInv, ?_, ?_⟩
   · simpa [stageNorm, stageLower] using hActiveDom
   · intro k i j hik hjk
-    simpa [stageNorm] using
+    simpa [stageNorm] using!
       (active_stage_block_bound_of_local_schur_bound_row
         (fun p q => ‖A p q‖)
         (fun p => continuousLinearMapLowerNorm (A p p) hunit)

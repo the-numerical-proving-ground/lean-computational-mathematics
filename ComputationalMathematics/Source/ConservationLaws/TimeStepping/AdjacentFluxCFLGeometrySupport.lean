@@ -156,7 +156,7 @@ theorem upstreamStep_newMean
           have hmem : x ∈ Ioc a (a + width) := by
             simpa only [uIoc_of_le (by linarith : a ≤ a + width)] using hx
           have hlt : x - cut < 0 := by linarith [hmem.2]
-          simp only [riemannData, if_pos hlt]
+          simp only [riemannData, ite_eq_left hlt]
         _ = _ := by simp
     simp only [oneDimensionalCellAverage, hint, add_sub_cancel_left, smul_eq_mul]
     exact inv_mul_cancel₀ hw.ne'

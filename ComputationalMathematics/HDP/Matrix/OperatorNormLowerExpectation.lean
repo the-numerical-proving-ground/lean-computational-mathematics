@@ -33,7 +33,7 @@ theorem realMatrixOperatorNorm_transpose {m n : ℕ}
       simpa using Matrix.toEuclideanLin_conjTranspose_eq_adjoint A]
   unfold NumStability.realMatrixOperatorNorm
   rw [hadjoint]
-  exact ContinuousLinearMap.adjointAux_norm _
+  exact LinearIsometryEquiv.norm_map ContinuousLinearMap.adjoint _
 
 theorem vecNorm2_column_le_realMatrixOperatorNorm
     {m n : ℕ} (A : Matrix (Fin m) (Fin n) ℝ) (j : Fin n) :

@@ -3,6 +3,7 @@ import ComputationalMathematics.HDP.Scalar.LimitTheorems.Basic
 import Mathlib.Analysis.SpecialFunctions.Pow.Asymptotics
 import Mathlib.Data.Nat.Choose.Bounds
 import Mathlib.Probability.Independence.InfinitePi
+import ComputationalMathematics.Analysis.Probability.MathlibCompatibility
 
 /-!
 # Restricted degrees in binomial random graphs
@@ -106,12 +107,9 @@ lemma iIndepFun_setBernoulli_mem {I : Type*} (u : Set I)
   rw [ProbabilityTheory.setBernoulli_eq_map]
   apply (iIndepFun_map_iff (F := fun q : I → Prop ↦ {i | q i})
     (by fun_prop) (by intro i; fun_prop)).2
-  simpa [Function.comp_def] using
-    (iIndepFun_infinitePi
-      (P := fun i : I ↦
-        unitInterval.toNNReal p • Measure.dirac (i ∈ u) +
-          unitInterval.toNNReal (unitInterval.symm p) • Measure.dirac False)
-      (X := fun _ (q : Prop) ↦ q) (by intro i; fun_prop))
+  exact iIndepFun_infinitePi
+    (P := fun i : I ↦ ProbabilityTheory.bernoulliMeasure (i ∈ u) False p)
+    (X := fun _ (q : Prop) ↦ q) (by intro i; fun_prop)
 
 /-- Edge-membership coordinates are mutually independent under Mathlib's
 binomial random-graph law. -/

@@ -292,7 +292,7 @@ theorem noPivotReducedGrowthFactor_le_one_add_card_mul_two_card_sub_one_of_rowDi
         hn A L U hAmax hAinf
   have hdiv : infNorm W / infNorm A ≤ 2 * (n : ℝ) - 1 := by
     rw [div_le_iff₀ hAinf]
-    simpa [W] using
+    simpa [W] using!
       rowDiagDom_absLU_bound_of_LUFactSpec hn A L U hLU hURow
   have hscaled :
       (n : ℝ) * infNorm W / infNorm A ≤
@@ -328,7 +328,7 @@ theorem growthFactorEntry_le_one_add_card_mul_two_card_sub_one_of_rowDiagDomUppe
         hn hLU hAmax hAinf
   have hdiv : infNorm W / infNorm A ≤ 2 * (n : ℝ) - 1 := by
     rw [div_le_iff₀ hAinf]
-    simpa [W] using
+    simpa [W] using!
       rowDiagDom_absLU_bound_of_LUFactSpec hn A L U hLU hURow
   have hscaled :
       (n : ℝ) * infNorm W / infNorm A ≤
@@ -603,7 +603,7 @@ theorem colDiagDominant_firstSchurComplement {m : ℕ}
   have hcolj : a0j + aoff ≤ |A j.succ j.succ| := by
     have h := hDD j.succ
     rw [Fin.sum_univ_succ] at h
-    simpa [aoff, a0j, Fin.succ_inj] using h
+    simpa [aoff, a0j, Fin.succ_inj] using! h
   have hratio : rsum ≤ 1 - rj := by
     simpa [rsum, rj] using
       colDiagDominant_first_column_multiplier_sum_except_le hDD hdiag j
@@ -904,7 +904,7 @@ theorem colDiagDominant_firstSchurComplement_offdiag_le_maxEntryNorm
   have hcolj : |A 0 j.succ| + off ≤ |A j.succ j.succ| := by
     have h := hDD j.succ
     rw [Fin.sum_univ_succ] at h
-    simpa [off, Fin.succ_inj] using h
+    simpa [off, Fin.succ_inj] using! h
   have hentry_off_le : |A i.succ j.succ| ≤ off := by
     have hnonneg :
         ∀ r ∈ (Finset.univ : Finset (Fin m)),
@@ -1493,7 +1493,6 @@ matrices give the scalar bound `2`. -/
 theorem bohteBound_tridiagonal :
     luFactorBohteBound 1 = 2 := by
   norm_num [luFactorBohteBound]
-  rfl
 
 /-- Bohte formula special case `p = 1`, named by common
 bandwidth.  This is the same scalar specialization as the tridiagonal
@@ -1508,7 +1507,6 @@ formula arithmetic, not a pentadiagonal growth theorem or attainability claim. -
 theorem bohteBound_pentadiagonal_formula :
     luFactorBohteBound 2 = 7 := by
   norm_num [luFactorBohteBound]
-  rfl
 
 /-- Bohte formula special case `p = 2`, named by common
 bandwidth.  This is the same scalar specialization as the pentadiagonal
@@ -1523,7 +1521,6 @@ formula arithmetic, not a banded-growth theorem or attainability claim. -/
 theorem bohteBound_bandwidth_three_formula :
     luFactorBohteBound 3 = 28 := by
   norm_num [luFactorBohteBound]
-  rfl
 
 /-- arithmetic check for the source's `n = 9`, `p = 4`
 Bohte example: the printed scalar formula evaluates to `116`.  This records
@@ -1532,7 +1529,6 @@ claim. -/
 theorem bohteBound_bandwidth_four_formula :
     luFactorBohteBound 4 = 116 := by
   norm_num [luFactorBohteBound]
-  rfl
 
 /-- arithmetic check for Bohte's formal expression at
 `p = 5`: the printed scalar formula evaluates to `480`.  This records only
@@ -1540,7 +1536,6 @@ the scalar formula value, not a banded-growth theorem or attainability claim. -/
 theorem bohteBound_bandwidth_five_formula :
     luFactorBohteBound 5 = 480 := by
   norm_num [luFactorBohteBound]
-  rfl
 
 /-- arithmetic check for the saturated formal expression at
 `p = 0`.  The source theorem is used for positive bandwidths; this endpoint is
@@ -1548,7 +1543,6 @@ recorded for totality of the formal scalar definition. -/
 theorem bohteBound_zero :
     luFactorBohteBound 0 = 2 := by
   norm_num [luFactorBohteBound]
-  rfl
 
 /-- the Bohte scalar expression is nonnegative.
 This discharges the nonnegativity side condition needed when using the
@@ -1560,7 +1554,6 @@ theorem bohteBound_nonneg (p : ℕ) :
   | zero =>
       have h0 : luFactorBohteBound 0 = 2 := by
         norm_num [luFactorBohteBound]
-        rfl
       rw [h0]
       norm_num
   | succ p =>
@@ -1591,7 +1584,6 @@ theorem bohteBound_ge_two (p : ℕ) :
   cases p with
   | zero =>
       norm_num [luFactorBohteBound]
-      exact le_rfl
   | succ p =>
       cases p with
       | zero =>
@@ -1650,9 +1642,8 @@ theorem bohteBound_add_three_eq (k : ℕ) :
   unfold luFactorBohteBound
   norm_num
   have h1 : 2 * (k + 3) - 1 = 2 * k + 5 := by omega
-  have h2 : k + 3 - 2 = k + 1 := by omega
   have h3 : 2 * (k + 2) - 1 = 2 * k + 3 := by omega
-  rw [h1, h2, h3]
+  rw [h1, h3]
   rw [show 2 * k + 5 = (2 * k + 3) + 2 by omega, pow_add]
   rw [show k + 1 = k + 1 by rfl, pow_add]
   norm_num

@@ -44,9 +44,7 @@ noncomputable def rademacherPMF : PMF ℝ :=
 /-- Pointwise, the Rademacher encoding is `2X-1` for a fair indicator. -/
 theorem rademacherValue_eq_affine (b : Bool) :
     rademacherValue b = 2 * bernoulliIndicator b - 1 := by
-  cases b
-  · norm_num [rademacherValue, bernoulliIndicator]
-  · norm_num [rademacherValue, bernoulliIndicator]; rfl
+  cases b <;> norm_num [rademacherValue, bernoulliIndicator]
 
 /-- The affine map which sends the usual Bernoulli support `{0, 1}` to the
 Rademacher support `{-1, 1}`. -/
@@ -95,7 +93,6 @@ theorem affineLawIsRademacherIff (q : PMF ℝ) :
     funext b
     cases b <;> norm_num [Function.comp_apply, affineBernoulliValue,
       rademacherValue, bernoulliIndicator]
-    rfl
 
 /-- An arbitrary real probability measure is the ordinary fair Bernoulli law
 exactly when its affine image under `x ↦ 2x - 1` is the Rademacher law.  Unlike
@@ -174,10 +171,11 @@ theorem rademacherPMF_variance :
   have hf : Measurable f := measurable_of_countable f
   unfold rademacherPMF
   rw [← PMF.toMeasure_map f]
-  · change (∫ y : ℝ, (id y - 0) ^ 2 ∂Measure.map f
+  · change (∫ y : ℝ, (y - 0) ^ 2 ∂Measure.map f
       fairBernoulliPMF.toMeasure) = 1
     rw [MeasureTheory.integral_map hf.aemeasurable
-      (((continuous_id.sub continuous_const).pow 2).aestronglyMeasurable)]
+      (f := fun y : ℝ => (y - 0) ^ 2)
+      (by fun_prop)]
     rw [PMF.integral_eq_sum]
     simp [f, fairBernoulliPMF, rademacherValue, PMF.bernoulli_apply]
   · exact hf
@@ -476,7 +474,7 @@ theorem rademacherHoeffding
     have hprod :
         (∏ i, ∫ ω, Real.exp (lam * (a i * X i ω)) ∂μ) ≤
           ∏ i, Real.exp ((lam * a i) ^ 2 / 2) := by
-      apply Finset.prod_le_prod
+      apply Finset.prod_le_prod₀
       · intro i hi
         exact MeasureTheory.integral_nonneg (fun ω => Real.exp_nonneg _)
       · intro i hi
@@ -569,9 +567,7 @@ theorem rademacherTwoSidedHoeffding
   let B : Set Ω := {ω | -S ω ≥ t}
   have hupper := rademacherHoeffding hX hIndep hLaw hExp ht.le hv
   let Y : ι → Ω → ℝ := fun i ω => -X i ω
-  have hY_meas : ∀ i, Measurable (Y i) := by
-    intro i
-    simpa [Y] using (hX i).neg
+  have hY_meas : ∀ i, Measurable (Y i) := fun i => (hX i).neg
   have hY_indep : iIndepFun Y μ := by
     have hcomp := hIndep.comp (fun _ x => -x) (fun _ => by fun_prop)
     simpa [Y, Function.comp_def] using hcomp
@@ -710,9 +706,7 @@ theorem boundedIndependentHoeffding
   let Y : ι → Ω → ℝ := fun i ω => X i ω - b i
   let S : Ω → ℝ := fun ω => ∑ i, Y i ω
   let v : ℝ := ∑ i, ‖M i - m i‖ ^ 2
-  have hY_meas : ∀ i, Measurable (Y i) := by
-    intro i
-    simpa [Y, b] using (hX i).sub measurable_const
+  have hY_meas : ∀ i, Measurable (Y i) := fun i => (hX i).sub (measurable_const (a := b i))
   have hY_indep : iIndepFun Y μ := by
     have hcomp := hIndep.comp (fun i x => x - b i)
       (fun _ => by fun_prop)
@@ -754,7 +748,7 @@ theorem boundedIndependentHoeffding
     have hprod :
         (∏ i, ∫ ω, Real.exp (lam * (1 * Y i ω)) ∂μ) ≤
           ∏ i, Real.exp ((lam * ‖M i - m i‖) ^ 2 / 8) := by
-      apply Finset.prod_le_prod
+      apply Finset.prod_le_prod₀
       · intro i hi
         exact MeasureTheory.integral_nonneg (fun ω => Real.exp_nonneg _)
       · intro i hi
@@ -955,8 +949,7 @@ theorem exponentialMarkov
         ring
   let Z : Ω → ℝ := fun ω => -S ω
   let W : Ω → ℝ := fun ω => Real.exp (lam * Z ω)
-  have hZ : Measurable Z := by
-    simpa [Z] using hS.neg
+  have hZ : Measurable Z := hS.neg
   have hW : Measurable W := by
     simpa [W] using (hZ.const_mul lam).exp
   have hW_nonneg : ∀ᵐ ω ∂μ, 0 ≤ W ω :=
@@ -1053,7 +1046,7 @@ theorem smallBallProbability
       (∏ i, ∫ ω, Real.exp (a i * X i ω) ∂μ) ≤ ε ^ Fintype.card ι := by
     calc
       (∏ i, ∫ ω, Real.exp (a i * X i ω) ∂μ) ≤
-          ∏ i, ε := Finset.prod_le_prod
+          ∏ _i : ι, ε := Finset.prod_le_prod₀
             (fun i _ => integral_nonneg_of_ae
               (Filter.Eventually.of_forall (fun ω => le_of_lt (Real.exp_pos _))))
             (fun i _ => by simpa [a] using (hLaplace i).2)

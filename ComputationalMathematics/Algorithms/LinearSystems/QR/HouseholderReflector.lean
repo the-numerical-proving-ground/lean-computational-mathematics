@@ -7,7 +7,7 @@
 -- for P = I - beta * v * v^T.  It proves the concrete construction satisfies
 --  application stability is handled separately.
 
-import Mathlib.Data.Sign.Basic
+import Mathlib.Basic.Sign.Basic
 import Mathlib.Tactic.FieldSimp
 import ComputationalMathematics.Algorithms.Norm2
 import ComputationalMathematics.Algorithms.LinearSystems.QR.HouseholderSpec

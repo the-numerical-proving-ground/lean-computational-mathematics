@@ -1,6 +1,6 @@
 import Mathlib.Analysis.InnerProductSpace.PiL2
 import Mathlib.Analysis.Convex.Birkhoff
-import Mathlib.Data.Prod.Lex
+import Mathlib.Order.Prod.Lex.Basic
 import Mathlib.LinearAlgebra.Matrix.ToLin
 import Mathlib.LinearAlgebra.Matrix.Rank
 import Mathlib.LinearAlgebra.LinearIndependent.Lemmas
@@ -79,11 +79,11 @@ def certifiedGraphMeasure (k : ℕ) (θ : Parameters) :
     constructor
     · intro hx e _
       by_cases he : e ∈ S
-      · simpa only [if_pos he, Set.mem_singleton_iff] using hx e he
-      · simp only [if_neg he, Set.mem_univ]
+      · simpa only [ite_eq_left he, Set.mem_singleton_iff] using hx e he
+      · simp only [ite_eq_right he, Set.mem_univ]
     · intro hx e he
       have h := hx e (Set.mem_univ e)
-      simpa only [if_pos he, Set.mem_singleton_iff] using h
+      simpa only [ite_eq_left he, Set.mem_singleton_iff] using h
   have hmass (e : Edge k) :
       (PMF.bernoulli (edgeProbability θ e) (edgeProbability_le_one θ e)).toMeasure
           {v e} =
@@ -300,7 +300,7 @@ theorem l2_opNorm_eq_one_of_mem_doublyStochastic
       intro hx0
       have hone : (1 : n → ℝ) = 0 := by
         simpa [x] using congrArg (EuclideanSpace.equiv n ℝ) hx0
-      obtain ⟨i⟩ := inferInstanceAs (Nonempty n)
+      obtain ⟨i⟩ : Nonempty n := inferInstance
       have hbad := congrFun hone i
       norm_num at hbad
     have hbound := Matrix.l2_opNorm_mulVec M x
@@ -323,27 +323,20 @@ theorem normalizedExpectedAdjacency_mem_doublyStochastic
   rw [mem_doublyStochastic_iff_sum]
   constructor
   · intro i j
-    simp only [smul_apply, smul_eq_mul, expectedAdjacency]
+    change 0 ≤ (((k : ℝ) * (p + q))⁻¹) * expectedAdjacency k p q i j
+    unfold expectedAdjacency
     split <;> positivity
   constructor
   · intro i
-    simp only [smul_apply, smul_eq_mul, expectedAdjacency]
     rw [Fintype.sum_prod_type, Fin.sum_univ_two]
     rcases finTwo_eq_zero_or_one i.1 with hi | hi
-    · simp [hi]
-      field_simp [ne_of_gt hpqpos]
-    · simp [hi]
-      field_simp [ne_of_gt hqppos]
-      ring
+    · simp [expectedAdjacency, hi] <;> field_simp [ne_of_gt hpqpos] <;> ring
+    · simp [expectedAdjacency, hi] <;> field_simp [ne_of_gt hqppos] <;> ring
   · intro j
-    simp only [smul_apply, smul_eq_mul, expectedAdjacency]
     rw [Fintype.sum_prod_type, Fin.sum_univ_two]
     rcases finTwo_eq_zero_or_one j.1 with hj | hj
-    · simp [hj]
-      field_simp [ne_of_gt hpqpos]
-    · simp [hj]
-      field_simp [ne_of_gt hqppos]
-      ring
+    · simp [expectedAdjacency, hj] <;> field_simp [ne_of_gt hpqpos] <;> ring
+    · simp [expectedAdjacency, hj] <;> field_simp [ne_of_gt hqppos] <;> ring
 
 /-- The expected adjacency signal has Euclidean operator norm equal to its
 top eigenvalue `k(p+q)`. -/

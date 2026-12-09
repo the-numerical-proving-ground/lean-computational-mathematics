@@ -187,7 +187,7 @@ theorem rectOpNorm2_add_le {m n : Nat}
     rectOpNorm2 (fun i j => A i j + B i j) <=
       rectOpNorm2 A + rectOpNorm2 B := by
   unfold rectOpNorm2
-  simpa only [Matrix.add_apply] using
+  simpa only [Matrix.add_apply] using!
     (@norm_add_le
       (Matrix (Fin m) (Fin n) Real)
       (@SeminormedAddCommGroup.toSeminormedAddGroup
@@ -202,7 +202,7 @@ theorem rectOpNorm2_add_le {m n : Nat}
 theorem rectOpNorm2_rectMatMul_le {m n p : Nat}
     (A : Fin m -> Fin n -> Real) (B : Fin n -> Fin p -> Real) :
     rectOpNorm2 (rectMatMul A B) <= rectOpNorm2 A * rectOpNorm2 B := by
-  simpa [rectOpNorm2, rectMatMul, Matrix.mul_apply] using
+  simpa [rectOpNorm2, rectMatMul, Matrix.mul_apply] using!
     (Matrix.l2_opNorm_mul
       (A := (A : Matrix (Fin m) (Fin n) Real))
       (B := (B : Matrix (Fin n) (Fin p) Real)))
@@ -210,7 +210,7 @@ theorem rectOpNorm2_rectMatMul_le {m n p : Nat}
 @[simp] theorem rectOpNorm2_transpose {m n : Nat}
     (A : Matrix (Fin m) (Fin n) Real) :
     rectOpNorm2 A.transpose = rectOpNorm2 A := by
-  simpa [finiteTranspose] using
+  simpa [finiteTranspose] using!
     (rectOpNorm2_finiteTranspose (M := (A : Fin m -> Fin n -> Real)))
 
 /-! ## The polar bridge to (19.21 -/
@@ -259,7 +259,7 @@ theorem orthogonalFactorLeftPolar_repair {n : Nat}
   have hQorth : IsOrthogonal n Q :=
     isOrthogonal_of_square_orthonormalColumns Q hQcols
   have hUorth : IsOrthogonal n U := by
-    simpa [U, finiteTranspose, matTranspose] using hQorth.transpose
+    simpa [U, finiteTranspose, matTranspose] using! hQorth.transpose
   have hHsym : finiteTranspose H = H := by
     simpa [H] using rectRightGramPolarH_symmetric At
   have hA_factor :
@@ -298,7 +298,7 @@ theorem orthogonalFactorLeftPolar_repair {n : Nat}
   let polarDefect : Fin n -> Fin n -> Real :=
     fun i j => idMatrix n i j - rectMatMul H H i j
   have hHsq : rectMatMul H H = rectMatMul A (finiteTranspose A) := by
-    simpa [H, At, rectangularGram, matMul, matMulRect, rectMatMul] using
+    simpa [H, At, rectangularGram, matMul, matMulRect, rectMatMul] using!
       rectRightGramPolarH_sq_eq_rectangularGram At
   have hDefectNeg :
       polarDefect = fun i j => -sourceDefect i j := by
@@ -321,7 +321,7 @@ theorem orthogonalFactorLeftPolar_repair {n : Nat}
   have hresolvent :
       rectMatMul R polarDefect =
         fun i j => idMatrix n i j - H i j := by
-    simpa [R, polarDefect, H, rectMatMul, matMul] using
+    simpa [R, polarDefect, H, rectMatMul, matMul] using!
       rectRightGramPolarResolvent_mul_id_sub_polarH_sq At
   have hIH : opNorm2Le (fun i j => idMatrix n i j - H i j) d := by
     have hprod := opNorm2Le_matMul_square_of_bounds
@@ -351,7 +351,7 @@ theorem orthogonalFactorLeftPolar_repair {n : Nat}
   · ext i j
     simp [DeltaU]
   · simpa [d, sourceDefect, rectMatMul, Matrix.mul_apply,
-      Matrix.sub_apply, finiteTranspose, idMatrix] using hDeltaNorm
+      Matrix.sub_apply, finiteTranspose, idMatrix] using! hDeltaNorm
 
 /-- A first-order family with a genuinely first-order leading term has value
 `O(u)`.  This helper is what makes the nested level-3 product errors in
@@ -571,7 +571,7 @@ theorem computed_product_rectOpNorm2_le {m n p : Nat}
       rectOpNorm2_add_le _ _
     _ <= rectOpNorm2 A * rectOpNorm2 B + rectOpNorm2 Delta := by
       gcongr
-      simpa [rectMatMul, Matrix.mul_apply] using
+      simpa [rectMatMul, Matrix.mul_apply] using!
         rectOpNorm2_rectMatMul_le
           (A : Fin m -> Fin n -> Real) (B : Fin n -> Fin p -> Real)
 
@@ -601,25 +601,25 @@ theorem wyApplicationDelta_rectOpNorm2_le
     (DeltaU t * B t + What t * DeltaInner t + DeltaOuter t) (DeltaAdd t)
   have hDU' : rectOpNorm2 (DeltaU t * B t) <=
       rectOpNorm2 (DeltaU t) * rectOpNorm2 (B t) := by
-    simpa [rectMatMul, Matrix.mul_apply] using hDU
+    simpa [rectMatMul, Matrix.mul_apply] using! hDU
   have hInner' : rectOpNorm2 (What t * DeltaInner t) <=
       rectOpNorm2 (What t) * rectOpNorm2 (DeltaInner t) := by
-    simpa [rectMatMul, Matrix.mul_apply] using hInner
+    simpa [rectMatMul, Matrix.mul_apply] using! hInner
   have hAdd1' : rectOpNorm2 (DeltaU t * B t + What t * DeltaInner t) <=
       rectOpNorm2 (DeltaU t * B t) +
         rectOpNorm2 (What t * DeltaInner t) := by
-    simpa only [Matrix.add_apply] using hAdd1
+    simpa only [Matrix.add_apply] using! hAdd1
   have hAdd2' :
       rectOpNorm2 (DeltaU t * B t + What t * DeltaInner t + DeltaOuter t) <=
         rectOpNorm2 (DeltaU t * B t + What t * DeltaInner t) +
           rectOpNorm2 (DeltaOuter t) := by
-    simpa only [Matrix.add_apply] using hAdd2
+    simpa only [Matrix.add_apply] using! hAdd2
   have hAdd3' :
       rectOpNorm2 (DeltaU t * B t + What t * DeltaInner t +
           DeltaOuter t + DeltaAdd t) <=
         rectOpNorm2 (DeltaU t * B t + What t * DeltaInner t + DeltaOuter t) +
           rectOpNorm2 (DeltaAdd t) := by
-    simpa only [Matrix.add_apply] using hAdd3
+    simpa only [Matrix.add_apply] using! hAdd3
   simp only [wyApplicationDelta]
   nlinarith
 
@@ -674,7 +674,7 @@ theorem orthogonal_backward_rewrite {m p : Nat}
   have hright : U * U.transpose = (1 : Matrix (Fin m) (Fin m) Real) := by
     ext i j
     simpa [Matrix.mul_apply, IsOrthogonal, finiteTranspose, matTranspose,
-      idMatrix] using hU.right_inv i j
+      idMatrix] using! hU.right_inv i j
   rw [Matrix.mul_add, ← Matrix.mul_assoc, hright, Matrix.one_mul]
 
 /-- The conclusion of the relation, keeping its actual perturbation witness. -/

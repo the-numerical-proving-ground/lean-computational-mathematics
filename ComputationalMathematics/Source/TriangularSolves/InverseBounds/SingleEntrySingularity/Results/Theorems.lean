@@ -10,7 +10,7 @@
 
 import Mathlib.Data.Finset.Max
 import Mathlib.Data.Matrix.Basis
-import Mathlib.Data.Sign.Basic
+import Mathlib.Basic.Sign.Basic
 import Mathlib.LinearAlgebra.Matrix.ToLinearEquiv
 import Mathlib.Order.Interval.Finset.Fin
 import ComputationalMathematics.Algorithms.LU.GrowthFactor
@@ -347,16 +347,16 @@ theorem rankOne_singular_update_den_eq_zero (n : ℕ)
     by_cases hri : r = i
     · subst r
       have hr0 : matMulVec n A x i + alpha * x j = 0 := by
-        simpa [Matrix.mulVec, matMulVec, finiteBasisVec] using hr
+        simpa [Matrix.mulVec, matMulVec, finiteBasisVec] using! hr
       have hrow : matMulVec n A x i = -alpha * x j := by
         linarith
       simpa [finiteBasisVec] using hrow
     · have hr0 : matMulVec n A x r = 0 := by
-        simpa [Matrix.mulVec, matMulVec, finiteBasisVec, hri] using hr
+        simpa [Matrix.mulVec, matMulVec, finiteBasisVec, hri] using! hr
       simpa [finiteBasisVec, hri] using hr0
   have hprod : matMul n A_inv A = idMatrix n := by
     ext r c
-    simpa [matMul] using hLInv r c
+    simpa [matMul] using! hLInv r c
   have hxrepr : x = matMulVec n A_inv (fun r => -alpha * finiteBasisVec i r * x j) := by
     ext r
     calc

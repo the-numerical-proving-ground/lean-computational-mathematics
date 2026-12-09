@@ -186,7 +186,7 @@ theorem noGuard_mulSub_div_row_tight (fp : NoGuardFPModel) (m : ℕ)
     have h1 : gammaValid gfp 1 := gammaValid_mono gfp (by omega) hγ
     unfold gammaValid at h1
     simpa using h1
-  have hu : fp.u < 1 := by simpa [gfp, NoGuardFPModel.gammaProxy] using hu_gfp
+  have hu : fp.u < 1 := hgfp_u ▸ hu_gfp
   let a_vals : Fin m → ℝ := fun t => fp.fl_mul (a t) (x t)
   obtain ⟨α, β, hα_lt, hβ_lt, hfold_eq⟩ := noGuard_sub_fold_unroll fp m a_vals c
   have hα_bd : ∀ k, |α k| ≤ gfp.u := fun k => by

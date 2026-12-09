@@ -2,8 +2,8 @@ import Mathlib.Algebra.BigOperators.Group.Finset.Basic
 import Mathlib.Algebra.BigOperators.Ring.Finset
 import Mathlib.Algebra.Order.BigOperators.Group.Finset
 import Mathlib.Analysis.Asymptotics.Lemmas
-import Mathlib.Data.Real.Basic
-import Mathlib.Data.Real.Sqrt
+import Mathlib.Basic.Real.Basic
+import Mathlib.Analysis.Real.Sqrt
 import Mathlib.LinearAlgebra.Matrix.SchurComplement
 import Mathlib.Logic.Equiv.Fin.Basic
 import Mathlib.Tactic.Abel
@@ -233,6 +233,6 @@ theorem schur_kappa_bound_of_spd
     schur_kappa_bound_of_source_posDef_block
       A A11 A21 A22 hFull
       hA11_block hA12_block hA21_block hA22_block
-  simpa [S, nonsingInv] using hmain
+  simpa [S, nonsingInv] using! hmain
 
 end NumStability

@@ -511,7 +511,7 @@ private theorem hasSum_real_binomialSeries
     HasSum (fun k : ℕ => Ring.choose a k * x ^ k) ((1 + x) ^ a) := by
   have hs := (Real.one_add_rpow_hasFPowerSeriesOnBall_zero (a := a)).hasSum
     (show x ∈ Metric.eball (0 : ℝ) 1 by
-      simpa [enorm_eq_nnnorm, Real.norm_eq_abs] using hx)
+      simpa [enorm_eq_nnnorm, Real.norm_eq_abs] using! hx)
   simpa [binomialSeries, mul_comm] using hs
 
 private theorem ringChoose_succ_mul (a : ℝ) (k : ℕ) :

@@ -1,4 +1,4 @@
-import Mathlib.Data.Real.Basic
+import Mathlib.Basic.Real.Basic
 import ComputationalMathematics.Source.LinearSystemConditioning.Perturbation.BauerEquilibration.Part01
 import ComputationalMathematics.Source.LinearSystemConditioning.Perturbation.RectangularEquilibration.Part01
 import ComputationalMathematics.Source.LinearSystemConditioning.Perturbation.RectangularEquilibration.Part06
@@ -173,7 +173,7 @@ theorem wedin_projection_loewnerLe_id
     wedin_projectionComplement_finitePSD P hP hIdemP
   have hLe : finiteLoewnerLe P (idMatrix m) :=
     (finiteLoewnerLe_iff_sub_finitePSD P (idMatrix m)).mpr hPSD
-  simpa [idMatrix, finiteIdMatrix] using hLe
+  simpa [idMatrix, finiteIdMatrix] using! hLe
 /-- dependency:
     the companion-square compression `PQP` is Loewner-bounded by the identity. -/
 theorem wedin_projection_mul_swapped_mul_projection_loewnerLe_id
@@ -280,13 +280,13 @@ theorem wedin_toLin_spectralRadius_projection_mul_swapped_mul_projection_eq_swap
         realRectToCMatrix (rectMatMul P P) =
           realRectToCMatrix P := by
       rw [hIdemP]
-    simpa [Pc, realRectToCMatrix_rectMatMul] using hbase
+    simpa [Pc, realRectToCMatrix_rectMatMul] using! hbase
   have hQidemC : Qc * Qc = Qc := by
     have hbase :
         realRectToCMatrix (rectMatMul Q Q) =
           realRectToCMatrix Q := by
       rw [hIdemQ]
-    simpa [Qc, realRectToCMatrix_rectMatMul] using hbase
+    simpa [Qc, realRectToCMatrix_rectMatMul] using! hbase
   have hPQP :
       (show Matrix (Fin m) (Fin m) ℂ from
         realRectToCMatrix (rectMatMul (rectMatMul P Q) P)) =
@@ -507,7 +507,7 @@ theorem wedin_top_finiteHermitianEigenvalue_projectionDiff_sq_compression_eq_one
     have hxP_eig :
         rectMatMulVec MP xP = fun i => lambdaP * xP i := by
       have h := finiteMatVec_finiteHermitianEigenvector_eq MP hSymP aP
-      simpa [finiteMatVec, rectMatMulVec, MP, xP, lambdaP] using h
+      simpa [finiteMatVec, rectMatMulVec, MP, xP, lambdaP] using! h
     have hLambda_ne_zero : lambdaP ≠ 0 := by
       simp [hLambda_eq_one]
     have hxP_range :
@@ -624,7 +624,7 @@ theorem wedin_top_finiteHermitianEigenvalue_projectionDiff_sq_compression_swappe
     have hxQ_eig :
         rectMatMulVec MQ xQ = fun i => lambdaQ * xQ i := by
       have h := finiteMatVec_finiteHermitianEigenvector_eq MQ hSymQ aQ
-      simpa [finiteMatVec, rectMatMulVec, MQ, xQ, lambdaQ] using h
+      simpa [finiteMatVec, rectMatMulVec, MQ, xQ, lambdaQ] using! h
     have hLambda_ne_zero : lambdaQ ≠ 0 := by
       simp [hLambda_eq_one]
     have hxQ_range :
@@ -984,14 +984,14 @@ theorem wedin_top_finiteHermitianEigenvalue_projectionDiff_sq_compression_eq_swa
           simp [finiteVecNorm2Sq] at hnorm
         have hxP_eig : rectMatMulVec MP xP = fun i => lambdaP * xP i := by
           have h := finiteMatVec_finiteHermitianEigenvector_eq MP hSymP aP
-          simpa [finiteMatVec, rectMatMulVec, MP, xP, lambdaP] using h
+          simpa [finiteMatVec, rectMatMulVec, MP, xP, lambdaP] using! h
         obtain ⟨yQ, hyQ_ne, _hyQ_range, hyQ_eig⟩ :=
           wedin_exists_projection_swapped_range_projectionDiff_sq_compression_eigenvector_of_projection_range
             P Q hIdemP hIdemQ lambdaP xP
             (by simpa [MP] using hxP_eig) hxP_ne hP_zero hP_one
         have hyQ_eig_finite :
             finiteMatVec MQ yQ = fun i => lambdaP * yQ i := by
-          simpa [finiteMatVec, rectMatMulVec, MQ] using hyQ_eig
+          simpa [finiteMatVec, rectMatMulVec, MQ] using! hyQ_eig
         have hRangeQ :
             lambdaP ∈ Set.range (finiteHermitianEigenvalues MQ hSymQ) :=
           finiteHermitianEigenvalues_mem_range_of_finiteMatVec_eigenvector
@@ -1015,14 +1015,14 @@ theorem wedin_top_finiteHermitianEigenvalue_projectionDiff_sq_compression_eq_swa
           simp [finiteVecNorm2Sq] at hnorm
         have hxQ_eig : rectMatMulVec MQ xQ = fun i => lambdaQ * xQ i := by
           have h := finiteMatVec_finiteHermitianEigenvector_eq MQ hSymQ aQ
-          simpa [finiteMatVec, rectMatMulVec, MQ, xQ, lambdaQ] using h
+          simpa [finiteMatVec, rectMatMulVec, MQ, xQ, lambdaQ] using! h
         obtain ⟨yP, hyP_ne, _hyP_range, hyP_eig⟩ :=
           wedin_exists_projection_range_projectionDiff_sq_compression_eigenvector_of_projection_swapped_range
             P Q hIdemP hIdemQ lambdaQ xQ
             (by simpa [MQ] using hxQ_eig) hxQ_ne hQ_zero hQ_one
         have hyP_eig_finite :
             finiteMatVec MP yP = fun i => lambdaQ * yP i := by
-          simpa [finiteMatVec, rectMatMulVec, MP] using hyP_eig
+          simpa [finiteMatVec, rectMatMulVec, MP] using! hyP_eig
         have hRangeP :
             lambdaQ ∈ Set.range (finiteHermitianEigenvalues MP hSymP) :=
           finiteHermitianEigenvalues_mem_range_of_finiteMatVec_eigenvector

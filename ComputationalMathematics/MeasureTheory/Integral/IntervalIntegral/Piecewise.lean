@@ -22,7 +22,7 @@ theorem intervalIntegrable_piecewise {s : Set ℝ} [DecidablePred (· ∈ s)]
     (hf : IntervalIntegrable f volume a b) (hg : IntervalIntegrable g volume a b) :
     IntervalIntegrable (s.piecewise f g) volume a b := by
   rw [intervalIntegrable_iff]
-  exact Integrable.piecewise (s := s) (μ := volume.restrict (uIoc a b)) hs
+  exact Integrable.piecewise (s := s) (μ := volume.restrict (uIoc a b)) hs.nullMeasurableSet
     hf.def'.integrableOn hg.def'.integrableOn
 
 

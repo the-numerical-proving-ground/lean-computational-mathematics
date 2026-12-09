@@ -27,6 +27,7 @@ theorem standard_gaussian_linear_marginal : standard_gaussian_linear_marginal_co
   · congr 1
     apply NNReal.eq
     simp only [NNReal.coe_mk, NNReal.coe_sum, mul_one]
+    change ‖u‖ ^ 2 = ∑ i : Fin n, ((u i ^ 2).toNNReal : ℝ)
     rw [EuclideanSpace.norm_sq_eq]
     simp [Real.toNNReal_of_nonneg (sq_nonneg _), Real.norm_eq_abs, sq_abs]
 

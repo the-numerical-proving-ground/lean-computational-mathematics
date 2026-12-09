@@ -30,7 +30,7 @@ theorem linearCharacteristicEvolution_initial
     (initial : ℝ → κ → ℝ) (x : ℝ) :
     linearCharacteristicEvolution basis speeds initial x 0 = initial x := by
   classical
-  simpa only [linearCharacteristicEvolution, mul_zero, sub_zero]
+  simpa only [linearCharacteristicEvolution, mul_zero, sub_zero, Module.Basis.equivFun_apply]
     using basis.sum_repr (initial x)
 
 theorem linearRiemannSolution_eq_characteristicEvolution
@@ -63,8 +63,7 @@ theorem linearCharacteristicEvolution_isRectangleSolution
       (fun x => basis.equivFun (initial x) p) (speeds p) (basis p))
     (fun p => eigenmodeTravelingWave_isRectangleSolution coefficient _
       (hintegrable p) _ _ (heigen p))
-  simpa only [linearCharacteristicEvolution, eigenmodeTravelingWave,
-    travelingWave] using h
+  exact h
 
 /-- If every characteristic sample at a face lies in the appropriate
 constant state, the global characteristic evolution has the selected local

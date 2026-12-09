@@ -156,7 +156,7 @@ theorem sbm_spectral_gap :
           NumStability.hermitianOrderedEigenvalue hD e2 •
             NumStability.hermitianOrderedEigenbasis hD e2 := by
       have h := NumStability.hermitianOrderedEigenbasis_apply hD e2
-      simpa [n] using congrArg (EuclideanSpace.equiv (Fin n) ℝ) h
+      simpa [n] using! congrArg (EuclideanSpace.equiv (Fin n) ℝ) h
     have hcases := BalancedFinSBM.population_eigenvalue_cases hk θ hpq
       hb2raw heig2
     have htwo : NumStability.hermitianOrderedEigenvalue hD e2 =

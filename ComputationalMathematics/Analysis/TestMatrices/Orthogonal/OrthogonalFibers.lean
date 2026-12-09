@@ -281,7 +281,7 @@ noncomputable def stewartFirstSection (d : ℕ)
 
 theorem measurable_stewartFirstSignMatrix (d : ℕ) :
     Measurable (stewartFirstSignMatrix d) := by
-  refine measurable_pi_lambda _ fun i => measurable_pi_lambda _ fun j => ?_
+  refine Measurable.of_eval fun i => Measurable.of_eval fun j => ?_
   by_cases hij : i = j
   · subst j
     refine Fin.cases ?_ (fun _ => ?_) i
@@ -345,7 +345,7 @@ theorem stewartFirstSection_firstRow_of_ne_zero (d : ℕ)
     simp_rw [hred] at hj
     have hsym : H j 0 = H 0 j := by
       dsimp [H]
-      simpa [Matrix.transpose_apply] using
+      simpa [Matrix.transpose_apply] using!
         (congrFun (congrFun
           (householder_symmetric (d + 1)
             (householderVector (by omega : 0 < d + 1) x)

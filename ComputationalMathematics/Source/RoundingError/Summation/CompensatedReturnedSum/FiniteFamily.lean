@@ -1,5 +1,5 @@
 import Mathlib.Algebra.BigOperators.Fin
-import Mathlib.Data.Real.Basic
+import Mathlib.Basic.Real.Basic
 import Mathlib.Tactic.FieldSimp
 import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.NormNum
@@ -466,7 +466,6 @@ theorem KahanFiniteFamily_round_twoP_add_26 (k : Nat) :
   · constructor <;> norm_num
   · ring_nf
     rw [abs_neg]
-    congr 1
   · simp [FloatingPointFormat.evenMantissa, Nat.add_mod, Nat.mul_mod]
 
 /-- The compensation subtraction tie rounds to `2p`. -/
@@ -497,22 +496,22 @@ theorem KahanFiniteFamily_round_eightP_sub_4 (k : Nat) :
     (KahanFiniteFamilyFormat k).finiteRoundToEven
         (8 * KahanFiniteFamilyP k - 4) =
       8 * KahanFiniteFamilyP k := by
+  have hexp : ((k + 8 : ℕ) : ℤ) + 1 = ((k + 9 : ℕ) : ℤ) := by omega
   apply KahanFiniteFamily_boundaryTie_right_odd k
     (e := ((k + 8 : Nat) : Int))
     (left := 8 * KahanFiniteFamilyP k - 8)
     (right := 8 * KahanFiniteFamilyP k)
   · exact KahanFiniteFamily_exponentInRange_8 k
-  · convert KahanFiniteFamily_exponentInRange_9 k using 1
+  · simpa only [hexp] using KahanFiniteFamily_exponentInRange_9 k
   · rw [KahanFiniteFamily_maxNormalMantissa]
     exact (KahanFiniteFamily_normalizedValue_exp8_max k).symm
-  · rw [KahanFiniteFamily_minNormalMantissa]
-    convert (KahanFiniteFamily_normalizedValue_exp9_16_add k 0).symm using 1
-    norm_num
+  · rw [KahanFiniteFamily_minNormalMantissa, hexp]
+    simpa only [Nat.add_zero, Nat.cast_zero, mul_zero, add_zero] using
+      (KahanFiniteFamily_normalizedValue_exp9_16_add k 0).symm
   · nlinarith [KahanFiniteFamilyP_ge_32 k]
   · constructor <;> norm_num
   · ring_nf
     rw [abs_neg]
-    congr 1
   · rw [KahanFiniteFamily_maxNormalMantissa]
     unfold FloatingPointFormat.evenMantissa
     have hpow := KahanFiniteFamily_twoPow_pos k
@@ -539,7 +538,6 @@ theorem KahanFiniteFamily_round_tenP_add_24 (k : Nat) :
   · constructor <;> norm_num
   · ring_nf
     rw [abs_neg]
-    congr 1
   · unfold FloatingPointFormat.evenMantissa
     simp [Nat.add_mod, Nat.mul_mod]
 
@@ -770,8 +768,6 @@ theorem KahanFiniteFamily_rounding (k : Nat) :
       KahanReturnedCounterexampleS2]
     convert KahanFiniteFamily_round_twoP_add_2 k using 1
     ring_nf
-    simp [Nat.rawCast]
-    rfl
   · apply KahanFiniteFamily_finiteRoundToEvenOp_eq k
     · simp [BasicOp.exact,
         KahanReturnedCounterexampleX2]
@@ -805,8 +801,6 @@ theorem KahanFiniteFamily_rounding (k : Nat) :
       KahanReturnedCounterexampleS3]
     convert KahanFiniteFamily_round_eightP_add_8 k using 1
     ring_nf
-    simp [Nat.rawCast]
-    rfl
   · apply KahanFiniteFamily_finiteRoundToEvenOp_eq k
     · simp [BasicOp.exact,
         KahanReturnedCounterexampleY3]

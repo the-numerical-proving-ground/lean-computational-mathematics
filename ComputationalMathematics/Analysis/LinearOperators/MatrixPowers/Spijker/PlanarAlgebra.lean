@@ -356,7 +356,7 @@ lemma spijkerProjectedCurve_contDiff
   have hmul : ContDiff ℝ 1
       (fun t : ℝ => spijkerProjectionDirection θ * γ t) :=
     contDiff_const.mul hγ
-  simpa [spijkerProjectedCurve, spijkerRealProjection, Function.comp_def] using
+  simpa [spijkerProjectedCurve, spijkerRealProjection, Function.comp_def] using!
     Complex.reCLM.contDiff.comp hmul
 
 /-- Projection cannot increase distance from the origin. -/

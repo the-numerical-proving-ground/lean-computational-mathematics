@@ -6,7 +6,7 @@ import Mathlib.Analysis.Calculus.LocalExtr.Basic
 import Mathlib.Analysis.InnerProductSpace.NormPow
 import Mathlib.Analysis.SpecialFunctions.Sqrt
 import Mathlib.Data.Fintype.BigOperators
-import Mathlib.Data.Real.Basic
+import Mathlib.Basic.Real.Basic
 import Mathlib.Order.Fin.Basic
 import Mathlib.Tactic.FieldSimp
 import Mathlib.Tactic.Linarith
@@ -71,12 +71,12 @@ theorem gradient_two_eq_zero_of_fixed {n : ℕ} (hn : 0 < n)
         intro i _hi
         ring
       _ = γ := by
-        simpa [P, z, γ] using P.normEstimate x
+        simpa [P, z, γ] using! P.normEstimate x
   have hnormx : normalize2 hn x = x := normalize2_eq_self_of_unit hn x hx
   have hkkt : z = fun i => γ * normalize2 hn x i := by
     by_cases hz : z = 0
     · have hzero : vecNorm2 (0 : Fin n → ℝ) = 0 := by
-        simpa using (vecNorm2_zero (n := n))
+        simpa using! (vecNorm2_zero (n := n))
       have hγ : γ = 0 := by
         rw [hz, hzero] at hzgamma
         exact hzgamma.symm
@@ -87,7 +87,7 @@ theorem gradient_two_eq_zero_of_fixed {n : ℕ} (hn : 0 < n)
       have hrecover : z = fun i => vecNorm2 z * normalize2 hn z i := by
         funext i
         unfold normalize2
-        rw [if_neg hz]
+        rw [ite_eq_right hz]
         field_simp [hznorm]
       rw [hrecover, hzgamma, hfixed', hnormx]
   funext i

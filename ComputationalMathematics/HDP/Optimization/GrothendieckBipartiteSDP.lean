@@ -70,6 +70,7 @@ theorem bipartiteSemidefiniteValue_unitGram
   norm_num
   ring
 
+open scoped MatrixOrder in
 /-- Every feasible block SDP matrix is a Gram matrix of two unit-vector
 families in the Euclidean space indexed by the combined row and column set. -/
 theorem exists_bipartite_unit_families_gram_eq
@@ -80,7 +81,8 @@ theorem exists_bipartite_unit_families_gram_eq
         (∀ i, ‖X i‖ = 1) ∧ (∀ j, ‖Y j‖ = 1) ∧
           bipartiteUnitGram X Y = M := by
   classical
-  obtain ⟨B, hB⟩ := Matrix.posSemidef_iff_eq_conjTranspose_mul_self.mp hM.1
+  obtain ⟨B, hB⟩ := CStarAlgebra.nonneg_iff_eq_star_mul_self.mp hM.1.nonneg
+  rw [Matrix.star_eq_conjTranspose] at hB
   let v : Sum (Fin m) (Fin n) →
       EuclideanSpace ℝ (Sum (Fin m) (Fin n)) :=
     fun i => WithLp.toLp 2 (fun k => B k i)

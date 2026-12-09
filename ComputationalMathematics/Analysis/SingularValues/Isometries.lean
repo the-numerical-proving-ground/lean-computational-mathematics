@@ -88,7 +88,7 @@ theorem transpose_mul_self_eq_one_implies_projection_rank {m n : ℕ}
   have hPHerm : P.IsHermitian := by
     simp [P, Matrix.IsHermitian]
   have hPsymm : (Matrix.toEuclideanLin P).IsSymmetric :=
-    Matrix.isHermitian_iff_isSymmetric.mp hPHerm
+    Matrix.isSymmetric_toEuclideanLin_iff.mpr hPHerm
   refine ⟨⟨hPid,
     (LinearMap.IsIdempotentElem.isSymmetric_iff_isOrtho_range_ker hPid).mp hPsymm⟩, ?_⟩
   rw [Matrix.rank_self_mul_transpose]
@@ -106,7 +106,7 @@ theorem projection_rank_implies_transpose_mul_self_eq_one {m n : ℕ}
   have hPid : IsIdempotentElem (Matrix.toEuclideanLin P) := hP.1
   have hPmat : P * P = P := by
     apply Matrix.toEuclideanLin.injective
-    simpa only [Matrix.toLpLin_mul_same, Module.End.mul_eq_comp] using hPid
+    simpa only [Matrix.toLpLin_mul_same, IsIdempotentElem, Module.End.mul_eq_comp] using! hPid
   have hPidPlain : IsIdempotentElem P.mulVecLin := by
     rw [IsIdempotentElem, Module.End.mul_eq_comp,
       ← Matrix.mulVecLin_mul, hPmat]

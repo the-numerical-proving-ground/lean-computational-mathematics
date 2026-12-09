@@ -1,4 +1,4 @@
-import Mathlib.Data.Real.Basic
+import Mathlib.Basic.Real.Basic
 import ComputationalMathematics.Algorithms.LinearSystems.Underdetermined.MinimumNorm.Pseudoinverse.UnderdeterminedSpec
 import ComputationalMathematics.Algorithms.LinearSystems.Underdetermined.MinimumNorm.Specifications.UnderdeterminedSpec
 import ComputationalMathematics.Analysis.MatrixAlgebra
@@ -305,7 +305,7 @@ theorem RectMinNormSolution.exists_transpose_witness
   have hv_system : rectMatMulVec B (WithLp.ofLp v) = c := by
     have hz := congrArg WithLp.ofLp (hTvY.trans hTY)
     simpa [T, Tlin, BM, Matrix.toLpLin_apply,
-      Matrix.mulVec, dotProduct, rectMatMulVec] using hz
+      Matrix.mulVec, dotProduct, rectMatMulVec] using! hz
 
   have hmin : vecNorm2 y ≤ vecNorm2 (WithLp.ofLp v) :=
     h.min_norm (WithLp.ofLp v) hv_system
@@ -346,7 +346,7 @@ theorem RectMinNormSolution.exists_transpose_witness
     simpa [T, Tlin, LinearMap.adjoint_eq_toCLM_adjoint] using hz
   have hzfun := congrArg WithLp.ofLp hzlin
   simpa [Y, BM, Matrix.toLpLin_apply, Matrix.mulVec,
-    dotProduct, rectTransposeMulVec] using hzfun
+    dotProduct, rectTransposeMulVec] using! hzfun
 
 /--
     algebraic normal-equation identity `A (Aᵀ y) = (A Aᵀ) y`. -/

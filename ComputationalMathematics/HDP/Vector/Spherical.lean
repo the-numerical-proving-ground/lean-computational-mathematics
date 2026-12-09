@@ -3,6 +3,7 @@ import Mathlib.MeasureTheory.Measure.Haar.InnerProductSpace
 import Mathlib.Probability.ConditionalProbability
 import Mathlib.Probability.HasLaw
 import ComputationalMathematics.HDP.Vector.Isotropy
+import ComputationalMathematics.Analysis.Probability.MathlibCompatibility
 
 /-!
 # Spherical random-vector laws
@@ -100,8 +101,8 @@ theorem map_uniformUnitSphereMeasure_unitSphereMap {n : ℕ}
     (e : EuclideanSpace ℝ (Fin n) ≃ₗᵢ[ℝ] EuclideanSpace ℝ (Fin n)) :
     Measure.map (unitSphereMap e) (@uniformUnitSphereMeasure n) =
       uniformUnitSphereMeasure := by
-  simp only [uniformUnitSphereMeasure, ProbabilityTheory.cond,
-    Measure.restrict_univ, Measure.map_smul,
+  simp only [uniformUnitSphereMeasure, ProbabilityTheory.cond, Measure.restrict_univ]
+  rw [Measure.map_smul _ (measurable_unitSphereMap e).aemeasurable,
     map_volume_toSphere_unitSphereMap]
 
 /-- Integrals against normalized surface measure are unchanged by a
@@ -185,7 +186,7 @@ theorem integral_unitSphereCoordinate_mul_eq_zero {n : ℕ}
     (fun x ↦ unitSphereCoordinate i x * unitSphereCoordinate j x)
     (integrable_unitSphereCoordinate_mul i j).aestronglyMeasurable
   simp only [unitSphereMap, unitSphereCoordinate, coordinateSignFlip_apply,
-    if_pos, if_neg hij.symm, neg_mul, integral_neg] at hinv
+    ite_eq_left, ite_eq_right hij.symm, neg_mul, integral_neg] at hinv
   change (∫ x : Metric.sphere (0 : EuclideanSpace ℝ (Fin n)) 1,
     WithLp.ofLp (x : EuclideanSpace ℝ (Fin n)) i *
     WithLp.ofLp (x : EuclideanSpace ℝ (Fin n)) j
@@ -238,7 +239,7 @@ theorem integral_sq_unitSphereCoordinate {n : ℕ} (hn : 0 < n) (i : Fin n) :
         filter_upwards [] with x
         exact hsphere x
       _ = 1 := by simp
-  rw [integral_finset_sum Finset.univ] at hsum
+  rw [integral_finsetSum Finset.univ] at hsum
   · have heq :
         (∑ _k : Fin n,
           ∫ x : Metric.sphere (0 : EuclideanSpace ℝ (Fin n)) 1,
@@ -308,10 +309,10 @@ theorem not_iIndepFun_sphericalVectorMeasure {n : ℕ} (hn : 2 ≤ n) :
   have hU_nonempty (k : Fin n) : (U k).Nonempty := by
     let ek : Metric.sphere (0 : EuclideanSpace ℝ (Fin n)) 1 :=
       ⟨EuclideanSpace.single k 1, by
-        rw [Metric.mem_sphere, dist_zero_right, EuclideanSpace.norm_single]
+        rw [Metric.mem_sphere, dist_zero_right, PiLp.norm_single]
         norm_num⟩
     refine ⟨ek, ?_⟩
-    simp [U, unitSphereCoordinate, ek, EuclideanSpace.single_apply]
+    simp [U, unitSphereCoordinate, ek]
     norm_num
   letI : Measure.IsOpenPosMeasure (@uniformUnitSphereMeasure n) := by
     unfold uniformUnitSphereMeasure ProbabilityTheory.cond
@@ -462,7 +463,7 @@ theorem not_iIndepFun_of_hasSphericalLaw
   calc
     Measure.map (fun x : Fin n → ℝ => fun i => x i)
         (sphericalVectorMeasure n) = sphericalVectorMeasure n := by
-      convert Measure.map_id
+      exact Measure.map_id
     _ = Measure.map (fun ω i => X i ω) μ := hX.map_eq.symm
     _ = Measure.pi (fun i => Measure.map (X i) μ) := hprod
     _ = Measure.pi (fun i =>

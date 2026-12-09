@@ -44,7 +44,7 @@ theorem burgersFanShockContribution_eq_physical (left right : ℝ) :
     burgersPhysicalPlusFluctuation, burgersPhysicalInterfaceFlux,
     burgersSelectedInterfaceState, burgersRarefactionProfile]
   by_cases horder : left ≤ right
-  · simp only [if_pos horder]
+  · simp only [ite_eq_left horder]
     by_cases hl : 0 ≤ left
     · have hr : 0 ≤ right := hl.trans horder
       simp only [min_eq_left hl, min_eq_left hr, max_eq_right hl, max_eq_right hr,
@@ -60,12 +60,12 @@ theorem burgersFanShockContribution_eq_physical (left right : ℝ) :
         simp only [min_eq_right hl', min_eq_left hr', max_eq_left hl',
           max_eq_right hr', max_eq_right hl']
         constructor <;> trivial
-  · simp only [if_neg horder]
+  · simp only [ite_eq_right horder]
     by_cases hs : 0 < (left + right) / 2
-    · simp only [if_pos hs, min_eq_left hs.le, max_eq_right hs.le]
+    · simp only [ite_eq_left hs, min_eq_left hs.le, max_eq_right hs.le]
       constructor <;> ring
     · have hs' : (left + right) / 2 ≤ 0 := le_of_not_gt hs
-      simp only [if_neg hs, min_eq_right hs', max_eq_left hs']
+      simp only [ite_eq_right hs, min_eq_right hs', max_eq_left hs']
       constructor <;> ring
 
 /-- Source applies outside the strict transonic fan; supplies
@@ -85,9 +85,9 @@ theorem burgersPhysicalFluctuations_entropy_rule (left right : ℝ) :
     simp [horder, hsonic, min_eq_right hsonic.1.le, min_eq_left hsonic.2.le,
       max_eq_left hsonic.1.le, max_eq_right hsonic.2.le]
     ring
-  · simp only [if_neg hsonic]
+  · simp only [ite_eq_right hsonic]
     by_cases horder : left ≤ right
-    · simp only [if_pos horder]
+    · simp only [ite_eq_left horder]
       by_cases hl : 0 ≤ left
       · have hr : 0 ≤ right := hl.trans horder
         have hs : 0 ≤ (left + right) / 2 := by linarith

@@ -1,5 +1,5 @@
 import Mathlib.Data.List.TakeDrop
-import Mathlib.Data.Real.Basic
+import Mathlib.Basic.Real.Basic
 import Mathlib.Tactic
 import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.Ring
@@ -246,7 +246,8 @@ theorem fl_dividedDifferenceFiniteCoeffs_succ_exists_unwind_gamma3
                 (hden i.val hgt i.isLt) (hdenHat i.val hgt i.isLt) hγ) *
             fl_dividedDifferenceFiniteCoeffs fp nodes f n (k + 1) i =
             dividedDifferenceStep nodes (dividedDifferenceFinToNat prev)
-              k i.val := by simpa [prev] using hspec.2
+              k i.val := by
+                simpa only [prev, fl_dividedDifferenceFiniteCoeffs_succ] using hspec.2
         _ = dividedDifferenceLMatrixAction nodes n k prev i := by
           symm
           exact dividedDifferenceLMatrixAction_eq_step nodes prev i

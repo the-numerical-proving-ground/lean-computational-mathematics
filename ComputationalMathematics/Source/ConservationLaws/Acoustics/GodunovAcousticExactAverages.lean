@@ -154,7 +154,7 @@ theorem acousticCharacteristicField_solves
     have htravel := travelingWave_isLinearAdvectionSolutionAt
       soundSpeed x t
       ((hdiff 1 (x - soundSpeed * t)).hasDerivAt)
-    simpa [travelingWave] using htravel
+    simpa [travelingWave] using! htravel
 
 /-- For arbitrary locally integrable profiles, the same translated
 acoustic field is an exact rectangle conservation-law solution. This
@@ -296,13 +296,13 @@ theorem acousticAverage_coordinates
           hfield.1
       change MeasureTheory.Integrable
         (fun x => basis.equivFun (basis.equivFun.symm (coordinates x))) _ at hc
-      simpa only [LinearEquiv.apply_symm_apply] using hc
+      simpa only [LinearEquiv.apply_symm_apply] using! hc
     · have hc :=
         (basis.equivFun.toContinuousLinearEquiv.toContinuousLinearMap).integrable_comp
           hfield.2
       change MeasureTheory.Integrable
         (fun x => basis.equivFun (basis.equivFun.symm (coordinates x))) _ at hc
-      simpa only [LinearEquiv.apply_symm_apply] using hc
+      simpa only [LinearEquiv.apply_symm_apply] using! hc
   funext p
   fin_cases p
   · change oneDimensionalCellAverage coordinates

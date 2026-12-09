@@ -1,8 +1,8 @@
 import Mathlib.Algebra.BigOperators.Group.Finset.Basic
 import Mathlib.Algebra.Order.BigOperators.Group.Finset
 import Mathlib.Analysis.SpecialFunctions.Pow.Real
-import Mathlib.Data.Real.Basic
-import Mathlib.Data.Real.Sqrt
+import Mathlib.Basic.Real.Basic
+import Mathlib.Analysis.Real.Sqrt
 import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.Ring
 import ComputationalMathematics.Algorithms.LU.GaussianElimination
@@ -84,11 +84,11 @@ theorem oneByOne_step_factorization (m : ℕ) (A : Fin (m + 1) → Fin (m + 1) �
         (∑ k₂' : Fin m, D i.succ k₂'.succ * L j0.succ k₂'.succ))
         = A i0.succ j0.succ - A i0.succ 0 * A 0 j0.succ / A 0 0 := by
       rw [Finset.sum_eq_single i0]
-      · rw [hLtr i0 i0, if_pos rfl, one_mul, Finset.sum_eq_single j0]
-        · rw [hDtr i0 j0, hLtr j0 j0, if_pos rfl, mul_one]
-        · intro k _ hk; rw [hLtr j0 k, if_neg (Ne.symm hk), mul_zero]
+      · rw [hLtr i0 i0, ite_eq_left rfl, one_mul, Finset.sum_eq_single j0]
+        · rw [hDtr i0 j0, hLtr j0 j0, ite_eq_left rfl, mul_one]
+        · intro k _ hk; rw [hLtr j0 k, ite_eq_right (Ne.symm hk), mul_zero]
         · intro h; exact absurd (Finset.mem_univ j0) h
-      · intro i _ hi; rw [hLtr i0 i, if_neg (Ne.symm hi), zero_mul]
+      · intro i _ hi; rw [hLtr i0 i, ite_eq_right (Ne.symm hi), zero_mul]
       · intro h; exact absurd (Finset.mem_univ i0) h
     rw [hrsum, hLcol i0, hLcol j0, hsym j0]; field_simp; ring
 

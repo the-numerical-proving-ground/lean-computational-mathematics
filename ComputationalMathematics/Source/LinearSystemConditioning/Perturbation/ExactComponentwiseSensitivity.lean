@@ -5454,14 +5454,14 @@ theorem linearSystemIsLeftInverse_of_isRightInverse {n : ℕ}
       (Matrix.of A : Matrix (Fin n) (Fin n) ℝ) *
           (Matrix.of A_inv : Matrix (Fin n) (Fin n) ℝ) = 1 := by
     ext i j
-    simpa [Matrix.mul_apply, Matrix.of_apply, idMatrix] using hRight i j
+    simpa [Matrix.mul_apply, Matrix.of_apply, idMatrix] using! hRight i j
   have hmatLeft :
       (Matrix.of A_inv : Matrix (Fin n) (Fin n) ℝ) *
           (Matrix.of A : Matrix (Fin n) (Fin n) ℝ) = 1 :=
     (mul_eq_one_comm.mp hmatRight)
   intro i j
   have hij := congrArg (fun M : Matrix (Fin n) (Fin n) ℝ => M i j) hmatLeft
-  simpa [Matrix.mul_apply, Matrix.of_apply, idMatrix] using hij
+  simpa [Matrix.mul_apply, Matrix.of_apply, idMatrix] using! hij
 
 /-- The exact perturbed solution used for the nonlinear bridge:
 `x̂ = B(Ax + Δb)`, where `B` is the local inverse candidate for `A + ΔA`. -/
@@ -6018,7 +6018,7 @@ theorem componentwiseExactRadiusSet_value_le
     exactScalarRelativeChange n A B c x Δb / ε
         ≤ (ε * linearizedCond n A_inv E f c x +
             ε ^ 2 * C) / ε := by
-          exact div_le_div_of_nonneg_right (by simpa [B, C] using hfinite) hε
+          exact div_le_div_of_nonneg_right (by simpa [B, C] using! hfinite) hε
     _ = linearizedCond n A_inv E f c x + ε * C := by
           field_simp [hε_ne]
     _ ≤ linearizedCond n A_inv E f c x + rho * C :=
@@ -6508,7 +6508,7 @@ theorem normwiseExactRadiusSet_value_le
         ≤ (ε * normwiseLinearizedCond
               n A_inv E_norm f_norm c x +
             ε ^ 2 * C) / ε := by
-          exact div_le_div_of_nonneg_right (by simpa [B, C] using hfinite) hε
+          exact div_le_div_of_nonneg_right (by simpa [B, C] using! hfinite) hε
     _ = normwiseLinearizedCond n A_inv E_norm f_norm c x +
         ε * C := by
           field_simp [hε_ne]

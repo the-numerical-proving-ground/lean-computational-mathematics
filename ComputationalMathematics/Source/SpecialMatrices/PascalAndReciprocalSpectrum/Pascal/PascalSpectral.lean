@@ -127,7 +127,7 @@ theorem pascalMatrix_mulVec_smallestEigenvector (n : ℕ) :
         (pascalSmallestEigenvector n) =
       pascalSmallestEigenvalue n • pascalSmallestEigenvector n := by
   simpa [pascalSmallestEigenvector, pascalSmallestEigenvalue,
-    finiteMatVec, matMulVec] using
+    finiteMatVec, matMulVec] using!
     finiteMatVec_finiteHermitianEigenvector_eq
       (pascalMatrix (n + 1))
       (pascalMatrix_isSymmetricFiniteMatrix (n + 1))
@@ -172,11 +172,11 @@ theorem pascalMatrix_pascalInverseMatrix_isInverse (n : ℕ) :
   · intro i j
     have h := congrArg (fun M : RSqMat n => M i j)
       (signedGram_mul_pascalMatrix n)
-    simpa [pascalInverseMatrix, Matrix.mul_apply, idMatrix] using h
+    simpa [pascalInverseMatrix, Matrix.mul_apply, idMatrix] using! h
   · intro i j
     have h := congrArg (fun M : RSqMat n => M i j)
       (pascalMatrix_mul_signedGram n)
-    simpa [pascalInverseMatrix, Matrix.mul_apply, idMatrix] using h
+    simpa [pascalInverseMatrix, Matrix.mul_apply, idMatrix] using! h
 
 /-- The explicit Pascal inverse is symmetric. -/
 theorem pascalInverseMatrix_isSymmetricFiniteMatrix (n : ℕ) :
@@ -237,10 +237,10 @@ theorem pascalSignDiagonal_isOrthogonal (n : ℕ) :
   constructor <;> intro i j
   · have h := congrArg (fun M : RSqMat n => M i j)
       (pascalSignDiagonal_mul_self n)
-    simpa [Matrix.mul_apply] using h
+    simpa [Matrix.mul_apply] using! h
   · have h := congrArg (fun M : RSqMat n => M i j)
       (pascalSignDiagonal_mul_self n)
-    simpa [Matrix.mul_apply] using h
+    simpa [Matrix.mul_apply] using! h
 
 /-- Right multiplication by the alternating-sign diagonal preserves the
 exact operator 2-norm of the Pascal lower factor. -/

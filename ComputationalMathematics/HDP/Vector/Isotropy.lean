@@ -29,10 +29,10 @@ theorem isIsotropic_iff_integral_mul
   constructor
   · intro h i j
     have hij := congrFun (congrFun h i) j
-    simpa [NumStability.HDP.Vector.Covariance.secondMomentMatrix] using hij
+    simpa [NumStability.HDP.Vector.Covariance.secondMomentMatrix, Matrix.one_apply] using hij
   · intro h
     funext i j
-    simpa [NumStability.HDP.Vector.Covariance.secondMomentMatrix] using h i j
+    simpa [NumStability.HDP.Vector.Covariance.secondMomentMatrix, Matrix.one_apply] using h i j
 
 /-- Every coordinate of an isotropic vector has unit second moment. -/
 theorem integral_sq_coordinate

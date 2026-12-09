@@ -26,7 +26,7 @@ theorem adjacentFluxCFLGeometry : AdjacentFluxCFLGeometrySpecification := by
         (fun x t => scalarAdvectedField
           (rEAUniformReconstructionUniformReconstruction origin width old) speed x t)
         (fun state => speed * state) := by
-      simpa only [scalarAdvectedField, travelingWave, smul_eq_mul] using
+      simpa only [scalarAdvectedField, travelingWave, smul_eq_mul] using!
         travelingWave_isRectangleConservationLawSolution
           (rEAUniformReconstructionUniformReconstruction origin width old)
           (uniformReconstruction_intervalIntegrable origin width hw old) speed
@@ -76,7 +76,7 @@ theorem adjacentFluxCFLGeometry : AdjacentFluxCFLGeometrySpecification := by
     rw [hzeroFlux] at hz
     rw [hflux] at hs
     simp only [show ¬ i - 1 ≤ i - 2 by omega, show ¬ i ≤ i - 2 by omega,
-      if_false] at hs
+      ite_false] at hs
     linarith
 
 end NumStability

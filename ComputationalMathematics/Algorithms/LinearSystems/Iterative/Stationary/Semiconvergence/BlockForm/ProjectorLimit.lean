@@ -1,7 +1,7 @@
 import Mathlib.Algebra.BigOperators.Group.Finset.Basic
 import Mathlib.Algebra.Order.BigOperators.Group.Finset
 import Mathlib.Analysis.SpecificLimits.Basic
-import Mathlib.Data.Real.Basic
+import Mathlib.Basic.Real.Basic
 import ComputationalMathematics.Analysis.LinearOperators.MatrixPowers.JordanScaling.RealDiagonal
 import ComputationalMathematics.Analysis.MatrixAlgebra
 
@@ -32,14 +32,14 @@ theorem topProjector_apply_top {n r : ℕ} {k : Fin n} (hk : (k : ℕ) < r)
     (l : Fin n) : topProjector n r k l = if k = l then 1 else 0 := by
   unfold topProjector
   by_cases h : k = l
-  · rw [if_pos ⟨h, hk⟩, if_pos h]
-  · rw [if_neg (fun hc => h hc.1), if_neg h]
+  · rw [ite_eq_left ⟨h, hk⟩, ite_eq_left h]
+  · rw [ite_eq_right (fun hc => h hc.1), ite_eq_right h]
 
 /-- Bottom rows of `topProjector` vanish. -/
 theorem topProjector_apply_bottom {n r : ℕ} {k : Fin n} (hk : ¬(k : ℕ) < r)
     (l : Fin n) : topProjector n r k l = 0 := by
   unfold topProjector
-  exact if_neg (fun hc => hk hc.2)
+  exact ite_eq_right (fun hc => hk hc.2)
 
 /-- A matrix whose `k`-th row is an identity row reproduces the `k`-th row of
     any right factor.  Row-level workhorse for the block-form algebra of
@@ -80,7 +80,7 @@ theorem J_mul_topProjector (n r : ℕ) (J : Fin n → Fin n → ℝ)
       (fun k _ hk => by
         have hzero : topProjector n r k j = 0 := by
           unfold topProjector
-          exact if_neg (fun hc => hk hc.1)
+          exact ite_eq_right (fun hc => hk hc.1)
         rw [hzero, mul_zero])
       (fun h => absurd (Finset.mem_univ j) h)
   calc matMul n J (topProjector n r) i j
@@ -90,17 +90,17 @@ theorem J_mul_topProjector (n r : ℕ) (J : Fin n → Fin n → ℝ)
         by_cases hj : (j : ℕ) < r
         · have hTjj : topProjector n r j j = 1 := by
             unfold topProjector
-            exact if_pos ⟨rfl, hj⟩
+            exact ite_eq_left ⟨rfl, hj⟩
           rw [hTjj, mul_one]
           by_cases hi : (i : ℕ) < r
           · rw [hJtop i j hi, topProjector_apply_top hi j]
           · rw [hJcross i j hi hj, topProjector_apply_bottom hi j]
         · have hTjj : topProjector n r j j = 0 := by
             unfold topProjector
-            exact if_neg (fun hc => hj hc.2)
+            exact ite_eq_right (fun hc => hj hc.2)
           have hTij : topProjector n r i j = 0 := by
             unfold topProjector
-            exact if_neg
+            exact ite_eq_right
               (fun hc : i = j ∧ (i : ℕ) < r => hj (hc.1 ▸ hc.2))
           rw [hTjj, mul_zero, hTij]
 
@@ -442,7 +442,7 @@ theorem matPow_G_tendsto_oneEigenProjector (n r : ℕ)
       Filter.atTop
       (nhds (∑ k : Fin n,
         X i k * matMul n (topProjector n r) X_inv k j)) :=
-    tendsto_finset_sum _ (fun k _ => hterm k)
+    tendsto_finsetSum _ (fun k _ => hterm k)
   have hfun : (fun m => matPow n G m i j) =
       fun m => ∑ k : Fin n, X i k * matMul n (matPow n J m) X_inv k j :=
     funext hGm

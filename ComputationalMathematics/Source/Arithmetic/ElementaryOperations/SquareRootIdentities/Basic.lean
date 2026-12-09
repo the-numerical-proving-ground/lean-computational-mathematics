@@ -88,7 +88,6 @@ theorem roundedSqrtSquare_decimalOneDigitThreeExponent_sqrt_two_rounds_to_one :
     · have hmax : fmt.maxFiniteMagnitude = (90 : ℝ) := by
         norm_num [fmt, decimalOneDigitThreeExponentFormat,
           maxFiniteMagnitude, betaR]
-        rfl
       rw [hmax]
       linarith
   have hpolicy :

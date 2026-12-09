@@ -108,7 +108,10 @@ lemma setBernoulliFinsetExactEvent_probability
             intro e heE
             have heu : e ∈ u := hE (by simpa using heE)
             by_cases heT : e ∈ T <;>
-              simp [heT, heu, ENNReal.smul_def]
+              simp only [heT, heu, ite_true, ite_false, add_apply,
+                Measure.coe_nnreal_smul_apply, Measure.dirac_apply, Set.indicator,
+                Set.mem_singleton_iff, true_ne_false, false_ne_true, Pi.one_apply, mul_one, mul_zero,
+                add_zero, zero_add]
       _ = (unitInterval.toNNReal p : ℝ≥0∞) ^ T.card *
           (unitInterval.toNNReal (unitInterval.symm p) : ℝ≥0∞) ^
             (E.card - T.card) :=
@@ -161,9 +164,9 @@ lemma measurableSet_graphEdgesExactFinsetEvent {V : Type*}
           fun hmemT => False.elim (heT hmemT)⟩]
   exact E.measurableSet_biInter fun e _he => by
     by_cases heT : e ∈ T
-    · simpa only [heT, if_true] using
+    · simpa only [heT, if_true] using!
         (measurableSet_mem e).preimage SimpleGraph.measurable_edgeSet
-    · simpa only [heT, if_false] using
+    · simpa only [heT, if_false] using!
         ((measurableSet_mem e).preimage SimpleGraph.measurable_edgeSet).compl
 
 lemma graphStarExactEvent_eq_graphEdgesExactFinsetEvent

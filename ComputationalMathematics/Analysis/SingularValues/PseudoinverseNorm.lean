@@ -235,7 +235,7 @@ private theorem rangeProjection_rectOpNorm2Le_one
     simpa [finiteMatMul, rectMatMul] using congrFun (congrFun hIdemEq i) j
   have h := finiteVecNorm2_finiteMatVec_le_of_symmetric_idempotent
     (rectMatMul A Aplus) hMP.range_projection_symmetric hIdem x
-  simpa [finiteVecNorm2_fin, finiteMatVec, rectMatMulVec] using h
+  simpa [finiteVecNorm2_fin, finiteMatVec, rectMatMulVec] using! h
 private theorem rangeProjection_complex_action_le
     {m n : ℕ} (A : Fin m → Fin n → ℝ) (Aplus : Fin n → Fin m → ℝ)
     (hMP : RectMoorePenrosePseudoinverse m n A Aplus)

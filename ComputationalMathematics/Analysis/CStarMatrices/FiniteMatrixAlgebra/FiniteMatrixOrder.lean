@@ -29,13 +29,12 @@ theorem cstarMatrix_nonneg_of_matrix_posSemidef
     {M : CStarMatrix ι ι ℂ}
     (hM : Matrix.PosSemidef (CStarMatrix.ofMatrix.symm M : Matrix ι ι ℂ)) :
     0 ≤ M := by
-  set_option linter.deprecated false in
-  rw [Matrix.posSemidef_iff_eq_conjTranspose_mul_self] at hM
-  rcases hM with ⟨B, hB⟩
+  obtain ⟨B, hB⟩ := CStarAlgebra.nonneg_iff_eq_star_mul_self.mp hM.nonneg
+  rw [Matrix.star_eq_conjTranspose] at hB
   let C : CStarMatrix ι ι ℂ := CStarMatrix.ofMatrix B
   have h_eq : M = star C * C := by
     apply CStarMatrix.ofMatrix.symm.injective
-    simpa [C, CStarMatrix.mul_apply, CStarMatrix.conjTranspose_apply] using hB
+    exact hB
   rw [h_eq, StarOrderedRing.nonneg_iff]
   exact AddSubmonoid.subset_closure ⟨C, rfl⟩
 
@@ -50,7 +49,7 @@ theorem cstarMatrix_le_of_matrix_le
   have hpsd :
       Matrix.PosSemidef (CStarMatrix.ofMatrix.symm (B - A) : Matrix ι ι ℂ) := by
     have hmat := Matrix.le_iff.mp hAB
-    simpa using hmat
+    exact hmat
   have hnon : 0 ≤ B - A := cstarMatrix_nonneg_of_matrix_posSemidef hpsd
   exact sub_nonneg.mp hnon
 

@@ -4,7 +4,7 @@ SPDX-License-Identifier: MIT
 
 import ComputationalMathematics.Analysis.PartialDifferentialEquations.Diffusion.WholeLineWeightedDiffusion
 import Mathlib.Topology.MetricSpace.Lipschitz
-import Mathlib.Data.Real.Sqrt
+import Mathlib.Analysis.Real.Sqrt
 
 /-!
 # Whole-line Crank–Nicolson evolution on finite-energy arrays
@@ -103,7 +103,7 @@ theorem evolution_step (steps : ℕ) (before : lp (fun _ : ℤ => ℝ) 2) :
 
 /-- Every iterate has the same unit Lipschitz bound. -/
 theorem evolution_lipschitz (steps : ℕ) : LipschitzWith 1 (grid.evolution steps) := by
-  simpa only [one_pow] using grid.update_lipschitz.iterate steps
+  simpa only [one_pow] using! grid.update_lipschitz.iterate steps
 
 /-- Perturbations remain bounded by their initial ℓ² norm at every step count. -/
 theorem evolution_norm_sub_le (steps : ℕ) (before₁ before₂ : lp (fun _ : ℤ => ℝ) 2) :

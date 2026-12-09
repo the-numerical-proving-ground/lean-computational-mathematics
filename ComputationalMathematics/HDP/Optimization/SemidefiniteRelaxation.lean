@@ -44,6 +44,7 @@ theorem semidefiniteQuadraticValue_unitVectorGram {n : ℕ}
     semidefiniteQuadraticValue A (unitVectorGram X) = vectorQuadraticValue A X :=
   rfl
 
+open scoped MatrixOrder in
 /-- Every real positive-semidefinite matrix with unit diagonal is the Gram
 matrix of unit vectors in the matching Euclidean dimension, including the
 empty family in dimension zero. -/
@@ -58,8 +59,8 @@ theorem exists_unitVectorFamily_gram_eq {n : ℕ}
       ext i
       exact Fin.elim0 i
   | succ n =>
-      obtain ⟨B, hB⟩ :=
-        Matrix.posSemidef_iff_eq_conjTranspose_mul_self.mp hM.1
+      obtain ⟨B, hB⟩ := CStarAlgebra.nonneg_iff_eq_star_mul_self.mp hM.1.nonneg
+      rw [Matrix.star_eq_conjTranspose] at hB
       let v : Fin (n + 1) → EuclideanSpace ℝ (Fin (n + 1)) :=
         fun i ↦ WithLp.toLp 2 (fun k ↦ B k i)
       have hgram : Matrix.gram ℝ v = M := by

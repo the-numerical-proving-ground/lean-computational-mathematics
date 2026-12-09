@@ -1,4 +1,4 @@
-import Mathlib.Data.Real.Basic
+import Mathlib.Basic.Real.Basic
 import Mathlib.Algebra.BigOperators.Group.Finset.Basic
 import Mathlib.Algebra.Order.BigOperators.Group.Finset
 import Mathlib.Algebra.Order.BigOperators.Ring.Finset
@@ -567,8 +567,8 @@ private lemma forwardSub_row_tight (fp : FPModel) (n : ℕ)
           fl_forwardSub fp n L b ⟨t.val, hbound t⟩ * Q
       have hφ_eq : φ ⟨t.val, hbound t⟩ = η_vals t := by
         simp only [φ]
-        rw [dif_neg (by omega : ¬(t.val = i.val)),
-            dif_pos (by omega : t.val < i.val)]
+        rw [dite_eq_right (by omega : ¬(t.val = i.val)),
+            dite_eq_left (by omega : t.val < i.val)]
       rw [hφ_eq]; ring
 
 -- ============================================================

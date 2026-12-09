@@ -46,10 +46,10 @@ theorem uniformReconstruction_tendsto_right_at
   change Tendsto _ _ (𝓝 (if z = uniformInterface origin width k
     then old (k + 1) else old k))
   by_cases hface : z = uniformInterface origin width k
-  · rw [if_pos hface]
+  · rw [ite_eq_left hface]
     simpa only [← hface] using
       uniformReconstruction_tendsto_right origin width hwidth old k
-  · rw [if_neg hface]
+  · rw [ite_eq_right hface]
     have hnone : ∀ j : ℤ, z ≠ uniformInterface origin width j := by
       intro j hj
       have hk : k = j := by
@@ -108,7 +108,7 @@ theorem linearUniformEvolution_tendsto_left_at
       (fun j => basis.equivFun (old j) p) (z - speeds p * time)).comp
       (tendsto_sub_nhdsLT z (speeds p * time))).smul_const (basis p)
   simpa only [linearCharacteristicEvolution] using
-    tendsto_finset_sum Finset.univ (fun p _ => hmode p)
+    tendsto_finsetSum Finset.univ (fun p _ => hmode p)
 
 /-- The right trace of the actual field adds exactly the sum of all actual
 modal waves whose translated interfaces coincide at the selected point. -/
@@ -134,7 +134,7 @@ theorem linearUniformEvolution_tendsto_right_at
     exact ((uniformReconstruction_tendsto_right_at origin width hwidth
       (fun j => basis.equivFun (old j) p) (z - speeds p * time)).comp
       (tendsto_sub_nhdsGT z (speeds p * time))).smul_const (basis p)
-  have hsum := tendsto_finset_sum Finset.univ (fun p _ => hmode p)
+  have hsum := tendsto_finsetSum Finset.univ (fun p _ => hmode p)
   have hvalue : (∑ p, rightValue p • basis p) =
       linearCharacteristicEvolution basis speeds
         (rEAUniformReconstructionUniformReconstruction origin width old) z time +
@@ -150,7 +150,7 @@ theorem linearUniformEvolution_tendsto_right_at
     by_cases hfront : z = uniformInterface origin width (index p) + speeds p * time
     · have hfoot : z - speeds p * time =
           uniformInterface origin width (index p) := by linarith
-      simp only [if_pos hfront, if_pos hfoot, riemannWave,
+      simp only [ite_eq_left hfront, ite_eq_left hfoot, riemannWave,
         waveStrength, characteristicCoordinatesCharacteristicVariables,
         characteristicCoordinates]
       module
@@ -159,7 +159,7 @@ theorem linearUniformEvolution_tendsto_right_at
         intro heq
         apply hfront
         linarith
-      simp only [if_neg hfront, if_neg hfoot, add_zero]
+      simp only [ite_eq_right hfront, ite_eq_right hfoot, add_zero]
   rw [hvalue] at hsum
   simpa only [linearCharacteristicEvolution] using hsum
 

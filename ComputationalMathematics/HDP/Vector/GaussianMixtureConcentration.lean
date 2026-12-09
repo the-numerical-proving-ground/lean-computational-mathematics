@@ -29,7 +29,7 @@ theorem latentNoise_isStandardNormal (n : ℕ) :
       (latentNoiseObservationMeasure n)
       (fun j (z : ℝ × (Fin n → ℝ)) ↦ z.2 j) := by
   unfold NumStability.HDP.Vector.Gaussian.IsStandardNormal
-  simpa using
+  simpa using!
     (MeasureTheory.measurePreserving_snd
       (μ := rademacherPMF.toMeasure)
       (ν := NumStability.standardGaussianVectorMeasure n)).hasLaw
@@ -50,7 +50,7 @@ theorem mixtureMap_coordinate_memLp_two {n : ℕ} (mean : Fin n → ℝ)
   have hNoise : MemLp (fun z : ℝ × (Fin n → ℝ) ↦ z.2 j) 2
       (latentNoiseObservationMeasure n) :=
     hNoiseLaw.hasGaussianLaw.memLp_two
-  simpa [mixtureMap] using (hSign.mul_const (mean j)).add hNoise
+  simpa [mixtureMap] using! (hSign.mul_const (mean j)).add hNoise
 
 /-- Every coordinate of every row in the canonical product sample is square
 integrable. -/

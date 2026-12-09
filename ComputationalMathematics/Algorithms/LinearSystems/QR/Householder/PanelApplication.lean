@@ -2383,10 +2383,10 @@ theorem fl_householderStoredPanelStep_column_componentwise_error_bound
           householderCompactComponentBudget_nonneg fp m v β (fun a => A a j) hm i
         simpa [fl_householderStoredPanelStep, hprev, hpiv, hbelow, hzero]
           using hbudget_nonneg
-      · simpa [fl_householderStoredPanelStep, hprev, hpiv, hbelow] using
+      · simpa [fl_householderStoredPanelStep, hprev, hpiv, hbelow] using!
           fl_householderApplyCompact_componentwise_error_bound
             fp m v β (fun a => A a j) hm i
-    · simpa [fl_householderStoredPanelStep, hprev, hpiv] using
+    · simpa [fl_householderStoredPanelStep, hprev, hpiv] using!
         fl_householderApplyCompact_componentwise_error_bound
           fp m v β (fun a => A a j) hm i
 

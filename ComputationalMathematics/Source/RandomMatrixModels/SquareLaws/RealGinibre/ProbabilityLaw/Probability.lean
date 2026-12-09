@@ -95,7 +95,7 @@ theorem hasPositiveDominantEigenvalue_of_strictlyPositive
   have hcharpoly_complex :
       (show Matrix (Fin n) (Fin n) ℂ from realRectToCMatrix A).charpoly =
         (Matrix.charpoly A).map Complex.ofRealHom := by
-    simpa [realRectToCMatrix, RingHom.mapMatrix_apply] using
+    simpa [realRectToCMatrix, RingHom.mapMatrix_apply] using!
       Matrix.charpoly_map (Matrix.of A : Matrix (Fin n) (Fin n) ℝ)
         Complex.ofRealHom
   have hwroot :

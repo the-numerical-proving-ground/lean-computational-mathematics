@@ -1,6 +1,6 @@
 -- Algorithms/OuterProduct.lean
 
-import Mathlib.Data.Real.Basic
+import Mathlib.Basic.Real.Basic
 import Mathlib.Tactic.FinCases
 import Mathlib.Tactic.Ring
 import Mathlib.Tactic.Linarith
@@ -122,7 +122,6 @@ theorem outerProductCounterexampleMatrix_not_rank_one :
   have hdet := rankOne_outerProduct2x2_det_zero a b
   rw [← h 0 0, ← h 1 1, ← h 0 1, ← h 1 0] at hdet
   norm_num [outerProductCounterexampleMatrix] at hdet
-  exact (by norm_num : (4 : ℝ) ≠ 0) hdet
 
 /-- A valid abstract floating-point model that rounds only the product
 `2 * 2` upward by a relative error of `1`. -/

@@ -1,4 +1,4 @@
-import Mathlib.Data.Real.Basic
+import Mathlib.Basic.Real.Basic
 import Mathlib.Tactic
 import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.Ring
@@ -346,7 +346,7 @@ theorem newtonEvaluation_data_rounding_error_componentwise_sharp
     intro j
     by_cases hfj : f j = 0
     · simp [delta, hfj, hu]
-    · simp only [delta, if_neg hfj, abs_div]
+    · simp only [delta, ite_eq_right hfj, abs_div]
       apply (div_le_iff₀ (abs_pos.mpr hfj)).2
       simpa [fColumn] using hDeltaF j (0 : Fin 1)
   have hrelative : ∀ j, f j * (1 + delta j) = f j + DeltaF j (0 : Fin 1) := by
@@ -357,7 +357,7 @@ theorem newtonEvaluation_data_rounding_error_componentwise_sharp
         simp [fColumn, hfj] at hbound
         exact hbound
       simp [delta, hfj, hDeltaZero]
-    · simp only [delta, if_neg hfj]
+    · simp only [delta, ite_eq_right hfj]
       field_simp [hfj]
   refine ⟨delta, hdelta, ?_⟩
   simpa only [fColumn, hrelative] using hsharp
@@ -399,7 +399,7 @@ theorem newtonEvaluation_abs_LMatrix_entry
         (-1 : ℝ) ^ (j.val) := by
   by_cases hi : i.val ≤ k
   · -- diagonal copy row
-    simp only [dividedDifferenceLMatrix, hi, dif_pos]
+    simp only [dividedDifferenceLMatrix, hi, dite_eq_left]
     by_cases hji : j = i
     · subst hji
       simp [newtonEvaluation_neg_one_sq]
@@ -420,16 +420,16 @@ theorem newtonEvaluation_abs_LMatrix_entry
     have hjine : j = i → j ≠ dividedDifferenceFinPred i := by
       intro h; rw [h]; exact hne
     have hpredval : (dividedDifferenceFinPred i).val = i.val - 1 := rfl
-    simp only [dividedDifferenceLMatrix, hi, dif_neg, not_false_iff]
+    simp only [dividedDifferenceLMatrix, hi, dite_eq_right, not_false_iff]
     by_cases hji : j = i
-    · rw [if_pos hji, if_neg (hjine hji), add_zero, hji,
+    · rw [ite_eq_left hji, ite_eq_right (hjine hji), add_zero, hji,
         abs_of_pos hden_inv_pos, newtonEvaluation_conj_self]
     · by_cases hjp : j = dividedDifferenceFinPred i
-      · rw [if_neg hji, if_pos hjp, zero_add, abs_neg,
+      · rw [ite_eq_right hji, ite_eq_left hjp, zero_add, abs_neg,
           abs_of_pos hden_inv_pos, hjp, hpredval,
           newtonEvaluation_conj_pred i.val hi1]
         ring
-      · rw [if_neg hji, if_neg hjp]
+      · rw [ite_eq_right hji, ite_eq_right hjp]
         simp
 
 /-- No-cancellation identity for one factor, on vectors: applying `|L_k|`

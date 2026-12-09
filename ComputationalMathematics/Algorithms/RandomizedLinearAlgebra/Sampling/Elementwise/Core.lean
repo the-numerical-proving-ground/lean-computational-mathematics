@@ -1,6 +1,6 @@
 import Mathlib.Algebra.BigOperators.Group.Finset.Basic
 import Mathlib.Algebra.Order.BigOperators.Group.Finset
-import Mathlib.Data.Real.Basic
+import Mathlib.Basic.Real.Basic
 import Mathlib.Tactic.FieldSimp
 import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.Ring
@@ -812,11 +812,11 @@ theorem fl_elementwiseTraceSketchWithProb_eq_repeat_of_hitCount
       by_cases hlast : sampleHits samples (Fin.last steps) i j
       · have hcount := hitCount_succ_last_of_hit samples i j hlast
         change hitCount samples i j = hitCount samplePrefix i j + 1 at hcount
-        rw [hfold, if_pos hlast, ih_prefix, hcount]
+        rw [hfold, ite_eq_left hlast, ih_prefix, hcount]
         rw [fl_repeatElementwiseUpdateEntryWithProb_succ]
       · have hcount := hitCount_succ_last_of_not_hit samples i j hlast
         change hitCount samples i j = hitCount samplePrefix i j at hcount
-        rw [hfold, if_neg hlast, ih_prefix, hcount]
+        rw [hfold, ite_eq_right hlast, ih_prefix, hcount]
 
 /-- Accumulated forward-error bound for `q` floating-point updates to one fixed
     sampled entry when the rescaling probability is the supplied exact value
@@ -1030,11 +1030,11 @@ theorem fl_elementwiseTraceSketch_eq_repeat_of_hitCount (fp : FPModel)
       by_cases hlast : sampleHits samples (Fin.last steps) i j
       · have hcount := hitCount_succ_last_of_hit samples i j hlast
         change hitCount samples i j = hitCount samplePrefix i j + 1 at hcount
-        rw [hfold, if_pos hlast, ih_prefix, hcount]
+        rw [hfold, ite_eq_left hlast, ih_prefix, hcount]
         rw [fl_repeatElementwiseUpdateEntry_succ]
       · have hcount := hitCount_succ_last_of_not_hit samples i j hlast
         change hitCount samples i j = hitCount samplePrefix i j at hcount
-        rw [hfold, if_neg hlast, ih_prefix, hcount]
+        rw [hfold, ite_eq_right hlast, ih_prefix, hcount]
 
 /-- If a zero-initialized trace never hits an entry, the floating-point value
     of that entry remains exactly zero because all non-hit steps are no-ops. -/

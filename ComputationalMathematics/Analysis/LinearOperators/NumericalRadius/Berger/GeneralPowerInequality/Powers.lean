@@ -5,7 +5,7 @@ import Mathlib.Analysis.Complex.Polynomial.Basic
 import Mathlib.Analysis.InnerProductSpace.LinearMap
 import Mathlib.Analysis.InnerProductSpace.Rayleigh
 import Mathlib.Analysis.SpecialFunctions.Complex.Circle
-import Mathlib.Data.Real.Pointwise
+import Mathlib.Basic.Real.Pointwise
 import Mathlib.FieldTheory.IsAlgClosed.Basic
 import Mathlib.RingTheory.RootsOfUnity.Complex
 import ComputationalMathematics.Analysis.LinearOperators.NumericalRadius.Berger.PowerTwo
@@ -127,7 +127,7 @@ private theorem bergerGeneral_sum_p (T : 𝔼 →L[ℂ] 𝔼) (x : 𝔼) (k : �
         rw [hlk1]; simp
       rw [hgeom, mul_zero, zero_smul]
   rw [Finset.sum_congr rfl hcoef, Finset.sum_ite_eq' (range k) 0 (fun _ => (k : ℂ) • x),
-    if_pos (mem_range.mpr hk)]
+    ite_eq_left (mem_range.mpr hk)]
 
 /-- **`(c • T)^k = c^k • T^k`** at the level of continuous linear operators.  The
 `ℂ`-scalar action on the composition monoid is not literally the algebra `smul`

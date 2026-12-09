@@ -143,7 +143,7 @@ noncomputable def hessenbergSubdiagPerturbationFactors {n : ℕ}
         (1 + hessenbergSubdiagPerturbationFactors eps1 eps2 eps3 i r)) =
       (1 + eps1 i) * (1 + eps2 i) * (1 + eps3 i) := by
   rw [Fin.prod_univ_three]
-  simp [hessenbergSubdiagPerturbationFactors]
+  rfl
 
 /-- The entrywise nearby-matrix construction preserves the upper-Hessenberg
 zero pattern. -/
@@ -210,8 +210,10 @@ theorem hessenbergEntrywisePerturbation_subdiag_signedRelErrorWitness_exists
   let δ : Fin 3 → ℝ := hessenbergSubdiagPerturbationFactors eps1 eps2 eps3 i
   have hδ : ∀ r : Fin 3, |δ r| ≤ fp.u := by
     intro r
-    fin_cases r <;> simp [δ, hessenbergSubdiagPerturbationFactors,
-      heps1 i, heps2 i, heps3 i]
+    fin_cases r
+    · exact heps1 i
+    · exact heps2 i
+    · exact heps3 i
   rcases prod_error_bound fp 3 δ hδ hgamma with ⟨theta, htheta, hprod⟩
   refine ⟨theta, htheta, ?_⟩
   rw [hessenbergEntrywisePerturbation_subdiag n A eps1 eps2 eps3 hij]
@@ -739,10 +741,11 @@ theorem hessenberg4NoPivotStage3_eq_endpoint
       hessenberg4NoPivotSuper23, hessenberg4NoPivotDiag3,
       h20, h30, h31, hcancel0] <;>
     try ring_nf
-  · simpa only [Nat.cast_one, mul_one] using hcancel1_expanded
+  · simpa only [Nat.rawCast, Nat.cast_one, mul_one] using! hcancel1_expanded
   · right
-    simpa only [Nat.cast_one, mul_one] using hcancel1_expanded
-  · simpa only [Nat.cast_one, mul_one] using hcancel2_expanded
+    simpa only [Nat.rawCast, Nat.cast_one, mul_one] using! hcancel1_expanded
+  · simp only [Nat.rawCast, Nat.cast_one, mul_one] at hcancel2_expanded
+    linear_combination hcancel2_expanded
 
 /-- For a generic 4-by-4 upper-Hessenberg no-pivot elimination path with
 nonzero pivots, the symbolic endpoint has the same determinant as the source

@@ -1267,15 +1267,15 @@ theorem sylvesterTwoColumnBlockCoeff_mulVec_eq_zero_quadratic (m n : Nat)
     funext i
     have hi := congrFun hz (Sum.inl i)
     have hi' : Matrix.mulVec P u i + (-(T q p)) * v i = 0 := by
-      simpa [sylvesterTwoColumnBlockCoeff, P, Q, u, v,
-        Matrix.fromBlocks_mulVec, Matrix.smul_mulVec, Matrix.one_mulVec] using hi
+      simpa [sylvesterTwoColumnBlockCoeff, Function.comp_def, P, Q, u, v,
+        Matrix.fromBlocks_mulVec, Matrix.neg_mulVec, Matrix.smul_mulVec, Matrix.one_mulVec] using hi
     linarith
   have hQ : Matrix.mulVec Q v = fun i : Fin m => T p q * u i := by
     funext i
     have hi := congrFun hz (Sum.inr i)
     have hi' : Matrix.mulVec Q v i + (-(T p q)) * u i = 0 := by
-      simpa [sylvesterTwoColumnBlockCoeff, P, Q, u, v,
-        Matrix.fromBlocks_mulVec, Matrix.smul_mulVec, Matrix.one_mulVec,
+      simpa [sylvesterTwoColumnBlockCoeff, Function.comp_def, P, Q, u, v,
+        Matrix.fromBlocks_mulVec, Matrix.neg_mulVec, Matrix.smul_mulVec, Matrix.one_mulVec,
         add_comm, add_left_comm, add_assoc] using hi
     linarith
   constructor
@@ -1283,7 +1283,7 @@ theorem sylvesterTwoColumnBlockCoeff_mulVec_eq_zero_quadratic (m n : Nat)
     funext i
     have hsmul : Matrix.mulVec Q (fun i : Fin m => T q p * v i) =
         fun i : Fin m => T q p * Matrix.mulVec Q v i := by
-      simpa using Matrix.mulVec_smul Q (T q p) v
+      simpa using! Matrix.mulVec_smul Q (T q p) v
     calc
       Matrix.mulVec (sylvesterTwoColumnBlockFirstQuadraticCoeff m n A T p q) u i =
           Matrix.mulVec Q (Matrix.mulVec P u) i - (T q p * T p q) * u i := by
@@ -1298,7 +1298,7 @@ theorem sylvesterTwoColumnBlockCoeff_mulVec_eq_zero_quadratic (m n : Nat)
     funext i
     have hsmul : Matrix.mulVec P (fun i : Fin m => T p q * u i) =
         fun i : Fin m => T p q * Matrix.mulVec P u i := by
-      simpa using Matrix.mulVec_smul P (T p q) u
+      simpa using! Matrix.mulVec_smul P (T p q) u
     calc
       Matrix.mulVec (sylvesterTwoColumnBlockSecondQuadraticCoeff m n A T p q) v i =
           Matrix.mulVec P (Matrix.mulVec Q v) i - (T p q * T q p) * v i := by
@@ -4126,7 +4126,7 @@ theorem sylvesterTwoColumnBlockCoeff_mulVec_sumElim_eq_zero_iff_coupled_block_ac
           Matrix.mulVec (sylvesterTriangularShiftedCoeff m A (T p p)) u i +
               (-(T q p)) * v i = 0 := by
         simpa [sylvesterTwoColumnBlockCoeff, Matrix.fromBlocks_mulVec,
-          Matrix.smul_mulVec, Matrix.one_mulVec] using hi
+          Matrix.neg_mulVec, Matrix.smul_mulVec, Matrix.one_mulVec] using hi
       have hP := sylvesterTriangularShiftedCoeff_mulVec_apply m A (T p p) u i
       have hP' :
           Matrix.mulVec (sylvesterTriangularShiftedCoeff m A (T p p)) u i =
@@ -4139,7 +4139,7 @@ theorem sylvesterTwoColumnBlockCoeff_mulVec_sumElim_eq_zero_iff_coupled_block_ac
           Matrix.mulVec (sylvesterTriangularShiftedCoeff m A (T q q)) v i +
               (-(T p q)) * u i = 0 := by
         simpa [sylvesterTwoColumnBlockCoeff, Matrix.fromBlocks_mulVec,
-          Matrix.smul_mulVec, Matrix.one_mulVec, add_comm, add_left_comm, add_assoc]
+          Matrix.neg_mulVec, Matrix.smul_mulVec, Matrix.one_mulVec, add_comm, add_left_comm, add_assoc]
           using hi
       have hQ := sylvesterTriangularShiftedCoeff_mulVec_apply m A (T q q) v i
       have hQ' :
@@ -4163,7 +4163,7 @@ theorem sylvesterTwoColumnBlockCoeff_mulVec_sumElim_eq_zero_iff_coupled_block_ac
                 (-(T q p)) * v i = 0 := by
           linarith
         simpa [sylvesterTwoColumnBlockCoeff, Matrix.fromBlocks_mulVec,
-          Matrix.smul_mulVec, Matrix.one_mulVec] using hgoal
+          Matrix.neg_mulVec, Matrix.smul_mulVec, Matrix.one_mulVec] using hgoal
     | inr i =>
         have hi := congrFun hv i
         have hQ := sylvesterTriangularShiftedCoeff_mulVec_apply m A (T q q) v i
@@ -4176,7 +4176,7 @@ theorem sylvesterTwoColumnBlockCoeff_mulVec_sumElim_eq_zero_iff_coupled_block_ac
                 (-(T p q)) * u i = 0 := by
           linarith
         simpa [sylvesterTwoColumnBlockCoeff, Matrix.fromBlocks_mulVec,
-          Matrix.smul_mulVec, Matrix.one_mulVec, add_comm, add_left_comm, add_assoc]
+          Matrix.neg_mulVec, Matrix.smul_mulVec, Matrix.one_mulVec, add_comm, add_left_comm, add_assoc]
           using hgoal
 
 /-- block-kernel
@@ -5049,7 +5049,7 @@ theorem sylvesterTwoColumnRealQuasiSchurBlockSeparation_of_twoBlockSpectral_det_
           Matrix.mulVec (sylvesterTwoColumnRealSchurBlock n T p q) x =
             fun k => nu * x k) := by
     simpa [HasRealQuasiSchurTwoBlockSpectral, MatrixNoRealEigenline,
-      principalTwoBlock, sylvesterTwoColumnRealSchurBlock, Matrix.of_apply] using
+      principalTwoBlock, sylvesterTwoColumnRealSchurBlock, Matrix.of_apply] using!
       (hspectral p q hpq_adj hsame).1
   exact
     sylvesterTwoColumnRealQuasiSchurBlockSeparation_of_no_real_eigenvector_det_separation
@@ -5130,7 +5130,7 @@ theorem sylvesterTwoColumnRealSchurBlockComplexRoot_no_eigenpair_of_twoBlockSpec
       sylvesterTwoColumnRealSchurBlockComplexRoot_hasComplexRightEigenvalue_of_disc_neg
         n T p q hdisc
   intro hA
-  exact hnoCommon mu ⟨hblockEig, by simpa [mu] using hA⟩
+  exact hnoCommon mu ⟨hblockEig, by simpa [mu] using! hA⟩
 
 /-- local
     left-matrix-first no-common-complex-right-eigenvalue data excludes the
@@ -5166,7 +5166,7 @@ theorem sylvesterTwoColumnRealSchurBlockComplexRoot_no_eigenpair_of_twoBlockSpec
       sylvesterTwoColumnRealSchurBlockComplexRoot_hasComplexRightEigenvalue_of_disc_neg
         n T p q hdisc
   intro hA
-  exact hnoCommon mu ⟨by simpa [mu] using hA, hblockEig⟩
+  exact hnoCommon mu ⟨by simpa [mu] using! hA, hblockEig⟩
 
 /-- bundled
     real-quasi-Schur separation producer from constructed two-block spectral
@@ -5261,7 +5261,7 @@ theorem sylvesterTwoColumnRealQuasiSchurBlockSeparation_of_twoBlockSpectral_glob
       NoCommonComplexRightEigenvalue
         (realMatrixToComplex (Matrix.of A))
         (realMatrixToComplex (Matrix.of T)) := by
-    simpa [Matrix.of_apply] using
+    simpa [Matrix.of_apply] using!
       no_common_complex_right_eigenvalue_of_sylvesterVecCoeff_det_ne_zero
         m n A T hdetGlobal
   exact
@@ -5306,7 +5306,7 @@ theorem sylvesterTwoColumnBlock_no_block_action_of_twoBlockSpectral_complex_root
           Matrix.mulVec (sylvesterTwoColumnRealSchurBlock n T p q) x =
             fun k => nu * x k) := by
     simpa [HasRealQuasiSchurTwoBlockSpectral, MatrixNoRealEigenline,
-      principalTwoBlock, sylvesterTwoColumnRealSchurBlock, Matrix.of_apply] using
+      principalTwoBlock, sylvesterTwoColumnRealSchurBlock, Matrix.of_apply] using!
       (hspectral p q hpq_adj hsame).1
   have hdisc :
       (T p p - T q q) ^ 2 + 4 * T p q * T q p < 0 :=
@@ -5730,7 +5730,7 @@ theorem sylvesterTwoColumnBlockCoeff_block_and_det_ne_zero_of_twoBlockSpectral_g
     sylvesterTwoColumnBlockCoeff_block_and_det_ne_zero_of_twoBlockSpectral_global_no_common_complex_right_eigenvalue_left
       m n A T pmap p q hmono hcard hzero hpq_adj hsame hspectral
       (by
-        simpa [Matrix.of_apply] using
+        simpa [Matrix.of_apply] using!
           no_common_complex_right_eigenvalue_of_sylvesterVecCoeff_det_ne_zero
             m n A T hdetGlobal)
 
@@ -5774,7 +5774,7 @@ theorem sylvesterTwoColumnBlockCoeff_block_and_det_ne_zero_of_realQuasiSchur_fac
   exact
     sylvesterTwoColumnBlockCoeff_block_and_det_ne_zero_of_twoBlockSpectral_global_no_common_complex_right_eigenvalue_left
       m n R S pmap p q hmono hcard hzero hpq_adj hsame hspectral
-      (by simpa [Matrix.of_apply] using hnoRS)
+      (by simpa [Matrix.of_apply] using! hnoRS)
 
 /-- supplied real
     orthogonal Schur factorizations plus original-coordinate vec/Kronecker
@@ -5937,7 +5937,7 @@ theorem sylvesterTwoColumnRealQuasiSchurBlockSeparation_of_realQuasiSchur_factor
       m n R S pmap p q hmono hcard hzero hpq_adj hsame hspectral
       (noCommonComplexRightEigenvalue_of_sameBlock_twoBlock_quasiSchur
         m n R S pmap p q hcard hBT hpq_adj hsame
-        (by simpa [Matrix.of_apply] using hnoRS))
+        (by simpa [Matrix.of_apply] using! hnoRS))
 
 /-- supplied real
     orthogonal Schur factorizations plus original-coordinate vec/Kronecker
@@ -6225,7 +6225,7 @@ theorem sylvesterTwoColumnBlock_product_shift_kernel_to_coupled_block_action
     have hQv : Matrix.mulVec Q v i = T p q * u i := by
       have hsmul : Matrix.mulVec Q v =
           fun i : Fin m => (T q p)⁻¹ * Matrix.mulVec Q (Matrix.mulVec P u) i := by
-        simpa [v] using Matrix.mulVec_smul Q (T q p)⁻¹ (Matrix.mulVec P u)
+        simpa [v] using! Matrix.mulVec_smul Q (T q p)⁻¹ (Matrix.mulVec P u)
       calc
         Matrix.mulVec Q v i =
             (T q p)⁻¹ * Matrix.mulVec Q (Matrix.mulVec P u) i := by

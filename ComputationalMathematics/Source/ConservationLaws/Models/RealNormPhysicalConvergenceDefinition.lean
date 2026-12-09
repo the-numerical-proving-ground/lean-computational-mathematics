@@ -90,7 +90,7 @@ theorem realNormPhysicalConvergenceDefinition :
       refine ⟨hp, hr, hm, ht, hasPhysicalObservationTime_of_horizon time dt steps T ht hc, ?_⟩
       constructor
       · intro a
-        simpa only [numericalAtHorizon, pointReference, hc.2 a, sub_self] using
+        simpa only [numericalAtHorizon, pointReference, hc.2 a, sub_self] using!
           (aestronglyMeasurable_zero : AEStronglyMeasurable (fun _ : ℤ => (0 : E))
             (physicalCellGridMeasure active edge a))
       · have hz : (fun a => gridErrorENorm p (physicalCellGridMeasure active edge a)

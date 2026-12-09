@@ -7,7 +7,7 @@ import Mathlib.Analysis.Calculus.LocalExtr.Basic
 import Mathlib.Analysis.InnerProductSpace.NormPow
 import Mathlib.Analysis.SpecialFunctions.Sqrt
 import Mathlib.Data.Fintype.BigOperators
-import Mathlib.Data.Real.Basic
+import Mathlib.Basic.Real.Basic
 import Mathlib.LinearAlgebra.Matrix.Irreducible.Defs
 import Mathlib.Order.Fin.Basic
 import Mathlib.Tactic.FieldSimp
@@ -133,7 +133,7 @@ theorem continuous_realVecLpNorm {n : ℕ} {p : ℝ} (hp : 0 < p) :
     exact realVecLpNorm_eq_sum_rpow hp x]
   have hsum : Continuous (fun x : Fin n → ℝ =>
       ∑ i : Fin n, |x i| ^ p) := by
-    apply continuous_finset_sum
+    apply continuous_finsetSum
     intro i _hi
     exact (continuous_apply i).abs.rpow_const (fun _ => Or.inr hp.le)
   exact hsum.rpow_const (fun _ => Or.inr (inv_nonneg.mpr hp.le))
@@ -149,7 +149,7 @@ theorem realVecLpNorm_smul_real {n : ℕ} {p : ℝ} (hp : 1 ≤ p)
     (n := n) (ENNReal.ofReal p)).smul (c : ℂ)
       (fun i : Fin n => (x i : ℂ))
   simpa [realVecLpNorm, complexVecSMul, Complex.norm_real,
-    Real.norm_eq_abs] using h
+    Real.norm_eq_abs] using! h
 
 /-- Uniqueness of the Holder normer in the smooth range.  A unit `p`-norm
 vector attaining the dual pairing against nonzero `z` is the canonical
@@ -243,7 +243,7 @@ theorem continuous_realLpGradient_coordFactor {p : ℝ} (hp : 1 < p) :
 theorem continuous_realLpPowerSum {n : ℕ} {p : ℝ} (hp : 0 < p) :
     Continuous (realLpPowerSum (n := n) p) := by
   unfold realLpPowerSum
-  apply continuous_finset_sum
+  apply continuous_finsetSum
   intro i _hi
   exact (continuous_apply i).abs.rpow_const (fun _ => Or.inr hp.le)
 

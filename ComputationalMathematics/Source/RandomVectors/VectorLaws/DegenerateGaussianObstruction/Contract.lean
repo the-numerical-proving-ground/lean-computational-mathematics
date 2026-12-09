@@ -22,7 +22,7 @@ theorem degenerate_gaussian_obstruction_degenerate_obstruction :
     degenerate_gaussian_obstruction_degenerate_obstruction__contract_type := by
   let X : Unit → EuclideanSpace ℝ (Fin 1) := fun _ => 0
   have hX : HasGaussianLaw X (Measure.dirac ()) := by
-    refine ⟨?_⟩
+    refine ⟨measurable_const.aemeasurable, ?_⟩
     simpa [X] using
       (inferInstance : IsGaussian (Measure.dirac (0 : EuclideanSpace ℝ (Fin 1))))
   refine ⟨X, hX, fun theta => ?_, ?_⟩
@@ -32,7 +32,7 @@ theorem degenerate_gaussian_obstruction_degenerate_obstruction :
       NumStability.HDP.Vector.Gaussian.covarianceMatrix_eq_mul_transpose_of_hasAffineStandardNormalLaw
         hLaw
     have hBT : B.transpose = B := by
-      simpa [Matrix.conjTranspose_eq_transpose_of_trivial] using hBpos.1
+      exact hBpos.1.isSymm.eq
     have hCovZero :
         NumStability.HDP.Vector.Covariance.covarianceMatrix (Measure.dirac ())
             (fun i omega => X omega i) = 0 := by

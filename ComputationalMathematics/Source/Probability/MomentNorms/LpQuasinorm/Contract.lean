@@ -51,13 +51,13 @@ theorem lp_quasinorm_spec
   have hf : eLpNorm f p μ = (2 : ENNReal)⁻¹ ^ (1 / p.toReal) := by
     dsimp [f]
     rw [eLpNorm_indicator_const (s := ({0} : Set (Fin 2)))
-      (c := (1 : ℝ)) (measurableSet_singleton (0 : Fin 2)) hp_ne_zero hp_ne_top]
+      (c := (1 : ℝ)) (measurableSet_singleton (0 : Fin 2)).nullMeasurableSet hp_ne_zero hp_ne_top]
     rw [hμ0]
     norm_num
   have hg : eLpNorm g p μ = (2 : ENNReal)⁻¹ ^ (1 / p.toReal) := by
     dsimp [g]
     rw [eLpNorm_indicator_const (s := ({1} : Set (Fin 2)))
-      (c := (1 : ℝ)) (measurableSet_singleton (1 : Fin 2)) hp_ne_zero hp_ne_top]
+      (c := (1 : ℝ)) (measurableSet_singleton (1 : Fin 2)).nullMeasurableSet hp_ne_zero hp_ne_top]
     rw [hμ1]
     norm_num
   have hsum : f + g = (fun _ : Fin 2 => (1 : ℝ)) := by

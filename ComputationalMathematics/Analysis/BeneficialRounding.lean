@@ -1231,7 +1231,7 @@ theorem inverseIteration_shiftedInverse_mul_eigenvector_of_leftInverse
   let y : Fin n → ℝ := fun i => (lambda - mu)⁻¹ * x i
   have hsolve :
       matMulVec n (inverseIterationShiftedMatrix n A mu) y = x := by
-    simpa [y] using inverseIteration_shiftedSystem_solution_on_eigenvector hx hshift
+    simpa [y] using! inverseIteration_shiftedSystem_solution_on_eigenvector hx hshift
   have hmat :
       matMul n B (inverseIterationShiftedMatrix n A mu) = idMatrix n := by
     ext i j
@@ -1443,7 +1443,7 @@ theorem inverseIteration_shiftedInverse_eigenvector_expansion_target_tail_of_lef
     hEig hshift hB coeff]
   ext i
   have hsplit :=
-    Finset.sum_eq_add_sum_diff_singleton
+    Finset.sum_eq_add_sum_sdiff_singleton
       (s := (Finset.univ : Finset (Fin m))) target
       (fun a => coeff a * (lambda a - mu)⁻¹ * v a i)
       (by intro hnot; simp at hnot)

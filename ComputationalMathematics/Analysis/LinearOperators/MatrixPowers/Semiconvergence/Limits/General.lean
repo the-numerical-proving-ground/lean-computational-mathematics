@@ -164,14 +164,14 @@ theorem blockJ_eq_topProjector_add_compBlock (n r : ℕ) (C : Fin n → Fin n �
   funext i j
   unfold blockJ topProjector compBlock
   by_cases hi : (i : ℕ) < r
-  · rw [if_pos hi, if_pos (Or.inl hi)]
+  · rw [ite_eq_left hi, ite_eq_left (Or.inl hi)]
     by_cases hij : i = j
-    · rw [if_pos hij, if_pos ⟨hij, hi⟩, add_zero]
-    · rw [if_neg hij, if_neg (fun h => hij h.1), add_zero]
-  · rw [if_neg hi]
+    · rw [ite_eq_left hij, ite_eq_left ⟨hij, hi⟩, add_zero]
+    · rw [ite_eq_right hij, ite_eq_right (fun h => hij h.1), add_zero]
+  · rw [ite_eq_right hi]
     by_cases hj : (j : ℕ) < r
-    · rw [if_pos hj, if_pos (Or.inr hj), if_neg (fun h => hi h.2), zero_add]
-    · rw [if_neg hj, if_neg (not_or.mpr ⟨hi, hj⟩), if_neg (fun h => hi h.2), zero_add]
+    · rw [ite_eq_left hj, ite_eq_left (Or.inr hj), ite_eq_right (fun h => hi h.2), zero_add]
+    · rw [ite_eq_right hj, ite_eq_right (not_or.mpr ⟨hi, hj⟩), ite_eq_right (fun h => hi h.2), zero_add]
 
 /-- `topProjector · compBlock = 0`: the eigenvalue-`1` projector kills the
     complement block (its top rows pick out complement rows, which vanish).
@@ -182,7 +182,7 @@ theorem topProjector_mul_compBlock (n r : ℕ) (C : Fin n → Fin n → ℝ) :
   by_cases hi : (i : ℕ) < r
   · rw [matMul_row_id n (topProjector n r) (compBlock n r C) i j
       (topProjector_apply_top hi)]
-    unfold compBlock; rw [if_pos (Or.inl hi)]
+    unfold compBlock; rw [ite_eq_left (Or.inl hi)]
   · rw [matMul_row_zero n (topProjector n r) (compBlock n r C) i j
       (topProjector_apply_bottom hi)]
 
@@ -196,7 +196,7 @@ theorem compBlock_mul_topProjector (n r : ℕ) (C : Fin n → Fin n → ℝ) :
   refine Finset.sum_eq_zero ?_
   intro k _
   by_cases hk : (k : ℕ) < r
-  · unfold compBlock; rw [if_pos (Or.inr hk), zero_mul]
+  · unfold compBlock; rw [ite_eq_left (Or.inr hk), zero_mul]
   · rw [topProjector_apply_bottom hk, mul_zero]
 
 /-- **Block-diagonal power identity** `diag(I_r, Γ)^{m+1} = diag(I_r, Γ^{m+1})`.
@@ -250,7 +250,7 @@ theorem matPow_blockJ_eq (n r : ℕ) (C : Fin n → Fin n → ℝ) (m : ℕ) :
 . -/
 theorem compBlock_top_zero (n r : ℕ) (C : Fin n → Fin n → ℝ) (i j : Fin n)
     (h : (i : ℕ) < r ∨ (j : ℕ) < r) : compBlock n r C i j = 0 := by
-  unfold compBlock; rw [if_pos h]
+  unfold compBlock; rw [ite_eq_left h]
 
 /-- Powers of `compBlock` are complement-supported: `compBlock^{m+1} i j = 0`
     whenever `i < r` or `j < r`.  The complement block acts within the complement
@@ -316,13 +316,13 @@ theorem matPow_G_tendsto_oneEigenProjector_of_matPow_J_tendsto (n r : ℕ)
         Filter.atTop (nhds (matMul n (topProjector n r) X_inv k j)) := by
       show Filter.Tendsto (fun m => ∑ l : Fin n, matPow n J m k l * X_inv l j)
         Filter.atTop (nhds (∑ l : Fin n, topProjector n r k l * X_inv l j))
-      exact tendsto_finset_sum _ (fun l _ => (hJlim k l).mul_const (X_inv l j))
+      exact tendsto_finsetSum _ (fun l _ => (hJlim k l).mul_const (X_inv l j))
     exact hinner.const_mul (X i k)
   have hsum : Filter.Tendsto
       (fun m => ∑ k : Fin n, X i k * matMul n (matPow n J m) X_inv k j)
       Filter.atTop
       (nhds (∑ k : Fin n, X i k * matMul n (topProjector n r) X_inv k j)) :=
-    tendsto_finset_sum _ (fun k _ => hterm k)
+    tendsto_finsetSum _ (fun k _ => hterm k)
   rw [show (fun m => matPow n G m i j) =
       fun m => ∑ k : Fin n, X i k * matMul n (matPow n J m) X_inv k j from funext hGm, hP]
   exact hsum
@@ -580,8 +580,8 @@ theorem matMul_conj_entry_converges (X X_inv : Fin n → Fin n → ℝ)
     exact Finset.sum_congr rfl (fun a _ => by rw [Finset.mul_sum])
   rw [show (fun m => matMul n X_inv (matMul n (A m) X) i j)
       = fun m => ∑ a : Fin n, ∑ b : Fin n, X_inv i a * (A m a b * X b j) from funext hentry]
-  refine tendsto_finset_sum _ (fun a _ => ?_)
-  refine tendsto_finset_sum _ (fun b _ => ?_)
+  refine tendsto_finsetSum _ (fun a _ => ?_)
+  refine tendsto_finsetSum _ (fun b _ => ?_)
   exact ((hcA a b).mul_const (X b j)).const_mul (X_inv i a)
 
 /-- **The general-complex `diag(I_r, C)ᵐ → diag(I_r, 0)` from convergence.**  If
@@ -645,7 +645,7 @@ theorem matPow_blockJ_tendsto_topProjector_of_convergence (r : ℕ)
     have hrhs : Filter.Tendsto
         (fun m => ∑ l : Fin n, compBlock n r C a l * matPow n (compBlock n r C) (m + 1) l b)
         Filter.atTop (nhds (∑ l : Fin n, compBlock n r C a l * K l b)) :=
-      tendsto_finset_sum _ (fun l _ => (hcompconv l b).const_mul (compBlock n r C a l))
+      tendsto_finsetSum _ (fun l _ => (hcompconv l b).const_mul (compBlock n r C a l))
     have heq : (fun m => matPow n (compBlock n r C) (m + 1 + 1) a b)
         = fun m => ∑ l : Fin n, compBlock n r C a l * matPow n (compBlock n r C) (m + 1) l b := by
       funext m; rw [matPow_succ]; rfl

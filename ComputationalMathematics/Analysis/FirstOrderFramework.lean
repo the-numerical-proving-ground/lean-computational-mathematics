@@ -99,7 +99,7 @@ theorem firstOrderForwardError_vecNorm2_le_budget (p d : ℕ)
                   (firstOrderForwardError p d
                     (fun k => J k.castSucc) (fun k => localErr k.castSucc))) +
               vecNorm2 (localErr (Fin.last p)) := by
-                simpa [firstOrderForwardError, firstOrderStageError] using
+                simpa [firstOrderForwardError, firstOrderStageError] using!
                   vecNorm2_add_le
                     (rectMatMulVec (J (Fin.last p))
                       (firstOrderForwardError p d

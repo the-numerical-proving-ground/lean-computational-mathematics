@@ -82,7 +82,7 @@ theorem linearMarginal_variance_eq_normSq_of_isIsotropicConvexBody {n : ℕ}
     (NumStability.HDP.Vector.Isotropy.isIsotropic_iff_marginalVariance
       (fun (i : Fin n) (x : Fin n → ℝ) => x i)
       (fun i => coordinate_memLp_of_isConvexBody hK.1 i 2) hK.2.1).1 hK.2.2 u
-  simpa [NumStability.HDP.Vector.linearMarginal] using hVariance
+  simpa [NumStability.HDP.Vector.linearMarginal] using! hVariance
 
 /-- In a unit direction, an isotropic convex-body marginal has variance one. -/
 theorem linearMarginal_variance_eq_one_of_isIsotropicConvexBody {n : ℕ}

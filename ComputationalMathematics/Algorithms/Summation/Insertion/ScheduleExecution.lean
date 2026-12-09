@@ -757,7 +757,7 @@ theorem insertionScheduleAfter_full_greedy_exactWithUnitRoundoff_of_ne_nil
                 hgreedyContracted
   intro xs hne hsorted hnonneg item hterminal
   have hmain : P xs.length :=
-    Nat.strong_induction_on (p := P) xs.length hstep
+    Nat.strong_induction_on (motive := P) xs.length hstep
   exact hmain rfl hne hsorted hnonneg hterminal
 
 /-- Nonempty source-level insertion summation is represented by a list-shaped

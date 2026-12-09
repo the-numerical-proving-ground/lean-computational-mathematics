@@ -36,8 +36,8 @@ theorem burgersFiniteActionForwardPotential_spatial_lipschitz {N : ℕ}
   · apply LipschitzWith.of_dist_le_mul
     intro x y
     simpa only [Real.dist_eq, NNReal.coe_mk, burgersFiniteActionForwardPotential,
-      if_pos ht] using burgersInitialPrimitive_abs_sub_le old origin width x y
-  · simpa only [burgersFiniteActionForwardPotential, if_neg ht] using
+      ite_eq_left ht] using! burgersInitialPrimitive_abs_sub_le old origin width x y
+  · simpa only [burgersFiniteActionForwardPotential, ite_eq_right ht] using
       burgersFiniteActionPotential_spatial_lipschitz old origin width time
         hwidth (lt_of_not_ge ht)
 
@@ -48,9 +48,9 @@ theorem burgersFiniteActionForwardPotential_spatial_ae_hasDerivAt {N : ℕ}
       (burgersFiniteActionEvolution old origin width x time) x := by
   by_cases ht : time ≤ 0
   · simpa only [burgersFiniteActionForwardPotential, burgersFiniteActionEvolution,
-      if_pos ht] using burgersInitialPrimitive_ae_hasDerivAt_initialData old origin width
+      ite_eq_left ht] using burgersInitialPrimitive_ae_hasDerivAt_initialData old origin width
   · simpa only [burgersFiniteActionForwardPotential, burgersFiniteActionEvolution,
-      if_neg ht] using burgersFiniteActionPotential_spatial_ae_hasDerivAt old origin width time
+      ite_eq_right ht] using burgersFiniteActionPotential_spatial_ae_hasDerivAt old origin width time
         hwidth (lt_of_not_ge ht)
 
 theorem burgersFiniteActionForwardPotential_temporal_ae_hasDerivAt {N : ℕ}
@@ -62,14 +62,14 @@ theorem burgersFiniteActionForwardPotential_temporal_ae_hasDerivAt {N : ℕ}
   filter_upwards [(burgersFiniteActionForwardPotential_time_lipschitz
     old origin width x hwidth).ae_differentiableAt_real, volume.ae_ne (0 : ℝ)] with time hd hne
   by_cases ht : 0 < time
-  · rw [if_pos ht]
+  · rw [ite_eq_left ht]
     exact burgersFiniteActionForwardPotential_temporal_hasDerivAt
       old origin width x time hwidth ht hd
-  · rw [if_neg ht]
+  · rw [ite_eq_right ht]
     have hneg : time < 0 := lt_of_le_of_ne (le_of_not_gt ht) hne
     apply (hasDerivAt_const time (burgersInitialPrimitive old origin width x)).congr_of_eventuallyEq
     filter_upwards [eventually_lt_nhds hneg] with s hs
-    exact if_pos hs.le
+    exact ite_eq_left hs.le
 
 /-- Spacetime a.e. convergence of actual spatial difference quotients; the
 exceptional set is measurable, so the slice-to-product passage is justified. -/
@@ -94,7 +94,7 @@ theorem burgersFiniteActionForwardPotential_spatial_ae_differenceQuotient {N : �
   intro time
   filter_upwards [burgersFiniteActionForwardPotential_spatial_ae_hasDerivAt
     old origin width time hwidth] with x hx
-  simpa only [smul_eq_mul, div_eq_mul_inv, mul_comm] using hx.tendsto_slope_zero_left.comp hincrement
+  simpa only [smul_eq_mul, div_eq_mul_inv, mul_comm] using! hx.tendsto_slope_zero_left.comp hincrement
 
 /-- Temporal difference quotients of the same potential converge to its
 actual positive-time flux derivative and the zero derivative of its past extension. -/
@@ -123,6 +123,6 @@ theorem burgersFiniteActionForwardPotential_temporal_ae_differenceQuotient {N : 
   intro x
   filter_upwards [burgersFiniteActionForwardPotential_temporal_ae_hasDerivAt
     old origin width x hwidth] with time ht
-  simpa only [smul_eq_mul, div_eq_mul_inv, mul_comm] using ht.tendsto_slope_zero_left.comp hincrement
+  simpa only [smul_eq_mul, div_eq_mul_inv, mul_comm] using! ht.tendsto_slope_zero_left.comp hincrement
 
 end NumStability

@@ -36,7 +36,7 @@ theorem measurable_ginibreIncidenceChart {n : ℕ} :
 
 theorem measurable_ginibreCoordinatesFinMatrix {n : ℕ} :
     Measurable (@ginibreCoordinatesFinMatrix n) := by
-  refine measurable_pi_lambda _ fun i => measurable_pi_lambda _ fun j => ?_
+  refine Measurable.of_eval fun i => Measurable.of_eval fun j => ?_
   change Measurable (fun p : GinibreIncidenceCoordinates n =>
     ginibreCoordinatesMatrix p
       ((ginibreBlockIndexEquiv n).symm i)
@@ -327,7 +327,7 @@ theorem sum_lintegral_ginibreRankImages_eq_fiberMultiplicity
           · simp [hmem]
     _ = ∑ k : Fin (n + 2), ∫⁻ p,
         (ginibreIncidenceChart '' ginibreIncidenceRankPiece n k).indicator g p ∂μ := by
-      rw [MeasureTheory.lintegral_finset_sum Finset.univ]
+      rw [MeasureTheory.lintegral_finsetSum Finset.univ]
       intro k hk
       exact hg.indicator (measurableSet_ginibreIncidenceRankImage n k)
     _ = ∑ k : Fin (n + 2),
@@ -502,7 +502,7 @@ theorem lintegral_ginibreCoordinate_rootCount_density_eq_expected
     _ = ENNReal.ofReal (expectedRealEigenvalueCount (n + 1)) := by
       unfold expectedRealEigenvalueCount
       symm
-      simpa using (ofReal_integral_eq_lintegral_ofReal
+      simpa using! (ofReal_integral_eq_lintegral_ofReal
         (integrable_realEigenvalueCount (n + 1))
         (ae_of_all _ fun A => Nat.cast_nonneg _))
 

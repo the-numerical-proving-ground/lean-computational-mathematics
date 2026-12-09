@@ -39,7 +39,7 @@ theorem shockState_jump_traces {t : ℝ} (ht : 1 ≤ t) :
           (show 𝓝[<] (0 : ℝ) ≤ 𝓝 0 from inf_le_left)
     apply hh.congr'
     filter_upwards [self_mem_nhdsWithin] with x hx
-    simp only [shockState_after ht, outerState, mem_Iio.mp hx, if_pos]
+    simp only [shockState_after ht, outerState, mem_Iio.mp hx, ite_eq_left]
   · have hh : Tendsto (fun x : ℝ => -t - x) (𝓝[>] 0) (𝓝 (-t)) := by
       have hlinear : Continuous (fun y : ℝ => -t - y) := continuous_const.sub continuous_id
       simpa only [sub_zero] using
@@ -47,7 +47,7 @@ theorem shockState_jump_traces {t : ℝ} (ht : 1 ≤ t) :
           (show 𝓝[>] (0 : ℝ) ≤ 𝓝 0 from inf_le_left)
     apply hh.congr'
     filter_upwards [self_mem_nhdsWithin] with x hx
-    simp only [shockState_after ht, outerState, if_neg (not_lt.mpr (le_of_lt (mem_Ioi.mp hx)))]
+    simp only [shockState_after ht, outerState, ite_eq_right (not_lt.mpr (le_of_lt (mem_Ioi.mp hx)))]
 
 /-- A genuine discontinuity is present at every time at or after collapse. -/
 theorem shockState_not_continuous_after {t : ℝ} (ht : 1 ≤ t) :

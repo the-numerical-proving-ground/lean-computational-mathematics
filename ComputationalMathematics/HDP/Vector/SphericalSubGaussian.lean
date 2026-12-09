@@ -103,7 +103,7 @@ lemma gaussianDirectionVectorLaw (d : ℕ) :
     HasLaw (gaussianDirectionVector d)
       (Vector.Spherical.sphericalVectorMeasure (d + 1))
       (NumStability.standardGaussianVectorMeasure (d + 1)) := by
-  simpa [gaussianDirectionVector] using gaussianDirection_sphericalVectorLaw d
+  simpa [gaussianDirectionVector] using! gaussianDirection_sphericalVectorLaw d
 
 lemma linearMarginal_gaussianDirectionVector_of_ne_zero
     (d : ℕ) (u x : Fin (d + 1) → ℝ) (hx : x ≠ 0) :
@@ -240,7 +240,7 @@ theorem gaussianDirection_marginal_tail_four :
             (by dsimp [Z]; fun_prop)
             (by
               change MeasurableSet ((fun z : ℝ ↦ |z|) ⁻¹' Set.Ici (t / 2))
-              exact measurableSet_Ici.preimage measurable_id.abs)]
+              exact measurableSet_Ici.preimage continuous_abs.measurable)]
           rfl
         _ = (gaussianReal 0 1) {z : ℝ | |z| ≥ t / 2} := by
           rw [hZlaw.map_eq]
@@ -248,7 +248,7 @@ theorem gaussianDirection_marginal_tail_four :
       rw [hAeq]
       have h := Scalar.GaussianTails.standardNormal_twoSidedTail_le
         (t / 2) (by positivity)
-      simpa [show -((t / 2) ^ 2) / 2 = -(t ^ 2 / 8) by ring] using h
+      simpa [show -((t / 2) ^ 2) / 2 = -(t ^ 2 / 8) by ring] using! h
     have hBtail : mu.real B ≤
         2 * Real.exp (-(c * (s / 2) ^ 2)) := by
       have h := hRadius

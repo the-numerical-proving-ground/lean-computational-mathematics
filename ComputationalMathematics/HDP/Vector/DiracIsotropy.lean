@@ -1,5 +1,5 @@
 import ComputationalMathematics.HDP.Vector.Isotropy
-import Mathlib.MeasureTheory.Measure.Dirac
+import Mathlib.MeasureTheory.Measure.Dirac.Basic
 
 /-!
 # Point-mass obstruction to vector isotropy
@@ -26,11 +26,11 @@ theorem not_isIsotropic_dirac_of_ne_coordinates
   intro hIso
   have hProducts := (isIsotropic_iff_integral_mul (Measure.dirac a) X).1 hIso
   have hDiagI : X i a * X i a = 1 := by
-    simpa only [integral_dirac, if_pos rfl] using hProducts i i
+    simpa only [integral_dirac, eq_self, ite_true] using hProducts i i
   have hDiagJ : X j a * X j a = 1 := by
-    simpa only [integral_dirac, if_pos rfl] using hProducts j j
+    simpa only [integral_dirac, eq_self, ite_true] using hProducts j j
   have hOff : X i a * X j a = 0 := by
-    simpa only [integral_dirac, if_neg hij] using hProducts i j
+    simpa only [integral_dirac, ite_eq_right hij] using hProducts i j
   have hi : X i a ≠ 0 := by
     intro hZero
     rw [hZero, zero_mul] at hDiagI

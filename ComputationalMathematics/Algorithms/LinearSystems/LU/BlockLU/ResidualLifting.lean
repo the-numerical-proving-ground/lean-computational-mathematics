@@ -67,7 +67,7 @@ theorem maxNorm_vecResidual_lift {m k : ℕ}
       · subst j
         have hfi : |f i| ≤ eta * infNormVec x :=
           le_trans (abs_le_infNormVec f i) hres
-        simp only [F, if_pos, abs_div]
+        simp only [F, ite_eq_left, abs_div]
         rw [← hj0]
         exact (div_le_iff₀ hxpos).2 (by simpa [hj0] using hfi)
       · simp [F, hj, heta]
@@ -123,7 +123,7 @@ theorem maxNorm_vecResidual_lift_zero_columns {m k : ℕ}
       · subst j
         have hfi : |f i| ≤ eta * infNormVec x :=
           le_trans (abs_le_infNormVec f i) hres
-        simp only [F, if_pos, abs_div]
+        simp only [F, ite_eq_left, abs_div]
         rw [← hj0]
         exact (div_le_iff₀ hxpos).2 (by simpa [hj0] using hfi)
       · simp [F, hj, heta]
@@ -277,11 +277,11 @@ theorem dhsBlockBackUpperTail_infNormVec_le_suffix {m r : ℕ}
     · have hle : i.val ≤ q.1.val := Nat.le_of_lt hq
       have htail : dhsBlockBackUpperTailVector i X jt = X q.1 q.2 0 := by
         change (if i.val < q.1.val then X q.1 q.2 0 else 0) = _
-        rw [if_pos hq]
+        rw [ite_eq_left hq]
       have hsuffix :
           dhsBlockBackUpperSuffixVector i X jt = X q.1 q.2 0 := by
         change (if i.val ≤ q.1.val then X q.1 q.2 0 else 0) = _
-        rw [if_pos hle]
+        rw [ite_eq_left hle]
       rw [htail]
       have hs := abs_le_infNormVec (dhsBlockBackUpperSuffixVector i X) jt
       rw [hsuffix] at hs

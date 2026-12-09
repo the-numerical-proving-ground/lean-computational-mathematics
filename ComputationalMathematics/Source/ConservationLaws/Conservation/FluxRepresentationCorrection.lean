@@ -38,8 +38,6 @@ theorem fluxRepresentationCorrectionRefuted :
   have h0 := congrArg (fun v : Fin 1 → ℝ => v 0) h
   norm_num [fluxRepresentationCorrectionPrinted,
     conservativeFluxDifferenceUpdate] at h0
-  have hneq : (1 : ℝ) ≠ 1 / 2 * 1 := by norm_num
-  exact hneq h0
 
 /-- The corrected formula has `Δt` multiplying the exterior flux difference
 for any consecutive block. This forwards the existing boundary-flux theorem. -/

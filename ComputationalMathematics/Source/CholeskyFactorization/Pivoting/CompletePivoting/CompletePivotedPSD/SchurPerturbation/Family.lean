@@ -1,9 +1,9 @@
 import Mathlib.Algebra.BigOperators.Field
 import Mathlib.Algebra.BigOperators.Group.Finset.Basic
 import Mathlib.Algebra.Order.BigOperators.Group.Finset
-import Mathlib.Data.Complex.Basic
-import Mathlib.Data.Real.Basic
-import Mathlib.Data.Real.Sqrt
+import Mathlib.Basic.Complex.Basic
+import Mathlib.Basic.Real.Basic
+import Mathlib.Analysis.Real.Sqrt
 import Mathlib.LinearAlgebra.Matrix.Block
 import Mathlib.LinearAlgebra.Matrix.NonsingularInverse
 import Mathlib.LinearAlgebra.Matrix.Rank
@@ -238,7 +238,7 @@ theorem actual_schur_perturbation_exact (fp : FPModel) {r s : ℕ}
     isInverse_nonsingInv_of_det_ne_zero r _ (by simpa [A11] using hdetA11)
   have hM : M * A11 = 1 := by
     ext i j
-    simpa [M, A11, Matrix.mul_apply] using hMpred.1 i j
+    simpa [M, A11, Matrix.mul_apply] using! hMpred.1 i j
   obtain ⟨h11F, _h12F, _h21F, _h22F⟩ :=
     actual_block_equations fp A
   let R11 := actualR11 fp A
@@ -246,7 +246,7 @@ theorem actual_schur_perturbation_exact (fp : FPModel) {r s : ℕ}
   have hdetRof : Matrix.det (Matrix.of R11) ≠ 0 := by
     have hmul : Matrix.of R11 * Matrix.of (nonsingInv r R11) = 1 := by
       ext i j
-      simpa [Matrix.mul_apply, R11] using hRinv.2 i j
+      simpa [Matrix.mul_apply, R11] using! hRinv.2 i j
     intro hz
     have hd := congrArg Matrix.det hmul
     rw [Matrix.det_mul, hz, zero_mul, Matrix.det_one] at hd
@@ -268,7 +268,7 @@ theorem actual_schur_perturbation_exact (fp : FPModel) {r s : ℕ}
         (Matrix.of (block11 A + block11 E)) ≠ 0 := by
       rw [hmat]
       exact hdetGram
-    simpa using hdetPertOf
+    simpa using! hdetPertOf
   have hXpred : IsInverse r
       (block11 A + block11 E)
       (nonsingInv r
@@ -276,7 +276,7 @@ theorem actual_schur_perturbation_exact (fp : FPModel) {r s : ℕ}
     isInverse_nonsingInv_of_det_ne_zero r _ hdetPert
   have hX : (A11 + E11) * X = 1 := by
     ext i j
-    simpa [A11, E11, X, Matrix.mul_apply] using hXpred.2 i j
+    simpa [A11, E11, X, Matrix.mul_apply] using! hXpred.2 i j
   have hres : X = M - M * E11 * X :=
     schur_resolvent_from_inverses M X A11 E11 hM hX
   have hexact := schur_perturbation_exact A21 E21 A12 E12 A22 E22
@@ -379,10 +379,10 @@ theorem linearSchur_opNorm2Le {r s : ℕ}
     blocks_opNorm2Le E hEfull
   have hE11r : rectOpNorm2Le (block11 E) e := by
     intro x
-    simpa [rectOpNorm2Le, opNorm2Le, rectMatMulVec, matMulVec] using hE11 x
+    simpa [rectOpNorm2Le, opNorm2Le, rectMatMulVec, matMulVec] using! hE11 x
   have hE22r : rectOpNorm2Le (block22 E) e := by
     intro x
-    simpa [rectOpNorm2Le, opNorm2Le, rectMatMulVec, matMulVec] using hE22 x
+    simpa [rectOpNorm2Le, opNorm2Le, rectMatMulVec, matMulVec] using! hE22 x
   have hW : rectOpNorm2Le W w :=
     rectOpNorm2Le_of_complexMatrixOp2_realRectToCMatrix_le W le_rfl
   have hWt : rectOpNorm2Le (finiteTranspose W) w :=
@@ -517,13 +517,13 @@ theorem actualSchur_quadratic_bound {r s : ℕ}
         mul_le_mul_of_nonneg_right hXnorm (vecNorm2_nonneg v)
   have hE11r : rectOpNorm2Le E11 e := by
     intro v
-    simpa [rectOpNorm2Le, opNorm2Le, rectMatMulVec, matMulVec] using hE11op v
+    simpa [rectOpNorm2Le, opNorm2Le, rectMatMulVec, matMulVec] using! hE11op v
   have hMr : rectOpNorm2Le M μ := by
     intro v
-    simpa [rectOpNorm2Le, opNorm2Le, rectMatMulVec, matMulVec] using hMop v
+    simpa [rectOpNorm2Le, opNorm2Le, rectMatMulVec, matMulVec] using! hMop v
   have hXr : rectOpNorm2Le X (2 * μ) := by
     intro v
-    simpa [rectOpNorm2Le, opNorm2Le, rectMatMulVec, matMulVec] using hXop v
+    simpa [rectOpNorm2Le, opNorm2Le, rectMatMulVec, matMulVec] using! hXop v
   have hA21ent : ∀ i j, |A21 i j| ≤ a :=
     fun i j => abs_entry_le_of_rectOpNorm2Le A21 hA21op i j
   have hA12ent : ∀ i j, |A12 i j| ≤ a :=
@@ -585,7 +585,7 @@ theorem actualSchur_quadratic_bound {r s : ℕ}
       linearSchur_opNorm2Le A E
   have hLop : opNorm2Le L (e * (w + 1) ^ 2) := by
     intro v
-    simpa [rectOpNorm2Le, opNorm2Le, rectMatMulVec, matMulVec] using hLrect v
+    simpa [rectOpNorm2Le, opNorm2Le, rectMatMulVec, matMulVec] using! hLrect v
   have hMA12 : M * A12 = (W : Matrix (Fin r) (Fin s) ℝ) := by
     ext i j
     rfl
@@ -797,11 +797,11 @@ theorem family_of_success
       opNorm2Le_complexMatrixOp2_realRectToCMatrix _
     have hErect : rectOpNorm2Le (E t) (e t) := by
       intro v
-      simpa [rectOpNorm2Le, opNorm2Le, rectMatMulVec, matMulVec] using hEop v
+      simpa [rectOpNorm2Le, opNorm2Le, rectMatMulVec, matMulVec] using! hEop v
     have hnegRect := choleskyRectOpNorm2Le_neg (E t) hErect
     have hneg : opNorm2Le (fun i j => -(E t i j)) (e t) := by
       intro v
-      simpa [rectOpNorm2Le, opNorm2Le, rectMatMulVec, matMulVec] using hnegRect v
+      simpa [rectOpNorm2Le, opNorm2Le, rectMatMulVec, matMulVec] using! hnegRect v
     have hadd := opNorm2Le_add
       (sourceTrailing (F t) A r (Nat.le_add_right r s))
       (fun i j => -(E t i j)) (q t) (e t) (htrail t) hneg
@@ -909,10 +909,10 @@ theorem choleskyFamily
     intro t
     have hs := fl_cholesky_success_source
       (F t) A r hr0 (Nat.le_add_right r s)
-      (by simpa [block11, Fin.castAdd] using hA11)
+      (by simpa [block11, Fin.castAdd] using! hA11)
       (hr1 t) (hγlt t)
-      (by simpa [Fin.castAdd] using hH11sym)
-      (by simpa [Fin.castAdd] using h1021 t)
+      (by simpa [Fin.castAdd] using! hH11sym)
+      (by simpa [Fin.castAdd, Fin.castLE] using! h1021 t)
     exact hs
   exact family_of_success
     F U hunit A hr0 hPSD hrank hA11 hsuccess hhalf hgammaRadius

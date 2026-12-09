@@ -3,7 +3,7 @@ SPDX-License-Identifier: MIT
 -/
 
 import ComputationalMathematics.Source.ConservationLaws.Diffusion.ExplicitDiffusionStep
-import Mathlib.Data.Real.Archimedean
+import Mathlib.Algebra.Order.Archimedean.Real.Basic
 import Mathlib.Algebra.Order.Field.Power
 import Mathlib.Topology.Instances.Real.Lemmas
 import Mathlib.Tactic.Linarith
@@ -186,7 +186,7 @@ theorem explicitDiffusion_constantRatio_bound
   have heval : explicitDiffusionStep timeStep width (fun _ => diffusivity)
       wholeLineAlternatingDiffusionData 0 =
         1 - 4 * (timeStep * diffusivity / width ^ 2) := by
-    simpa [wholeLineAlternatingDiffusionData] using ha
+    simpa [wholeLineAlternatingDiffusionData] using! ha
   have hf : |1 - 4 * (timeStep * diffusivity / width ^ 2)| ≤ bound := by
     simpa only [heval] using h
   have hlo := (abs_le.mp hf).1

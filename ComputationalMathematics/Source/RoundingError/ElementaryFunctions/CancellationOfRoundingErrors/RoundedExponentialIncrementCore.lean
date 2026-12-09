@@ -748,7 +748,7 @@ private theorem expm1LogarithmicRatioGamma3Scalar_continuousAt_zero :
   unfold expm1LogarithmicRatioGamma3Scalar
   have hlin : ContinuousAt (fun u : ℝ => 1 - (3 : ℝ) * u) 0 := by
     exact continuousAt_const.sub (continuousAt_const.mul continuousAt_id)
-  simpa [div_eq_mul_inv] using
+  simpa [div_eq_mul_inv] using!
     ((continuousAt_const.mul continuousAt_id).mul (hlin.inv₀ (by norm_num)))
 private theorem expm1LogarithmicRatioThreePointFiveUnitBoundScalarCore_continuousAt_zero :
     ContinuousAt expm1LogarithmicRatioThreePointFiveUnitBoundScalarCore 0 := by
@@ -758,16 +758,16 @@ private theorem expm1LogarithmicRatioThreePointFiveUnitBoundScalarCore_continuou
     hden.inv₀ (by norm_num)
   have hterm2 :
       ContinuousAt (fun u : ℝ => ((9 : ℝ) * u) / (1 - (3 : ℝ) * u)) 0 := by
-    simpa [div_eq_mul_inv] using
+    simpa [div_eq_mul_inv] using!
       ((continuousAt_const.mul continuousAt_id).mul hinv)
   have hterm3 :
       ContinuousAt (fun u : ℝ => expm1LogarithmicRatioGamma3Scalar u / 2) 0 := by
-    simpa [div_eq_mul_inv] using
+    simpa [div_eq_mul_inv] using!
       (expm1LogarithmicRatioGamma3Scalar_continuousAt_zero.mul continuousAt_const)
   have hpoly :
       ContinuousAt (fun u : ℝ => (25 / 2 : ℝ) * u + 3 * u ^ 2) 0 := by
     have hsq : ContinuousAt (fun u : ℝ => u ^ 2) 0 := by
-      simpa [pow_two] using (continuousAt_id.mul continuousAt_id :
+      simpa [pow_two] using! (continuousAt_id.mul continuousAt_id :
         ContinuousAt (fun u : ℝ => u * u) 0)
     exact (continuousAt_const.mul continuousAt_id).add
       (continuousAt_const.mul hsq)

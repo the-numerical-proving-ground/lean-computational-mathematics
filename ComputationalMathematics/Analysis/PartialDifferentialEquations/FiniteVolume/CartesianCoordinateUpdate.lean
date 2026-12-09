@@ -121,7 +121,7 @@ theorem cartesian_line_update (axes : D → OneDimensionalFiniteVolumeGrid)
   funext j
   have hguard := line_admission methods d dt state h base ((Function.update base d j) d)
   unfold guardedRule
-  rw [dif_pos hguard, one_smul]
+  rw [dite_eq_left hguard, one_smul]
   change (methods d dt).interfaceFlux (line d base state)
       (line_admission methods d dt state h base) ((Function.update base d j) d) = _
   rw [Function.update_self]

@@ -5,7 +5,7 @@ import Mathlib.Analysis.Calculus.Deriv.Add
 import Mathlib.Analysis.Calculus.LocalExtr.Basic
 import Mathlib.Analysis.SpecialFunctions.Sqrt
 import Mathlib.Data.Fintype.BigOperators
-import Mathlib.Data.Real.Basic
+import Mathlib.Basic.Real.Basic
 import Mathlib.Tactic.FieldSimp
 import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.Ring
@@ -80,7 +80,7 @@ theorem powerStep_gamma_le_opP (st : State n) (hx : P.pN st.x = 1) :
   rw [P.powerStep_gamma_eq st]
   have hb := P.op_bound st.x
   rw [hx, mul_one] at hb
-  simpa [yof] using hb
+  simpa [yof] using! hb
 
 /-- postcondition — the scaling identity** (
     : "computes γ … such that … ‖A x‖_p = γ ‖x‖_p").
@@ -113,7 +113,7 @@ theorem gammaSeq_le_opP (x0 : Fin n → ℝ) (hx0 : P.pN x0 = 1) (k : ℕ) :
   | zero =>
     have hb := P.op_bound (P.xseq x0 0)
     rw [show P.xseq x0 0 = x0 from rfl, hx0, mul_one] at hb
-    simpa [gammaSeq, yof] using hb
+    simpa [gammaSeq, yof] using! hb
   | succ k =>
     have hk := P.xseq_punit x0 hx0 k
     have hb := P.squarePowerMethod_dual_norm_chain (P.xseq x0 k) hk

@@ -31,11 +31,11 @@ theorem burgersSelectedField_entropy_rectangle_positive
   · have ht : 0 < t := hs.trans_le hst
     have hsfield (x : ℝ) : burgersSelectedField left right x s =
         burgersRarefactionForward left right x s := by
-      simp only [burgersSelectedField, if_pos horder,
+      simp only [burgersSelectedField, ite_eq_left horder,
         burgersRarefactionGlobalCandidate_positive left right x s hs]
     have htfield (x : ℝ) : burgersSelectedField left right x t =
         burgersRarefactionForward left right x t := by
-      simp only [burgersSelectedField, if_pos horder,
+      simp only [burgersSelectedField, ite_eq_left horder,
         burgersRarefactionGlobalCandidate_positive left right x t ht]
     rw [show (fun x => |burgersSelectedField left right x t - reference|) =
       (fun x => |burgersRarefactionForward left right x t - reference|) by
@@ -51,13 +51,13 @@ theorem burgersSelectedField_entropy_rectangle_positive
       apply intervalIntegral.integral_congr
       intro τ hτ
       have hτpos : 0 < τ := hs.trans_le (by simpa only [Set.mem_uIcc, min_eq_left hst] using hτ.1)
-      simp only [burgersSelectedField, if_pos horder,
+      simp only [burgersSelectedField, ite_eq_left horder,
         burgersRarefactionGlobalCandidate_positive left right a τ hτpos,
         burgersRarefactionGlobalCandidate_positive left right b τ hτpos]
     rw [htime]
     exact (burgersRarefactionForward_entropy_rectangle_positive
       left right reference a b s t horder hs ht).le
-  · simpa only [burgersSelectedField, if_neg horder] using
+  · simpa only [burgersSelectedField, ite_eq_right horder] using
       travelingRiemannJump_entropy_rectangle left right ((left + right) / 2)
         (fun u => |u - reference|) (burgersKruzkovFlux reference)
         (burgersKruzkovFlux_shock_dissipation left right reference (le_of_not_ge horder))

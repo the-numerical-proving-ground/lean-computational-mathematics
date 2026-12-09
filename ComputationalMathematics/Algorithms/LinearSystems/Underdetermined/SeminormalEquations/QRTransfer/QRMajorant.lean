@@ -6,7 +6,7 @@ import Mathlib.Analysis.InnerProductSpace.PiL2
 import Mathlib.Analysis.InnerProductSpace.Subspace
 import Mathlib.Analysis.Matrix.PosDef
 import Mathlib.Analysis.Matrix.Spectrum
-import Mathlib.Data.Real.Basic
+import Mathlib.Basic.Real.Basic
 import Mathlib.LinearAlgebra.Basis.VectorSpace
 import Mathlib.LinearAlgebra.Charpoly.ToMatrix
 import Mathlib.LinearAlgebra.Eigenspace.Charpoly
@@ -138,7 +138,7 @@ theorem sne_qr_error_transpose_action_le_majorant
     calc
       |rectTransposeMulVec F y p| <=
           ∑ i : Fin m, |F i p| * |y i| := by
-        simpa [rectTransposeMulVec, finiteTranspose] using
+        simpa [rectTransposeMulVec, finiteTranspose] using!
           (abs_rectMatMulVec_le (finiteTranspose F) y p)
       _ <= ∑ i : Fin m,
           (rho * ∑ s : Fin n, G p s * |A i s|) * |y i| := by

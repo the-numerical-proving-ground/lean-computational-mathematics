@@ -1,7 +1,7 @@
 import ComputationalMathematics.Analysis.SingularValues.Transpose
 import ComputationalMathematics.HDP.Matrix.RealSVDFullBases
 import Mathlib.Analysis.InnerProductSpace.PiL2
-import Mathlib.Data.Real.Sqrt
+import Mathlib.Analysis.Real.Sqrt
 import Mathlib.LinearAlgebra.Matrix.Rank
 
 /-!

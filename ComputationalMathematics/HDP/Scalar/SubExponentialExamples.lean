@@ -37,14 +37,14 @@ theorem map_div_expMeasure_one {lambda : ℝ} (hlambda : 0 < lambda) :
     · exact (div_le_iff₀' hlambda).2 h
   rw [hpre, ← ProbabilityTheory.ofReal_cdf (expMeasure 1) (lambda * x),
     ← ProbabilityTheory.ofReal_cdf (expMeasure lambda) x]
-  congr 1
+  apply congrArg ENNReal.ofReal
   rw [ProbabilityTheory.cdf_expMeasure_eq (by norm_num),
     ProbabilityTheory.cdf_expMeasure_eq hlambda]
   by_cases hx : 0 ≤ x
-  · rw [if_pos hx, if_pos (mul_nonneg hlambda.le hx)]
+  · rw [ite_eq_left hx, ite_eq_left (mul_nonneg hlambda.le hx)]
     congr 2
     ring
-  · rw [if_neg hx, if_neg]
+  · rw [ite_eq_right hx, ite_eq_right]
     exact not_le_of_gt (mul_neg_of_pos_of_neg hlambda (lt_of_not_ge hx))
 
 /-- The rate-one exponential law is supported on the nonnegative half-line. -/
@@ -315,8 +315,7 @@ theorem variance_id_expMeasure {lambda : ℝ} (hlambda : 0 < lambda) :
   letI : IsProbabilityMeasure (expMeasure lambda) :=
     ProbabilityTheory.isProbabilityMeasure_expMeasure hlambda
   rw [variance_eq_sub (memLp_id_expMeasure hlambda)]
-  change (∫ x : ℝ, x ^ 2 ∂expMeasure lambda) -
-    (∫ x : ℝ, x ∂expMeasure lambda) ^ 2 = 1 / lambda ^ 2
+  simp only [Pi.pow_apply]
   rw [integral_sq_id_expMeasure hlambda, integral_id_expMeasure hlambda]
   field_simp [hlambda.ne']
   ring

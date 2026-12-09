@@ -5,6 +5,11 @@ testDriver = "NumStabilityTest"
 lintDriver = "batteries/runLinter"
 lintDriverArgs = ["ComputationalMathematics"]
 weakLeanArgs = ["-j", "1"]
+# Keep the current declaration visibility across the Mathlib module-system migration.
+allowNonModules = true
+
+# Preserve the elaboration behavior used by proofs written before Lean 4.36.
+moreLeanArgs = ["-Dbackward.isDefEq.respectTransparency.types=false"]
 
 [[lean_lib]]
 name = "ComputationalMathematics"
@@ -13,6 +18,12 @@ name = "ComputationalMathematics"
 name = "NumStabilityTest"
 
 [[require]]
+name = "batteries-recycling"
+git = "https://github.com/leanprover-community/batteries-recycling"
+rev = "b655c13f6e99c9dd1216ffce7c53afbd520553d7"
+
+# Keep Mathlib last so Lake uses its selected Batteries revision.
+[[require]]
 name = "mathlib"
 scope = "leanprover-community"
-rev = "e8ea1afc32790ce1d4e1a4e45cc412ba9388716b"
+rev = "fc4f59e577feb1a4956671bc04ac18aaaf8cd842"

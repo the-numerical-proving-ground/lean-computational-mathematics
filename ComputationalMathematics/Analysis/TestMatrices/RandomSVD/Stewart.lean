@@ -138,7 +138,7 @@ theorem measurable_householderAlpha {d : ℕ} (hd : 0 < d) :
 
 theorem measurable_householderVector {d : ℕ} (hd : 0 < d) :
     Measurable (householderVector hd) := by
-  refine measurable_pi_lambda _ fun k => ?_
+  refine Measurable.of_eval fun k => ?_
   by_cases hk : k = ⟨0, hd⟩
   · subst k
     simp only [householderVector, ↓reduceIte]
@@ -159,7 +159,7 @@ theorem measurable_stewartHouseholderBeta {d : ℕ} :
 theorem measurable_stewartHouseholder {d : ℕ} :
     Measurable fun v : Fin d → ℝ =>
       householder d v (stewartHouseholderBeta v) := by
-  refine measurable_pi_lambda _ fun i => measurable_pi_lambda _ fun j => ?_
+  refine Measurable.of_eval fun i => Measurable.of_eval fun j => ?_
   unfold householder
   exact measurable_const.sub
     ((measurable_stewartHouseholderBeta.mul (measurable_pi_apply i)).mul
@@ -195,10 +195,10 @@ theorem stewartEmbeddedHouseholder_orthogonal
 theorem measurable_stewartEmbeddedHouseholderVector
     {n : ℕ} (i : Fin n) :
     Measurable (stewartEmbeddedHouseholderVector i) := by
-  refine measurable_pi_lambda _ fun j => ?_
+  refine Measurable.of_eval fun j => ?_
   by_cases hij : i.val ≤ j.val
   · let k : Fin (n - i.val) := ⟨j.val - i.val, by omega⟩
-    simpa [stewartEmbeddedHouseholderVector, hij, k] using
+    simpa [stewartEmbeddedHouseholderVector, hij, k] using!
       (measurable_pi_apply k).comp
         (measurable_householderVector (by omega : 0 < n - i.val))
   · simp [stewartEmbeddedHouseholderVector, hij]

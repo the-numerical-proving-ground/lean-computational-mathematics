@@ -185,7 +185,7 @@ private theorem c15_tridiag_rowDom_U_super_le_diag {n : ℕ}
         |U ⟨t, ht⟩ j| ≤ |U ⟨t, ht⟩ ⟨t, ht⟩| := by
     intro t
     induction t using Nat.strong_induction_on with
-    | h t ih =>
+    | ind t ih =>
         intro ht j hij
         let i : Fin n := ⟨t, ht⟩
         have hsuper : U i j = A i j :=
@@ -293,16 +293,16 @@ private theorem c15_upperBidiagInv_abs_le {n : ℕ} (U : Fin n → Fin n → ℝ
         ≤ 1 / |U k k| := by
   intro i k hik
   unfold upperBidiagInvEntry
-  rw [if_neg (by omega : ¬ k.val < i.val), abs_mul, Finset.abs_prod]
+  rw [ite_eq_right (by omega : ¬ k.val < i.val), abs_mul, Finset.abs_prod]
   have hprod_le :
       (∏ p ∈ Finset.univ.filter (fun p : Fin n => i.val ≤ p.val ∧ p.val < k.val),
         |(-(if h : p.val + 1 < n then U p ⟨p.val + 1, h⟩ else 0)) / U p p|) ≤ 1 := by
-    apply Finset.prod_le_one
+    apply Finset.prod_le_one₀
     · intro p _; exact abs_nonneg _
     · intro p hp
       simp only [Finset.mem_filter, Finset.mem_univ, true_and] at hp
       have hp1 : p.val + 1 < n := by omega
-      rw [dif_pos hp1, abs_div, abs_neg, div_le_one (abs_pos.mpr (hU_diag p))]
+      rw [dite_eq_left hp1, abs_div, abs_neg, div_le_one (abs_pos.mpr (hU_diag p))]
       exact hDD.2.2 p ⟨p.val + 1, hp1⟩ (by show p.val < p.val + 1; omega)
   calc (∏ p ∈ Finset.univ.filter (fun p : Fin n => i.val ≤ p.val ∧ p.val < k.val),
           |(-(if h : p.val + 1 < n then U p ⟨p.val + 1, h⟩ else 0)) / U p p|)
@@ -482,7 +482,7 @@ private theorem c15_diag_sign {n : ℕ} (L U A : Fin n → Fin n → ℝ)
     0 ≤ U i i * (L i ⟨i.val - 1, by omega⟩ * U ⟨i.val - 1, by omega⟩ i) := by
   have habsdiag := c15_absLU_diag L U A hStruct hAbsLU i hi
   have hdiag := c15_LU_diag_rel L U A hStruct hLU i
-  rw [dif_pos hi] at hdiag
+  rw [dite_eq_left hi] at hdiag
   have h1 : |A i i| = |U i i + L i ⟨i.val - 1, by omega⟩ * U ⟨i.val - 1, by omega⟩ i| := by
     rw [hdiag]
   rw [habsdiag, ← abs_mul] at h1
@@ -522,13 +522,13 @@ private theorem c15_Uinv_rec {n : ℕ} (U U_inv : Fin n → Fin n → ℝ)
   unfold upperBidiagInvEntry
   have hlt1 : ¬ (lp1.val < i.val) := by rw [hlp1_val]; omega
   have hlt2 : ¬ (l.val < i.val) := by omega
-  rw [if_neg hlt1, if_neg hlt2, hlp1_val, c15_filter_upper_succ i l hl1 hil]
+  rw [ite_eq_right hlt1, ite_eq_right hlt2, hlp1_val, c15_filter_upper_succ i l hl1 hil]
   have hnotmem : l ∉ Finset.univ.filter (fun p : Fin n => i.val ≤ p.val ∧ p.val < l.val) := by
     simp only [Finset.mem_filter, Finset.mem_univ, true_and]; rintro ⟨_, h⟩; omega
   rw [Finset.prod_insert hnotmem]
   dsimp only
   have hel : (if h : l.val + 1 < n then U l ⟨l.val + 1, h⟩ else 0) = U l lp1 := by
-    rw [dif_pos hl1, hlp1def]
+    rw [dite_eq_left hl1, hlp1def]
   rw [hel]
   field_simp [hU_diag l, hU_diag lp1]
 
@@ -565,7 +565,7 @@ private theorem c15_Linv_rec {n : ℕ} (L L_inv : Fin n → Fin n → ℝ)
   unfold lowerBidiagInvEntry
   have hlt1 : ¬ ((⟨l.val + 1, hl1⟩ : Fin n).val < j.val) := by rw [hv]; omega
   have hlt2 : ¬ (l.val < j.val) := by omega
-  rw [if_neg hlt1, if_neg hlt2, hv, c15_filter_lower_succ j l hl1 hjl]
+  rw [ite_eq_right hlt1, ite_eq_right hlt2, hv, c15_filter_lower_succ j l hl1 hjl]
   have hnotmem : (⟨l.val + 1, hl1⟩ : Fin n) ∉
       Finset.univ.filter (fun q : Fin n => j.val < q.val ∧ q.val ≤ l.val) := by
     simp only [Finset.mem_filter, Finset.mem_univ, true_and]; rintro ⟨_, h⟩; omega
@@ -574,7 +574,7 @@ private theorem c15_Linv_rec {n : ℕ} (L L_inv : Fin n → Fin n → ℝ)
   have hll : (if h : 0 < (⟨l.val + 1, hl1⟩ : Fin n).val then
         L ⟨l.val + 1, hl1⟩ ⟨(⟨l.val + 1, hl1⟩ : Fin n).val - 1, by omega⟩ else 0)
       = L ⟨l.val + 1, hl1⟩ l := by
-    rw [dif_pos (by rw [hv]; omega)]
+    rw [dite_eq_left (by rw [hv]; omega)]
     congr 1
   rw [hll]; ring
 

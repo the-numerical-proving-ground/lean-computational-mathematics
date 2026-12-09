@@ -99,7 +99,7 @@ theorem integrable_charProdVal (n : ℕ) :
     Integrable (fun u : ℝ => charProdVal n u) (gaussianReal 0 1) := by
   unfold charProdVal
   apply Integrable.const_mul
-  apply integrable_finset_sum
+  apply integrable_finsetSum
   intro k hk
   exact (integrable_mulSelf_pow k).div_const _
 
@@ -129,7 +129,7 @@ theorem integrable_sq_mul_charProdVal (n : ℕ) :
     ring
   rw [hfun]
   apply Integrable.const_mul
-  apply integrable_finset_sum
+  apply integrable_finsetSum
   intro k hk
   exact (integrable_mulSelf_pow (k + 1)).div_const _
 

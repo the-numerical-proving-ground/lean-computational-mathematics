@@ -35,13 +35,17 @@ theorem travelingWave_isLinearAdvectionSolutionWithinAt
       spaceDomain timeDomain := by
   refine ⟨(-speed) • profileDerivative, profileDerivative, ?_, ?_, ?_⟩
   · have ht : HasDerivAt (fun τ : ℝ => x - speed * τ) (-speed) t := by
-      simpa using (hasDerivAt_const t x).sub ((hasDerivAt_id t).const_mul speed)
-    simpa only [travelingWave, Function.comp_def] using
-      hprofile.scomp t ht.hasDerivWithinAt htime
+      simpa using! (hasDerivAt_const t x).sub ((hasDerivAt_id t).const_mul speed)
+    change HasDerivWithinAt (profile ∘ fun τ : ℝ => x - speed * τ)
+      ((-speed) • profileDerivative) timeDomain t
+    exact HasDerivWithinAt.scomp (𝕜 := ℝ) (𝕜' := ℝ) (h := fun τ => x - speed * τ)
+      t hprofile ht.hasDerivWithinAt htime
   · have hx : HasDerivAt (fun ξ : ℝ => ξ - speed * t) 1 x := by
       simpa using (hasDerivAt_id x).sub_const (speed * t)
-    simpa only [travelingWave, Function.comp_def, one_smul] using
-      hprofile.scomp x hx.hasDerivWithinAt hspace
-  · simp
+    have h := HasDerivWithinAt.scomp (𝕜 := ℝ) (𝕜' := ℝ) (h := fun ξ => ξ - speed * t)
+      x hprofile hx.hasDerivWithinAt hspace
+    rw [one_smul] at h
+    exact h
+  · rw [neg_smul, neg_add_cancel]
 
 end NumStability

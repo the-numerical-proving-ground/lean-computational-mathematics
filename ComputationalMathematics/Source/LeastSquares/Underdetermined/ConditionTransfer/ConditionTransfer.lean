@@ -1,6 +1,6 @@
 import Mathlib.Algebra.BigOperators.Group.Finset.Basic
 import Mathlib.Algebra.Order.BigOperators.Group.Finset
-import Mathlib.Data.Real.Basic
+import Mathlib.Basic.Real.Basic
 import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.Ring
 import ComputationalMathematics.Algorithms.LinearSystems.Cholesky.Factorization.Spec
@@ -371,7 +371,7 @@ theorem sne_cond2_le_fixed_radius
     calc
       frobNormRect dPabs <= frobNormRect (absMatrixRect P) := hmajorant
       _ = frobNormRect P := by
-        simpa [absMatrixRect] using (frobNormRect_abs P)
+        simpa [absMatrixRect] using! (frobNormRect_abs P)
       _ <= theta * pC := hPnorm
   have hBplus_decomp :
       Bplus = fun j i => Aplus j i + P j i := by
@@ -428,9 +428,9 @@ theorem sne_cond2_le_fixed_radius
       _ = frobNormRect Bplus * frobNormRect dAabs +
           frobNormRect dPabs * frobNormRect A := by
         rw [show frobNormRect (absMatrixRect Bplus) = frobNormRect Bplus by
-          simpa [absMatrixRect] using frobNormRect_abs Bplus]
+          simpa [absMatrixRect] using! frobNormRect_abs Bplus]
         rw [show frobNormRect (absMatrixRect A) = frobNormRect A by
-          simpa [absMatrixRect] using frobNormRect_abs A]
+          simpa [absMatrixRect] using! frobNormRect_abs A]
       _ <= (frobNormRect Aplus + theta * pC) *
             (theta * frobNormRect D) +
           (theta * pC) * frobNormRect A := by

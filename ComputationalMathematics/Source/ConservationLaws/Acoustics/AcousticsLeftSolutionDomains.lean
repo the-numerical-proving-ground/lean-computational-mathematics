@@ -5,7 +5,7 @@ SPDX-License-Identifier: MIT
 import ComputationalMathematics.Analysis.PartialDifferentialEquations.ConservationLaws.TravelingWaveCharacterization
 import ComputationalMathematics.Analysis.PartialDifferentialEquations.LinearAcoustics
 import ComputationalMathematics.Analysis.PartialDifferentialEquations.Transport.Characteristics
-import Mathlib.Data.Real.Sqrt
+import Mathlib.Analysis.Real.Sqrt
 
 /-!
 # The left acoustic mode and profile domains

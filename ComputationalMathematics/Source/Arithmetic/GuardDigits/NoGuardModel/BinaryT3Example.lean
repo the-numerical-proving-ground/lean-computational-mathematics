@@ -1,6 +1,6 @@
 import Mathlib.Data.Finset.Max
 import Mathlib.Data.Fintype.Basic
-import Mathlib.Data.Real.Basic
+import Mathlib.Basic.Real.Basic
 import Mathlib.Tactic.FieldSimp
 import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.Ring
@@ -249,7 +249,6 @@ relative error exactly one. -/
 theorem noGuardBinaryT3_truncated_relError_eq_one :
     relError (1 / 4 : ℝ) (1 / 8 : ℝ) = 1 := by
   norm_num [relError]
-  rfl
 
 
 

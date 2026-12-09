@@ -59,9 +59,9 @@ import Mathlib.Data.Nat.Choose.Cast
 import Mathlib.Data.Nat.Choose.Sum
 import Mathlib.Data.Nat.Choose.Vandermonde
 import Mathlib.Data.Nat.Digits.Lemmas
-import Mathlib.Data.Real.Basic
-import Mathlib.Data.Real.Sqrt
-import Mathlib.Data.Sign.Basic
+import Mathlib.Basic.Real.Basic
+import Mathlib.Analysis.Real.Sqrt
+import Mathlib.Basic.Sign.Basic
 import Mathlib.LinearAlgebra.Basis.Flag
 import Mathlib.LinearAlgebra.Basis.VectorSpace
 import Mathlib.LinearAlgebra.Charpoly.ToMatrix
@@ -129,21 +129,21 @@ theorem companionCharacteristicFormula_coeff
   have hsum :
       (∑ b ∈ Finset.range n, Polynomial.monomial b (a b)).coeff k =
         if k < n then a k else 0 := by
-    rw [Polynomial.finset_sum_coeff]
+    rw [Polynomial.finsetSum_coeff]
     by_cases hk : k < n
     · rw [Finset.sum_eq_single k]
       · simp [hk]
       · intro b hb hbk
         simp [Polynomial.coeff_monomial, hbk]
       · simp [hk]
-    · rw [if_neg hk]
+    · rw [ite_eq_right hk]
       apply Finset.sum_eq_zero
       intro b hb
       rw [Polynomial.coeff_monomial]
-      simp only [ite_eq_right_iff]
+      apply Finsupp.single_eq_of_ne
       intro hbk
       subst b
-      exact (hk (Finset.mem_range.mp hb)).elim
+      exact hk (Finset.mem_range.mp hb)
   rw [companionCharacteristicFormula, Polynomial.coeff_sub,
     Polynomial.coeff_X_pow, hsum]
   by_cases hkn : k = n
@@ -232,7 +232,7 @@ theorem companion_conjTranspose_mul_self
   let z : Fin n := ⟨0, Nat.zero_lt_of_lt i.isLt⟩
   rw [← Finset.sum_erase_add Finset.univ _ (Finset.mem_univ z)]
   have hz : z.val = 0 := rfl
-  simp only [companionMatrix, hz, if_pos]
+  simp only [companionMatrix, hz, ite_eq_left]
   have hclean :
       (∑ x ∈ Finset.univ.erase z,
           star (if x.val = 0 then a (n - 1 - i.val)
@@ -285,7 +285,7 @@ theorem companion_conjTranspose_mul_self
       · have hjnone : ∀ x : Fin n, x.val ≠ j.val + 1 := by
           intro x h
           omega
-        simp_rw [if_neg (hjnone _)]
+        simp_rw [ite_eq_right (hjnone _)]
         have hij : i ≠ j := by
           intro h
           subst j
@@ -294,7 +294,7 @@ theorem companion_conjTranspose_mul_self
     · have hinone : ∀ x : Fin n, x.val ≠ i.val + 1 := by
         intro x h
         omega
-      simp_rw [if_neg (hinone _)]
+      simp_rw [ite_eq_right (hinone _)]
       simp [hi]
   rw [hsum]
   ring

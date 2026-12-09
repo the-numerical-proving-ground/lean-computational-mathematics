@@ -31,6 +31,7 @@ namespace NumStability
 open Set Metric Filter MeasureTheory
 open scoped Topology
 
+set_option maxHeartbeats 600000 in
 theorem rectangleReference_closedTime_initial_pde
     {m : ℕ} (q : ℝ → ℝ → Fin m → ℝ)
     (flux : (Fin m → ℝ) → Fin m → ℝ) (L R finish : ℝ)
@@ -41,19 +42,24 @@ theorem rectangleReference_closedTime_initial_pde
       (Icc L R ×ˢ Icc 0 finish)) :
     ∀ x ∈ Ioo L R,
       derivWithin (q x) (Icc 0 finish) 0 + deriv (fun z => flux (q z 0)) x = 0 := by
-  let physical := fun x τ => flux (q x τ)
+  let physical : ℝ → ℝ → Fin m → ℝ := fun x τ => flux (q x τ)
   have hqs := hq.mono (prod_mono Ioo_subset_Icc_self (Subset.refl _))
-  have hps := hphysical.mono (prod_mono Ioo_subset_Icc_self (Subset.refl _))
+  have hps : ContDiffOn ℝ 2 (Function.uncurry physical) (Ioo L R ×ˢ Icc 0 finish) :=
+    hphysical.mono (prod_mono Ioo_subset_Icc_self (Subset.refl _))
   have htime := contDiffOn_closedTimeStrip_temporal_derivativeWithin 1 q L R 0 finish hfinish hqs
   have hspace := contDiffOn_closedTimeStrip_spatial_derivative 1 physical L R 0 finish hfinish hps
   intro x hx
   let defect := fun τ => derivWithin (q x) (Icc 0 finish) τ +
     deriv (fun z => flux (q z τ)) x
-  have hc : ContinuousOn defect (Icc 0 finish) :=
-    (htime.continuousOn.comp (continuousOn_const.prodMk continuousOn_id)
-      (fun τ hτ => ⟨hx,hτ⟩)).add
-    (hspace.continuousOn.comp (continuousOn_const.prodMk continuousOn_id)
-      (fun τ hτ => ⟨hx,hτ⟩))
+  have hslice : Continuous (fun τ : ℝ => (x, τ)) :=
+    continuous_const.prodMk continuous_id
+  have hmap : Set.MapsTo (fun τ : ℝ => (x, τ)) (Icc 0 finish) (Ioo L R ×ˢ Icc 0 finish) :=
+    fun _ hτ => ⟨hx, hτ⟩
+  have htime' := ContinuousOn.comp' (f := fun τ : ℝ => (x, τ))
+    htime.continuousOn hslice.continuousOn hmap
+  have hspace' := ContinuousOn.comp' (f := fun τ : ℝ => (x, τ))
+    hspace.continuousOn hslice.continuousOn hmap
+  have hc : ContinuousOn defect (Icc 0 finish) := htime'.add hspace'
   have hz : EqOn defect (fun _ => 0) (Ioo 0 finish) := by
     intro τ hτ
     have hpde := LocalConservationLaw.rectangleReference_contDiffOn_two_interior_classical

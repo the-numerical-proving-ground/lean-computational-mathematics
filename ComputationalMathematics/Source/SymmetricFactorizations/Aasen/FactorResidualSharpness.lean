@@ -154,7 +154,7 @@ theorem dotProduct_error_bound_band3 (fp : FPModel)
         gamma fp 3 * ∑ q : Fin n, |x q| * |y q| := by
   intro n
   induction n using Nat.strong_induction_on with
-  | h n ih =>
+  | ind n ih =>
       intro x y c hsupp hval3
       by_cases hn : n ≤ 3
       · have hvaln : gammaValid fp n := gammaValid_mono fp hn hval3
@@ -352,7 +352,7 @@ theorem flAasen_H_eq_TLT_residual_diag_gamma3 (fp : FPModel) (n : ℕ)
         apply Finset.sum_le_sum
         intro p _
         by_cases hp : p.val + 1 = i.val
-        · rw [if_pos hp, if_pos hp, if_pos hp]
+        · rw [ite_eq_left hp, ite_eq_left hp, ite_eq_left hp]
           obtain ⟨δm, hδm, hmul⟩ := fp.model_mul (F.That i p) (F.Lhat i p)
           rw [hmul, show F.That i p * F.Lhat i p * (1 + δm) -
               F.That i p * F.Lhat i p = (F.That i p * F.Lhat i p) * δm by ring,
@@ -364,7 +364,7 @@ theorem flAasen_H_eq_TLT_residual_diag_gamma3 (fp : FPModel) (n : ℕ)
             _ = fp.u * (|F.That i p| * |F.Lhat i p|) := by
               rw [abs_mul]
               ring
-        · rw [if_neg hp, if_neg hp, if_neg hp, sub_zero, abs_zero]
+        · rw [ite_eq_right hp, ite_eq_right hp, ite_eq_right hp, sub_zero, abs_zero]
       _ = fp.u * maskedAbs := by
         change (∑ p : Fin n, if p.val + 1 = i.val then
           fp.u * (|F.That i p| * |F.Lhat i p|) else 0) =
@@ -532,7 +532,6 @@ theorem flAasen_A_eq_LH_residual_diag_gamma_n (fp : FPModel) (n : ℕ)
     (fun j => F.Lhat i j * F.Hhat j i) hsupp
   have habs_split := sum_split_lt_self n i
     (fun j => |F.Lhat i j| * |F.Hhat j i|) hsupp_abs
-  simp only at hsum_split habs_split
   have hrec : F.Hhat i i = fp.fl_sub (A i i)
       (fl_dotProduct fp n (fun j => if j.val < i.val then F.Lhat i j else 0)
         (fun j => if j.val < i.val then F.Hhat j i else 0)) := by
@@ -594,7 +593,6 @@ theorem flAasen_A_eq_LH_residual_subdiag_gamma_n (fp : FPModel) (n : ℕ)
     (fun j => F.Lhat k j * F.Hhat j i) hsupp
   have habs_split := sum_split_le_next n i k hk
     (fun j => |F.Lhat k j| * |F.Hhat j i|) hsupp_abs
-  simp only at hsum_split habs_split
   have hrec : F.Hhat k i = fp.fl_sub (A k i)
       (fl_dotProduct fp n (fun j => if j.val ≤ i.val then F.Lhat k j else 0)
         (fun j => if j.val ≤ i.val then F.Hhat j i else 0)) := by
@@ -715,7 +713,6 @@ theorem flAasen_A_eq_LH_residual_general_gamma_n (fp : FPModel) (n : ℕ)
     (fun j => F.Lhat k j * F.Hhat j i) hsupp
   have habs_split := sum_split_le_next n i next hnextval
     (fun j => |F.Lhat k j| * |F.Hhat j i|) hsupp_abs
-  simp only at hsum_split habs_split
   have hrec : F.Lhat k next = fp.fl_div
       (fp.fl_sub (A k i)
         (fl_dotProduct fp n (fun j => if j.val ≤ i.val then F.Lhat k j else 0)

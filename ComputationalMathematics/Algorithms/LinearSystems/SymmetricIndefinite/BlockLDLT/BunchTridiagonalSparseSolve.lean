@@ -129,7 +129,7 @@ theorem flBand2ForwardSub_row_tight (fp : FPModel) (n : ℕ)
         φ ⟨i.val - m + t.val, by omega⟩ = η t := by
       intro t
       simp only [φ]
-      rw [dif_neg (by omega), dif_pos (by omega)]
+      rw [dite_eq_right (by omega), dite_eq_left (by omega)]
       congr 1
       apply Fin.ext
       simp only

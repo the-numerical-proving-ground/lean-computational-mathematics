@@ -64,7 +64,7 @@ private theorem upper_triangle_rank_one_of_rightInverse {n : ℕ} (hn : 0 < n)
     have hbyVal : ∀ t : ℕ, ∀ ht : t < n, A_inv ⟨t, ht⟩ last = 0 := by
       intro t
       induction t using Nat.strong_induction_on with
-      | h t ih =>
+      | ind t ih =>
           intro ht
           by_cases ht0 : t = 0
           · subst t
@@ -128,7 +128,7 @@ private theorem upper_triangle_rank_one_of_rightInverse {n : ℕ} (hn : 0 < n)
           A_inv ⟨t, ht⟩ last * A_inv first j := by
       intro t
       induction t using Nat.strong_induction_on with
-      | h t ih =>
+      | ind t ih =>
           intro ht htj
           by_cases ht0 : t = 0
           · subst t

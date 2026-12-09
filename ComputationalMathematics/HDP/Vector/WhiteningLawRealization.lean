@@ -47,10 +47,10 @@ theorem secondMomentMatrix_mulVec
       intro l _
       ring
     _ = ∑ k, ∑ l, (A i k * A j l) * (∫ ω, X k ω * X l ω ∂μ) := by
-      rw [integral_finset_sum Finset.univ (fun k _ ↦ integrable_finset_sum _ (fun l _ ↦ hInt k l))]
+      rw [integral_finsetSum Finset.univ (fun k _ ↦ integrable_finsetSum _ (fun l _ ↦ hInt k l))]
       apply Finset.sum_congr rfl
       intro k _
-      rw [integral_finset_sum Finset.univ (fun l _ ↦ hInt k l)]
+      rw [integral_finsetSum Finset.univ (fun l _ ↦ hInt k l)]
       simp only [integral_const_mul]
     _ = (A * Covariance.secondMomentMatrix μ X * A.transpose) i j := by
       simp only [Matrix.mul_apply, Matrix.transpose_apply, Covariance.secondMomentMatrix,
@@ -124,7 +124,7 @@ theorem secondMomentMatrix_independent_add
     rw [integral_prod_mul, hYMean, mul_zero]
   rw [integral_prod_mul, hYMean, mul_zero, hYX]
   simpa only [Function.comp_def, Covariance.secondMomentMatrix, Matrix.add_apply,
-    add_zero, zero_add] using congrArg₂ (· + ·) hXX hYY
+    add_zero, zero_add] using! congrArg₂ (· + ·) hXX hYY
 
 /-- The explicit product law used for one reconstructed population. -/
 def lawWhiteningMeasure {n : ℕ} (ν : Measure (Fin n → ℝ)) :
@@ -207,7 +207,7 @@ theorem lawWhitenedVector_isIsotropic {n : ℕ}
   have hGMean (i : Fin n) :
       (∫ g, Q.mulVec g i ∂NumStability.standardGaussianVectorMeasure n) = 0 := by
     simp only [Matrix.mulVec, dotProduct]
-    rw [integral_finset_sum Finset.univ (fun j _ ↦ (hGLp j).integrable (by norm_num) |>.const_mul _)]
+    rw [integral_finsetSum Finset.univ (fun j _ ↦ (hGLp j).integrable (by norm_num) |>.const_mul _)]
     simp_rw [integral_const_mul,
       (NumStability.standardGaussianVectorCoordinate_hasLaw n _).integral_eq,
       integral_id_gaussianReal]

@@ -1,6 +1,6 @@
 import Mathlib.Algebra.BigOperators.Group.Finset.Basic
 import Mathlib.Algebra.Order.BigOperators.Group.Finset
-import Mathlib.Data.Real.Basic
+import Mathlib.Basic.Real.Basic
 import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.Ring
 import ComputationalMathematics.Algorithms.LinearSystems.Cholesky.Factorization.Spec
@@ -9884,7 +9884,7 @@ theorem SigmaMinRow_mul_vecNorm2_le_rectTransposeMulVec
     SigmaMinRow M * vecNorm2 u ≤
       vecNorm2 (rectTransposeMulVec M u) := by
   simpa only [SigmaMinRow, rectTransposeMulVec, rectMatMulVec,
-    finiteTranspose] using
+    finiteTranspose] using!
     (wedin_sigmaMinCol_mul_vecNorm2_le_rectMatMulVec
       (finiteTranspose M) u)
 
@@ -9894,7 +9894,7 @@ theorem SigmaMinRow_exists_real_attaining_vector_sq
       vecNorm2Sq (rectTransposeMulVec M u) =
         SigmaMinRow M ^ 2 * vecNorm2Sq u := by
   simpa only [SigmaMinRow, rectTransposeMulVec, rectMatMulVec,
-    finiteTranspose] using
+    finiteTranspose] using!
     (realRectToCMatrix_last_singularValue_exists_real_attaining_vector_sq
       (finiteTranspose M))
 
@@ -9946,7 +9946,7 @@ theorem formulaMatrix_mulVec_candidate_eq_zero
     (hysq : vecNorm2Sq y ≠ 0) :
     rectMatMulVec (undetNormwiseBackwardErrorFormulaMatrix A y) y = 0 := by
   have hcomp : rectMatMulVec (undetApproxComplementProjector y) y = 0 := by
-    simpa [undetApproxComplementProjector, rectMatMulVec, matMulVec] using
+    simpa [undetApproxComplementProjector, rectMatMulVec, matMulVec] using!
       (lsResidualComplementProjector_mulVec_residual y hysq)
   rw [undetNormwiseBackwardErrorFormulaMatrix_mulVec_eq A y y, hcomp]
   ext i
@@ -10124,7 +10124,7 @@ theorem nonzeroFormulaRHS_sq_le_costF_sq_of_feasible
         exact (vecNorm2_eq_zero_iff z).mp hzero i
       exact lt_of_le_of_ne' (vecNorm2_nonneg z) hnorm_ne
     have hPzero : rectMatMulVec P y = 0 := by
-      simpa [P, undetApproxComplementProjector, rectMatMulVec, matMulVec] using
+      simpa [P, undetApproxComplementProjector, rectMatMulVec, matMulVec] using!
         (lsResidualComplementProjector_mulVec_residual y hYne)
     have hPsymm : forall i j : Fin n, P i j = P j i := by
       intro i j
@@ -10209,7 +10209,7 @@ theorem nonzeroFormulaRHS_sq_le_costF_sq_of_feasible
     have hEaction :
         vecNorm2 (rectTransposeMulVec E z) <=
           frobNormRect E * vecNorm2 z := by
-      simpa only [rectTransposeMulVec, rectMatMulVec, finiteTranspose] using
+      simpa only [rectTransposeMulVec, rectMatMulVec, finiteTranspose] using!
         (vecNorm2_rectMatMulVec_finiteTranspose_le_frobNormRect_mul E z)
     have hprod : sigma * vecNorm2 z <= frobNormRect E * vecNorm2 z := by
       calc
@@ -10787,7 +10787,7 @@ theorem CancellationDeltaA_mulVec_eq_zero
   have hwy : (∑ j : Fin n, w j * y j) = 0 := by
     rw [rectTransposeMulVec_pairing M u y, hMy]
     simp
-  simpa [CancellationDeltaA, M, w, hwy] using
+  simpa [CancellationDeltaA, M, w, hwy] using!
     (lsNormwiseBackwardErrorRankOneDeltaA_mulVec u w y)
 
 /-- The transpose action of `A - A(I-yy+)` is rank one in `y`. -/
@@ -10830,7 +10830,6 @@ theorem rectTransposeMulVec_sub_formulaMatrix_eq_rankOne
   ext j
   rw [hformula j]
   have happly := lsProjectorComplement_apply_vec y v j
-  simp only at happly
   rw [happly]
   have hpair :
       (∑ k : Fin n, y k * v k) =
@@ -10913,7 +10912,7 @@ theorem Approx_transpose_action
   have hcancel :
       rectTransposeMulVec (CancellationDeltaA A y u) u =
         fun j => -w j := by
-    simpa [CancellationDeltaA, M, w, rectTransposeMulVec] using
+    simpa [CancellationDeltaA, M, w, rectTransposeMulVec] using!
       (lsNormwiseBackwardErrorRankOneDeltaA_transpose_mul
         (p := u) (u := w) hU)
   have hraw :

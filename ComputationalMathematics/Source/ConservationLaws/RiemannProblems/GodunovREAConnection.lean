@@ -145,7 +145,7 @@ theorem linearGodunovWaveStep_eq_reaAverage_of_halfCFL
   have hlocal := linearCharacteristic_face_eq_localRiemann_of_halfCFL
     basis speeds interface old stage.reconstructed hreconstruct hface
     bound timeStep hbound htime hspeeds hwidth hCFL (j - 1) τ ⟨hτpos, hτle⟩
-  simpa only [sub_add_cancel] using hlocal
+  simpa only [sub_add_cancel] using! hlocal
 
 /-- Iterating an exact linear REA stage that meets the half-cell fan bound
 inherits the selected Godunov method's first-order fixed-horizon estimate in

@@ -220,11 +220,11 @@ theorem integral_gaussianPDFReal_prod_radialTail
     change p.1 • (gaussianPairRadialTail a).indicator d (polarCoord.symm p) =
       (if a ≤ p.1 then g p.1 else 0)
     by_cases h : a ≤ p.1
-    · rw [if_pos h, indicator_of_mem (htail.mpr h)]
+    · rw [ite_eq_left h, indicator_of_mem (htail.mpr h)]
       change p.1 * d (polarCoord.symm p) = g p.1
       simpa [d, g, polarCoord_symm_apply] using
         gaussianPDFReal_zero_one_prod_polar p.1 p.2
-    · rw [if_neg h, Set.indicator_of_notMem (fun hm => h (htail.mp hm))]
+    · rw [ite_eq_right h, Set.indicator_of_notMem (fun hm => h (htail.mp hm))]
       simp
   rw [hpolar]
   rw [polarCoord_target]
@@ -233,7 +233,7 @@ theorem integral_gaussianPDFReal_prod_radialTail
           (if a ≤ p.1 then g p.1 else 0)) =
         (∫ r in Ioi (0 : ℝ), if a ≤ r then g r else 0) *
           ∫ theta in Ioo (-Real.pi) Real.pi, (1 : ℝ) := by
-    simpa only [mul_one] using
+    simpa only [mul_one] using!
       (setIntegral_prod_mul
         (fun r : ℝ => if a ≤ r then g r else 0)
         (fun _ : ℝ => (1 : ℝ)) (Ioi (0 : ℝ))
@@ -302,9 +302,8 @@ def gaussianVectorTwoRadialTail (a : ℝ) : Set (Fin 2 → ℝ) :=
 
 theorem measurableSet_gaussianVectorTwoRadialTail (a : ℝ) :
     MeasurableSet (gaussianVectorTwoRadialTail a) := by
-  exact measurableSet_le measurable_const
-    (((measurable_pi_apply 0).pow_const 2).add
-      ((measurable_pi_apply 1).pow_const 2))
+  unfold gaussianVectorTwoRadialTail
+  apply measurableSet_le <;> fun_prop
 
 theorem standardGaussianVectorMeasure_two_radialTail_real
     (a : ℝ) (ha : 0 ≤ a) :
@@ -338,9 +337,8 @@ def gaussianConeProduct : Set (ℝ × (Fin 2 → ℝ)) :=
 
 theorem measurableSet_gaussianConeProduct :
     MeasurableSet gaussianConeProduct := by
-  exact measurableSet_le (measurable_fst.pow_const 2)
-    (((((measurable_pi_apply 0).comp measurable_snd).pow_const 2).add
-      (((measurable_pi_apply 1).comp measurable_snd).pow_const 2)))
+  unfold gaussianConeProduct
+  apply measurableSet_le <;> fun_prop
 
 theorem gaussianConeProduct_real_eq_integral :
     ((gaussianReal 0 1).prod (standardGaussianVectorMeasure 2)).real
@@ -401,9 +399,8 @@ def gaussianVectorConeThree : Set (Fin 3 → ℝ) :=
 
 theorem measurableSet_gaussianVectorConeThree :
     MeasurableSet gaussianVectorConeThree := by
-  exact measurableSet_le ((measurable_pi_apply 2).pow_const 2)
-    (((measurable_pi_apply 0).pow_const 2).add
-      ((measurable_pi_apply 1).pow_const 2))
+  unfold gaussianVectorConeThree
+  apply measurableSet_le <;> fun_prop
 
 theorem standardGaussianVectorMeasure_three_cone_real :
     (standardGaussianVectorMeasure 3).real gaussianVectorConeThree =
@@ -465,9 +462,8 @@ def gaussianVectorConeFour : Set (Fin 4 → ℝ) :=
 
 theorem measurableSet_gaussianVectorConeFour :
     MeasurableSet gaussianVectorConeFour := by
-  exact measurableSet_le ((measurable_pi_apply 2).pow_const 2)
-    (((measurable_pi_apply 0).pow_const 2).add
-      ((measurable_pi_apply 1).pow_const 2))
+  unfold gaussianVectorConeFour
+  apply measurableSet_le <;> fun_prop
 
 theorem standardGaussianVectorMeasure_four_cone_real :
     (standardGaussianVectorMeasure 4).real gaussianVectorConeFour =
@@ -516,10 +512,8 @@ def ginibreVectorDiscriminantEvent : Set (Fin 4 → ℝ) :=
 
 theorem measurableSet_ginibreVectorDiscriminantEvent :
     MeasurableSet ginibreVectorDiscriminantEvent := by
-  exact measurableSet_le measurable_const
-    (((((measurable_pi_apply 0).sub (measurable_pi_apply 3)).pow_const 2).add
-      ((measurable_const.mul (measurable_pi_apply 1)).mul
-        (measurable_pi_apply 2))))
+  unfold ginibreVectorDiscriminantEvent
+  apply measurableSet_le <;> fun_prop
 
 theorem ginibreTwoRotation_preimage_cone :
     (fun x : Fin 4 → ℝ =>

@@ -173,9 +173,9 @@ theorem twoStepArrayOperational_get_of_recurrence
     simpa using h₀.symm
   · rw [Array.getElem_ofFn]
     by_cases hi0 : i.val = 0
-    · rw [dif_pos hi0]
+    · rw [dite_eq_left hi0]
       simpa [hi0] using h₀.symm
-    · rw [dif_neg hi0]
+    · rw [dite_eq_right hi0]
       have hle : i.val - 1 ≤ n - 2 := by omega
       have hs := twoStepStateArrayOperational_get_of_recurrence
         f s₀ s₁ step h₀ h₁ hstep (n - 2) (i.val - 1) hle

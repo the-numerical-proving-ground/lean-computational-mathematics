@@ -121,7 +121,6 @@ theorem binaryT2DoubleRounding_rounds_5_4_to_1 :
   have ha_value : a = (1 : ℝ) := by
     norm_num [a, fmt, binaryT2DoubleRoundingDestinationFormat,
       normalizedValue, signValue, betaR]
-    rfl
   have hb_value : b = (3 / 2 : ℝ) := by
     norm_num [b, fmt, binaryT2DoubleRoundingDestinationFormat,
       normalizedValue, signValue, betaR]
@@ -176,7 +175,6 @@ theorem binaryT2DoubleRounding_rounds_21_16_to_3_2 :
   have ha_value : a = (1 : ℝ) := by
     norm_num [a, fmt, binaryT2DoubleRoundingDestinationFormat,
       normalizedValue, signValue, betaR]
-    rfl
   have hb_value : b = (3 / 2 : ℝ) := by
     norm_num [b, fmt, binaryT2DoubleRoundingDestinationFormat,
       normalizedValue, signValue, betaR]

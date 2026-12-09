@@ -1,8 +1,8 @@
 import Mathlib.Algebra.BigOperators.Field
 import Mathlib.Algebra.BigOperators.Group.Finset.Basic
 import Mathlib.Algebra.Order.BigOperators.Group.Finset
-import Mathlib.Data.Real.Basic
-import Mathlib.Data.Real.Sqrt
+import Mathlib.Basic.Real.Basic
+import Mathlib.Analysis.Real.Sqrt
 import Mathlib.LinearAlgebra.Matrix.Block
 import Mathlib.LinearAlgebra.Matrix.NonsingularInverse
 import Mathlib.LinearAlgebra.Matrix.Rank
@@ -51,7 +51,7 @@ private lemma quadForm_two_point {n : ℕ} (A : Fin n → Fin n → ℝ)
     intro k
     rw [Finset.sum_eq_add_of_mem i j (Finset.mem_univ i)
       (Finset.mem_univ j) hij ?_]
-    · rw [if_pos rfl, if_neg (Ne.symm hij), if_pos rfl]
+    · rw [ite_eq_left rfl, ite_eq_right (Ne.symm hij), ite_eq_left rfl]
       ring
     · intro l _ hl
       rcases hl with ⟨hli, hlj⟩
@@ -59,7 +59,7 @@ private lemma quadForm_two_point {n : ℕ} (A : Fin n → Fin n → ℝ)
   rw [Finset.sum_congr rfl fun k _ => hrow k]
   rw [Finset.sum_eq_add_of_mem i j (Finset.mem_univ i)
     (Finset.mem_univ j) hij ?_]
-  · rw [if_pos rfl, if_neg (Ne.symm hij), if_pos rfl]
+  · rw [ite_eq_left rfl, ite_eq_right (Ne.symm hij), ite_eq_left rfl]
     ring
   · intro k _ hk
     rcases hk with ⟨hki, hkj⟩

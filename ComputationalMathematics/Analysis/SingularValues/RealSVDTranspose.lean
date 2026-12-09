@@ -62,7 +62,7 @@ theorem IsRealMatrixSVD.transpose {m n r : ℕ}
       rw [realSVDTransposeSingularValues_eq s j hj,
         realSVDTransposeSingularValues_eq s i hi]
       exact h.singularValues_antitone hij
-    · simp only [realSVDTransposeSingularValues, dif_neg hj]
+    · simp only [realSVDTransposeSingularValues, dite_eq_right hj]
       split
       · exact h.singularValues_nonnegative _
       · exact le_refl 0

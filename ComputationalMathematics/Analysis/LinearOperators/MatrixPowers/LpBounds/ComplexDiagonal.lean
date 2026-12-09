@@ -1,5 +1,5 @@
 import Mathlib.Algebra.BigOperators.Group.Finset.Basic
-import Mathlib.Data.Real.Basic
+import Mathlib.Basic.Real.Basic
 import Mathlib.Tactic.Ring
 import ComputationalMathematics.Analysis.LinearOperators.MatrixPowers.JordanScaling.Complex
 import ComputationalMathematics.Analysis.MatrixNorms.Basic
@@ -219,9 +219,9 @@ theorem cMatPow_diagonal (n : ℕ) (J : CMatrix n n)
       (fun h => absurd (Finset.mem_univ i) h)]
     rw [ih i j]
     by_cases hij : i = j
-    · rw [if_pos hij, if_pos hij, pow_succ]
+    · rw [ite_eq_left hij, ite_eq_left hij, pow_succ]
       ring
-    · rw [if_neg hij, if_neg hij, mul_zero]
+    · rw [ite_eq_right hij, ite_eq_right hij, mul_zero]
 
 /-- Function-level repackaging of `cMatPow_diagonal` through the reused
     `cDiagMatrix` wrapper (Algorithms/MatrixPowersComplex.lean ~366), so the

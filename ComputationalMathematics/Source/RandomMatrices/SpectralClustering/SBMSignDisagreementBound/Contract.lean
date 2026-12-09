@@ -40,6 +40,7 @@ theorem sbm_sign_disagreement_bound_of_squared_error
       NumStability.hermitianOrderedEigenbasis hA ⟨1, hn2⟩))
     (fun i ↦ by rw [hsignal i]; split <;> simp)).trans herror
 
+set_option maxHeartbeats 700000 in
 /-- for the exact balanced loopless
 independent-Bernoulli stochastic-block model.  The population ordered second
 eigenvector is the community-sign vector up to a global sign, and outside an
@@ -141,7 +142,7 @@ theorem sbm_sign_disagreement_bound :
         _ = if community i = 0 then 1 else -1 := hcommunity i
     refine ⟨-α, hnegα, ?_, ?_⟩
     · simpa [u, v, n, μ,
-        NumStability.HDP.Graph.SpectralClustering.secondEigenvector] using
+        NumStability.HDP.Graph.SpectralClustering.secondEigenvector] using!
         (show ∑ i, ((-u) i - ((-α) • v) i) ^ 2 ≤ C / μ ^ 2 by
           calc
             ∑ i, ((-u) i - ((-α) • v) i) ^ 2 =
@@ -173,7 +174,7 @@ theorem sbm_sign_disagreement_bound :
         _ = if community i = 0 then 1 else -1 := hcommunity i
     refine ⟨α, hα, ?_, ?_⟩
     · simpa [u, v, n, μ,
-        NumStability.HDP.Graph.SpectralClustering.secondEigenvector] using hsum
+        NumStability.HDP.Graph.SpectralClustering.secondEigenvector] using! hsum
     apply (NumStability.HDP.Vector.SignRecovery.card_binaryThresholdMisclassifications_le_sum_sq
         community u (α • v) hu).trans
     simpa [u, v, sq_abs, n, μ] using hsum

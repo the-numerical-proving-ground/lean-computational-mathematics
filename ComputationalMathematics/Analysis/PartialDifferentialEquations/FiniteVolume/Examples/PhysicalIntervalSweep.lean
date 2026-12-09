@@ -88,7 +88,7 @@ noncomputable def data : PhysicalData (Fin 1) ℝ Unit 1 where
       (StationaryRiemannField.transportLaw (m := 1)) state
     have heq : (StationaryRiemannField.transportLaw (m := 1)).physicalFlux = id :=
       funext StationaryRiemannField.physicalFlux
-    simpa only [heq] using h
+    simpa only [heq] using! h
 
 @[simp] theorem data_volume (cell : Cell) : data.cellVolume cell = 1 := by
   simp [PhysicalData.cellVolume, data, cell_measure]
@@ -129,7 +129,7 @@ noncomputable def reference : ℝ → ℝ → State := StationaryRiemannField.re
 theorem reference_conserved : IsRectangleConservationLawSolution reference id := by
   have heq : (StationaryRiemannField.transportLaw (m := 1)).physicalFlux = id :=
     funext StationaryRiemannField.physicalFlux
-  simpa only [heq] using StationaryRiemannField.reference_rectangle (0 : State) 1
+  simpa only [heq] using! StationaryRiemannField.reference_rectangle (0 : State) 1
 
 /-- The left-state numerical face flux: on the face to the left of `cell` it returns the value
 stored by the coordinate line at the neighbouring index `cell d - 1`. The time-step argument

@@ -80,7 +80,7 @@ theorem partial_time {q : ℝ → ℝ → E} {x t : ℝ}
 theorem partial_space {q : ℝ → ℝ → E} {x t : ℝ}
     (hd : DifferentiableAt ℝ (Function.uncurry q) (x, t)) :
     HasDerivAt (fun y => q y t) (qx q x t) x := by
-  simpa only [Function.comp_def, Function.uncurry_apply_pair, qx] using
+  simpa only [Function.comp_def, Function.uncurry_apply_pair, id_eq, qx] using
     hd.hasFDerivAt.comp_hasDerivAt x
       ((hasDerivAt_id x).prodMk (hasDerivAt_const x t))
 
@@ -110,24 +110,29 @@ theorem interior_mass_derivative {q : ℝ → ℝ → E} {L R H a b t : ℝ}
   have htime : Icc (t / 2) ((t + H) / 2) ⊆ Ioo 0 H := by
     intro r hr; constructor <;> linarith [hr.1, hr.2, ht.1, ht.2]
   have hspace : Icc a b ⊆ Ioo L R := Icc_subset_Ioo ha.1 hb.2
-  apply local_integral_hasDerivAt (fun r x => q x r) (fun r x => qt q x r) hab
+  have hswap : MapsTo (Prod.swap : ℝ × ℝ → ℝ × ℝ)
+      (Icc (t / 2) ((t + H) / 2) ×ˢ Icc a b) (Ioo L R ×ˢ Ioo 0 H) :=
+    fun _ hp => ⟨hspace hp.2, htime hp.1⟩
+  have hcont := hq.continuousOn.comp continuous_swap.continuousOn hswap
+  have hcontDt := (interior_partials_continuous hq).1.comp
+    continuous_swap.continuousOn hswap
+  refine local_integral_hasDerivAt (fun r x => q x r) (fun r x => qt q x r) hab
     (show t ∈ Ioo (t / 2) ((t + H) / 2) by constructor <;> linarith [ht.1, ht.2])
-  · exact hq.continuousOn.comp continuous_swap.continuousOn
-      (fun _ hp => ⟨hspace hp.2, htime hp.1⟩)
-  · exact (interior_partials_continuous hq).1.comp continuous_swap.continuousOn
-      (fun _ hp => ⟨hspace hp.2, htime hp.1⟩)
-  · intro r hr x hx
-    exact partial_time (interior_differentiableAt hq (hspace hx)
-      (htime (Ioo_subset_Icc_self hr)))
+    hcont hcontDt ?_
+  intro r hr x hx
+  exact partial_time (interior_differentiableAt hq (hspace hx)
+    (htime (Ioo_subset_Icc_self hr)))
 
 theorem rectangle_mass_derivative {q : ℝ → ℝ → State} {states : Set State}
     {L R H a b t : ℝ} (hq : SmoothReferenceOn q id states L R H)
     (ha : a ∈ Ioo L R) (hb : b ∈ Ioo L R) (ht : t ∈ Ioo 0 H) :
     HasDerivAt (fun r => ∫ x in a..b, q x r) (q a t - q b t) t := by
   have hc := (smooth_reference_interior hq).continuousOn
-  have hboundary : ContinuousOn (fun r => q a r - q b r) (Ioo 0 H) :=
-    (hc.comp (continuous_const.prodMk continuous_id).continuousOn (fun _ hr => ⟨ha, hr⟩)).sub
-      (hc.comp (continuous_const.prodMk continuous_id).continuousOn (fun _ hr => ⟨hb, hr⟩))
+  have htrace (p : ℝ) (hp : p ∈ Ioo L R) : ContinuousOn (q p) (Ioo 0 H) := by
+    have hline : Continuous (fun r : ℝ => (p, r)) :=
+      continuous_const.prodMk continuous_id
+    exact hc.comp hline.continuousOn (fun _ hr => ⟨hp, hr⟩)
+  have hboundary := (htrace a ha).sub (htrace b hb)
   have hd := intervalIntegral.integral_hasDerivAt_right
     (IntervalIntegrable.refl (f := fun r => q a r - q b r) (a := t))
     (ContinuousOn.stronglyMeasurableAtFilter isOpen_Ioo hboundary t ht)
@@ -143,10 +148,16 @@ theorem interior_classical {q : ℝ → ℝ → State} {states : Set State}
     IsLinearAdvectionSolutionAt q 1 x t := by
   have hs := smooth_reference_interior hq
   have hp := interior_partials_continuous hs
-  have hqt : ContinuousOn (fun y => qt q y t) (Ioo L R) :=
-    hp.1.comp (continuous_id.prodMk continuous_const).continuousOn (fun _ hy => ⟨hy, ht⟩)
-  have hqx : ContinuousOn (fun y => qx q y t) (Ioo L R) :=
-    hp.2.comp (continuous_id.prodMk continuous_const).continuousOn (fun _ hy => ⟨hy, ht⟩)
+  have hline : Continuous (fun y : ℝ => (y, t)) :=
+    continuous_id.prodMk continuous_const
+  have hmaps : MapsTo (fun y : ℝ => (y, t)) (Ioo L R) (Ioo L R ×ˢ Ioo 0 H) :=
+    fun _ hy => ⟨hy, ht⟩
+  have hqt : ContinuousOn (fun y => qt q y t) (Ioo L R) := by
+    have h := hp.1.comp hline.continuousOn hmaps
+    exact h
+  have hqx : ContinuousOn (fun y => qx q y t) (Ioo L R) := by
+    have h := hp.2.comp hline.continuousOn hmaps
+    exact h
   have hi_ordered (a b : ℝ) (ha : a ∈ Ioo L R) (hb : b ∈ Ioo L R) (hab : a ≤ b) :
       ∫ y in a..b, (qt q y t + qx q y t) = 0 := by
     have hsub : Icc a b ⊆ Ioo L R := Icc_subset_Ioo ha.1 hb.2
@@ -180,11 +191,13 @@ theorem characteristic_propagation {q : ℝ → ℝ → State} {states : Set Sta
   rcases eq_or_lt_of_le ht.1 with hzero | hpos
   · simp [← hzero]
   let f : ℝ → State := fun r => q (x - t + r) r
-  have hclosed : ContinuousOn f (Icc 0 t) :=
-    hq.1.continuousOn.comp
-      ((continuous_const.add continuous_id).prodMk continuous_id).continuousOn (by
-        intro r hr
-        constructor <;> constructor <;> dsimp <;> linarith [hr.1, hr.2, ht.2])
+  have hline : Continuous (fun r : ℝ => (x - t + r, r)) :=
+    (continuous_const.add continuous_id).prodMk continuous_id
+  have hclosed : ContinuousOn f (Icc 0 t) := by
+    apply hq.1.continuousOn.comp hline.continuousOn
+    intro r hr
+    change x - t + r ∈ Icc L R ∧ r ∈ Icc 0 H
+    exact ⟨⟨by linarith [hr.1], by linarith [hr.2]⟩, ⟨hr.1, hr.2.trans ht.2⟩⟩
   have hd (r : ℝ) (hr : r ∈ Ioo 0 t) : HasDerivAt f 0 r := by
     have hx : x - t + r ∈ Ioo L R := by
       constructor <;> linarith [hr.1, hr.2]

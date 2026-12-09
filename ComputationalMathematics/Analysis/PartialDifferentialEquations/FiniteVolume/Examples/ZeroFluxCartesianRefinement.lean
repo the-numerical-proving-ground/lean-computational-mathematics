@@ -115,8 +115,11 @@ def stationary (x : Point) (_t : ℝ) : State := fun _ => x 0 + x 1
 
 theorem stationary_smooth :
     ContDiff ℝ ((⊤ : ℕ∞) : WithTop ℕ∞) (Function.uncurry stationary) := by
-  exact contDiff_pi.mpr (fun _ => ((contDiff_apply ℝ ℝ 0).comp contDiff_fst).add
-    ((contDiff_apply ℝ ℝ 1).comp contDiff_fst))
+  apply contDiff_pi.mpr
+  intro j
+  change ContDiff ℝ ((⊤ : ℕ∞) : WithTop ℕ∞)
+    (fun p : Point × ℝ => p.1 (0 : Direction) + p.1 (1 : Direction))
+  fun_prop
 
 theorem stationary_nonconstant :
     ∃ x ∈ family.target, ∃ y ∈ family.target, stationary x 0 ≠ stationary y 0 := by

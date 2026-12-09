@@ -68,7 +68,7 @@ theorem realGinibreMeasure_one_prod_map_entry :
       (realGinibreMeasure 1) (gaussianReal 0 1) :=
     ⟨by fun_prop, realGinibreMeasure_one_map_entry⟩
   have h := hA.prod (MeasurePreserving.id (gaussianReal 0 1))
-  simpa [Prod.map] using h.map_eq
+  simpa [Prod.map] using! h.map_eq
 
 /-- The empty determinant has absolute characteristic moment one. -/
 theorem realGinibreAbsoluteCharacteristicMoment_zero :
@@ -98,7 +98,9 @@ theorem realGinibreAbsoluteCharacteristicMoment_one :
           simp
     _ = ∫ p : ℝ × ℝ, |p.1 - p.2| ∂μ.map F := by
           exact (integral_map hF
-            ((measurable_fst.sub measurable_snd).abs.aestronglyMeasurable)).symm
+            (continuous_abs.measurable.comp
+              (measurable_fst.sub measurable_snd :
+                Measurable (fun p : ℝ × ℝ => p.1 - p.2))).aestronglyMeasurable).symm
     _ = ∫ p : ℝ × ℝ, |p.1 - p.2|
           ∂((gaussianReal 0 1).prod (gaussianReal 0 1)) := by
           rw [show μ.map F =
@@ -171,14 +173,14 @@ theorem realGinibreMeasure_eq_withDensity (n : ℕ) :
       (fun _ => integrable_gaussianPDFReal 0 1)
       (fun _ => gaussianPDFReal_nonneg 0 1)
     simpa [rowLebesgue, rowDensity, gaussianReal_of_var_ne_zero,
-      gaussianPDF] using h
+      gaussianPDF] using! h
   unfold realGinibreMeasure realGinibreLebesgueMeasure realGinibreDensityReal
   rw [show (fun _ : Fin n => Measure.pi (fun _ : Fin n => gaussianReal 0 1)) =
       (fun _ : Fin n => rowLebesgue.withDensity
         (fun x => ENNReal.ofReal (rowDensity x))) by
     funext i
     exact hrow]
-  simpa [rowLebesgue, rowDensity] using
+  simpa [rowLebesgue, rowDensity] using!
     (Measure.pi_withDensity_ofReal
       (fun _ : Fin n => rowLebesgue)
       (fun _ : Fin n => rowDensity)
@@ -307,7 +309,9 @@ private local instance ginibreLebesgueIsAddRightInvariant (n : ℕ) :
     (realGinibreLebesgueMeasure n).IsAddRightInvariant := by
   change Measure.IsAddRightInvariant (Measure.pi (fun _ : Fin n =>
     Measure.pi (fun _ : Fin n => volume)))
-  infer_instance
+  letI : (Measure.pi (fun _ : Fin n => (volume : Measure ℝ))).IsAddRightInvariant :=
+    Measure.pi.isAddRightInvariant _
+  exact Measure.pi.isAddRightInvariant _
 
 theorem measurable_ginibreShiftShear (n : ℕ) : Measurable (ginibreShiftShear n) := by
   apply Measurable.prodMk _ measurable_snd
@@ -358,7 +362,7 @@ theorem measurePreserving_ginibreShiftShear (n : ℕ) :
       (ae_of_all _ htranslate)
   have h := (Measure.measurePreserving_swap (μ := volume) (ν := μ)).comp
     (hskew.comp (Measure.measurePreserving_swap (μ := μ) (ν := volume)))
-  simpa [μ, ginibreShiftShear, Function.comp_def] using h
+  simpa [μ, ginibreShiftShear, Function.comp_def] using! h
 
 /-- Nonnegative-integral version of the absolute characteristic moment. -/
 noncomputable def realGinibreAbsoluteCharacteristicMomentLIntegral (n : ℕ) : ℝ≥0∞ :=
@@ -369,7 +373,8 @@ noncomputable def realGinibreAbsoluteCharacteristicMomentLIntegral (n : ℕ) : �
 theorem measurable_abs_det_ginibreShiftReal (n : ℕ) :
     Measurable (fun p : RSqMat n × ℝ =>
       |(p.1 - p.2 • (1 : RSqMat n)).det|) := by
-  apply Measurable.abs
+  suffices h : Measurable (fun p : RSqMat n × ℝ => (p.1 - p.2 • (1 : RSqMat n)).det) from
+    continuous_abs.measurable.comp h
   simp_rw [Matrix.det_apply]
   apply Finset.measurable_sum
   intro σ hσ

@@ -774,8 +774,8 @@ theorem noGuard_forwardSub_backward_error (fp : NoGuardFPModel) (n : ℕ)
           ΔL i ⟨q.val, hbound q⟩ =
             L i ⟨q.val, hbound q⟩ * η_data i q := by
         simp only [ΔL]
-        rw [dif_neg (by omega : ¬(q.val = i.val)),
-          dif_pos (by omega : q.val < i.val)]
+        rw [dite_eq_right (by omega : ¬(q.val = i.val)),
+          dite_eq_left (by omega : q.val < i.val)]
       rw [hΔ]
       ring
 

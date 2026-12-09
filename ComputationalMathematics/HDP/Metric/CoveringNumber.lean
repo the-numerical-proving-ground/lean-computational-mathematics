@@ -40,7 +40,7 @@ theorem totallyBounded_iff_coveringNumber_lt_top :
     simp only [Set.mem_iUnion, Metric.mem_closedBall] at hx'
     obtain ⟨y, hyN, hxy⟩ := hx'
     simp only [Set.mem_iUnion, Metric.mem_ball]
-    exact ⟨y, hyN, hxy.trans_lt (by simpa [ε] using half_lt_self hr)⟩
+    exact ⟨y, hyN, hxy.trans_lt (half_lt_self hr)⟩
 
 /-- In a complete metric space, a set has compact closure exactly when all of
 its positive-radius internal covering numbers are finite. -/

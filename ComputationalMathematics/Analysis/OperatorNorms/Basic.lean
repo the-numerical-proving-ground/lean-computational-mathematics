@@ -111,24 +111,14 @@ theorem exists_mixedSubordinateNormValue_of_bound_nonempty
     {T : ComplexVectorMap n m} (hTlin : IsComplexVectorMapLinear T) {C : ℝ}
     (hbound : MixedSubordinateBound να νβ T C) :
     ∃ c : ℝ, IsMixedSubordinateNormValue να νβ T c := by
-  let instSrcNAG : NormedAddCommGroup (NormedCVec n να) :=
-    NormedCVec.normedAddCommGroup hα
-  letI : NormedAddCommGroup (NormedCVec n να) := instSrcNAG
-  let instSrcModule : Module ℂ (NormedCVec n να) :=
-    (NormedCVec.equiv n να).module ℂ
-  letI : Module ℂ (NormedCVec n να) := instSrcModule
-  let instSrcNS : NormedSpace ℂ (NormedCVec n να) :=
+  letI : NormedAddCommGroup (NormedCVec n να) :=
+    NormedAddCommGroup.ofCore (𝕜 := ℂ) (NormedCVec.normedSpaceCore hα)
+  letI : NormedSpace ℂ (NormedCVec n να) :=
     NormedSpace.ofCore (𝕜 := ℂ) (NormedCVec.normedSpaceCore hα)
-  letI : NormedSpace ℂ (NormedCVec n να) := instSrcNS
-  let instTgtNAG : NormedAddCommGroup (NormedCVec m νβ) :=
-    NormedCVec.normedAddCommGroup hβ
-  letI : NormedAddCommGroup (NormedCVec m νβ) := instTgtNAG
-  let instTgtModule : Module ℂ (NormedCVec m νβ) :=
-    (NormedCVec.equiv m νβ).module ℂ
-  letI : Module ℂ (NormedCVec m νβ) := instTgtModule
-  let instTgtNS : NormedSpace ℂ (NormedCVec m νβ) :=
+  letI : NormedAddCommGroup (NormedCVec m νβ) :=
+    NormedAddCommGroup.ofCore (𝕜 := ℂ) (NormedCVec.normedSpaceCore hβ)
+  letI : NormedSpace ℂ (NormedCVec m νβ) :=
     NormedSpace.ofCore (𝕜 := ℂ) (NormedCVec.normedSpaceCore hβ)
-  letI : NormedSpace ℂ (NormedCVec m νβ) := instTgtNS
   let instSrcFin : FiniteDimensional ℂ (NormedCVec n να) := by
     let e : CVec n ≃ₗ[ℂ] NormedCVec n να :=
       { toFun := fun x => ⟨x⟩
@@ -144,13 +134,11 @@ theorem exists_mixedSubordinateNormValue_of_bound_nonempty
       map_add' := by
         intro x y
         apply NormedCVec.ext
-        have h := hTlin.map_add x.val y.val
-        simpa [complexVecAdd] using h
+        exact hTlin.map_add x.val y.val
       map_smul' := by
         intro a x
         apply NormedCVec.ext
-        have h := hTlin.map_smul a x.val
-        simpa [complexVecSMul] using h }
+        exact hTlin.map_smul a x.val }
   have hLbound : ∀ x : NormedCVec n να, ‖L x‖ ≤ C * ‖x‖ := by
     intro x
     simpa [L, NormedCVec.norm_eq] using hbound x.val
@@ -190,7 +178,7 @@ theorem mixedSubordinateBound_add {n m : ℕ}
   intro x
   calc
     νβ (complexVectorMapAdd A B x) ≤ νβ (A x) + νβ (B x) := by
-      simpa [complexVectorMapAdd] using hβ.add_le (A x) (B x)
+      exact hβ.add_le (A x) (B x)
     _ ≤ a * να x + b * να x := add_le_add (hA x) (hB x)
     _ = (a + b) * να x := by ring
 

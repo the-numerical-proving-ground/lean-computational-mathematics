@@ -2,7 +2,7 @@
 --
 -- The duality theorem used in,.
 
-import Mathlib.Analysis.Normed.Module.Dual
+import Mathlib.Analysis.Normed.Module.DoubleDual
 import ComputationalMathematics.Analysis.VectorNorms.Duality
 
 /-!

@@ -4,7 +4,7 @@ import Mathlib.Algebra.Order.AbsoluteValue.Basic
 import Mathlib.Algebra.Order.BigOperators.Group.Finset
 import Mathlib.Analysis.Asymptotics.Lemmas
 import Mathlib.Data.Finset.Max
-import Mathlib.Data.Real.Basic
+import Mathlib.Basic.Real.Basic
 import Mathlib.GroupTheory.Perm.Basic
 import Mathlib.LinearAlgebra.Matrix.Orthogonal
 import Mathlib.Logic.Equiv.Basic
@@ -492,7 +492,7 @@ theorem gjeFinalizedDivOutput_diagonal_backward_error_of_upper
     by_cases hij : i = j
     . subst j
       simpa [DeltaD] using heBound i
-    . simp only [DeltaD, if_neg hij, abs_zero]
+    . simp only [DeltaD, ite_eq_right hij, abs_zero]
       exact mul_nonneg (gamma_nonneg fp h1) (abs_nonneg _)
   . intro i j hij
     simp [DeltaD, hij]
@@ -1081,7 +1081,7 @@ theorem gjeFinalizedSourceTrace_overall_residual
   have hDeltaA1 : forall a j : Fin n, |DeltaA1 a j| <= g *
       Finset.univ.sum (fun k : Fin n => |L_hat a k| * |s.matrix k j|) := by
     intro a j
-    simpa [g] using hLU.backward_bound a j
+    simpa [g] using! hLU.backward_bound a j
   have hFactor : forall a j : Fin n,
       A a j + DeltaA1 a j = matMul n L_hat s.matrix a j := by
     intro a j
@@ -1281,7 +1281,7 @@ theorem gjeDiagonalInv_mul_diagonal (n : Nat)
       simp [hdiag i]
     . simp [hij, hoff i j hij]
   . intro k _ hki
-    rw [if_neg (Ne.symm hki), zero_mul]
+    rw [ite_eq_right (Ne.symm hki), zero_mul]
   . simp
 
 theorem gjeDiagonalInv_delta_action (n : Nat)
@@ -1306,9 +1306,9 @@ theorem gjeDiagonalInv_delta_action (n : Nat)
     change (Finset.univ.sum (fun j : Fin n =>
       (if i = j then (D i i)⁻¹ else 0) * matMulVec n DeltaD x j)) = _
     rw [Finset.sum_eq_single i]
-    . rw [if_pos rfl, hDeltaCollapse]
+    . rw [ite_eq_left rfl, hDeltaCollapse]
     . intro j _ hji
-      rw [if_neg (Ne.symm hji), zero_mul]
+      rw [ite_eq_right (Ne.symm hji), zero_mul]
     . simp
   rw [hInvCollapse, abs_mul, abs_mul]
   have hDabs : 0 < |D i i| := abs_pos.mpr (hdiag i)
@@ -1480,7 +1480,7 @@ theorem gjeFinalizedNormalizedPabs_le_abs_Uinv_add {n : Nat}
     have h := matrixAccumulation_c3 n fp Nhat V 1 hn h3 hidx hrec.1 a j
     simpa [E, D, P, Pabs, Nhat, V, gjeBeforeFinalDivision,
       matrixInverseBoundObj, gjeFinalizedSourcePabs,
-      gjeFinalizedSourceStages, hsum] using h
+      gjeFinalizedSourceStages, hsum] using! h
   have hDdiag : forall a : Fin n, D a a ≠ 0 := by
     intro a
     exact gjeBeforeFinalDivision_diag_ne_zero fp s hdiag a
@@ -1770,7 +1770,7 @@ theorem absVec_le_inverse_product (n : Nat)
     (fun a => by simpa [absVec] using hInner a) i
   rw [congrFun hAct i] at hOuter
   exact le_trans hOuter (by
-    simpa [gjeForwardT2] using hMono)
+    simpa [gjeForwardT2] using! hMono)
 
 theorem gje_forward_second_coeff_with_final_division
     (fp : FPModel) (n : Nat) (h1 : gammaValid fp 1)
@@ -1950,7 +1950,7 @@ theorem gjeFinalizedSourceXabs_le_printed_add_correction {n : Nat}
   have hZcompare : forall k j : Fin n, Z k j <= B k j +
       c * matMul n (matMul n Z Aabs) B k j := by
     intro k j
-    simpa [Z, D, Pabs, B, Aabs, c, U] using
+    simpa [Z, D, Pabs, B, Aabs, c, U] using!
       gjeFinalizedNormalizedPabs_le_abs_Uinv_add
         fp s U_inv hn h3 hUpper hdiag hpiv hUinv k j
   have hAZ : forall i j : Fin n,
@@ -2207,7 +2207,7 @@ theorem gjeForwardFirstStageErrorAction_family_isBigO_unit
         (fun j => |z t j - xhat t j|) a)
         =O[l] (fun t => (fp t).u) := by
     intro a
-    simpa only [matMulVec, absMatrix, one_mul] using
+    simpa only [matMulVec, absMatrix, one_mul, Finset.sum_fn] using!
       (Asymptotics.IsBigO.sum (s := Finset.univ) (fun j _ =>
         (hAU a j).mul (he j)))
   have hLUe : forall a : Fin n,
@@ -2216,7 +2216,7 @@ theorem gjeForwardFirstStageErrorAction_family_isBigO_unit
           (fun j => |z t j - xhat t j|)) a)
         =O[l] (fun t => (fp t).u) := by
     intro a
-    simpa only [matMulVec, absMatrix, one_mul] using
+    simpa only [matMulVec, absMatrix, one_mul, Finset.sum_fn] using!
       (Asymptotics.IsBigO.sum (s := Finset.univ) (fun j _ =>
         (hAL a j).mul (hUe j)))
   have hALUe :
@@ -2225,7 +2225,7 @@ theorem gjeForwardFirstStageErrorAction_family_isBigO_unit
           (matMulVec n (absMatrix n (U t))
             (fun j => |z t j - xhat t j|))) i)
         =O[l] (fun t => (fp t).u) := by
-    simpa only [matMulVec, absMatrix, one_mul] using
+    simpa only [matMulVec, absMatrix, one_mul, Finset.sum_fn] using!
       (Asymptotics.IsBigO.sum (s := Finset.univ) (fun j _ =>
         (hAA i j).mul (hLUe j)))
   simpa only [gjeForwardFirstStageErrorAction] using hALUe
@@ -2709,10 +2709,6 @@ theorem gjePositiveDefiniteFinalized_residual_source_literal
       (F.gje.valid_three t) (F.gamma_small t)
       (F.gje.diagonal_nonzero t) (F.gje.forward_start t)
       (F.gje.pivots_nonzero t)
-  have hAhat : gjePositiveDefiniteClosureAhat n A F.gje.L_hat
-      (fun s => (F.gje.initial s).matrix) t =
-      (fun i j => A i j + gjePositiveDefinite_symmetricGEDelta n A
-        (F.gje.L_hat t) (F.gje.initial t).matrix i j) := rfl
   have hspectral : factor * khat <=
       ksrc + |factor * khat - ksrc| := by
     linarith [le_abs_self (factor * khat - ksrc)]
@@ -2726,14 +2722,14 @@ theorem gjePositiveDefiniteFinalized_residual_source_literal
   have hbase' :
       vecNorm2 (fun i : Fin n => b i - matMulVec n A xhat i) <=
         C * (factor * khat) + rho := by
-    convert hbase using 1
-    simp [C, factor, khat, rho, xhat,
-      gjePositiveDefiniteFinalizedResidualTerminal,
-      gjeFinalizedFamilyOutput,
-      gjeFinalizedFamilyXabs,
-      gjeFinalizedFamilyNormalizedPabs,
-      gjePositiveDefiniteClosureSqrtKappa, hAhat]
-    ring
+    have hcoeff : C * (factor * khat) =
+        8 * (n : ℝ) ^ 3 * (F.gje.model t).u * factor * khat *
+          opNorm2 A * vecNorm2 xhat := by
+      change (8 * (n : ℝ) ^ 3 * (F.gje.model t).u * opNorm2 A * vecNorm2 xhat) *
+        (factor * khat) = _
+      ring
+    rw [hcoeff]
+    exact hbase
   calc
     vecNorm2 (fun i : Fin n =>
         b i - matMulVec n A (gjeFinalizedFamilyOutput F.gje t) i) <=

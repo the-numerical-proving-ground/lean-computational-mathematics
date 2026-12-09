@@ -257,8 +257,8 @@ theorem uniformRowTraceProbability_eventProb_uniformRowSampleGram_finiteLoewnerL
     have hTdiv : T / (theta * (s : ℝ)) = ε := by
       dsimp [T]
       field_simp [(ne_of_gt htheta_s)]
-    have hGood : GoodLoewner samples := by
-      simpa [GoodLoewner, E, hTdiv] using hunscaled
+    have hGood : samples ∈ GoodLoewner := by
+      simpa [GoodLoewner, E, hTdiv] using! hunscaled
     exact hGood
   exact hEigProb.trans (FiniteProbability.eventProb_mono P hsubset)
 
@@ -345,6 +345,6 @@ theorem uniformRowTraceProbability_eventProb_uniformRowSampleGram_two_sided_half
       U hU hm hd hs hL hδ hδone hrow hbudget
   have hboth := FiniteProbability.eventProb_inter_ge_one_sub_add
     (uniformRowTraceProbability (steps := s) hm) _ _ (δ / 2) (δ / 2) hupper hlower
-  simpa using hboth
+  simpa using! hboth
 
 end NumStability

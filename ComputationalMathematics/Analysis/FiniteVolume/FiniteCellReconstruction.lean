@@ -4,7 +4,7 @@ SPDX-License-Identifier: MIT
 
 import Mathlib.Algebra.BigOperators.Group.Finset.Basic
 import Mathlib.Algebra.Notation.Indicator
-import Mathlib.Data.Real.Basic
+import Mathlib.Basic.Real.Basic
 import Mathlib.Data.Fintype.Fin
 
 /-!

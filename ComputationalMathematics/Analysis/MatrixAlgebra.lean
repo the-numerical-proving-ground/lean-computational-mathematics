@@ -15,8 +15,8 @@
 -- wrappers in this file (`frobNorm`, `infNorm`, etc.).  These wrappers should
 -- be read as bridges to Mathlib, not as independent mathematical definitions.
 
-import Mathlib.Data.Real.Basic
-import Mathlib.Data.Real.Sqrt
+import Mathlib.Basic.Real.Basic
+import Mathlib.Analysis.Real.Sqrt
 import Mathlib.Analysis.Matrix.Normed
 import Mathlib.Analysis.Matrix.PosDef
 import Mathlib.Analysis.CStarAlgebra.Matrix
@@ -188,13 +188,13 @@ theorem isLeftInverse_of_isRightInverse {n : ℕ}
   let TinvM : Matrix (Fin n) (Fin n) ℝ := T_inv
   have hmul : TM * TinvM = 1 := by
     ext i j
-    simpa [TM, TinvM, Matrix.mul_apply] using hRight i j
+    simpa [TM, TinvM, Matrix.mul_apply] using! hRight i j
   have hcomm : TinvM * TM = 1 := by
     simpa [TM, TinvM] using (mul_eq_one_comm.mp hmul)
   intro i j
   have hentry :=
     congrArg (fun M : Matrix (Fin n) (Fin n) ℝ => M i j) hcomm
-  simpa [TM, TinvM, Matrix.mul_apply] using hentry
+  simpa [TM, TinvM, Matrix.mul_apply] using! hentry
 
 /-- If a square matrix inverse candidate is Mathlib's `⅟`, it is a right
 inverse in the repository predicate form. -/
@@ -208,7 +208,7 @@ theorem isRightInverse_of_eq_invOf {n : ℕ}
     exact mul_invOf_self T
   have hentry :=
     congrArg (fun M : Matrix (Fin n) (Fin n) ℝ => M i j) hmul
-  simpa [Matrix.mul_apply] using hentry
+  simpa [Matrix.mul_apply] using! hentry
 
 /-- A right inverse of a nonempty square matrix is nonzero in the ambient
     function norm. -/
@@ -253,7 +253,7 @@ theorem isLeftInverse_nonsingInv_of_det_isUnit (n : ℕ)
       (Inv.inv (α := Matrix (Fin n) (Fin n) ℝ)
         (T : Matrix (Fin n) (Fin n) ℝ)) i x * T x j) =
       (if i = j then 1 else 0)
-  simpa [Matrix.mul_apply] using h
+  simpa [Matrix.mul_apply] using! h
 
 /-- A matrix with unit determinant has a right inverse in the repository's
     `IsRightInverse` predicate. -/
@@ -272,7 +272,7 @@ theorem isRightInverse_nonsingInv_of_det_isUnit (n : ℕ)
         (Inv.inv (α := Matrix (Fin n) (Fin n) ℝ)
           (T : Matrix (Fin n) (Fin n) ℝ)) x j) =
       (if i = j then 1 else 0)
-  simpa [Matrix.mul_apply] using h
+  simpa [Matrix.mul_apply] using! h
 
 /-- A matrix with unit determinant has a two-sided inverse in the repository's
     `IsInverse` predicate. -/
@@ -330,7 +330,7 @@ theorem nonsingInv_eq_of_isRightInverse {n : ℕ}
   let TinvM : Matrix (Fin n) (Fin n) ℝ := Tinv
   have hmat : TM * TinvM = 1 := by
     ext i j
-    simpa [TM, TinvM, Matrix.mul_apply] using hRight i j
+    simpa [TM, TinvM, Matrix.mul_apply] using! hRight i j
   have h :=
     congrArg (fun M : Matrix (Fin n) (Fin n) ℝ => M i j)
       (Matrix.inv_eq_right_inv
@@ -1207,7 +1207,7 @@ theorem matrixMulVecCLM_norm_eq_infNorm {n : ℕ}
     (A : Matrix (Fin n) (Fin n) ℝ) :
     ‖matrixMulVecCLM A‖ = infNorm A := by
   letI := Matrix.linftyOpNormedRing (n := Fin n) (α := ℝ)
-  simpa [matrixMulVecCLM, infNorm] using
+  simpa [matrixMulVecCLM, infNorm] using!
     (Matrix.linfty_opNorm_eq_opNorm A).symm
 
 /-- A certified matrix right inverse acts as a right inverse for the associated
@@ -1220,7 +1220,7 @@ theorem matrixMulVecCLM_right_inverse_of_isRightInverse {n : ℕ}
   intro x
   have hmul : T * Tinv = 1 := by
     ext i j
-    simpa [Matrix.mul_apply] using hRight i j
+    simpa [Matrix.mul_apply] using! hRight i j
   change T.mulVec (Tinv.mulVec x) = x
   rw [Matrix.mulVec_mulVec]
   simp [hmul]
@@ -1238,7 +1238,7 @@ theorem matrixMulVecCLM_left_inverse_of_isRightInverse {n : ℕ}
     isLeftInverse_of_isRightInverse T Tinv hRight
   have hmul : Tinv * T = 1 := by
     ext i j
-    simpa [Matrix.mul_apply] using hLeft i j
+    simpa [Matrix.mul_apply] using! hLeft i j
   change Tinv.mulVec (T.mulVec x) = x
   rw [Matrix.mulVec_mulVec]
   simp [hmul]
@@ -1779,7 +1779,7 @@ theorem frobNormSq_matMul_le {n : ℕ} (A B : Fin n → Fin n → ℝ) :
 theorem frobNorm_matMul_le {n : ℕ} (A B : Fin n → Fin n → ℝ) :
     frobNorm (matMul n A B) ≤ frobNorm A * frobNorm B := by
   unfold matMul
-  simpa [Matrix.mul_apply] using
+  simpa [Matrix.mul_apply] using!
     (Matrix.frobenius_norm_mul (Matrix.of A : Matrix (Fin n) (Fin n) ℝ)
       (Matrix.of B : Matrix (Fin n) (Fin n) ℝ))
 
@@ -1847,7 +1847,7 @@ theorem frobNormSq_add_le {n : ℕ} (A B : Fin n → Fin n → ℝ) :
 /-- **Frobenius triangle inequality**: ‖A + B‖_F ≤ ‖A‖_F + ‖B‖_F. -/
 theorem frobNorm_add_le {n : ℕ} (A B : Fin n → Fin n → ℝ) :
     frobNorm (fun i j => A i j + B i j) ≤ frobNorm A + frobNorm B := by
-  simpa using
+  simpa using!
     (norm_add_le (Matrix.of A : Matrix (Fin n) (Fin n) ℝ)
       (Matrix.of B : Matrix (Fin n) (Fin n) ℝ))
 
@@ -1859,12 +1859,12 @@ theorem frobNormSq_neg {n : ℕ} (A : Fin n → Fin n → ℝ) :
 /-- Frobenius norm is invariant under negation: ‖-A‖_F = ‖A‖_F. -/
 theorem frobNorm_neg {n : ℕ} (A : Fin n → Fin n → ℝ) :
     frobNorm (fun i j => -A i j) = frobNorm A := by
-  simpa using norm_neg (Matrix.of A : Matrix (Fin n) (Fin n) ℝ)
+  simpa using! norm_neg (Matrix.of A : Matrix (Fin n) (Fin n) ℝ)
 
 /-- **Frobenius triangle inequality for subtraction**: ‖A - B‖_F ≤ ‖A‖_F + ‖B‖_F. -/
 theorem frobNorm_sub_le {n : ℕ} (A B : Fin n → Fin n → ℝ) :
     frobNorm (fun i j => A i j - B i j) ≤ frobNorm A + frobNorm B := by
-  simpa [sub_eq_add_neg] using
+  simpa [sub_eq_add_neg] using!
     (norm_sub_le (Matrix.of A : Matrix (Fin n) (Fin n) ℝ)
       (Matrix.of B : Matrix (Fin n) (Fin n) ℝ))
 
@@ -4464,7 +4464,7 @@ theorem finitePSD_eq_zero_of_finiteTrace_eq_zero {ι : Type*} [Fintype ι]
   have hMat : Matrix.PosSemidef (M : Matrix ι ι ℝ) :=
     finitePSD.to_matrix_posSemidef M hSym hPSD
   have hMatrixTrace : Matrix.trace (M : Matrix ι ι ℝ) = 0 := by
-    simpa [Matrix.trace, finiteTrace] using hTrace
+    simpa [Matrix.trace, finiteTrace] using! hTrace
   have hzero : (M : Matrix ι ι ℝ) = 0 :=
     (Matrix.PosSemidef.trace_eq_zero_iff hMat).mp hMatrixTrace
   ext i j
@@ -4607,8 +4607,8 @@ theorem finitePSD_cauchy_schwarz
     intro z
     have hz := hPSD z
     simpa [B, finiteQuadraticForm, finiteMatVec,
-      Matrix.toLinearMap₂'_apply', dotProduct, Matrix.mulVec] using hz
-  have hB : B.IsSymm := by
+      Matrix.toLinearMap₂'_apply', dotProduct, Matrix.mulVec] using! hz
+  have hB : LinearMap.IsSymm B := by
     refine ⟨?_⟩
     intro u v
     simp only [RingHom.id_apply, B, Matrix.toLinearMap₂'_apply',
@@ -4624,7 +4624,7 @@ theorem finitePSD_cauchy_schwarz
             ring
   have hcs := LinearMap.BilinForm.apply_sq_le_of_symm B hs hB x y
   simpa [B, finiteQuadraticForm, finiteMatVec,
-    Matrix.toLinearMap₂'_apply', dotProduct, Matrix.mulVec] using hcs
+    Matrix.toLinearMap₂'_apply', dotProduct, Matrix.mulVec] using! hcs
 
 /-- A scalar lower Loewner bound on a matrix gives a scalar upper Loewner bound
     on any right-inverse candidate.
@@ -5917,7 +5917,7 @@ theorem opNorm2_sub_le {n : ℕ}
     (A B : Fin n → Fin n → ℝ) :
     opNorm2 (fun i j => A i j - B i j) ≤ opNorm2 A + opNorm2 B := by
   letI := Matrix.instL2OpNormedAddCommGroup (m := Fin n) (n := Fin n) (𝕜 := ℝ)
-  simpa [opNorm2, Pi.sub_apply] using
+  simpa [opNorm2, Pi.sub_apply] using!
     (@norm_sub_le
       (Matrix (Fin n) (Fin n) ℝ)
       (@SeminormedAddCommGroup.toSeminormedAddGroup
@@ -6131,7 +6131,7 @@ theorem opNorm2Le_of_finiteOpNorm2Le {n : ℕ}
     opNorm2Le M c := by
   intro x
   simpa [opNorm2Le, finiteOpNorm2Le, matMulVec, finiteMatVec,
-    finiteVecNorm2_fin] using hM x
+    finiteVecNorm2_fin] using! hM x
 
 /-- The repository's `Fin n` operator-2 predicate can be used as the generic
     finite-type operator-2 predicate. -/
@@ -6141,7 +6141,7 @@ theorem finiteOpNorm2Le_of_opNorm2Le {n : ℕ}
     finiteOpNorm2Le M c := by
   intro x
   simpa [opNorm2Le, finiteOpNorm2Le, matMulVec, finiteMatVec,
-    finiteVecNorm2_fin] using hM x
+    finiteVecNorm2_fin] using! hM x
 
 /-- A generic finite-type operator-2 certificate bounds the exact source-facing
     `opNorm2` on `Fin n`. -/
@@ -6765,7 +6765,7 @@ theorem exists_pos_rectMatMulVec_vecNorm2_lower_bound_of_injective {m n : ℕ}
     have hrect : rectMatMulVec M (WithLp.ofLp x) =
         rectMatMulVec M (WithLp.ofLp y) := by
       simpa [T, Matrix.toLpLin_apply, Matrix.toLin'_apply,
-        Matrix.mulVec, rectMatMulVec] using hxy_of
+        Matrix.mulVec, rectMatMulVec] using! hxy_of
     have hof : WithLp.ofLp x = WithLp.ofLp y := hM hrect
     simpa using congrArg (WithLp.toLp (2 : ENNReal)) hof
   rcases (LinearMap.injective_iff_antilipschitz T).mp hT_inj with
@@ -6851,7 +6851,7 @@ theorem rectOpNorm2Le_of_finiteOpNorm2Le {n : ℕ}
     (hM : finiteOpNorm2Le M c) :
     rectOpNorm2Le M c := by
   intro x
-  simpa [rectMatMulVec, finiteMatVec, finiteVecNorm2_fin] using hM x
+  simpa [rectMatMulVec, finiteMatVec, finiteVecNorm2_fin] using! hM x
 
 /-- Finite-index upper-right block specialization of
     `finiteOpNorm2Le_sumInl_sumInr_rect`. -/
@@ -6860,7 +6860,7 @@ theorem rectOpNorm2Le_sumInl_sumInr_of_finiteOpNorm2Le {r s : ℕ}
     (hM : finiteOpNorm2Le M c) :
     rectOpNorm2Le (fun i j => M (Sum.inl i) (Sum.inr j)) c := by
   intro y
-  simpa [rectMatMulVec, finiteMatVec, finiteVecNorm2_fin] using
+  simpa [rectMatMulVec, finiteMatVec, finiteVecNorm2_fin] using!
     finiteOpNorm2Le_sumInl_sumInr_rect M hM y
 
 /-- Finite-index lower-left block specialization of
@@ -6870,7 +6870,7 @@ theorem rectOpNorm2Le_sumInr_sumInl_of_finiteOpNorm2Le {r s : ℕ}
     (hM : finiteOpNorm2Le M c) :
     rectOpNorm2Le (fun i j => M (Sum.inr i) (Sum.inl j)) c := by
   intro x
-  simpa [rectMatMulVec, finiteMatVec, finiteVecNorm2_fin] using
+  simpa [rectMatMulVec, finiteMatVec, finiteVecNorm2_fin] using!
     finiteOpNorm2Le_sumInr_sumInl_rect M hM x
 
 /-- A finite standard basis vector, viewed as a `Fin n` vector, has Euclidean
@@ -7100,7 +7100,7 @@ lemma continuous_vecNorm2 {n : ℕ} :
     Continuous (fun x : Fin n → ℝ => vecNorm2 x) := by
   unfold vecNorm2 vecNorm2Sq
   apply Real.continuous_sqrt.comp
-  apply continuous_finset_sum
+  apply continuous_finsetSum
   intro i _hi
   exact (continuous_apply i).pow 2
 
@@ -7113,7 +7113,7 @@ lemma continuous_vecNorm2_matMulVec {n : ℕ}
   apply continuous_pi
   intro i
   unfold matMulVec
-  apply continuous_finset_sum
+  apply continuous_finsetSum
   intro j _hj
   exact continuous_const.mul (continuous_apply j)
 
@@ -7329,7 +7329,7 @@ theorem rectOpNorm2Le_finiteTranspose_of_rectOpNorm2Le {m n : ℕ}
                 intro j _
                 ring
         _ = ∑ i : Fin m, y i * rectMatMulVec M x i := by
-                simpa [z, rectMatMulVec] using
+                simpa [z, rectMatMulVec] using!
                   (finiteVecInnerProduct_finiteMatVec_eq_transpose M y x).symm
         _ = ∑ i : Fin m, rectMatMulVec M x i * y i := by
                 apply Finset.sum_congr rfl
@@ -7935,7 +7935,7 @@ theorem rectOpNorm2Le_absMatrixRect_of_frobNormRect_le {m n : ℕ}
     rectOpNorm2Le (absMatrixRect A) c := by
   apply rectOpNorm2Le_of_frobNormRect_le
   have hAbs : frobNormRect (absMatrixRect A) = frobNormRect A := by
-    simpa [absMatrixRect] using (frobNormRect_abs A)
+    simpa [absMatrixRect] using! (frobNormRect_abs A)
   rw [hAbs]
   exact hF
 
@@ -8166,7 +8166,7 @@ theorem rectMatMul_id_right {m n : ℕ} (A : Fin m → Fin n → ℝ) :
 /-- Trace of the square identity matrix in the legacy `idMatrix` API. -/
 theorem finiteTrace_idMatrix (n : ℕ) :
     finiteTrace (idMatrix n) = (n : ℝ) := by
-  simpa [idMatrix, finiteIdMatrix] using
+  simpa [idMatrix, finiteIdMatrix] using!
     (finiteTrace_finiteIdMatrix (ι := Fin n))
 
 /-- Rectangular cyclic trace identity: for compatible rectangular products,
@@ -8352,7 +8352,7 @@ theorem rectOpNorm2Le_rangeProjection_of_symmetric_left_inverse {m n : ℕ}
   have h :=
     finiteVecNorm2_finiteMatVec_le_of_symmetric_idempotent
       (rectMatMul A Aplus) hSym hIdem x
-  simpa [finiteVecNorm2_fin, finiteMatVec, rectMatMulVec] using h
+  simpa [finiteVecNorm2_fin, finiteMatVec, rectMatMulVec] using! h
 
 /-- A symmetric domain-side algebraic projection from a rectangular right
 inverse is nonexpansive in the Euclidean operator norm. -/
@@ -8373,7 +8373,7 @@ theorem rectOpNorm2Le_domainProjection_of_symmetric_right_inverse {m n : ℕ}
   have h :=
     finiteVecNorm2_finiteMatVec_le_of_symmetric_idempotent
       (rectMatMul Aplus A) hSym hIdem x
-  simpa [finiteVecNorm2_fin, finiteMatVec, rectMatMulVec] using h
+  simpa [finiteVecNorm2_fin, finiteMatVec, rectMatMulVec] using! h
 
 /-- Left multiplication by identity for rectangular matrices. -/
 theorem matMulRect_id_left (m p : ℕ) (A : Fin m → Fin p → ℝ) :
@@ -8603,7 +8603,7 @@ theorem IsRightInverse_rectMatMul_transpose_self_of_IsInverse
               rw [rectMatMul_id_left]
       _ = idMatrix n := hLast
   have hij := congrFun (congrFun hprod i) j
-  simpa [idMatrix] using hij
+  simpa [idMatrix] using! hij
 
 /-- The repository nonsingular inverse of `RᵀR` is `R⁻¹R⁻ᵀ` when `Rinv` is a
     two-sided inverse of `R`. -/
@@ -8702,7 +8702,7 @@ theorem rectMatMulVec_rangeProjection_residual_orthogonal_range_of_symmetric_lef
       P (by simpa [P] using hSym) hIdem y (rectMatMulVec A x)
   have hfix :
       finiteMatVec P (rectMatMulVec A x) = rectMatMulVec A x := by
-    simpa [P, finiteMatVec, rectMatMulVec] using
+    simpa [P, finiteMatVec, rectMatMulVec] using!
       rectMatMulVec_rangeProjection_apply_range_of_left_inverse A Aplus hleft x
   rw [hfix] at horth
   simpa [P, finiteMatVec, rectMatMulVec] using horth
@@ -8732,7 +8732,7 @@ theorem rectMatMulVec_domainProjection_residual_orthogonal_range_of_symmetric_ri
       P (by simpa [P] using hSym) hIdem x (rectMatMulVec Aplus y)
   have hfix :
       finiteMatVec P (rectMatMulVec Aplus y) = rectMatMulVec Aplus y := by
-    simpa [P, finiteMatVec, rectMatMulVec] using
+    simpa [P, finiteMatVec, rectMatMulVec] using!
       rectMatMulVec_domainProjection_apply_range_of_right_inverse A Aplus hright y
   rw [hfix] at horth
   simpa [P, finiteMatVec, rectMatMulVec] using horth
@@ -8763,7 +8763,7 @@ theorem rectMatMulVec_rangeProjection_residual_normSq_le_range_residual_of_symme
       P (by simpa [P] using hSym) hIdem y (rectMatMulVec A x)
   have hfix :
       finiteMatVec P (rectMatMulVec A x) = rectMatMulVec A x := by
-    simpa [P, finiteMatVec, rectMatMulVec] using
+    simpa [P, finiteMatVec, rectMatMulVec] using!
       rectMatMulVec_rangeProjection_apply_range_of_left_inverse A Aplus hleft x
   rw [hfix] at hbest
   simpa [P, finiteMatVec, rectMatMulVec, finiteVecNorm2Sq_fin] using hbest
@@ -8794,7 +8794,7 @@ theorem rectMatMulVec_domainProjection_residual_normSq_le_range_residual_of_symm
       P (by simpa [P] using hSym) hIdem x (rectMatMulVec Aplus y)
   have hfix :
       finiteMatVec P (rectMatMulVec Aplus y) = rectMatMulVec Aplus y := by
-    simpa [P, finiteMatVec, rectMatMulVec] using
+    simpa [P, finiteMatVec, rectMatMulVec] using!
       rectMatMulVec_domainProjection_apply_range_of_right_inverse A Aplus hright y
   rw [hfix] at hbest
   simpa [P, finiteMatVec, rectMatMulVec, finiteVecNorm2Sq_fin] using hbest
@@ -8888,7 +8888,7 @@ theorem frobNormRect_rectMatMul_le {m n p : ℕ}
   have hA : 0 ≤ frobNormRect A := frobNormRect_nonneg A
   apply frobNormRect_le_of_col_vecNorm2_le_rect (rectMatMul A B) B hA
   intro j
-  simpa [rectMatMul, rectMatMulVec] using
+  simpa [rectMatMul, rectMatMulVec] using!
     (vecNorm2_rectMatMulVec_le_frobNormRect_mul A (fun k : Fin n => B k j))
 
 /-- Frobenius submultiplicativity for a square matrix acting on a rectangular
@@ -8897,7 +8897,7 @@ theorem frobNorm_matMulRect_le {m p : ℕ}
     (A : Fin m → Fin m → ℝ) (B : Fin m → Fin p → ℝ) :
     frobNorm (matMulRect m m p A B) ≤ frobNorm A * frobNorm B := by
   have h := frobNormRect_rectMatMul_le A B
-  simpa [matMulRect, frobNormRect_eq_frobNormFn] using h
+  simpa [matMulRect, frobNormRect_eq_frobNormFn] using! h
 
 /-- Matrix-vector product squared-sum bound using the Frobenius norm:
     `∑ᵢ ((Ax)_i)^2 ≤ ‖A‖²_F * ∑ⱼ x_j^2`.
@@ -9064,7 +9064,7 @@ theorem frobNormSqRect_rectMatMul_le_sq_mul_of_rectOpNorm2Le {m n p : ℕ}
           have hcol :
               vecNorm2 (fun i : Fin m => rectMatMul A B i j) ≤
                 a * vecNorm2 (fun k : Fin n => B k j) := by
-            simpa [rectMatMul, rectMatMulVec] using
+            simpa [rectMatMul, rectMatMulVec] using!
               hA (fun k : Fin n => B k j)
           have hright_nonneg :
               0 ≤ a * vecNorm2 (fun k : Fin n => B k j) :=
@@ -9259,11 +9259,11 @@ theorem opNorm2Le_hadamard {n : ℕ}
   intro x
   have hArect : rectOpNorm2Le A a := by
     intro y
-    simpa [rectOpNorm2Le, opNorm2Le, rectMatMulVec, matMulVec] using hA y
+    simpa [rectOpNorm2Le, opNorm2Le, rectMatMulVec, matMulVec] using! hA y
   have hBt_rect : rectOpNorm2Le (finiteTranspose (matTranspose B)) b := by
     intro y
     simpa [rectOpNorm2Le, opNorm2Le, finiteTranspose, rectMatMulVec, matMulVec,
-      matTranspose] using hB y
+      matTranspose] using! hB y
   have htriple :
       frobNormRect (rectMatMul (rectMatMul A (diagMatrix x)) (matTranspose B))
         ≤ a * frobNormRect (diagMatrix x) * b :=
@@ -9540,7 +9540,7 @@ theorem frobNormRect_matMulRectLeft_le {m n : ℕ}
     frobNormRect (matMulRectLeft U A) ≤ frobNorm U * frobNormRect A := by
   rw [frobNormRect_eq_frobNormFn, frobNormRect_eq_frobNormFn]
   unfold matMulRectLeft
-  simpa [Matrix.mul_apply, Matrix.of_apply] using
+  simpa [Matrix.mul_apply, Matrix.of_apply] using!
     (Matrix.frobenius_norm_mul (Matrix.of U : Matrix (Fin m) (Fin m) ℝ)
       (Matrix.of A : Matrix (Fin m) (Fin n) ℝ))
 
@@ -9550,7 +9550,7 @@ theorem frobNormRect_matMulRectRight_le {m n : ℕ}
     frobNormRect (matMulRectRight A V) ≤ frobNormRect A * frobNorm V := by
   rw [frobNormRect_eq_frobNormFn, frobNormRect_eq_frobNormFn]
   unfold matMulRectRight
-  simpa [Matrix.mul_apply, Matrix.of_apply] using
+  simpa [Matrix.mul_apply, Matrix.of_apply] using!
     (Matrix.frobenius_norm_mul (Matrix.of A : Matrix (Fin m) (Fin n) ℝ)
       (Matrix.of V : Matrix (Fin n) (Fin n) ℝ))
 
@@ -9787,7 +9787,7 @@ theorem finiteVecNorm2_finiteMatVec_orthogonal {n : ℕ}
     (U : Fin n → Fin n → ℝ) (x : Fin n → ℝ)
     (hU : IsOrthogonal n U) :
     finiteVecNorm2 (finiteMatVec U x) = finiteVecNorm2 x := by
-  simpa [finiteVecNorm2_fin, matMulVec, finiteMatVec] using
+  simpa [finiteVecNorm2_fin, matMulVec, finiteMatVec] using!
     vecNorm2_orthogonal U x hU
 
 /-- Orthogonal eigenvector columns give the corresponding finite
@@ -10199,7 +10199,7 @@ theorem infNorm_matMul_le {n : ℕ} (_hn : 0 < n)
     (A B : Fin n → Fin n → ℝ) :
     infNorm (matMul n A B) ≤ infNorm A * infNorm B := by
   unfold infNorm matMul
-  simpa [Matrix.mul_apply] using
+  simpa [Matrix.mul_apply] using!
     (Matrix.linfty_opNorm_mul (Matrix.of A : Matrix (Fin n) (Fin n) ℝ)
       (Matrix.of B : Matrix (Fin n) (Fin n) ℝ))
 
@@ -10634,7 +10634,7 @@ theorem infNormVec_matMulVec_le {n : ℕ} (_hn : 0 < n)
     (A : Fin n → Fin n → ℝ) (v : Fin n → ℝ) :
     infNormVec (matMulVec n A v) ≤ infNorm A * infNormVec v := by
   unfold infNormVec infNorm matMulVec
-  simpa [Matrix.mulVec] using
+  simpa [Matrix.mulVec] using!
     (Matrix.linfty_opNorm_mulVec (Matrix.of A : Matrix (Fin n) (Fin n) ℝ) v)
 
 /-- Infinity norm of |A| equals infinity norm of A. -/
@@ -11045,7 +11045,7 @@ theorem frobNormRect_le_sqrt_min_mul_rectOpNorm2 {m n : ℕ}
 theorem opNorm2_add_le {n : ℕ}
     (A B : Fin n → Fin n → ℝ) :
     opNorm2 (fun i j => A i j + B i j) ≤ opNorm2 A + opNorm2 B := by
-  simpa only [opNorm2, Matrix.add_apply] using
+  simpa only [opNorm2, Matrix.add_apply] using!
     (@norm_add_le
       (Matrix (Fin n) (Fin n) ℝ)
       (@SeminormedAddCommGroup.toSeminormedAddGroup
@@ -11071,7 +11071,7 @@ theorem opNorm2_id_le_one (n : ℕ) :
 theorem opNorm2_matMul_le {n : ℕ}
     (A B : Fin n → Fin n → ℝ) :
     opNorm2 (matMul n A B) ≤ opNorm2 A * opNorm2 B := by
-  simpa [opNorm2, matMul, Matrix.mul_apply] using
+  simpa [opNorm2, matMul, Matrix.mul_apply] using!
     (Matrix.l2_opNorm_mul
       (A := (A : Matrix (Fin n) (Fin n) ℝ))
       (B := (B : Matrix (Fin n) (Fin n) ℝ)))
@@ -11090,9 +11090,9 @@ theorem frobNorm_matMul_le_opNorm2_mul {n : ℕ}
     frobNorm (matMul n A B) ≤ opNorm2 A * frobNorm B := by
   have hArect : rectOpNorm2Le A (opNorm2 A) := by
     intro x
-    simpa [rectOpNorm2Le, opNorm2Le, rectMatMulVec, matMulVec] using
+    simpa [rectOpNorm2Le, opNorm2Le, rectMatMulVec, matMulVec] using!
       (opNorm2Le_opNorm2 A x)
-  simpa [rectMatMul, frobNormRect_eq_frobNormFn] using
+  simpa [rectMatMul, frobNormRect_eq_frobNormFn] using!
     (frobNormRect_rectMatMul_le_mul_of_rectOpNorm2Le
       A B (opNorm2_nonneg A) hArect)
 
@@ -11106,8 +11106,8 @@ theorem frobNorm_matMul_le_mul_opNorm2 {n : ℕ}
   have hBtrect : rectOpNorm2Le (finiteTranspose B) (opNorm2 B) := by
     intro x
     simpa [rectOpNorm2Le, opNorm2Le, finiteTranspose, matTranspose,
-      rectMatMulVec, matMulVec] using hBt x
-  simpa [rectMatMul, frobNormRect_eq_frobNormFn] using
+      rectMatMulVec, matMulVec] using! hBt x
+  simpa [rectMatMul, frobNormRect_eq_frobNormFn] using!
     (frobNormRect_rectMatMul_le_mul_of_transpose_rectOpNorm2Le
       A B (opNorm2_nonneg B) hBtrect)
 

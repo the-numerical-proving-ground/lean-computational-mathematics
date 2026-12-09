@@ -170,7 +170,7 @@ theorem orliczGauge_eq_zero_iff_ae_eq_zero
     have hmeas : Measurable
         (fun ω => ENNReal.ofReal (ψ (|X ω| / u.toReal))) :=
       ψ.measurable_ofReal_comp_of_nonneg
-        (hX.abs.div_const _)
+        ((continuous_abs.measurable.comp hX).div_const _)
         (fun _ => div_nonneg (abs_nonneg _) hupos.le)
     have hmarkov := mul_meas_ge_le_lintegral (μ := μ) hmeas
       (ENNReal.ofReal (ψ (δ / r)))
@@ -180,11 +180,11 @@ theorem orliczGauge_eq_zero_iff_ae_eq_zero
       calc
         (1 : ℝ≥0∞) < ENNReal.ofReal R * μ A := hRmul
         _ ≤ ENNReal.ofReal (ψ (δ / r)) * μ A :=
-          mul_le_mul_right' hRψ.le _
+          mul_le_mul_of_nonneg_right hRψ.le zero_le
         _ ≤ ENNReal.ofReal (ψ (δ / r)) *
             μ {ω | ENNReal.ofReal (ψ (δ / r)) ≤
               ENNReal.ofReal (ψ (|X ω| / u.toReal))} :=
-          mul_le_mul_left' (measure_mono hlevel) _
+          mul_le_mul_of_nonneg_left (measure_mono hlevel) zero_le
         _ ≤ orliczIntegral ψ μ X u := by
           simpa [orliczIntegral] using hmarkov
     exact (not_lt_of_ge huBound) hIntegralGt
@@ -341,11 +341,11 @@ lemma orliczAdmissible_add_of_admissible
   have hψX : Measurable
       (fun ω => ENNReal.ofReal (ψ (|X ω| / s.toReal))) :=
     ψ.measurable_ofReal_comp_of_nonneg
-      (hX.abs.div_const _) (fun _ => div_nonneg (abs_nonneg _) hspos.le)
+      ((continuous_abs.measurable.comp hX).div_const _) (fun _ => div_nonneg (abs_nonneg _) hspos.le)
   have hψY : Measurable
       (fun ω => ENNReal.ofReal (ψ (|Y ω| / t.toReal))) :=
     ψ.measurable_ofReal_comp_of_nonneg
-      (hY.abs.div_const _) (fun _ => div_nonneg (abs_nonneg _) htpos.le)
+      ((continuous_abs.measurable.comp hY).div_const _) (fun _ => div_nonneg (abs_nonneg _) htpos.le)
   refine ⟨hst0, hstTop, ?_⟩
   calc
     orliczIntegral ψ μ (fun ω => X ω + Y ω) (s + t) ≤
@@ -354,8 +354,10 @@ lemma orliczAdmissible_add_of_admissible
       lintegral_mono hpoint
     _ = ENNReal.ofReal a * orliczIntegral ψ μ X s +
           ENNReal.ofReal b * orliczIntegral ψ μ Y t := by
-      rw [lintegral_add_left (measurable_const.mul hψX),
-        lintegral_const_mul _ hψX, lintegral_const_mul _ hψY]
+      have hscaled : Measurable
+          (fun ω => ENNReal.ofReal a * ENNReal.ofReal (ψ (|X ω| / s.toReal))) :=
+        measurable_const.mul hψX
+      rw [lintegral_add_left hscaled, lintegral_const_mul _ hψX, lintegral_const_mul _ hψY]
       rfl
     _ ≤ ENNReal.ofReal a * 1 + ENNReal.ofReal b * 1 := by gcongr
     _ = 1 := by

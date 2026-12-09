@@ -6,7 +6,7 @@ import Mathlib.Analysis.InnerProductSpace.PiL2
 import Mathlib.Analysis.InnerProductSpace.Subspace
 import Mathlib.Analysis.Matrix.PosDef
 import Mathlib.Analysis.Matrix.Spectrum
-import Mathlib.Data.Real.Basic
+import Mathlib.Basic.Real.Basic
 import Mathlib.LinearAlgebra.Basis.VectorSpace
 import Mathlib.LinearAlgebra.Charpoly.ToMatrix
 import Mathlib.LinearAlgebra.Eigenspace.Charpoly
@@ -337,7 +337,7 @@ theorem fl_mgs_corrected_step_componentwise_error_bound
       hW hEw hmulError hw
   simpa [FlMGSCorrectedStep, MGSCorrectedStep,
     FlMGSCorrectedLocalBudget, q, d, t, S, Edot, T, s, shat,
-    Es, Sscalar, Ew, W] using hfinal
+    Es, Sscalar, Ew, W] using! hfinal
 
 /-! ## The backward loop and its repaired-action majorant -/
 

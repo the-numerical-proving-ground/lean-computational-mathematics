@@ -3,7 +3,7 @@ import Mathlib.Combinatorics.SimpleGraph.Finite
 import Mathlib.Probability.ProbabilityMassFunction.Integrals
 import Mathlib.Probability.HasLaw
 import Mathlib.Probability.Independence.Integration
-import Mathlib.Probability.Distributions.Poisson
+import Mathlib.Probability.Distributions.Poisson.Basic
 import Mathlib.MeasureTheory.Integral.Lebesgue.Countable
 import Mathlib.Analysis.Asymptotics.AsymptoticEquivalent
 import Mathlib.Analysis.SpecialFunctions.Stirling
@@ -11,6 +11,7 @@ import Mathlib.Analysis.Complex.ExponentialBounds
 import Mathlib.Tactic
 import ComputationalMathematics.HDP.Scalar.IndependentSums.Hoeffding
 import ComputationalMathematics.HDP.Scalar.IndependentSums.GraphDegreeLaw
+import ComputationalMathematics.Analysis.Probability.MathlibCompatibility
 
 /-!
 # The Erdős--Rényi random graph interface
@@ -65,8 +66,7 @@ theorem poissonBinomialMgfBound
   let Y : ι → Ω → ℝ := fun i ω => if B i ω then 1 else 0
   have hY : iIndepFun Y μ := by
     let g : ∀ _ : ι, Bool → ℝ := fun _ b => if b then 1 else 0
-    have h := hB.comp g (fun _ => by fun_prop)
-    simpa [Y, g, Function.comp_def] using h
+    exact hB.comp g (fun _ => by fun_prop)
   have hExpY : ∀ i, Integrable (fun ω => Real.exp (lam * (1 * Y i ω))) μ := by
     intro i
     simpa [Y, one_mul] using hExp i
@@ -90,7 +90,7 @@ theorem poissonBinomialMgfBound
           (NumStability.HDP.Scalar.IndependentSums.Hoeffding.mgfIndependentSum
           (μ := μ) (X := Y) lam (fun _ => 1) hY hExpY)
     _ ≤ ∏ i, Real.exp ((Real.exp lam - 1) * (p i : ℝ)) := by
-      apply Finset.prod_le_prod
+      apply Finset.prod_le_prod₀
       · intro i _
         exact integral_nonneg (fun _ => Real.exp_nonneg _)
       · intro i _
@@ -280,154 +280,11 @@ theorem poissonBinomialChernoffZeroCase
   rw [hset]
   simp
 
-private lemma poissonMeasure_mass (rate : ℝ≥0) (k : ℕ) :
-    ProbabilityTheory.poissonMeasure rate {k} =
-      ENNReal.ofReal (ProbabilityTheory.poissonPMFReal rate k) := by
-  rw [ProbabilityTheory.poissonMeasure,
-    PMF.toMeasure_apply_singleton _ k (measurableSet_singleton k)]
-  rfl
-
-private lemma poisson_add_fiber (n x : ℕ) :
-    Prod.mk x ⁻¹' ((fun p : ℕ × ℕ => p.1 + p.2) ⁻¹' ({n} : Set ℕ)) =
-      if x ≤ n then ({n - x} : Set ℕ) else ∅ := by
-  by_cases h : x ≤ n
-  · ext y
-    simp only [Set.mem_preimage, Set.mem_singleton_iff]
-    rw [if_pos h]
-    constructor
-    · intro heq
-      exact Nat.eq_sub_of_add_eq (by simpa [Nat.add_comm] using heq)
-    · intro heq
-      rw [heq]
-      exact Nat.add_sub_of_le h
-  · ext y
-    simp only [Set.mem_preimage, Set.mem_singleton_iff]
-    rw [if_neg h]
-    constructor
-    · intro heq
-      exact False.elim (h (by rw [← heq]; exact Nat.le_add_right x y))
-    · intro heq
-      exact False.elim heq
-
-private lemma finite_tsum_of_support_le (n : ℕ) (f : ℕ → ℝ≥0∞)
-    (hf : ∀ x, x > n → f x = 0) :
-    (∑' x : ℕ, f x) = ∑ x ∈ Finset.range (n + 1), f x := by
-  have hsupp : Function.support f ⊆ (↑(Finset.range (n + 1)) : Set ℕ) := by
-    intro x hx
-    simp only [Finset.mem_coe, Finset.mem_range]
-    by_contra hxn
-    apply hx
-    exact hf x (Nat.le_of_not_gt hxn)
-  rw [← tsum_subtype_eq_of_support_subset hsupp]
-  exact Finset.tsum_subtype' (Finset.range (n + 1)) f
-
-/-- The convolution of two Poisson measures is Poisson with the summed rate. -/
+/-- The convolution of two Poisson laws adds their rates. -/
 theorem poissonMeasure_conv_poissonMeasure (r s : ℝ≥0) :
     ProbabilityTheory.poissonMeasure r ∗ ProbabilityTheory.poissonMeasure s =
-      ProbabilityTheory.poissonMeasure (r + s) := by
-  apply Measure.ext_of_singleton
-  intro n
-  rw [Measure.conv, Measure.map_apply measurable_add (measurableSet_singleton n)]
-  rw [Measure.prod_apply]
-  rw [lintegral_countable']
-  have hinner (x : ℕ) :
-      ProbabilityTheory.poissonMeasure s
-          (Prod.mk x ⁻¹' ((fun p : ℕ × ℕ => p.1 + p.2) ⁻¹' ({n} : Set ℕ))) =
-        if x ≤ n then ENNReal.ofReal (ProbabilityTheory.poissonPMFReal s (n - x))
-        else 0 := by
-    rw [poisson_add_fiber]
-    split_ifs with h
-    · rw [poissonMeasure_mass]
-    · simp
-  simp_rw [hinner, poissonMeasure_mass]
-  let f : ℕ → ℝ≥0∞ := fun x =>
-    (if x ≤ n then ENNReal.ofReal (ProbabilityTheory.poissonPMFReal s (n - x)) else 0) *
-      ENNReal.ofReal (ProbabilityTheory.poissonPMFReal r x)
-  have hfinite : (∑' x : ℕ, f x) = ∑ x ∈ Finset.range (n + 1), f x := by
-    apply finite_tsum_of_support_le
-    intro x hx
-    simp [f, Nat.not_le_of_gt hx]
-  change (∑' x : ℕ, f x) = _
-  rw [hfinite]
-  have hsum_nonneg (x : ℕ) (hx : x ∈ Finset.range (n + 1)) :
-      0 ≤ ProbabilityTheory.poissonPMFReal s (n - x) *
-        ProbabilityTheory.poissonPMFReal r x :=
-    mul_nonneg ProbabilityTheory.poissonPMFReal_nonneg
-      ProbabilityTheory.poissonPMFReal_nonneg
-  have hsum :
-      (∑ x ∈ Finset.range (n + 1), f x) =
-        ENNReal.ofReal
-          (∑ x ∈ Finset.range (n + 1),
-            ProbabilityTheory.poissonPMFReal s (n - x) *
-              ProbabilityTheory.poissonPMFReal r x) := by
-    rw [ENNReal.ofReal_sum_of_nonneg hsum_nonneg]
-    apply Finset.sum_congr rfl
-    intro x hx
-    have hxn : x ≤ n := Nat.le_of_lt_succ (Finset.mem_range.1 hx)
-    simp only [f, if_pos hxn]
-    rw [← ENNReal.ofReal_mul ProbabilityTheory.poissonPMFReal_nonneg]
-  rw [hsum]
-  apply congrArg ENNReal.ofReal
-  calc
-    (∑ x ∈ Finset.range (n + 1),
-        ProbabilityTheory.poissonPMFReal s (n - x) *
-          ProbabilityTheory.poissonPMFReal r x) =
-      ∑ x ∈ Finset.range (n + 1),
-        Real.exp (-(↑r + ↑s)) / (n.factorial : ℝ) *
-          (n.choose x : ℝ) * (↑s : ℝ) ^ (n - x) * (↑r : ℝ) ^ x := by
-        apply Finset.sum_congr rfl
-        intro x hx
-        have hxn : x ≤ n := Nat.le_of_lt_succ (Finset.mem_range.1 hx)
-        have hfac_nat := Nat.choose_mul_factorial_mul_factorial hxn
-        have hfac : (n.choose x : ℝ) * (x.factorial : ℝ) *
-            ((n - x).factorial : ℝ) = (n.factorial : ℝ) := by
-          exact_mod_cast hfac_nat
-        simp only [ProbabilityTheory.poissonPMFReal]
-        have hexp : Real.exp (-↑s) * Real.exp (-↑r) =
-            Real.exp (-(↑r + ↑s)) := by
-          rw [← Real.exp_add]
-          congr 1
-          ring
-        field_simp [Nat.factorial_ne_zero, Real.exp_ne_zero]
-        calc
-          _ = Real.exp (-↑s) * Real.exp (-↑r) * (↑s : ℝ) ^ (n - x) *
-              (↑r : ℝ) ^ x * (n.factorial : ℝ) := by ring
-          _ = _ := by
-            rw [hexp]
-            rw [← hfac]
-            ring
-    _ = Real.exp (-(↑r + ↑s)) / (n.factorial : ℝ) * (↑r + ↑s) ^ n := by
-      calc
-        (∑ x ∈ Finset.range (n + 1),
-            Real.exp (-(↑r + ↑s)) / (n.factorial : ℝ) *
-              (n.choose x : ℝ) * (↑s : ℝ) ^ (n - x) * (↑r : ℝ) ^ x) =
-          Real.exp (-(↑r + ↑s)) / (n.factorial : ℝ) *
-            ∑ x ∈ Finset.range (n + 1),
-              (n.choose x : ℝ) * (↑s : ℝ) ^ (n - x) * (↑r : ℝ) ^ x := by
-            rw [Finset.mul_sum]
-            apply Finset.sum_congr rfl
-            intro x hx
-            ring
-        _ = Real.exp (-(↑r + ↑s)) / (n.factorial : ℝ) * (↑r + ↑s) ^ n := by
-          have hbin := add_pow (↑r : ℝ) (↑s : ℝ) n
-          calc
-            Real.exp (-(↑r + ↑s)) / (n.factorial : ℝ) *
-                ∑ x ∈ Finset.range (n + 1),
-                  (n.choose x : ℝ) * (↑s : ℝ) ^ (n - x) * (↑r : ℝ) ^ x =
-              Real.exp (-(↑r + ↑s)) / (n.factorial : ℝ) *
-                ∑ x ∈ Finset.range (n + 1),
-                  (↑r : ℝ) ^ x * (↑s : ℝ) ^ (n - x) * (n.choose x : ℝ) := by
-                    apply congrArg (fun z => Real.exp (-(↑r + ↑s)) /
-                      (n.factorial : ℝ) * z)
-                    apply Finset.sum_congr rfl
-                    intro x hx
-                    ring
-            _ = Real.exp (-(↑r + ↑s)) / (n.factorial : ℝ) * (↑r + ↑s) ^ n := by
-              rw [hbin]
-    _ = ProbabilityTheory.poissonPMFReal (r + s) n := by
-      simp only [ProbabilityTheory.poissonPMFReal, NNReal.coe_add]
-      ring
-  all_goals exact measurableSet_preimage measurable_add (measurableSet_singleton n)
+      ProbabilityTheory.poissonMeasure (r + s) :=
+  ProbabilityTheory.poissonMeasure_conv_poissonMeasure r s
 
 private lemma exp_add_half_le (δ : ℝ) (hδ0 : 0 ≤ δ) (hδ1 : δ ≤ 1) :
     Real.exp (δ / 2) ≤ 1 + δ / 2 + (δ / 2) ^ 2 := by
@@ -633,7 +490,7 @@ theorem poissonPointMass_isEquivalent_stirling (rate : ℝ≥0) (hrate : 0 < rat
         (fun k : ℕ =>
           (Real.sqrt (2 * (k : ℝ) * Real.pi) *
           ((k : ℝ) / Real.exp 1) ^ k)⁻¹) := by
-    simpa only [Pi.inv_apply] using hfactorial.inv
+    exact hfactorial.inv
   have hproduct :
       (fun k : ℕ =>
         Real.exp (-(rate : ℝ)) * (rate : ℝ) ^ k *
@@ -642,7 +499,7 @@ theorem poissonPointMass_isEquivalent_stirling (rate : ℝ≥0) (hrate : 0 < rat
           Real.exp (-(rate : ℝ)) * (rate : ℝ) ^ k *
             (Real.sqrt (2 * (k : ℝ) * Real.pi) *
             ((k : ℝ) / Real.exp 1) ^ k)⁻¹) := by
-    simpa only [Pi.mul_apply] using hnumerator.mul hinverse
+    exact hnumerator.mul hinverse
   have hleft :
       (fun k : ℕ =>
         Real.exp (-(rate : ℝ)) * (rate : ℝ) ^ k *
@@ -751,7 +608,7 @@ theorem incidentEdgeCount_eq_degree {V : Type*} [Fintype V]
   classical
   letI : Fintype (G.neighborSet v) := Fintype.ofFinite _
   rw [incidentEdgeCount, potentialIncidentEdges_inter_edgeSet]
-  simp [Set.ncard_eq_toFinset_card']
+  exact G.ncard_incidenceSet v
 
 /-- The canonical Erdős--Rényi law is a probability measure. -/
 instance erdosRenyiModel.isProbabilityMeasure
@@ -797,7 +654,7 @@ theorem binomialMgfExact (n : ℕ) (p : Set.Icc (0 : ℝ) 1) (lam : ℝ) :
   have hxn : x ≤ n := Nat.le_of_lt_succ (Finset.mem_range.mp hx)
   have hexp : Real.exp (lam * (x : ℝ)) = Real.exp lam ^ x := by
     rw [mul_comm, Real.exp_nat_mul]
-  simp only [dif_pos (Nat.lt_succ_of_le hxn)]
+  simp only [dite_eq_left (Nat.lt_succ_of_le hxn)]
   simp [hq, ENNReal.toReal_mul, hexp]
   ring
 
@@ -1257,7 +1114,10 @@ theorem erdosRenyiAlmostRegular
     have hcast : Measurable (fun k : ℕ => (k : ℝ)) := measurable_of_countable _
     have hmeas : Measurable (fun G : SimpleGraph (Fin n) =>
         |(graphDegreeSum v G : ℝ) - d|) := by
-      exact ((hcast.comp (measurable_graphDegreeSum v)).sub measurable_const).abs
+      have hdiff : Measurable (fun G : SimpleGraph (Fin n) =>
+          (graphDegreeSum v G : ℝ) - d) :=
+        (hcast.comp (measurable_graphDegreeSum v)).sub (measurable_const (a := d))
+      simpa only [Real.norm_eq_abs] using hdiff.norm
     exact hmeas (measurableSet_Ici)
   have hbad_each : ∀ v : Fin n, P.real (Bad v) ≤
       2 * Real.exp (-d / 400) := by

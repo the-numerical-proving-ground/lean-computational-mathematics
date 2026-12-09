@@ -30,7 +30,7 @@ import Mathlib.Analysis.ODE.Gronwall
 import Mathlib.Analysis.SpecialFunctions.ExpDeriv
 import Mathlib.Analysis.SpecialFunctions.Log.Deriv
 import Mathlib.Data.Matrix.Mul
-import Mathlib.Data.Real.Basic
+import Mathlib.Basic.Real.Basic
 import Mathlib.MeasureTheory.Function.JacobianOneDim
 import Mathlib.MeasureTheory.Integral.IntervalIntegral.AbsolutelyContinuousFun
 import Mathlib.MeasureTheory.Measure.Lebesgue.EqHaar
@@ -145,7 +145,7 @@ theorem actualDifferenceCoordinateForcing_bound
       (Lbound*(bLip+ALip*Dx)*Rbound)*finiteVecNorm2 (L.mulVec (left-right)) := by
   have hmatrix : finiteVecNorm2 ((Aright-Aleft).mulVec spatialRight) ≤
       (ALip*finiteVecNorm2 (left-right))*finiteVecNorm2 spatialRight := by
-    simpa only [finiteMatVec,Matrix.mulVec,dotProduct] using hA spatialRight
+    simpa only [finiteMatVec,Matrix.mulVec,dotProduct] using! hA spatialRight
   have hmatrix' := hmatrix.trans (mul_le_mul_of_nonneg_left hspace
     (mul_nonneg hALip (finiteVecNorm2_nonneg (left-right))))
   have hsource : finiteVecNorm2 (forcingLeft-forcingRight+(Aright-Aleft).mulVec spatialRight) ≤
@@ -157,11 +157,11 @@ theorem actualDifferenceCoordinateForcing_bound
   have hreconstruct : R.mulVec (L.mulVec (left-right))=left-right := by rw [Matrix.mulVec_mulVec,hinverse,Matrix.one_mulVec]
   have hstate : finiteVecNorm2 (left-right) ≤ Rbound*finiteVecNorm2 (L.mulVec (left-right)) := by
     have h : finiteVecNorm2 (R.mulVec (L.mulVec (left-right))) ≤ Rbound*finiteVecNorm2 (L.mulVec (left-right)) := by
-      simpa only [finiteMatVec,Matrix.mulVec,dotProduct] using hR (L.mulVec (left-right))
+      simpa only [finiteMatVec,Matrix.mulVec,dotProduct] using! hR (L.mulVec (left-right))
     rwa [hreconstruct] at h
   have hout : finiteVecNorm2 (L.mulVec (forcingLeft-forcingRight+(Aright-Aleft).mulVec spatialRight)) ≤
       Lbound*finiteVecNorm2 (forcingLeft-forcingRight+(Aright-Aleft).mulVec spatialRight) := by
-    simpa only [finiteMatVec,Matrix.mulVec,dotProduct] using hL (forcingLeft-forcingRight+(Aright-Aleft).mulVec spatialRight)
+    simpa only [finiteMatVec,Matrix.mulVec,dotProduct] using! hL (forcingLeft-forcingRight+(Aright-Aleft).mulVec spatialRight)
   calc
     _ ≤ Lbound*((bLip+ALip*Dx)*finiteVecNorm2 (left-right)) := hout.trans (mul_le_mul_of_nonneg_left hsource hLnonneg)
     _ = (Lbound*(bLip+ALip*Dx))*finiteVecNorm2 (left-right) := by ring
@@ -179,7 +179,7 @@ theorem compact_finite_vector_exists_uniform_norm2_bound
   classical
   have hn : ContinuousOn (fun p => finiteVecNorm2 (v p)) S := by
     unfold finiteVecNorm2 finiteVecNorm2Sq
-    exact Real.continuous_sqrt.comp_continuousOn (continuousOn_finset_sum _ (fun i _ => (hc i).pow 2))
+    exact Real.continuous_sqrt.comp_continuousOn (continuousOn_finsetSum _ (fun i _ => (hc i).pow 2))
   obtain ⟨M,hM⟩ := hS.bddAbove_image hn
   exact ⟨max M 0,le_max_right _ _,fun p hp => (hM ⟨p,hp,rfl⟩).trans (le_max_left _ _)⟩
 

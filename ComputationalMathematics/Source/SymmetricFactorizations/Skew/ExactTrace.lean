@@ -625,7 +625,7 @@ theorem nonempty_exactSkewTrace :
       isSkewSymmetric n A → Nonempty (ExactSkewTrace A) := by
   intro n
   induction n using Nat.strong_induction_on with
-  | h n ih =>
+  | ind n ih =>
       intro A hA
       cases n with
       | zero => exact ⟨.nil A⟩

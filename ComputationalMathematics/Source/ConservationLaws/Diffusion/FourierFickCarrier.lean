@@ -2,6 +2,7 @@
 SPDX-License-Identifier: MIT
 -/
 
+import Mathlib.Analysis.Calculus.Deriv.Add
 import ComputationalMathematics.Source.ConservationLaws.Diffusion.FourierFickCarrierTarget
 import ComputationalMathematics.Source.ConservationLaws.Diffusion.FourierTemperatureGradient
 import ComputationalMathematics.Source.ConservationLaws.Diffusion.FickFluxDensityGradient

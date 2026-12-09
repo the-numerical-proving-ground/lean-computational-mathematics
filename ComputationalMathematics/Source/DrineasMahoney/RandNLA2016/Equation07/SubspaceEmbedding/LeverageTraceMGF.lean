@@ -113,7 +113,7 @@ theorem leverage_rowOuterGramSample_centered_expectationCStarMatrix_eq_zero
   have hmean :
       ∑ i : Fin m, rowSqNormProb U i * rowOuterGramSample U i j k =
         finiteIdMatrix j k := by
-    simpa [leverageScoreProb] using
+    simpa [leverageScoreProb] using!
       leverage_rowOuterGramSample_mean_eq_id U hU hn j k
   have hprob :
       ∑ i : Fin m, rowSqNormProb U i = 1 := by
@@ -367,7 +367,7 @@ theorem leverage_rowOuterGramSample_centered_square_expectationCStarMatrix_eq
   have hmean :
       ∑ i : Fin m, rowSqNormProb U i * rowOuterGramSample U i j k =
         finiteIdMatrix j k := by
-    simpa [leverageScoreProb] using
+    simpa [leverageScoreProb] using!
       leverage_rowOuterGramSample_mean_eq_id U hU hn j k
   have hprob :
       ∑ i : Fin m, rowSqNormProb U i = 1 := by
@@ -1182,7 +1182,7 @@ theorem leverageTraceProbability_eventProb_rowSampleGram_finiteLoewnerLe_upper_l
     have hTdiv : T / (theta * (s : ℝ)) = ε := by
       dsimp [T]
       field_simp [(ne_of_gt htheta_s)]
-    have hGood : GoodLoewner samples := by
+    have hGood : samples ∈ GoodLoewner := by
       simpa [GoodLoewner, E, hTdiv] using hunscaled
     exact hGood
   exact hEigProb.trans (FiniteProbability.eventProb_mono P hsubset)
@@ -1340,7 +1340,7 @@ theorem leverageTraceProbability_eventProb_rowSampleGram_finiteLoewnerLe_lower_l
     have hTdiv : T / (theta * (s : ℝ)) = ε := by
       dsimp [T]
       field_simp [(ne_of_gt htheta_s)]
-    have hGood : GoodLoewner samples := by
+    have hGood : samples ∈ GoodLoewner := by
       simpa [GoodLoewner, Eneg, hTdiv] using hunscaled
     exact hGood
   exact hEigProb.trans (FiniteProbability.eventProb_mono P hsubset)
@@ -1492,7 +1492,7 @@ theorem leverageTraceProbability_eventProb_rowSampleGram_two_sided_finiteLoewner
     FiniteProbability.eventProb_inter_ge_one_sub_add P EU EL
       tailUpper tailLower hEU hEL
   exact le_trans (by rfl) (by
-    simpa [P, EU, EL, tailUpper, tailLower] using hinter)
+    simpa [P, EU, EL, tailUpper, tailLower] using! hinter)
 
 /-- Delta-budget corollary of the two-sided leverage-score covariance
 concentration theorem.
@@ -1597,7 +1597,7 @@ theorem leverageTraceProbability_eventProb_rowSampleGram_two_sided_finiteLoewner
     FiniteProbability.eventProb_inter_ge_one_sub_add P EU EL
       (δ / 2) (δ / 2) hEU hEL
   have hδsum : δ / 2 + δ / 2 = δ := by ring
-  simpa [P, EU, EL, hδsum] using hinter
+  simpa [P, EU, EL, hδsum] using! hinter
 
 /-- Floating-point transfer for the source-aligned Algorithm 2 leverage
 row-sampling sample-budget theorem.

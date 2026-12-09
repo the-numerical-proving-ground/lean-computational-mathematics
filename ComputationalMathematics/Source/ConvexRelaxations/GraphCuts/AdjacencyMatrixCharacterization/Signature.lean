@@ -1,5 +1,5 @@
 import Mathlib.Combinatorics.SimpleGraph.AdjMatrix
-import Mathlib.Data.Real.Basic
+import Mathlib.Basic.Real.Basic
 
 /-! Frozen proof-free signature for Definition. -/
 

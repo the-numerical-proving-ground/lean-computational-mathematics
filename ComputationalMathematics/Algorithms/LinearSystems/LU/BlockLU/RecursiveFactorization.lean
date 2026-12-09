@@ -214,7 +214,7 @@ theorem block_lu_one_step {m r : ℕ}
     intro i
     by_cases hi : i = 0
     · subst hi; simp [L]
-    · simp only [L, dif_neg hi]; exact hS.L_diag (i.pred hi)
+    · simp only [L, dite_eq_right hi]; exact hS.L_diag (i.pred hi)
   · -- L_upper_zero: L i j = zeroBlock r when i.val < j.val
     intro i j hij
     by_cases hi : i = 0
@@ -222,7 +222,7 @@ theorem block_lu_one_step {m r : ℕ}
       have hj : j ≠ 0 := by intro h; subst h; exact lt_irrefl _ hij
       simp [L, hj]
     · have hj : j ≠ 0 := by intro h; subst h; exact absurd hij (Nat.not_lt_zero _)
-      simp only [L, dif_neg hi, dif_neg hj]
+      simp only [L, dite_eq_right hi, dite_eq_right hj]
       exact hS.L_upper_zero _ _ (by
         have := Fin.val_pred j hj; have := Fin.val_pred i hi
         have : i.val ≠ 0 := fun h => hi (Fin.ext h)
@@ -234,7 +234,7 @@ theorem block_lu_one_step {m r : ℕ}
     · subst hi; exact absurd hij (Nat.not_lt_zero _)
     · by_cases hj : j = 0
       · subst hj; simp [U, hi]
-      · simp only [U, dif_neg hi, dif_neg hj]
+      · simp only [U, dite_eq_right hi, dite_eq_right hj]
         exact hS.U_lower_zero _ _ (by
           have := Fin.val_pred j hj; have := Fin.val_pred i hi
           have : i.val ≠ 0 := fun h => hi (Fin.ext h)
@@ -261,7 +261,7 @@ theorem block_lu_one_step {m r : ℕ}
     by_cases hi : i = 0 <;> by_cases hj : j = 0
     · -- i = 0, j = 0: ∑_l δ(s,l) · A₀₀(l,t) + 0 = A₀₀(s,t)
       subst hi; subst hj
-      rw [hL0 0, if_pos rfl, hU0 0]
+      rw [hL0 0, ite_eq_left rfl, hU0 0]
       have hzero : ∀ k : Fin m,
           ∑ l : Fin r, L 0 (Fin.succ k) s l * U (Fin.succ k) 0 l t = 0 :=
         fun k => by simp [hL0s k, zeroBlock]
@@ -269,7 +269,7 @@ theorem block_lu_one_step {m r : ℕ}
       exact sum_ite_eq_val _ s
     · -- i = 0, j ≠ 0: ∑_l δ(s,l) · A₀ⱼ(l,t) + 0 = A₀ⱼ(s,t)
       subst hi
-      rw [hL0 0, if_pos rfl, hU0 j]
+      rw [hL0 0, ite_eq_left rfl, hU0 j]
       have hzero : ∀ k : Fin m,
           ∑ l : Fin r, L 0 (Fin.succ k) s l * U (Fin.succ k) j l t = 0 :=
         fun k => by simp [hL0s k, zeroBlock]

@@ -73,7 +73,7 @@ theorem gjeResidualFinalDivisionHigherOrder_family_isBigO
       (matrixFamily_abs_isBigOOne hX) hUx
     have hLXUx := matrixFamily_mul_vectorFamily_isBigOOne
       (matrixFamily_abs_isBigOOne hL) hXUx
-    simpa only [gjeResidualS2, absMatrix, absVec] using hLXUx
+    simpa only [gjeResidualS2, absMatrix, absVec] using! hLXUx
   have hs22 : VectorFamilyIsBigOOne l (fun t i =>
       gjeResidualS22 n (L t) (X t) (U t) (xhat t) i) := by
     have hUx := matrixFamily_mul_vectorFamily_isBigOOne
@@ -85,7 +85,7 @@ theorem gjeResidualFinalDivisionHigherOrder_family_isBigO
       (matrixFamily_abs_isBigOOne hX) hXUx
     have hLXXUx := matrixFamily_mul_vectorFamily_isBigOOne
       (matrixFamily_abs_isBigOOne hL) hXXUx
-    simpa only [gjeResidualS22, absMatrix, absVec] using hLXXUx
+    simpa only [gjeResidualS22, absMatrix, absVec] using! hLXXUx
   have hg1gn : (fun t => gamma (fp t) 1 * gamma (fp t) n)
       =O[l] (fun t => (fp t).u ^ 2) := by
     simpa only [pow_two] using hg1.mul hgn
@@ -167,18 +167,18 @@ theorem gjeResidualFinalizedPrintedHigherOrder_family_isBigO
         matMul n (matMul n (matMul n (absMatrix n (U t)) (Z t))
           (absMatrix n (U t))) (absMatrix n (U_inv t)) a b)
         =O[l] (fun _ : ι => (1 : Real)) := by
-      simpa only [absMatrix] using hUZUUi a b
+      simpa only [absMatrix] using! hUZUUi a b
     have hsecond : (fun t =>
         matMul n (matMul n (X t) (absMatrix n (U t)))
           (absMatrix n (U_inv t)) a b)
         =O[l] (fun _ : ι => (1 : Real)) := by
-      simpa only [absMatrix] using hXUUi a b
+      simpa only [absMatrix] using! hXUUi a b
     have hthird : (fun t => gje_c₃ (fp t) n *
         matMul n (matMul n (matMul n (matMul n (X t)
           (absMatrix n (U t))) (Z t)) (absMatrix n (U t)))
           (absMatrix n (U_inv t)) a b)
         =O[l] (fun _ : ι => (1 : Real)) := by
-      simpa only [absMatrix, one_mul] using hcOne.mul (hXUZUUi a b)
+      simpa only [absMatrix, one_mul] using! hcOne.mul (hXUZUUi a b)
     simpa only [gjeFinalizedResidualEnvelopeCorrection] using
       (hfirst.add hsecond).add hthird
   have hUx := matrixFamily_mul_vectorFamily_isBigOOne hAU
@@ -195,7 +195,7 @@ theorem gjeResidualFinalizedPrintedHigherOrder_family_isBigO
           (L t) (U t) (U_inv t) (X t) (Z t) (xhat t) i)
       =O[l] (fun t => (fp t).u ^ 2) := by
     simpa only [mul_one, mul_assoc,
-      gjeFinalizedResidualPrintedCorrection] using
+      gjeFinalizedResidualPrintedCorrection] using!
       (huc.const_mul_left (8 * (n : Real))).mul (hCorr i)
   simpa only [gjeResidualFinalizedPrintedHigherOrder] using
     hbase.add hterm
@@ -245,7 +245,7 @@ theorem gjeForwardFinalDivisionHigherOrder_family_isBigO
   have hRaw : VectorFamilyIsBigOOne l (fun t a =>
       gjeForwardRaw n (X t) (U t) (z t) (y t) a) := by
     intro a
-    simpa only [gjeForwardRaw] using (hXUz a).add (hXy a)
+    simpa only [gjeForwardRaw] using! (hXUz a).add (hXy a)
   have hUraw := matrixFamily_mul_vectorFamily_isBigOOne hAU hRaw
   have hQ2 := matrixFamily_mul_vectorFamily_isBigOOne hX hUraw
   have hUix := matrixFamily_mul_vectorFamily_isBigOOne hAUi hUx
@@ -269,14 +269,14 @@ theorem gjeForwardFinalDivisionHigherOrder_family_isBigO
       gjeForwardT1 n (A_inv t) (L t) (U t) (xhat t) i)
       =O[l] (fun t => (fp t).u ^ 2) := by
     simpa only [gjeForwardT1, absMatrix, absVec, mul_one,
-      mul_assoc] using (hgrn.const_mul_left 2).mul (hT1 i)
+      mul_assoc] using! (hgrn.const_mul_left 2).mul (hT1 i)
   have hterm2 : (fun t =>
       (2 * gje_c3_quadratic_remainder (fp t) n +
         matrixInverseGammaRem (fp t) 1) *
         gjeForwardT2 n (absMatrix n (U_inv t))
           (U t) (xhat t) i)
       =O[l] (fun t => (fp t).u ^ 2) := by
-    simpa only [gjeForwardT2, absMatrix, absVec, mul_one] using
+    simpa only [gjeForwardT2, absMatrix, absVec, mul_one] using!
       hcoef2.mul (hT2Ui i)
   have hterm3 : (fun t => 2 * gamma (fp t) n *
       gjeForwardFirstStageErrorAction n
@@ -288,21 +288,21 @@ theorem gjeForwardFinalDivisionHigherOrder_family_isBigO
       2 * gje_c₃ (fp t) n * gje_c₃ (fp t) n *
         gjeForwardQ2 n (X t) (U t) (z t) (y t) i)
       =O[l] (fun t => (fp t).u ^ 2) := by
-    simpa only [gjeForwardQ2, absMatrix, mul_one, mul_assoc] using
+    simpa only [gjeForwardQ2, absMatrix, mul_one, mul_assoc] using!
       (hcSq.const_mul_left 2).mul (hQ2 i)
   have hterm5 : (fun t =>
       2 * gje_c₃ (fp t) n * gamma (fp t) 1 *
         gjeForwardT2 n (X t) (U t) (xhat t) i)
       =O[l] (fun t => (fp t).u ^ 2) := by
     simpa only [gjeForwardT2, absMatrix, absVec, mul_one,
-      mul_assoc] using (hcg1.const_mul_left 2).mul (hT2X i)
+      mul_assoc] using! (hcg1.const_mul_left 2).mul (hT2X i)
   have hterm6 : (fun t =>
       2 * gje_c₃ (fp t) n * gje_c₃ (fp t) n *
         gjeForwardUinvCorrection n (X t) (U t) (U_inv t)
           (xhat t) i)
       =O[l] (fun t => (fp t).u ^ 2) := by
     simpa only [gjeForwardUinvCorrection, absMatrix, absVec,
-      mul_one, mul_assoc] using (hcSq.const_mul_left 2).mul (hCorr i)
+      mul_one, mul_assoc] using! (hcSq.const_mul_left 2).mul (hCorr i)
   simpa only [gjeForwardFinalDivisionHigherOrder] using
     ((((hterm1.add hterm2).add hterm3).add hterm4).add hterm5).add hterm6
 
@@ -319,12 +319,12 @@ theorem gjeFinalizedFamily_stage2_error_isBigO_unit
   let y : ι -> Fin n -> Real := fun t => (F.initial t).rhs
   let xhat := gjeFinalizedFamilyOutput F
   have hXone : MatrixFamilyIsBigOOne l X := by
-    simpa only [X, gjeFinalizedFamilyNormalizedPabs] using
+    simpa only [X, gjeFinalizedFamilyNormalizedPabs] using!
       F.normalized_Pabs_isBigO_one
   have hUone : MatrixFamilyIsBigOOne l U := F.U_hat_isBigO_one
   have hyone : VectorFamilyIsBigOOne l y := F.y_isBigO_one
   have hxone : VectorFamilyIsBigOOne l xhat := by
-    simpa only [xhat, gjeFinalizedFamilyOutput] using
+    simpa only [xhat, gjeFinalizedFamilyOutput] using!
       F.output_isBigO_one
   have hAU := matrixFamily_abs_isBigOOne hUone
   have hzabs := vectorFamily_abs_isBigOOne F.z_isBigO_one
@@ -335,7 +335,7 @@ theorem gjeFinalizedFamily_stage2_error_isBigO_unit
   have hRaw : VectorFamilyIsBigOOne l (fun t a =>
       gjeForwardRaw n (X t) (U t) (F.z t) (y t) a) := by
     intro a
-    simpa only [gjeForwardRaw] using (hXUz a).add (hXy a)
+    simpa only [gjeForwardRaw] using! (hXUz a).add (hXy a)
   have hc := gje_c3_family_isBigO_unit n F.model
     F.unit_tendsto_zero
   have hg1 := matrixInverseGamma_family_isBigO_unit 1 F.model
@@ -464,12 +464,12 @@ theorem gjeFinalizedFamily_endpoint
       (fun t => (F.initial t).rhs) (gjeFinalizedFamilyOutput F)
       F.unit_tendsto_zero F.L_hat_isBigO_one F.U_hat_isBigO_one
       F.U_inv_isBigO_one
-      (by simpa only [gjeFinalizedFamilyXabs] using
+      (by simpa only [gjeFinalizedFamilyXabs] using!
         F.source_Xabs_isBigO_one)
-      (by simpa only [gjeFinalizedFamilyNormalizedPabs] using
+      (by simpa only [gjeFinalizedFamilyNormalizedPabs] using!
         F.normalized_Pabs_isBigO_one)
       F.y_isBigO_one
-      (by simpa only [gjeFinalizedFamilyOutput] using
+      (by simpa only [gjeFinalizedFamilyOutput] using!
         F.output_isBigO_one) i
   constructor
   . intro t
@@ -488,10 +488,10 @@ theorem gjeFinalizedFamily_endpoint
       (fun t => (F.initial t).rhs) (gjeFinalizedFamilyOutput F)
       F.unit_tendsto_zero (fixedMatrix_family_isBigOOne l A_inv)
       F.L_hat_isBigO_one F.U_hat_isBigO_one
-      (by simpa only [gjeFinalizedFamilyNormalizedPabs] using
+      (by simpa only [gjeFinalizedFamilyNormalizedPabs] using!
         F.normalized_Pabs_isBigO_one)
       F.U_inv_isBigO_one F.z_isBigO_one F.y_isBigO_one
-      (by simpa only [gjeFinalizedFamilyOutput] using
+      (by simpa only [gjeFinalizedFamilyOutput] using!
         F.output_isBigO_one)
       (gjeFinalizedFamily_stage2_error_isBigO_unit F) i
 

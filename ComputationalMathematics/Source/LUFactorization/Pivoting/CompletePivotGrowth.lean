@@ -183,6 +183,15 @@ theorem CompletePivotGECPUTrace_segment_diagonal_bound :
               simp at hv
             simp [luFirstStepU, hidx_ne]
             congr 1 <;> apply Fin.ext <;> simp [Fin.val_pred]
+          · have ha_ne : (⟨a + 1, by omega⟩ : Fin (m + 1)) ≠ 0 := by
+              intro hzero
+              have hv := congrArg Fin.val hzero
+              simp at hv
+            have hpred : (⟨a + 1, by omega⟩ : Fin (m + 1)).pred ha_ne =
+                (⟨a, by omega⟩ : Fin m) := by
+              apply Fin.ext
+              simp [Fin.val_pred]
+            simp [luFirstStepU, ha_ne, hpred]
 
 /-- implementation-facing closure.** Every upper factor
 produced by the recursive complete-pivoting executor satisfies Wilkinson's
@@ -199,7 +208,7 @@ theorem CompletePivotGECPUTrace_growthFactorEntry_le_wilkinsonBound
   have hpval : ∀ k, ∀ (h : k - 1 < n),
       p k = |U ⟨k - 1, h⟩ ⟨k - 1, h⟩| := by
     intro k h
-    simp [p, dif_pos h]
+    simp [p, dite_eq_left h]
   have hdiag := CompletePivotGECPUTrace_diag_ne_zero htrace
   have hpos : ∀ k, 1 ≤ k → k ≤ n → 0 < p k := by
     intro k hk1 hkn

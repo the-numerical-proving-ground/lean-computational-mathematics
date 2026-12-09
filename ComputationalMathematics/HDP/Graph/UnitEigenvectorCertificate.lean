@@ -28,7 +28,7 @@ private theorem reflection_preserves_eigenvector {n : ℕ}
       map_neg, map_sub, map_nsmul, map_smul, hw, hx]
     module
   · have hinner : inner ℝ (u - v) x = 0 :=
-      (Matrix.isHermitian_iff_isSymmetric.mp hA).orthogonalFamily_eigenspaces hα
+      (Matrix.isSymmetric_toEuclideanLin_iff.mpr hA).orthogonalFamily_eigenspaces hα
         ⟨u - v, Module.End.mem_eigenspace_iff.mpr hw⟩
         ⟨x, Module.End.mem_eigenspace_iff.mpr hx⟩
     have hfix : (ℝ ∙ (u - v))ᗮ.reflection x = x :=

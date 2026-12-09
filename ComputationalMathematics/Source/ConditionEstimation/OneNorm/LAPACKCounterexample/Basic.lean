@@ -1,7 +1,7 @@
 import Mathlib.Algebra.BigOperators.Group.Finset.Basic
 import Mathlib.Algebra.BigOperators.Ring.Finset
 import Mathlib.Algebra.Order.BigOperators.Group.Finset
-import Mathlib.Data.Real.Basic
+import Mathlib.Basic.Real.Basic
 import Mathlib.LinearAlgebra.Matrix.NonsingularInverse
 import Mathlib.Tactic.FieldSimp
 import Mathlib.Tactic.Linarith
@@ -137,21 +137,14 @@ theorem lapackEstimateCounterexampleLapackNormEstimator (θ : ℝ) :
   unfold lapackNormEstimateGamma lapackNormEstimator
   simp only [hpower]
   have hb : oneNormVec (lapackAltVec (by omega : 1 < 4)) = 6 := by
-    have hthree : (3 : ℝ)⁻¹ * 3 = 1 := inv_mul_cancel₀ (by norm_num)
     have h0 : lapackAltVec (by omega : 1 < 4) (0 : Fin 4) = 1 := by
       norm_num [lapackAltVec, even_iff_two_dvd]
     have h1 : lapackAltVec (by omega : 1 < 4) (1 : Fin 4) = -(4 / 3 : ℝ) := by
       norm_num [lapackAltVec, even_iff_two_dvd]
-      simp only [div_eq_mul_inv]
-      nlinarith [hthree]
     have h2 : lapackAltVec (by omega : 1 < 4) (2 : Fin 4) = 5 / 3 := by
       norm_num [lapackAltVec, even_iff_two_dvd]
-      simp only [div_eq_mul_inv]
-      nlinarith [hthree]
     have h3 : lapackAltVec (by omega : 1 < 4) (3 : Fin 4) = -2 := by
       norm_num [lapackAltVec, even_iff_two_dvd]
-      simp only [div_eq_mul_inv]
-      nlinarith [hthree]
     simp only [oneNormVec, Fin.sum_univ_four, h0, h1, h2, h3, abs_neg]
     rw [abs_of_nonneg (by positivity : (0 : ℝ) ≤ 4 / 3),
       abs_of_nonneg (by positivity : (0 : ℝ) ≤ 5 / 3)]

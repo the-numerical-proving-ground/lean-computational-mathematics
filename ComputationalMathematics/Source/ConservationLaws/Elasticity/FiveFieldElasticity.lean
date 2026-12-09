@@ -25,25 +25,22 @@ private theorem residual_iff_components (lam mu rho : ℝ)
     simp [xSymbol, ySymbol, Matrix.vecHead, Matrix.vecTail, dotProduct,
       Fin.sum_univ_succ] at h0 h1 h2 h3 h4
     refine ⟨?_, ?_, ?_, ?_, ?_⟩
-    · simpa [ComponentEquations] using h0
-    · simpa [ComponentEquations] using h1
-    · dsimp [ComponentEquations]
-      linarith [h2]
-    · dsimp [ComponentEquations]
-      simp [isotropicStress, strainPart]
+    · simpa [sub_eq_add_neg] using h0
+    · simpa [sub_eq_add_neg] using h1
+    · linarith [h2]
+    · simp [isotropicStress, strainPart]
       field_simp [hrho] at h3
       linear_combination h3
-    · dsimp [ComponentEquations]
-      simp [isotropicStress, strainPart]
+    · simp [isotropicStress, strainPart]
       field_simp [hrho] at h4
       linear_combination h4
   · rintro ⟨h0, h1, h2, h3, h4⟩
     ext i
     fin_cases i
     · simpa [xSymbol, ySymbol, Matrix.vecHead, Matrix.vecTail, dotProduct,
-        Fin.sum_univ_succ] using h0
+        Fin.sum_univ_succ, sub_eq_add_neg] using h0
     · simpa [xSymbol, ySymbol, Matrix.vecHead, Matrix.vecTail, dotProduct,
-        Fin.sum_univ_succ] using h1
+        Fin.sum_univ_succ, sub_eq_add_neg] using h1
     · simp [xSymbol, ySymbol, Matrix.vecHead, Matrix.vecTail, dotProduct,
         Fin.sum_univ_succ]
       linarith [h2]

@@ -14,6 +14,6 @@ theorem leastSquaresResidualMinimum : Targets.leastSquaresResidualMinimum := by
   · intro h x
     have hx := (sq_le_sq₀ (vecNorm2_nonneg (lsResidual A b xOpt))
       (vecNorm2_nonneg (lsResidual A b x))).mpr (h x)
-    simpa only [vecNorm2_sq] using hx
+    simpa only [vecNorm2_sq] using! hx
 
 end NumStability.Source.DrineasMahoney.RandNLA2016

@@ -5,7 +5,7 @@ SPDX-License-Identifier: MIT
 import Mathlib.Algebra.BigOperators.Group.Finset.Basic
 import Mathlib.Algebra.BigOperators.Ring.Finset
 import Mathlib.Data.Fintype.Basic
-import Mathlib.Data.Real.Basic
+import Mathlib.Basic.Real.Basic
 import Mathlib.Data.ZMod.Basic
 import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.FieldSimp
@@ -71,9 +71,8 @@ theorem finitePeriodicTwoStateFluxStep_monotone
       flux (u (i - 1)) (v i) ≤ flux (v (i - 1)) (v i) :=
     hleft (u (i - 1)) (v (i - 1)) (v i) (huv _)
   have hlocal := hcfl (u i) (v i) (u (i - 1)) (u (i + 1)) (huv i)
-  dsimp [finitePeriodicTwoStateFluxStep,
-    finitePeriodicFluxDifferenceUpdate, Equiv.addRight] at ⊢
-  simp only [add_sub_cancel_right] at ⊢
+  simp only [finitePeriodicTwoStateFluxStep, finitePeriodicFluxDifferenceUpdate,
+    Equiv.coe_addRight, add_sub_cancel_right]
   have hr := mul_le_mul_of_nonneg_left hrightNeighbor hratio
   have hl := mul_le_mul_of_nonneg_left hleftNeighbor hratio
   linarith

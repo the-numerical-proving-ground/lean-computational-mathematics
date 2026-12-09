@@ -28,8 +28,8 @@
 -- `‖Q̂ − Q‖_F ≤ √n · gamma fp (r * (3*(11n+23)))`, matching the `√n · γ̃`
 -- shape once the loop accumulation is absorbed into a single `γ` term.
 
-import Mathlib.Data.Real.Basic
-import Mathlib.Data.Real.Sqrt
+import Mathlib.Basic.Real.Basic
+import Mathlib.Analysis.Real.Sqrt
 import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.Ring
 import ComputationalMathematics.Analysis.MatrixAlgebra

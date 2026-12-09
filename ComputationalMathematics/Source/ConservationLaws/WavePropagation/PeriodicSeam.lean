@@ -110,7 +110,7 @@ theorem periodicContinuation_jointDifferentiable
     (Function.uncurry q) (b - a) a x t (sub_pos.mpr hab)
   · intro y hya hyb
     exact hdiff y t hya (by simpa only [hlength] using hyb) ht
-  · simpa only [hlength] using hboundary t ht.le
+  · simpa only [hlength] using! hboundary t ht.le
   · simpa only [hlength] using
       (periodicSeam_fderiv coefficient hinj q a b t ht
         hboundary (hdiff a t (le_refl _) hab.le ht)
@@ -135,10 +135,10 @@ theorem pde_of_matching_fderiv
   have hqx : (fderiv ℝ (Function.uncurry q) (y, t)) (1, 0) = qx :=
     (hasDerivAt_fst_slice_of_differentiableAt _ y t hq).unique hx
   refine ⟨qt, qx, ?_, ?_, heq⟩
-  · simpa only [hmatch, hqt] using
+  · simpa only [hmatch, hqt] using!
       hasDerivAt_snd_slice_of_differentiableAt
         (Function.uncurry Q) x t hQ
-  · simpa only [hmatch, hqx] using
+  · simpa only [hmatch, hqx] using!
       hasDerivAt_fst_slice_of_differentiableAt
         (Function.uncurry Q) x t hQ
 
@@ -206,7 +206,7 @@ theorem periodicContinuation_continuousOn
   have hlength : a + (b - a) = b := by ring
   have hcontinuity := continuousAt_comp_toIcoMod_prod
     (Function.uncurry q) (b - a) a z.1 z.2 (sub_pos.mpr hab)
-    (by simpa only [hlength] using hboundary z.2 ht)
+    (by simpa only [hlength] using! hboundary z.2 ht)
     (by
       intro y hya hyb
       exact hcont y z.2 hya (by simpa only [hlength] using hyb) ht)

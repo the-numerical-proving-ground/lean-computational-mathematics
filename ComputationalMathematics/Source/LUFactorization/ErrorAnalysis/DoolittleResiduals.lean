@@ -953,7 +953,7 @@ theorem outputOnlyCompression_fails_under_cancellation :
   intro γ hγ hbad
   norm_num at hbad
   have hpos : 0 < γ * 2 := mul_pos hγ (by norm_num)
-  have hnonpos : γ * 2 ≤ 0 := hbad.trans_eq (mul_zero γ)
+  have hnonpos : γ * 2 ≤ 0 := hbad
   exact (not_lt_of_ge hnonpos) hpos
 
 end NumStability

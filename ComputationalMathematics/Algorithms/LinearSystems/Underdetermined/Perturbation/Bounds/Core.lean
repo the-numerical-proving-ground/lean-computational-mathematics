@@ -863,7 +863,7 @@ theorem finite_error_relative_bound
         (Matrix.det
           (rectGram (seminormalConditionTransferScaledMatrix A DeltaA t) :
             Matrix (Fin m) (Fin m) Real) = 0) := by
-    simpa only [seminormalConditionTransferScaledMatrix] using
+    simpa only [seminormalConditionTransferScaledMatrix] using!
       (perturbed_gram_det_ne_zero_of_gram_det_ne_zero
         A (fun i j => t * DeltaA i j) hdet hProduct hc hc_lt)
   exact

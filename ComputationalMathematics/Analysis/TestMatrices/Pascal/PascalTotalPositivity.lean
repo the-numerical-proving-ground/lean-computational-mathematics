@@ -59,9 +59,9 @@ import Mathlib.Data.Nat.Choose.Cast
 import Mathlib.Data.Nat.Choose.Sum
 import Mathlib.Data.Nat.Choose.Vandermonde
 import Mathlib.Data.Nat.Digits.Lemmas
-import Mathlib.Data.Real.Basic
-import Mathlib.Data.Real.Sqrt
-import Mathlib.Data.Sign.Basic
+import Mathlib.Basic.Real.Basic
+import Mathlib.Analysis.Real.Sqrt
+import Mathlib.Basic.Sign.Basic
 import Mathlib.LinearAlgebra.Basis.Flag
 import Mathlib.LinearAlgebra.Basis.VectorSpace
 import Mathlib.LinearAlgebra.Charpoly.ToMatrix
@@ -303,7 +303,7 @@ theorem pascalBidiagonalStep_mul_apply
       intro x hx
       apply h
       exact ⟨by omega, hx.2⟩
-    simp_rw [if_neg (hnone _)]
+    simp_rw [ite_eq_right (hnone _)]
     simp [h]
 
 noncomputable def pascalBidiagonalProduct (n : ℕ) : ℕ → RSqMat n
@@ -416,11 +416,11 @@ theorem pascalBidiagonalProduct_apply
       · next h =>
         rw [ih]
         have hs := pascalBidiagonalProductEntry_succ q i.val j.val
-        rw [if_pos h] at hs
+        rw [ite_eq_left h] at hs
         simpa using hs
       · next h =>
         have hs := pascalBidiagonalProductEntry_succ q i.val j.val
-        rw [if_neg h] at hs
+        rw [ite_eq_right h] at hs
         exact hs
 
 theorem pascalBidiagonalProduct_eq_pascalLower (n : ℕ) :

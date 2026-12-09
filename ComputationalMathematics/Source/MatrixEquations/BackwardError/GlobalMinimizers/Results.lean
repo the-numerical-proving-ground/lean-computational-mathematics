@@ -373,13 +373,16 @@ private lemma isClosed_sylvesterBackwardFeasibleSet (n : ℕ)
       exact hp i j
   rw [hset]
   refine isClosed_iInter fun i => isClosed_iInter fun j => isClosed_eq ?_ ?_
-  · refine Continuous.sub ?_ ?_
-    · refine continuous_finset_sum _ fun k _ => ?_
-      exact (continuous_const.add (continuous_tripleFst_entry i k)).mul
-        continuous_const
-    · refine continuous_finset_sum _ fun k _ => ?_
-      exact continuous_const.mul
-        (continuous_const.add (continuous_tripleSndFst_entry k j))
+  · have hleft (k : Fin n) : Continuous
+        (fun p : (Fin n → Fin n → ℝ) × (Fin n → Fin n → ℝ) × (Fin n → Fin n → ℝ) =>
+          (A i k + p.1 i k) * Y k j) :=
+      (continuous_const.add (continuous_tripleFst_entry i k)).mul continuous_const
+    have hright (k : Fin n) : Continuous
+        (fun p : (Fin n → Fin n → ℝ) × (Fin n → Fin n → ℝ) × (Fin n → Fin n → ℝ) =>
+          Y i k * (B k j + p.2.1 k j)) :=
+      continuous_const.mul (continuous_const.add (continuous_tripleSndFst_entry k j))
+    exact (continuous_finsetSum Finset.univ fun k _ => hleft k).sub
+      (continuous_finsetSum Finset.univ fun k _ => hright k)
   · exact continuous_const.add (continuous_tripleSndSnd_entry i j)
 
 /-- The scaled max-Frobenius objective whose minimum over the feasibility set
@@ -770,13 +773,14 @@ private lemma isClosed_lyapunovBackwardFeasibleSet (n : ℕ)
     refine isClosed_iInter fun i => isClosed_iInter fun j => ?_
     refine isClosed_eq ?_ ?_
     · unfold lyapunovOp matMul matTranspose
-      refine Continuous.add ?_ ?_
-      · refine continuous_finset_sum _ fun k _ => ?_
-        exact (continuous_const.add (continuous_pairFst_entry i k)).mul
-          continuous_const
-      · refine continuous_finset_sum _ fun k _ => ?_
-        exact continuous_const.mul
-          (continuous_const.add (continuous_pairFst_entry j k))
+      have hleft (k : Fin n) : Continuous
+          (fun p : (Fin n → Fin n → ℝ) × (Fin n → Fin n → ℝ) => (A i k + p.1 i k) * Y k j) :=
+        (continuous_const.add (continuous_pairFst_entry i k)).mul continuous_const
+      have hright (k : Fin n) : Continuous
+          (fun p : (Fin n → Fin n → ℝ) × (Fin n → Fin n → ℝ) => Y i k * (A j k + p.1 j k)) :=
+        continuous_const.mul (continuous_const.add (continuous_pairFst_entry j k))
+      exact (continuous_finsetSum Finset.univ fun k _ => hleft k).add
+        (continuous_finsetSum Finset.univ fun k _ => hright k)
     · exact continuous_const.add (continuous_pairSnd_entry i j)
   have hset : lyapunovBackwardFeasibleSet n A C Y =
       {p : (Fin n → Fin n → ℝ) × (Fin n → Fin n → ℝ) |

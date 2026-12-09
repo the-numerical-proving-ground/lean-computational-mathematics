@@ -96,7 +96,7 @@ private theorem facePair_hasDerivAt
   have hl := moving_mean_hasDerivAt_mean_derivative r r' (-h) 0 x
     (by linarith) hc hc' hr
   have hu := moving_mean_hasDerivAt_mean_derivative r r' 0 h x hh hc hc' hr
-  simpa only [facePair, sub_eq_add_neg, add_zero] using hl.prodMk hu
+  simpa only [facePair, sub_eq_add_neg, add_zero] using! hl.prodMk hu
 
 omit [CompleteSpace E] in
 /-- A real derivative bound gives the global vector Lipschitz estimate.
@@ -139,7 +139,7 @@ private theorem discrepancy_hasDerivAt
     (hgP : DifferentiableAt ℝ g (P x)) (hgD : DifferentiableAt ℝ g (D x)) :
     HasDerivAt (fun y => g (P y) - g (D y))
       (fderiv ℝ g (P x) P' - fderiv ℝ g (D x) D') x := by
-  simpa only [Function.comp_def] using
+  simpa only [Function.comp_def] using!
     (hgP.hasFDerivAt.comp_hasDerivAt x hP).sub (hgD.hasFDerivAt.comp_hasDerivAt x hD)
 
 omit [CompleteSpace E] in

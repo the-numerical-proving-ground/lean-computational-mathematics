@@ -159,7 +159,6 @@ theorem subnormalValue_eq_iff_sign_mantissa
 theorem ieeeSingleFormat_normalizedExponentParameterCount :
     ieeeSingleFormat.normalizedExponentParameterCount = 254 := by
   norm_num [normalizedExponentParameterCount, ieeeSingleFormat]
-  native_decide
 
 theorem ieeeSingleFormat_normalizedMantissaParameterCount :
     ieeeSingleFormat.normalizedMantissaParameterCount = 8388608 := by
@@ -178,7 +177,6 @@ theorem floatingPointCounts_ieeeSingle_normalizedNumberParameterCount :
   norm_num [normalizedNumberParameterCount, signedParameterCount,
     normalizedExponentParameterCount, normalizedMantissaParameterCount,
     maxNormalMantissa, minNormalMantissa, ieeeSingleFormat]
-  native_decide
 
 /--  IEEE single subnormal-number figure:
 `2 * (2^23 - 1) = 16,777,214`. -/
@@ -190,7 +188,6 @@ theorem floatingPointCounts_ieeeSingle_subnormalNumberParameterCount :
 theorem ieeeDoubleFormat_normalizedExponentParameterCount :
     ieeeDoubleFormat.normalizedExponentParameterCount = 2046 := by
   norm_num [normalizedExponentParameterCount, ieeeDoubleFormat]
-  native_decide
 
 theorem ieeeDoubleFormat_normalizedMantissaParameterCount :
     ieeeDoubleFormat.normalizedMantissaParameterCount = 4503599627370496 := by
@@ -210,7 +207,6 @@ theorem floatingPointCounts_ieeeDouble_normalizedNumberParameterCount :
   norm_num [normalizedNumberParameterCount, signedParameterCount,
     normalizedExponentParameterCount, normalizedMantissaParameterCount,
     maxNormalMantissa, minNormalMantissa, ieeeDoubleFormat]
-  native_decide
 
 /--  IEEE double subnormal-number figure:
 `2 * (2^52 - 1) = 9,007,199,254,740,990`. -/

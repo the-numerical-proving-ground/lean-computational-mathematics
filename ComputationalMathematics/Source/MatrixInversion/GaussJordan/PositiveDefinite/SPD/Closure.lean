@@ -2,7 +2,7 @@ import Mathlib.Algebra.BigOperators.Group.Finset.Basic
 import Mathlib.Algebra.BigOperators.Ring.Finset
 import Mathlib.Algebra.Order.BigOperators.Group.Finset
 import Mathlib.Analysis.Asymptotics.Lemmas
-import Mathlib.Data.Real.Basic
+import Mathlib.Basic.Real.Basic
 import Mathlib.Tactic.FieldSimp
 import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.Ring
@@ -690,7 +690,7 @@ theorem gjePositiveDefiniteClosureGammaUnitCoefficient_continuousAt_zero
   unfold gjePositiveDefiniteClosureGammaUnitCoefficient
   exact continuousAt_const.div
     (continuousAt_const.sub (continuousAt_const.mul continuousAt_id))
-    (by norm_num)
+    (show 1 - (k : Real) * 0 ≠ 0 by norm_num)
 
 theorem gjePositiveDefiniteClosureGammaQuadraticCoefficient_continuousAt_zero
     (k : Nat) :
@@ -698,7 +698,7 @@ theorem gjePositiveDefiniteClosureGammaQuadraticCoefficient_continuousAt_zero
   unfold gjePositiveDefiniteClosureGammaQuadraticCoefficient
   exact continuousAt_const.div
     (continuousAt_const.sub (continuousAt_const.mul continuousAt_id))
-    (by norm_num)
+    (show 1 - (k : Real) * 0 ≠ 0 by norm_num)
 
 theorem gjePositiveDefiniteClosure_gamma_family_isBigO_u
     {ι : Type*} {l : Filter ι} (fp : ι -> FPModel) (k : Nat)
@@ -708,7 +708,7 @@ theorem gjePositiveDefiniteClosure_gamma_family_isBigO_u
   have hCoeff :
       (fun t => gjePositiveDefiniteClosureGammaUnitCoefficient k (fp t).u)
         =O[l] (fun _ : ι => (1 : Real)) := by
-    simpa only [Function.comp_apply] using
+    simpa only [Function.comp_apply] using!
       ((gjePositiveDefiniteClosureGammaUnitCoefficient_continuousAt_zero k).tendsto.isBigO_one
         Real).comp_tendsto hu
   have hProduct := huO.mul hCoeff
@@ -725,7 +725,7 @@ theorem gjePositiveDefiniteClosure_gammaRem_family_isBigO_u_sq
   have hCoeff :
       (fun t => gjePositiveDefiniteClosureGammaQuadraticCoefficient k (fp t).u)
         =O[l] (fun _ : ι => (1 : Real)) := by
-    simpa only [Function.comp_apply] using
+    simpa only [Function.comp_apply] using!
       ((gjePositiveDefiniteClosureGammaQuadraticCoefficient_continuousAt_zero k).tendsto.isBigO_one
         Real).comp_tendsto hu
   have hProduct := huSq.mul hCoeff
@@ -769,7 +769,7 @@ theorem gjePositiveDefiniteClosureC3GeomCoefficient_continuousAt_zero
   induction p with
   | zero => simpa using (continuousAt_const : ContinuousAt (fun _ : Real => (0 : Real)) 0)
   | succ p ih =>
-      simpa [Finset.sum_range_succ] using ih.add (hbase.pow p)
+      simpa [Finset.sum_range_succ] using! ih.add (hbase.pow p)
 
 theorem gjePositiveDefiniteClosure_c3Power_family_isBigO_one
     {ι : Type*} {l : Filter ι} (fp : ι -> FPModel) (n : Nat)
@@ -779,7 +779,7 @@ theorem gjePositiveDefiniteClosure_c3Power_family_isBigO_one
   have hCoeff :
       (fun t => gjePositiveDefiniteClosureC3PowerCoefficient n (fp t).u)
         =O[l] (fun _ : ι => (1 : Real)) := by
-    simpa only [Function.comp_apply] using
+    simpa only [Function.comp_apply] using!
       ((gjePositiveDefiniteClosureC3PowerCoefficient_continuousAt_zero n).tendsto.isBigO_one
         Real).comp_tendsto hu
   simpa only [gjePositiveDefiniteClosureC3PowerCoefficient,
@@ -794,7 +794,7 @@ theorem gjePositiveDefiniteClosure_c3Geom_family_isBigO_one
   have hCoeff :
       (fun t => gjePositiveDefiniteClosureC3GeomCoefficient n (fp t).u)
         =O[l] (fun _ : ι => (1 : Real)) := by
-    simpa only [Function.comp_apply] using
+    simpa only [Function.comp_apply] using!
       ((gjePositiveDefiniteClosureC3GeomCoefficient_continuousAt_zero n).tendsto.isBigO_one
         Real).comp_tendsto hu
   simpa only [gjePositiveDefiniteClosureC3GeomCoefficient,
@@ -941,7 +941,7 @@ theorem gjePositiveDefiniteLUFactorQuadraticCoefficient_continuousAt_zero
   unfold gjePositiveDefiniteLUFactorQuadraticCoefficient
   exact continuousAt_const.div
     (continuousAt_const.sub (continuousAt_const.mul continuousAt_id))
-    (by norm_num)
+    (show 1 - ((n : Real) + (n : Real) ^ 2) * 0 ≠ 0 by norm_num)
 
 theorem gjePositiveDefinite_luFactor_correction_factor
     (n : Nat) (fp : FPModel)
@@ -1014,7 +1014,7 @@ theorem gjePositiveDefinite_luFactor_sub_one_family_isBigO_u
   have hCoeff :
       (fun t => gjePositiveDefiniteLUFactorQuadraticCoefficient n (fp t).u)
         =O[l] (fun _ : ι => (1 : Real)) := by
-    simpa only [Function.comp_apply] using
+    simpa only [Function.comp_apply] using!
       ((gjePositiveDefiniteLUFactorQuadraticCoefficient_continuousAt_zero n).tendsto.isBigO_one
         Real).comp_tendsto hu
   have huO := Asymptotics.isBigO_refl (fun t => (fp t).u) l
@@ -1042,7 +1042,7 @@ theorem gjePositiveDefinite_luFactor_leading_correction_family_isBigO_u_sq
   have hCoeff :
       (fun t => gjePositiveDefiniteLUFactorQuadraticCoefficient n (fp t).u)
         =O[l] (fun _ : ι => (1 : Real)) := by
-    simpa only [Function.comp_apply] using
+    simpa only [Function.comp_apply] using!
       ((gjePositiveDefiniteLUFactorQuadraticCoefficient_continuousAt_zero n).tendsto.isBigO_one
         Real).comp_tendsto hu
   have huSq := Asymptotics.isBigO_refl (fun t => (fp t).u ^ 2) l
@@ -1095,7 +1095,7 @@ theorem gjePositiveDefiniteClosure_matMulVec_family_isBigO_one
     GJEPositiveDefiniteClosureVectorFamilyIsBigOOne l
       (fun t => matMulVec n (M t) (v t)) := by
   intro i
-  simpa only [matMulVec, mul_one] using
+  simpa only [matMulVec, Finset.sum_fn, mul_one] using!
     (Asymptotics.IsBigO.sum (s := Finset.univ) (fun j _ =>
       (hM i j).mul (hv j)))
 
@@ -1254,10 +1254,8 @@ theorem gjePositiveDefiniteClosure_vecNorm2_family_isBigO
     (fun t => vecNorm2 (v t)) =O[l] g := by
   let total : ι -> Real := fun t => ∑ i : Fin n, |v t i|
   have htotal : total =O[l] g := by
-    dsimp [total]
-    apply Asymptotics.IsBigO.sum
-    intro i _
-    simpa only [Real.norm_eq_abs] using (hv i).norm_left
+    simpa only [total, Finset.sum_fn, Real.norm_eq_abs] using!
+      (Asymptotics.IsBigO.sum (s := Finset.univ) (fun i _ => (hv i).norm_left))
   have hnormTotal : (fun t => vecNorm2 (v t)) =O[l] total := by
     apply Asymptotics.IsBigO.of_norm_le
     intro t
@@ -1378,29 +1376,29 @@ theorem gjePositiveDefiniteForwardLiteralHigherOrder_family_isBigO_u_sq
       (fun t => 2 * matrixInverseGammaRem (fp t) n *
         gjeForwardT1 n A_inv (L t) (U t) (x_hat t) i)
         =O[l] (fun t => (fp t).u ^ 2) := by
-    simpa only [mul_one] using hGammaRem.mul (hT1 i)
+    simpa only [mul_one] using! hGammaRem.mul (hT1 i)
   have h2 :
       (fun t => 2 * gje_c3_quadratic_remainder (fp t) n *
         gjeForwardT2 n (X t) (U t) (x_hat t) i)
         =O[l] (fun t => (fp t).u ^ 2) := by
-    simpa only [mul_one] using hC3Rem.mul (hT2 i)
+    simpa only [mul_one] using! hC3Rem.mul (hT2 i)
   have h3 :
       (fun t => 2 * gamma (fp t) n * gje_c₃ (fp t) n *
         gjeForwardQ1 n A_inv (L t) (U t) (X t)
           (z t) (y t) i)
         =O[l] (fun t => (fp t).u ^ 2) := by
-    simpa only [mul_one] using hGammaC3.mul (hQ1 i)
+    simpa only [mul_one] using! hGammaC3.mul (hQ1 i)
   have h4 :
       (fun t => 2 * gje_c₃ (fp t) n * gje_c₃ (fp t) n *
         gjeForwardQ2 n (X t) (U t) (z t) (y t) i)
         =O[l] (fun t => (fp t).u ^ 2) := by
-    simpa only [mul_one] using hC3sq.mul (hQ2 i)
+    simpa only [mul_one] using! hC3sq.mul (hQ2 i)
   have h5 :
       (fun t => 6 * (n : Real) * (fp t).u * gje_c₃ (fp t) n *
         gjeForwardUinvCorrection n (X t) (U t) (U_inv t)
           (x_hat t) i)
         =O[l] (fun t => (fp t).u ^ 2) := by
-    simpa only [mul_one] using hBridge.mul (hCorrection i)
+    simpa only [mul_one] using! hBridge.mul (hCorrection i)
   simpa only [gjeForwardLiteralHigherOrder,
     gjeForwardHigherOrder] using
       (((h1.add h2).add h3).add h4).add h5
@@ -1524,10 +1522,10 @@ theorem gjePositiveDefinite_inverse_sub_identity
   let BIM : Matrix (Fin n) (Fin n) Real := B_inv
   have hAAI : AM * AIM = 1 := by
     ext i j
-    simpa [AM, AIM, Matrix.mul_apply] using hA.2 i j
+    simpa [AM, AIM, Matrix.mul_apply] using! hA.2 i j
   have hBIB : BIM * BM = 1 := by
     ext i j
-    simpa [BIM, BM, Matrix.mul_apply] using hB.1 i j
+    simpa [BIM, BM, Matrix.mul_apply] using! hB.1 i j
   have hmatrix : BIM - AIM = -(BIM * (BM - AM) * AIM) := by
     calc
       BIM - AIM = BIM * 1 - 1 * AIM := by simp
@@ -1572,12 +1570,11 @@ theorem gjePositiveDefinite_opNorm2_family_isBigO_of_entrywise
     (fun t => opNorm2 (M t)) =O[l] g := by
   let total : I -> Real := fun t => ∑ i : Fin n, ∑ j : Fin n, |M t i j|
   have htotal : total =O[l] g := by
-    dsimp [total]
-    apply Asymptotics.IsBigO.sum
-    intro i _
-    apply Asymptotics.IsBigO.sum
-    intro j _
-    simpa only [Real.norm_eq_abs] using (hM i j).norm_left
+    have hrow (i : Fin n) : (fun t => ∑ j : Fin n, |M t i j|) =O[l] g := by
+      simpa only [Finset.sum_fn, Real.norm_eq_abs] using!
+        (Asymptotics.IsBigO.sum (s := Finset.univ) (fun j _ => (hM i j).norm_left))
+    simpa only [total, Finset.sum_fn] using!
+      (Asymptotics.IsBigO.sum (s := Finset.univ) (fun i _ => hrow i))
   have hop : (fun t => opNorm2 (M t)) =O[l] total := by
     apply Asymptotics.IsBigO.of_norm_le
     intro t
@@ -1596,7 +1593,7 @@ theorem gjePositiveDefinite_abs_opNorm2_sub_opNorm2_le
     {n : Nat} (B A : Fin n -> Fin n -> Real) :
     |opNorm2 B - opNorm2 A| <=
       opNorm2 (fun i j => B i j - A i j) := by
-  simpa [opNorm2, Pi.sub_apply] using
+  simpa [opNorm2, Pi.sub_apply] using!
     (@abs_norm_sub_norm_le
       (Matrix (Fin n) (Fin n) Real)
       (@NormedAddCommGroup.toSeminormedAddCommGroup
@@ -1622,7 +1619,7 @@ theorem gjePositiveDefinite_inverse_sub_family_isBigO_u
       (fun t => matMul n (B_inv t)
         (fun a b => B t a b - A a b) i j) =O[l] u := by
     intro i j
-    simpa only [matMul, one_mul] using
+    simpa only [matMul, Finset.sum_fn, one_mul] using!
       (Asymptotics.IsBigO.sum (s := Finset.univ) (fun k _ =>
         (hBinv i k).mul (hDelta k j)))
   have hAconst : GJEPositiveDefiniteClosureMatrixFamilyIsBigOOne l
@@ -1633,7 +1630,7 @@ theorem gjePositiveDefinite_inverse_sub_family_isBigO_u
         (matMul n (B_inv t) (fun a b => B t a b - A a b)) A_inv i j)
         =O[l] u := by
     intro i j
-    simpa only [matMul, mul_one] using
+    simpa only [matMul, Finset.sum_fn, mul_one] using!
       (Asymptotics.IsBigO.sum (s := Finset.univ) (fun k _ =>
         (hBD i k).mul (hAconst k j)))
   intro i j

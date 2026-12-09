@@ -208,7 +208,7 @@ theorem economyQR_scaledRVariation_frob_le_six_of_small {m n : ℕ}
       ext i
       have hi : rectMatMulVec (add Q D) x i =
           rectMatMulVec Q x i + rectMatMulVec D x i := by
-        simpa [add] using congrFun hsplit i
+        simpa [add] using! congrFun hsplit i
       rw [hi]
       ring
     rw [hsum, hQnorm x] at htri
@@ -248,12 +248,12 @@ theorem economyQR_scaledRVariation_frob_le_six_of_small {m n : ℕ}
     let SM : Matrix (Fin n) (Fin n) ℝ := Matrix.of S
     have hmatrixInj : Function.Injective
         SM.mulVec := by
-      simpa [SM, Matrix.mulVec, dotProduct, rectMatMulVec] using hSinj
+      simpa [SM, Matrix.mulVec, dotProduct, rectMatMulVec] using! hSinj
     have hunit : IsUnit SM :=
       Matrix.mulVec_injective_iff_isUnit.mp hmatrixInj
     have hdetunit : IsUnit (Matrix.det SM) :=
       (Matrix.isUnit_iff_isUnit_det SM).mp hunit
-    simpa [SM] using (isUnit_iff_ne_zero.mp hdetunit)
+    simpa [SM] using! (isUnit_iff_ne_zero.mp hdetunit)
   let Sinv : Fin n → Fin n → ℝ := nonsingInv n S
   have hSinv : IsInverse n S Sinv :=
     isInverse_nonsingInv_of_det_ne_zero n S hdetS

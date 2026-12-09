@@ -238,12 +238,12 @@ theorem flCGSResidualEntry_backward_error {m n : Nat} (fp : FPModel)
     have hcoeff :
         flCGSCoeff R j t.succ = -(R ⟨t.val, Nat.lt_trans t.isLt j.isLt⟩ j) := by
       simp only [flCGSCoeff, Fin.val_succ]
-      rw [dif_neg (by omega)]
+      rw [dite_eq_right (by omega)]
       congr 2
     have hrow :
         flCGSRow A Q i j t.succ = Q i ⟨t.val, Nat.lt_trans t.isLt j.isLt⟩ := by
       simp only [flCGSRow, Fin.val_succ]
-      rw [dif_neg (by omega)]
+      rw [dite_eq_right (by omega)]
       congr 2
     rw [hcoeff, hrow]
     ring
@@ -383,7 +383,7 @@ theorem flCGSRoff_offDiag {m n : Nat} (fp : FPModel) (A : Fin m -> Fin n -> Real
     flCGSRoff fp A Q R j i j =
       fl_dotProduct fp m (fun r => Q r i) (fun r => A r j) := by
   simp only [flCGSRoff, if_true]
-  rw [if_pos hij]
+  rw [ite_eq_left hij]
 
 /-- The off-diagonal `R` entries in column `j` produced by `flCGSStep` are the
 rounded inner products `fl(q_i^T a_j)`. -/
@@ -395,7 +395,7 @@ theorem flCGSStep_R_offDiag {m n : Nat} (fp : FPModel) (A : Fin m -> Fin n -> Re
   have hne : ¬ (i = j) := by
     intro h; rw [h] at hij; exact Nat.lt_irrefl j.val hij
   simp only [flCGSStep, if_true]
-  rw [if_neg hne]
+  rw [ite_eq_right hne]
   exact flCGSRoff_offDiag fp A QR.1 QR.2 j i hij
 
 /-- The diagonal `R` entry in column `j` produced by `flCGSStep` is the rounded
@@ -588,8 +588,8 @@ theorem flCGSStep_residualEntry_eq_final {m n : Nat} (fp : FPModel)
     have ht : t.val < j.val + 1 := t.isLt
     simp only [flCGSCoeff]
     by_cases h0 : t.val = 0
-    · rw [dif_pos h0, dif_pos h0]
-    · rw [dif_neg h0, dif_neg h0]
+    · rw [dite_eq_left h0, dite_eq_left h0]
+    · rw [dite_eq_right h0, dite_eq_right h0]
       have hlt : t.val - 1 < j.val := by omega
       congr 1
       exact flCGSRoff_eq_final fp A ⟨t.val - 1, Nat.lt_trans hlt j.isLt⟩ j hlt
@@ -598,8 +598,8 @@ theorem flCGSStep_residualEntry_eq_final {m n : Nat} (fp : FPModel)
     have ht : t.val < j.val + 1 := t.isLt
     simp only [flCGSRow]
     by_cases h0 : t.val = 0
-    · rw [dif_pos h0, dif_pos h0]
-    · rw [dif_neg h0, dif_neg h0]
+    · rw [dite_eq_left h0, dite_eq_left h0]
+    · rw [dite_eq_right h0, dite_eq_right h0]
       have hlt : t.val - 1 < j.val := by omega
       exact flCGSAux_input_Q_eq_final fp A i ⟨t.val - 1, Nat.lt_trans hlt j.isLt⟩ j hlt
 
@@ -656,10 +656,10 @@ theorem flCGSAux_R_lower_zero {m n : Nat} (fp : FPModel)
           simp only [flCGSStep, if_true]
           have hij : ¬ (i = (⟨t, htn⟩ : Fin n)) := by
             intro h; rw [h] at hji; exact Nat.lt_irrefl (⟨t, htn⟩ : Fin n).val hji
-          rw [if_neg hij]
+          rw [ite_eq_right hij]
           have hnlt : ¬ (i.val < (⟨t, htn⟩ : Fin n).val) := Nat.not_lt_of_gt hji
           simp only [flCGSRoff, if_true]
-          rw [if_neg hnlt]
+          rw [ite_eq_right hnlt]
           exact ih
         · rw [flCGSStep_R_of_ne fp A (flCGSAux fp A t) ⟨t, htn⟩ i j hjk]
           exact ih

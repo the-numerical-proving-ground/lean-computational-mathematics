@@ -1,7 +1,7 @@
 import Mathlib.Algebra.BigOperators.Group.Finset.Basic
 import Mathlib.Algebra.BigOperators.Ring.Finset
 import Mathlib.Algebra.Order.BigOperators.Group.Finset
-import Mathlib.Data.Real.Basic
+import Mathlib.Basic.Real.Basic
 import Mathlib.Tactic.FieldSimp
 import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.Ring
@@ -69,7 +69,7 @@ theorem matrixInverseRowDiagDominant_firstSchurComplement {m : ℕ}
   have hpivotRow : pivotTail ≤ |A 0 0| := by
     have h := hDD (0 : Fin (m + 1))
     rw [Fin.sum_univ_succ] at h
-    simpa [pivotTail] using h
+    simpa [pivotTail] using! h
   have hratioTail : ratio * pivotTail ≤ |A i.succ 0| := by
     calc
       ratio * pivotTail ≤ ratio * |A 0 0| :=

@@ -355,7 +355,6 @@ theorem finiteKahanTrace_tail_direct_sub_finiteNormalRange_not_finiteSystem_coun
           norm_num [FloatingPointFormat.maxFiniteMagnitude,
             FloatingPointFormat.decimalSingleDigitTwoExponentFormat,
             FloatingPointFormat.betaR, zpow_neg]
-          rfl
         constructor
         · rw [hmin]
           norm_num

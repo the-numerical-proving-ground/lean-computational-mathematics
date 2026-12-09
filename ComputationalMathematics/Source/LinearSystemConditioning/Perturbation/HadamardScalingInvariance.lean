@@ -22889,7 +22889,7 @@ theorem hornJohnson_hadamard_opNorm2Le {n : ℕ}
     (ha : 0 ≤ a) (hb : 0 ≤ b)
     (hA : opNorm2Le A a) (hB : opNorm2Le B b) :
     opNorm2Le (HadamardProduct A B) (a * b) := by
-  simpa [HadamardProduct] using
+  simpa [HadamardProduct] using!
     opNorm2Le_hadamard A B ha hb hA hB
 
 /--  scaled inverse-partner consequence: for every compatible

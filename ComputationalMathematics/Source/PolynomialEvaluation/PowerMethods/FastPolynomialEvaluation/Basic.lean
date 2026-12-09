@@ -1,5 +1,5 @@
 import Mathlib.Analysis.Polynomial.Factorization
-import Mathlib.Data.Real.Basic
+import Mathlib.Basic.Real.Basic
 import Mathlib.Tactic
 import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.Ring

@@ -56,9 +56,9 @@ theorem burgersFiniteActionLabelBoundaries_bounds {N : ℕ}
         Icc (label - burgersPrimitiveBound old * time)
           (label + burgersPrimitiveBound old * time) := by
   have hclose (x : ℝ) := burgersFiniteActionFoot_displacement_le old origin width x time hwidth htime
-  exact ⟨by simpa only [burgersFiniteActionLabelLeft, if_neg (not_le_of_gt htime)] using
+  exact ⟨by simpa only [burgersFiniteActionLabelLeft, ite_eq_right (not_le_of_gt htime)] using!
       footThresholdLeft_bounds _ label _ hclose,
-    by simpa only [burgersFiniteActionLabelRight, if_neg (not_le_of_gt htime)] using
+    by simpa only [burgersFiniteActionLabelRight, ite_eq_right (not_le_of_gt htime)] using!
       footThresholdRight_bounds _ label _ hclose⟩
 
 theorem burgersFiniteActionLabelBoundaries_ordered {N : ℕ}
@@ -67,7 +67,7 @@ theorem burgersFiniteActionLabelBoundaries_ordered {N : ℕ}
     burgersFiniteActionLabelLeft old origin width label time ≤
       burgersFiniteActionLabelRight old origin width label time := by
   simpa only [burgersFiniteActionLabelLeft, burgersFiniteActionLabelRight,
-    if_neg (not_le_of_gt htime)] using footThresholdLeft_le_right _ label
+    ite_eq_right (not_le_of_gt htime)] using footThresholdLeft_le_right _ label
       (burgersPrimitiveBound old * time)
       (burgersFiniteActionFoot_monotone old origin width time hwidth htime)
       (fun x => burgersFiniteActionFoot_displacement_le old origin width x time hwidth htime)
@@ -78,7 +78,7 @@ theorem burgersFiniteActionLabelBoundaries_noninterleaving {N : ℕ}
     burgersFiniteActionLabelRight old origin width left time ≤
       burgersFiniteActionLabelLeft old origin width right time := by
   simpa only [burgersFiniteActionLabelLeft, burgersFiniteActionLabelRight,
-    if_neg (not_le_of_gt htime)] using footThresholdRight_le_left_of_label_lt _ left right
+    ite_eq_right (not_le_of_gt htime)] using footThresholdRight_le_left_of_label_lt _ left right
       (burgersPrimitiveBound old * time)
       (fun x => burgersFiniteActionFoot_displacement_le old origin width x time hwidth htime) hlabel
 
@@ -96,7 +96,7 @@ theorem burgersFiniteActionLabelBoundaries_regions {N : ℕ}
   have hclose (y : ℝ) := burgersFiniteActionFoot_displacement_le old origin width y time hwidth htime
   have hmono := burgersFiniteActionFoot_monotone old origin width time hwidth htime
   simp only [burgersFiniteActionLabelLeft, burgersFiniteActionLabelRight,
-    if_neg (not_le_of_gt htime)]
+    ite_eq_right (not_le_of_gt htime)]
   exact ⟨foot_lt_label_of_lt_leftThreshold _ label _ x hmono hclose,
     label_le_foot_of_leftThreshold_lt _ label _ x hclose,
     foot_le_label_of_lt_rightThreshold _ label _ x hclose,
@@ -127,7 +127,7 @@ private theorem curve_initialTrace (curve : ℝ → ℝ) (label K : ℝ)
     apply abs_le.mpr
     have hb := hbound time ht
     constructor <;> linarith [hb.1, hb.2]
-  · simpa only [mul_zero] using tendsto_const_nhds.mul
+  · simpa only [mul_zero] using! tendsto_const_nhds.mul
       (tendsto_id'.mpr nhdsWithin_le_nhds :
         Tendsto (fun time : ℝ => time) (𝓝[>] (0 : ℝ)) (𝓝 (0 : ℝ)))
 

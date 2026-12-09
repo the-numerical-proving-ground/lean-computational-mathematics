@@ -33,9 +33,9 @@ theorem gaussianHyperplaneCorrelation_bilinear_le_one
       (fun g => bilinearValue A (fun i => U i g) (fun j => V j g))
       (NumStability.standardGaussianVectorMeasure d) := by
     unfold bilinearValue
-    apply integrable_finset_sum
+    apply integrable_finsetSum
     intro i _hi
-    apply integrable_finset_sum
+    apply integrable_finsetSum
     intro j _hj
     simpa [U, V, mul_assoc] using
       (NumStability.HDP.Graph.integrable_hyperplaneSign_value_mul
@@ -63,10 +63,10 @@ theorem gaussianHyperplaneCorrelation_bilinear_le_one
         ∑ i, ∑ j, A i j *
           NumStability.HDP.Graph.gaussianHyperplaneSignCorrelation (X i) (Y j) := by
     unfold bilinearValue
-    rw [integral_finset_sum]
+    rw [integral_finsetSum]
     · apply Finset.sum_congr rfl
       intro i _hi
-      rw [integral_finset_sum]
+      rw [integral_finsetSum]
       · apply Finset.sum_congr rfl
         intro j _hj
         rw [show (fun a => A i j * (fun i => U i a) i * (fun j => V j a) j) =
@@ -80,7 +80,7 @@ theorem gaussianHyperplaneCorrelation_bilinear_le_one
           (NumStability.HDP.Graph.integrable_hyperplaneSign_value_mul
             (X i) (Y j)).const_mul (A i j)
     · intro i _hi
-      apply integrable_finset_sum
+      apply integrable_finsetSum
       intro j _hj
       simpa [U, V, mul_assoc] using
         (NumStability.HDP.Graph.integrable_hyperplaneSign_value_mul

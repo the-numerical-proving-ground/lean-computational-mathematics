@@ -167,7 +167,6 @@ theorem gaussianRealProd_real_of_polar_angular
       ring]
     rw [integral_Ioi_mul_exp_neg_sq_div_two]
     norm_num
-    rfl
   have hang :
       (∫ theta in Ioo (-Real.pi) Real.pi,
           A.indicator (fun _ : ℝ => (1 : ℝ)) theta) = volume.real A := by
@@ -178,7 +177,7 @@ theorem gaussianRealProd_real_of_polar_angular
             A.indicator (fun _ : ℝ => (1 : ℝ)) theta
               ∂volume.restrict (Ioo (-Real.pi) Real.pi) := rfl
       _ = (volume.restrict (Ioo (-Real.pi) Real.pi)).real A := by
-        simpa only [Pi.one_apply] using
+        simpa only [Pi.one_apply] using!
           (integral_indicator_one
             (μ := volume.restrict (Ioo (-Real.pi) Real.pi)) hA)
       _ = volume.real A := by
@@ -364,13 +363,17 @@ theorem measurableSet_oppositeCosAngleEvent (theta : ℝ) :
   have hright : MeasurableSet
       {phi : ℝ | Real.cos (phi - theta) < 0} :=
     measurableSet_lt (by fun_prop) measurable_const
-  apply measurableSet_Ioo.inter
-  convert (hleft.diff hright).union (hright.diff hleft) using 1
-  ext phi
-  change ((Real.cos phi < 0) ≠ (Real.cos (phi - theta) < 0)) ↔
-    (Real.cos phi < 0 ∧ ¬ Real.cos (phi - theta) < 0) ∨
-      (Real.cos (phi - theta) < 0 ∧ ¬ Real.cos phi < 0)
-  tauto
+  let left : Set ℝ := {phi | Real.cos phi < 0}
+  let right : Set ℝ := {phi | Real.cos (phi - theta) < 0}
+  have hne (P Q : Prop) : (P ≠ Q) ↔ (P ∧ ¬ Q) ∨ (Q ∧ ¬ P) := by
+    by_cases hP : P <;> by_cases hQ : Q <;> simp [hP, hQ]
+  have hevent : oppositeCosAngleEvent theta =
+      Ioo (-Real.pi) Real.pi ∩ ((left \ right) ∪ (right \ left)) := by
+    ext phi
+    simp only [oppositeCosAngleEvent, Set.mem_ofPred_eq, Set.mem_inter_iff, Set.mem_union,
+      Set.mem_diff, left, right, hne]
+  rw [hevent]
+  exact measurableSet_Ioo.inter ((hleft.diff hright).union (hright.diff hleft))
 
 theorem oppositeCosAngleEvent_subset_principal (theta : ℝ) :
     oppositeCosAngleEvent theta ⊆ Ioo (-Real.pi) Real.pi := by
@@ -389,7 +392,6 @@ theorem volumeReal_oppositeCosAngleEvent
       (volume : Measure ℝ).ae_ne (-(Real.pi / 2)),
       (volume : Measure ℝ).ae_ne (theta - 3 * Real.pi / 2),
       (volume : Measure ℝ).ae_ne (theta + Real.pi / 2)] with phi hneg hshiftNeg hshiftPos
-    apply propext
     by_cases hphi : phi ∈ Ioo (-Real.pi) Real.pi
     · have hshiftNeg' : phi - theta ≠ -(3 * Real.pi / 2) := by
         intro h

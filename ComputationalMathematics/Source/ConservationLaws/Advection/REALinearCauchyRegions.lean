@@ -56,7 +56,7 @@ theorem linearCharacteristic_eq_localFan
       rw [he]
       simpa [uniformInterface, harg] using hface
     · have hcell := uniformReconstruction_cell origin width hwidth states (j + 1)
-        (x - speeds p * time) (by simpa only [finiteVolumeCell, add_sub_cancel_right] using
+        (x - speeds p * time) (by simpa only [finiteVolumeCell, add_sub_cancel_right, uniformInterface] using
           (show x - speeds p * time ∈ Set.Ioo (origin + (j : ℝ) * width)
             (origin + ((j + 1 : ℤ) : ℝ) * width) from ⟨hr, hsampleUpper⟩))
       have harg : 0 < x - (origin + (j : ℝ) * width) - speeds p * time := by linarith
@@ -86,6 +86,7 @@ theorem linearCharacteristic_eq_gapState
     · have hp := mul_le_mul_of_nonneg_right (hspeeds p).1 htime
       change x - speeds p * time < origin + (j : ℝ) * width
       linarith [hx.2]
-  simpa only [linearCharacteristicEvolution, hsamples] using basis.sum_repr (states j)
+  simpa only [linearCharacteristicEvolution, hsamples, Module.Basis.equivFun_apply] using
+    basis.sum_repr (states j)
 
 end NumStability

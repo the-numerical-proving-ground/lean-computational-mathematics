@@ -25,7 +25,7 @@ theorem finiteRiemannChainAssembly_tendsto
       Tendsto (fun t => profiles j t - states j) l (𝓝 (limits j - states j)) :=
     fun j hj => (hprofiles j (Finset.mem_range.mp hj)).sub tendsto_const_nhds
   simpa only [finiteRiemannChainAssembly] using
-    tendsto_const_nhds.add (tendsto_finset_sum (Finset.range count) hterm)
+    tendsto_const_nhds.add (tendsto_finsetSum (Finset.range count) hterm)
 
 /-- Nonuniform ordered interfaces reconstruct the prescribed initial
 cell state on its open cell, allowing arbitrary jump values. -/

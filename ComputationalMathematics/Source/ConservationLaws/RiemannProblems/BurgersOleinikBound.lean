@@ -25,7 +25,7 @@ private theorem burgersSelectedField_forward_difference_le
     have hray : (x + increment) / time - x / time = increment / time := by ring
     simp only [NNReal.coe_one, one_mul, Real.dist_eq, hray,
       abs_of_pos (div_pos hincrement htime)] at h
-    simp only [burgersSelectedField, if_pos horder,
+    simp only [burgersSelectedField, ite_eq_left horder,
       burgersRarefactionGlobalCandidate_positive left right
         (x + increment) time htime,
       burgersRarefactionGlobalCandidate_positive left right x time htime,
@@ -37,7 +37,7 @@ private theorem burgersSelectedField_forward_difference_le
         travelingWave (riemannData left right right) ((left + right) / 2) x time := by
       simp only [travelingWave, riemannData, ite_self]
       split_ifs <;> linarith [le_of_not_ge horder]
-    simp only [burgersSelectedField, if_neg horder]
+    simp only [burgersSelectedField, ite_eq_right horder]
     linarith [div_pos hincrement htime]
 
 /-- The sharp forward estimate holds for all real state pairs. -/

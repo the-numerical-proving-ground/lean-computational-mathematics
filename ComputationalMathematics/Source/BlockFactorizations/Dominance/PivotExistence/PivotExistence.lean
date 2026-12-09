@@ -2,8 +2,8 @@ import Mathlib.Algebra.BigOperators.Group.Finset.Basic
 import Mathlib.Algebra.BigOperators.Ring.Finset
 import Mathlib.Algebra.Order.BigOperators.Group.Finset
 import Mathlib.Analysis.Asymptotics.Lemmas
-import Mathlib.Data.Real.Basic
-import Mathlib.Data.Real.Sqrt
+import Mathlib.Basic.Real.Basic
+import Mathlib.Analysis.Real.Sqrt
 import Mathlib.LinearAlgebra.Matrix.SchurComplement
 import Mathlib.Logic.Equiv.Fin.Basic
 import Mathlib.Tactic.Abel
@@ -448,7 +448,7 @@ theorem leadingBlockPrefix_diag_det_ne_zero_of_blockMatrixNonsingular_blockDiagD
         (fun i j => ‖leadingBlockPrefix A p hp i j‖)
         (leadingBlockPrefixInvDiagBound invDiagBound p hp) := by
     simpa [leadingBlockPrefixNorm, leadingBlockPrefix,
-      leadingBlockPrefixIndex] using hDomPrefixRaw
+      leadingBlockPrefixIndex] using! hDomPrefixRaw
   have hjPrefix :
       leadingBlockPrefixInvDiagBound invDiagBound p hp j ≤ 0 := by
     simpa [leadingBlockPrefixInvDiagBound, leadingBlockPrefixIndex]

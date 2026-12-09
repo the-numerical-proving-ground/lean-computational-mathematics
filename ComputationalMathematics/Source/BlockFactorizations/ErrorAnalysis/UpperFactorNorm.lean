@@ -2,8 +2,8 @@ import Mathlib.Algebra.BigOperators.Group.Finset.Basic
 import Mathlib.Algebra.BigOperators.Ring.Finset
 import Mathlib.Algebra.Order.BigOperators.Group.Finset
 import Mathlib.Analysis.Asymptotics.Lemmas
-import Mathlib.Data.Real.Basic
-import Mathlib.Data.Real.Sqrt
+import Mathlib.Basic.Real.Basic
+import Mathlib.Analysis.Real.Sqrt
 import Mathlib.LinearAlgebra.Matrix.SchurComplement
 import Mathlib.Logic.Equiv.Fin.Basic
 import Mathlib.Tactic.Abel
@@ -1363,7 +1363,7 @@ theorem source_lowerNorm_table_of_active_schur_pivots
     rw [hUpdate']
     rfl
   refine ⟨?_, ?_⟩
-  · simpa [schurStageNorm] using
+  · simpa [schurStageNorm] using!
       (SchurStageActiveDiagLowerUpdate.of_continuousLinearMap_schur_composition
         hunit (schurStageBlock A pivotInv) pivotInv hSchur)
   · simpa using
@@ -1408,7 +1408,7 @@ theorem
     source_lowerNorm_table_of_active_schur_pivots
       hunit A pivotInv hLeft hRight with
     ⟨hDiagUpdate, hRecip⟩
-  simpa [blockLUSchurStepPivotInvNorm] using
+  simpa [blockLUSchurStepPivotInvNorm] using!
     (diagLowerCertGeneric_diag_lower_of_source_table_reciprocal
       invDiagBound A pivotInv
       (fun k j =>
@@ -1823,12 +1823,12 @@ theorem
   have hStageNorm : ∀ k : ℕ, ∀ i j : Fin m,
       ‖stageCLM k i j‖ = schurStageNorm A pivotInv k i j := by
     intro k i j
-    simpa [stageCLM, stage, schurStageNorm, infNorm] using
+    simpa [stageCLM, stage, schurStageNorm, infNorm] using!
       matrixMulVecCLM_norm_eq_infNorm (stage k i j)
   have hPivotNorm : ∀ k : ℕ,
       ‖pivotCLM k‖ = blockLUSchurStepPivotInvNorm pivotInv k := by
     intro k
-    simpa [pivotCLM, blockLUSchurStepPivotInvNorm, infNorm] using
+    simpa [pivotCLM, blockLUSchurStepPivotInvNorm, infNorm] using!
       matrixMulVecCLM_norm_eq_infNorm (pivotInv k)
   have hSchur : ∀ k : ℕ, ∀ hk : k < m, ∀ j : Fin m,
       k + 1 ≤ j.val → ∀ x : Fin r → ℝ,
@@ -1869,7 +1869,7 @@ theorem
     diagLowerCertGeneric_diag_lower_of_continuousLinearMap_source_table
       hunit invDiagBound A pivotInv stageCLM pivotCLM hInit'
       hStageNorm hPivotNorm hSchur hLeft' hRight'
-  simpa [blockLUSchurStepPivotInvNorm, infNorm] using hDiagLower
+  simpa [blockLUSchurStepPivotInvNorm, infNorm] using! hDiagLower
 
 /-- and:
     concrete matrix-`∞` CLM source-table data supplies the direct active pivot
@@ -4343,7 +4343,7 @@ theorem
       SchurStageActivePivotInvDiagLower
         (blockLUSchurStepDiagLowerCertGeneric invDiagBound A pivotInv)
         (blockLUSchurStepPivotInvNorm pivotInv) := by
-    simpa [blockLUSchurStepPivotInvNorm] using
+    simpa [blockLUSchurStepPivotInvNorm] using!
       clm_diagLowerCertGeneric_diag_lower_of_continuousLinearMap_source_table
         hunit invDiagBound A pivotInv hInit hLeft hRight
   exact

@@ -43,7 +43,8 @@ theorem cellAverage_step_error_of_divergence
   let meanG := oneDimensionalCellAverage G oldTime (oldTime + timeStep)
   have hGLip : LipschitzWith ⟨D, hD⟩ G := LipschitzWith.of_dist_le_mul (by
     intro τ σ
-    simpa only [Real.dist_eq, NNReal.coe_mk] using hTime τ σ)
+    change |G τ - G σ| ≤ D * |τ - σ|
+    exact hTime τ σ)
   have hinterval : center - width / 2 < center + width / 2 := by linarith
   have hstepInterval : oldTime < oldTime + timeStep := by linarith
   have htimeError : |meanG - G oldTime| ≤ D * timeStep := by

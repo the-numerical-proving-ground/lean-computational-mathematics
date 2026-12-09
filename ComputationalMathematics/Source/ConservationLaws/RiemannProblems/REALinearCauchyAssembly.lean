@@ -30,7 +30,7 @@ theorem linearRiemannField_left
   rw [linearRiemannSolution_eq_characteristicEvolution]
   have harg (p : Fin m) : x - (origin + (j : ℝ) * width) - speeds p * time < 0 := by
     nlinarith [mul_le_mul_of_nonneg_right (hlower p) htime]
-  simpa only [linearCharacteristicEvolution, riemannData, harg, if_pos] using
+  simpa only [linearCharacteristicEvolution, riemannData, harg, ite_eq_left] using!
     basis.sum_repr (states j)
 
 /-- The selected shifted linear Riemann field retains its right state
@@ -48,7 +48,7 @@ theorem linearRiemannField_right
     nlinarith [mul_le_mul_of_nonneg_right (hupper p) htime]
   have hnot (p : Fin m) : ¬ x - (origin + (j : ℝ) * width) - speeds p * time < 0 :=
     not_lt_of_gt (harg p)
-  simpa only [linearCharacteristicEvolution, riemannData, hnot, harg, if_false, if_pos] using
+  simpa only [linearCharacteristicEvolution, riemannData, hnot, harg, if_false, ite_eq_left] using!
     basis.sum_repr (states (j + 1))
 
 /-- The closed-step assembly forwards the actual selected linear local

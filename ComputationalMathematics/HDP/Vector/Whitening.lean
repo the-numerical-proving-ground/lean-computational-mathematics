@@ -75,7 +75,7 @@ theorem unit_marginal_eLpNorm_of_isotropy
     (hIso : Isotropy.IsIsotropic μ X) (u : SubGaussian.UnitDirection n) :
     eLpNorm (linearMarginal X u.1) 2 μ = 1 := by
   have hMarginal : MemLp (linearMarginal X u.1) 2 μ :=
-    memLp_finset_sum Finset.univ (fun i _ ↦ (hLp i).mul_const (u.1 i))
+    memLp_finsetSum Finset.univ (fun i _ ↦ (hLp i).mul_const (u.1 i))
   have hMoment : (∫ ω, linearMarginal X u.1 ω ^ 2 ∂μ) = 1 := by
     calc
       _ = ∑ i, u.1 i * u.1 i := by
@@ -119,7 +119,7 @@ theorem marginal_ae_eq_zero_of_raw_quadratic_zero
     linearMarginal X x =ᵐ[μ] 0 := by
   have hMarg := Isotropy.marginal_memLp hLp x
   have hInt : Integrable (fun ω ↦ linearMarginal X x ω ^ 2) μ := by
-    simpa only [linearMarginal, pow_two, Pi.mul_apply] using hMarg.integrable_mul hMarg
+    simpa only [linearMarginal, pow_two, Pi.mul_apply] using! hMarg.integrable_mul hMarg
   have hIntegral : (∫ ω, linearMarginal X x ω ^ 2 ∂μ) = 0 := by
     change Isotropy.marginalSecondMoment μ X x = 0
     rw [Isotropy.marginalSecondMoment_eq_quadraticForm μ X
@@ -138,7 +138,7 @@ theorem mulVec_ae_eq_zero_of_annihilates_raw_secondMoment
     intro i
     apply marginal_ae_eq_zero_of_raw_quadratic_zero X hLp
     have hRow : Matrix.vecMul (M i) (Covariance.secondMomentMatrix μ X) = 0 := by
-      simpa only [Matrix.mul_apply_eq_vecMul, Pi.zero_apply] using congrFun hAnnihilator i
+      simpa only [Matrix.mul_apply_eq_vecMul, Pi.zero_apply] using! congrFun hAnnihilator i
     calc
       (∑ j, ∑ k, M i j * Covariance.secondMomentMatrix μ X j k * M i k) =
           dotProduct (M i) ((Covariance.secondMomentMatrix μ X).mulVec (M i)) := by

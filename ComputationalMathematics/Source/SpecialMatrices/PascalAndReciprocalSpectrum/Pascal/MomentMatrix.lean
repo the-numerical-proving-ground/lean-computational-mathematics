@@ -21,7 +21,7 @@ private theorem integral_exp_int_mul_I (m : ℤ) :
       if m = 0 then (2 * Real.pi : ℂ) else 0 := by
   by_cases hm : m = 0
   · subst m
-    rw [if_pos rfl]
+    rw [ite_eq_left rfl]
     calc
       (∫ θ : ℝ in 0..2 * Real.pi,
           Complex.exp ((((0 : ℤ) : ℂ) * Complex.I) * (θ : ℂ))) =
@@ -31,7 +31,7 @@ private theorem integral_exp_int_mul_I (m : ℤ) :
             intro θ _
             simp
       _ = (2 * Real.pi : ℂ) := by simp
-  · rw [if_neg hm]
+  · rw [ite_eq_right hm]
     have hc : (m : ℂ) * Complex.I ≠ 0 := by
       exact mul_ne_zero (Int.cast_ne_zero.mpr hm) Complex.I_ne_zero
     rw [integral_exp_mul_complex hc]
@@ -136,10 +136,10 @@ private theorem pascalMoment_integral_double_sum (i j : ℕ) :
     _ = ∑ k ∈ Finset.range (i + 1), ∑ l ∈ Finset.range (j + 1),
         ((Nat.choose i k : ℂ) * (Nat.choose j l : ℂ)) *
           (if k = l then (2 * Real.pi : ℂ) else 0) := by
-      rw [intervalIntegral.integral_finset_sum]
+      rw [intervalIntegral.integral_finsetSum]
       · apply Finset.sum_congr rfl
         intro k hk
-        rw [intervalIntegral.integral_finset_sum]
+        rw [intervalIntegral.integral_finsetSum]
         · apply Finset.sum_congr rfl
           intro l hl
           calc

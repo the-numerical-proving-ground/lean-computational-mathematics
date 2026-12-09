@@ -52,7 +52,7 @@ private theorem det_choose_initial_columns_pos
       (∏ j : Fin k, (Nat.factorial j : ℝ)) *
         Matrix.det (fun i j : Fin k => (Nat.choose (r i).val j.val : ℝ)) := by
     rw [heval]
-    simpa [v, Matrix.of_apply] using hscale
+    simpa [v, Matrix.of_apply] using! hscale
   nlinarith [hcombined]
 
 theorem pascalLower_initial_minor_pos
@@ -112,7 +112,7 @@ theorem pascalMatrix_isStrictlyTotallyPositive (n : ℕ) :
         exact hcpM
       have hgoal : 0 < Matrix.det (fun i j : Fin k =>
           (pascalLower n).transpose (rz i) (c j)) := by
-        simpa only [Matrix.transpose_apply] using ht
+        simpa only [Matrix.transpose_apply] using! ht
       simpa [sc, sz] using hgoal
 
 end NumStability

@@ -143,7 +143,7 @@ noncomputable instance cstarMatrix_realSpectrumContinuousMapContinuousENorm
     {ι : Type*} [Fintype ι] [DecidableEq ι]
     (A : CStarMatrix ι ι ℂ) :
     ContinuousENorm C(↑(spectrum ℝ A), ℝ) :=
-  SeminormedAddGroup.toContinuousENorm
+  inferInstance
 
 /-- The second-order exponential Taylor remainder
 `exp x - x - 1 - x^2 / 2` is monotone on the real line.
@@ -163,7 +163,7 @@ theorem real_exp_quadratic_remainder_monotone :
       hasDerivAt_const x 1
     have h_sq_div : HasDerivAt (fun t : ℝ => t ^ 2 / 2) x x := by
       have hpow : HasDerivAt (fun t : ℝ => t ^ 2) (2 * x) x := by
-        simpa using (h_id.pow 2)
+        simpa using! (h_id.pow 2)
       convert hpow.div_const 2 using 1
       ring
     convert ((h_exp.sub h_id).sub h_one).sub h_sq_div using 1
@@ -1051,7 +1051,6 @@ theorem FiniteProbability.expectationReal_trace_normed_exp_add_le_of_liebTraceCo
     rw [cstarMatrix_log_normedSpace_exp_of_isSelfAdjoint (X ω) (hX ω)]
     rw [← CFC.complex_exp_eq_normedSpace_exp (A := CStarMatrix ι ι ℂ)
       (p := IsStarNormal) (a := H + X ω) ((hH.add (hX ω)).isStarNormal)]
-    rfl
   · dsimp [M]
     rw [← CFC.complex_exp_eq_normedSpace_exp (A := CStarMatrix ι ι ℂ)
       (p := IsStarNormal)
@@ -1060,7 +1059,6 @@ theorem FiniteProbability.expectationReal_trace_normed_exp_add_le_of_liebTraceCo
       ((hH.add (cstarMatrix_log_isSelfAdjoint
         (P.expectationCStarMatrix
           (fun ω => NormedSpace.exp (X ω))))).isStarNormal)]
-    rfl
 
 /-!
 ## Matrix relative entropy route vocabulary
@@ -2144,9 +2142,9 @@ theorem tendsto_matrixPolynomialTraceRatio_overlap_sum_of_uniform_approx
                 (hA.isHermitian.eigenvectorUnitary :
                   Matrix ι ι ℂ)) j k))) := by
   classical
-  refine tendsto_finset_sum (Finset.univ : Finset ι) ?_
+  refine tendsto_finsetSum (Finset.univ : Finset ι) ?_
   intro j _hj
-  refine tendsto_finset_sum (Finset.univ : Finset ι) ?_
+  refine tendsto_finsetSum (Finset.univ : Finset ι) ?_
   intro k _hk
   let ratio : ℝ :=
     hX.isHermitian.eigenvalues j *
@@ -2248,7 +2246,7 @@ theorem cstarMatrix_nonneg_to_matrix_posSemidef
   induction hM using AddSubmonoid.closure_induction with
   | mem M hM =>
       rcases hM with ⟨S, rfl⟩
-      simpa [CStarMatrix.mul_apply, CStarMatrix.conjTranspose_apply] using
+      simpa [CStarMatrix.mul_apply, CStarMatrix.conjTranspose_apply] using!
         (Matrix.posSemidef_conjTranspose_mul_self
           (CStarMatrix.ofMatrix.symm S : Matrix ι ι ℂ))
   | zero =>
@@ -2283,11 +2281,11 @@ theorem cstarMatrix_isStrictlyPositive_of_matrix_posDef
     · ext i j
       have hij := congrArg (fun X : Matrix ι ι ℂ => X i j) hMN
       simpa [CStarMatrix.mul_apply, Matrix.mul_apply, CStarMatrix.one_apply]
-        using hij
+        using! hij
     · ext i j
       have hij := congrArg (fun X : Matrix ι ι ℂ => X i j) hNM
       simpa [CStarMatrix.mul_apply, Matrix.mul_apply, CStarMatrix.one_apply]
-        using hij
+        using! hij
   exact hunit.isStrictlyPositive hnonneg
 
 /-- Diagonal embedding of finite complex vectors into finite complex
@@ -2346,7 +2344,7 @@ theorem cstarMatrixDiagonalStarAlgHom_continuous
       simpa [Matrix.diagonal] using
         (continuous_apply i : Continuous fun v : ι → ℂ => v i)
     · simpa [Matrix.diagonal, h] using continuous_const
-  simpa [cstarMatrixDiagonalStarAlgHom] using
+  simpa [cstarMatrixDiagonalStarAlgHom] using!
     ((CStarMatrix.ofMatrixL (m := ι) (n := ι) (A := ℂ)).continuous.comp hdiag)
 
 /-- The real logarithm is continuous on the union of the scalar spectra of a
@@ -2386,7 +2384,7 @@ theorem piComplex_log_ofReal
     (hf := by
       simpa using continuousOn_log_iUnion_spectrum_ofReal a ha)
     (ha := hself) (ha' := hself_coord)]
-  simpa using (CFC.log_algebraMap (A := ℂ) (r := a i))
+  simpa using! (CFC.log_algebraMap (A := ℂ) (r := a i))
 
 /-- Diagonal matrices with real diagonal entries. -/
 noncomputable def cstarMatrixRealDiagonal
@@ -2790,7 +2788,6 @@ theorem cstarMatrix_cfc_unitary_conj
       (u : CStarMatrix ι ι ℂ) * T *
         star (u : CStarMatrix ι ι ℂ) := by
     simp [φ, e, Unitary.conjStarAlgAut_apply]
-    rfl
   letI : StarHomClass
       (CStarMatrix ι ι ℂ ≃⋆ₐ[ℂ] CStarMatrix ι ι ℂ)
       (CStarMatrix ι ι ℂ) (CStarMatrix ι ι ℂ) :=
@@ -2813,7 +2810,6 @@ theorem cstarMatrix_cfc_unitary_conj
       (ha := hT) (hφa := by cfc_tac)
   rw [← hφT, ← hmap]
   simp [φ, e, Unitary.conjStarAlgAut_apply]
-  rfl
 
 /-- Compression by a rectangular C⋆-matrix preserves nonnegativity. -/
 theorem cstarMatrix_compression_nonneg
@@ -3057,7 +3053,7 @@ theorem cstarMatrixColumnPair_mulVec_injective_of_sum
     have hc := congrArg (fun M : CStarMatrix ι ι ℂ => M i j) hC
     simpa [V, Vc, CStarMatrix.mul_apply, Matrix.mul_apply,
       Matrix.conjTranspose_apply, CStarMatrix.star_apply,
-      CStarMatrix.one_apply] using hc
+      CStarMatrix.one_apply] using! hc
   intro x y hxy
   have hsub : V.mulVec (x - y) = 0 := by
     rw [Matrix.mulVec_sub, hxy, sub_self]
@@ -3323,7 +3319,7 @@ theorem realXLogXDividedDifference_eq_log_add_ratio
     Real.log_div (ne_of_gt hx) (ne_of_gt hc)
   have hsub : x - c ≠ 0 := sub_ne_zero.mpr hxc
   dsimp [realXLogXDividedDifference]
-  rw [if_neg hxc]
+  rw [ite_eq_right hxc]
   rw [hlogdiv]
   field_simp [hsub]
   ring
@@ -3474,7 +3470,8 @@ theorem real_normalizedLogKernel_offdiag_intervalIntegral
   have hcontg :
       ContinuousOn
         (fun u : ℝ => t / (u + (1 - u) * t)) (Set.Icc (0 : ℝ) 1) := by
-    refine ContinuousOn.div (by fun_prop) (by fun_prop) ?_
+    refine ContinuousOn.div (f := fun _ : ℝ => t) (g := fun u : ℝ => u + (1 - u) * t)
+      (by fun_prop) (by fun_prop) ?_
     intro u hu hzero
     have hpos : 0 < u + (1 - u) * t := by
       calc
@@ -3641,7 +3638,7 @@ theorem cstarMatrix_cfc_unit_interval_xlog_integrand_eq_affine_add_shifted_inv
     exact lt_of_le_of_ne hx_nonneg (Ne.symm hx_ne)
   have hshift_cont :
       ContinuousOn (fun x : ℝ => (x + u / (1 - u))⁻¹) (spectrum ℝ A) := by
-    refine ContinuousOn.inv₀ (by fun_prop) ?_
+    refine ContinuousOn.inv₀ (f := fun x : ℝ => x + u / (1 - u)) (by fun_prop) ?_
     intro x hx hzero
     have hx_pos : 0 < x := hpos_spectrum x hx
     have hsum_pos : 0 < x + u / (1 - u) :=
@@ -3771,7 +3768,7 @@ theorem cstarMatrix_cfc_unit_interval_xlog_kernel_integrand_eq_affine_add_shifte
     exact lt_of_le_of_ne hx_nonneg (Ne.symm hx_ne)
   have hshift_cont :
       ContinuousOn (fun x : ℝ => (x + u / (1 - u))⁻¹) (spectrum ℝ A) := by
-    refine ContinuousOn.inv₀ (by fun_prop) ?_
+    refine ContinuousOn.inv₀ (f := fun x : ℝ => x + u / (1 - u)) (by fun_prop) ?_
     intro x hx hzero
     have hx_pos : 0 < x := hpos_spectrum x hx
     have hsum_pos : 0 < x + u / (1 - u) :=
@@ -3900,7 +3897,7 @@ theorem cstarMatrix_cfc_one_sub_one_add_inv_monotone
         1 - cfc (p := IsSelfAdjoint) (fun x : ℝ => x⁻¹)
           (1 + C : CStarMatrix ι ι ℂ) := by
     have hginvC : ContinuousOn (fun x : ℝ => (1 + x)⁻¹) (spectrum ℝ C) := by
-      refine ContinuousOn.inv₀ (by fun_prop) ?_
+      refine ContinuousOn.inv₀ (f := fun x : ℝ => 1 + x) (by fun_prop) ?_
       intro x hx hzero
       have hx_nonneg : 0 ≤ x := cstarMatrix_spectrum_nonneg_of_nonneg hC hx
       linarith
@@ -4009,7 +4006,8 @@ theorem cstarMatrix_cfc_pos_over_pos_add_monotone
   have hcontA :
       ContinuousOn (fun y : ℝ => y / (1 + y))
         ((fun x : ℝ => r * x) '' spectrum ℝ A) := by
-    refine ContinuousOn.div (by fun_prop) (by fun_prop) ?_
+    refine ContinuousOn.div (f := fun y : ℝ => y) (g := fun y : ℝ => 1 + y)
+      (by fun_prop) (by fun_prop) ?_
     rintro y ⟨x, hx, rfl⟩ hzero
     have hx_nonneg : 0 ≤ x := cstarMatrix_spectrum_nonneg_of_nonneg hA hx
     have hden_pos : 0 < 1 + r * x := by nlinarith [mul_nonneg hr_nonneg hx_nonneg]
@@ -4017,7 +4015,8 @@ theorem cstarMatrix_cfc_pos_over_pos_add_monotone
   have hcontB :
       ContinuousOn (fun y : ℝ => y / (1 + y))
         ((fun x : ℝ => r * x) '' spectrum ℝ B) := by
-    refine ContinuousOn.div (by fun_prop) (by fun_prop) ?_
+    refine ContinuousOn.div (f := fun y : ℝ => y) (g := fun y : ℝ => 1 + y)
+      (by fun_prop) (by fun_prop) ?_
     rintro y ⟨x, hx, rfl⟩ hzero
     have hx_nonneg : 0 ≤ x := cstarMatrix_spectrum_nonneg_of_nonneg hB hx
     have hden_pos : 0 < 1 + r * x := by nlinarith [mul_nonneg hr_nonneg hx_nonneg]
@@ -4079,7 +4078,8 @@ theorem cstarMatrix_cfc_unit_interval_fractional_kernel_monotone
       (ι := ι) (s := s) hs hA hB hAB
   have hcontBase (C : CStarMatrix ι ι ℂ) (hC : 0 ≤ C) :
       ContinuousOn (fun x : ℝ => x / (s + x)) (spectrum ℝ C) := by
-    refine ContinuousOn.div (by fun_prop) (by fun_prop) ?_
+    refine ContinuousOn.div (f := fun x : ℝ => x) (g := fun x : ℝ => s + x)
+      (by fun_prop) (by fun_prop) ?_
     intro x hx hzero
     have hx_nonneg : 0 ≤ x := cstarMatrix_spectrum_nonneg_of_nonneg hC hx
     have hden : 0 < s + x := by linarith
@@ -4176,7 +4176,8 @@ theorem continuousOn_uncurry_unit_interval_fractional_kernel_spectrum
     {A : CStarMatrix ι ι ℂ} (hA : IsStrictlyPositive A) :
     ContinuousOn (uncurry (fun u x : ℝ => x / (u + (1 - u) * x)))
       (Set.Icc (0 : ℝ) 1 ×ˢ spectrum ℝ A) := by
-  refine ContinuousOn.div ?_ ?_ ?_
+  refine ContinuousOn.div (f := fun p : ℝ × ℝ => p.2)
+    (g := fun p : ℝ × ℝ => p.1 + (1 - p.1) * p.2) ?_ ?_ ?_
   · fun_prop
   · fun_prop
   · rintro ⟨u, x⟩ hux hzero
@@ -4200,7 +4201,8 @@ theorem continuousOn_uncurry_unit_interval_xlog_kernel_spectrum
     ContinuousOn
       (uncurry (fun u x : ℝ => x * (x - 1) / (u + (1 - u) * x)))
       (Set.Icc (0 : ℝ) 1 ×ˢ spectrum ℝ A) := by
-  refine ContinuousOn.div ?_ ?_ ?_
+  refine ContinuousOn.div (f := fun p : ℝ × ℝ => p.2 * (p.2 - 1))
+    (g := fun p : ℝ × ℝ => p.1 + (1 - p.1) * p.2) ?_ ?_ ?_
   · fun_prop
   · fun_prop
   · rintro ⟨u, x⟩ hux hzero
@@ -4380,9 +4382,12 @@ theorem continuousOn_uncurry_unit_interval_subtype_fractional_kernel_spectrum
       (uncurry (fun u : {u : ℝ // u ∈ Set.Icc (0 : ℝ) 1} =>
         fun x : ℝ => x / (u.1 + (1 - u.1) * x)))
       (Set.univ ×ˢ spectrum ℝ A) := by
-  refine ContinuousOn.div ?_ ?_ ?_
-  · fun_prop
-  · fun_prop
+  refine ContinuousOn.div (f := fun p : {u : ℝ // u ∈ Set.Icc (0 : ℝ) 1} × ℝ => p.2)
+    (g := fun p : {u : ℝ // u ∈ Set.Icc (0 : ℝ) 1} × ℝ => p.1.1 + (1 - p.1.1) * p.2)
+    continuous_snd.continuousOn ?_ ?_
+  · have hval : Continuous (fun p : {u : ℝ // u ∈ Set.Icc (0 : ℝ) 1} × ℝ => p.1.1) :=
+      continuous_subtype_val.comp continuous_fst
+    exact (hval.add ((continuous_const.sub hval).mul continuous_snd)).continuousOn
   · rintro ⟨u, x⟩ hux hzero
     rcases hux with ⟨_hu, hx⟩
     have huIcc : u.1 ∈ Set.Icc (0 : ℝ) 1 := u.2
@@ -4717,7 +4722,8 @@ theorem cstarMatrix_cfc_finset_sum_nonneg_mul_pos_over_pos_add_monotone
       (k : κ) (hk : k ∈ t) :
       ContinuousOn (fun x : ℝ => w k * (x / (σ k + x))) (spectrum ℝ C) := by
     refine ContinuousOn.const_mul ?_ (w k)
-    refine ContinuousOn.div (by fun_prop) (by fun_prop) ?_
+    refine ContinuousOn.div (f := fun x : ℝ => x) (g := fun x : ℝ => σ k + x)
+      (by fun_prop) (by fun_prop) ?_
     intro x hx hzero
     have hx_nonneg : 0 ≤ x := cstarMatrix_spectrum_nonneg_of_nonneg hC hx
     have hden_pos : 0 < σ k + x := by linarith [hσ k hk]
@@ -4725,7 +4731,8 @@ theorem cstarMatrix_cfc_finset_sum_nonneg_mul_pos_over_pos_add_monotone
   have hcontBase (C : CStarMatrix ι ι ℂ) (hC : 0 ≤ C)
       (k : κ) (hk : k ∈ t) :
       ContinuousOn (fun x : ℝ => x / (σ k + x)) (spectrum ℝ C) := by
-    refine ContinuousOn.div (by fun_prop) (by fun_prop) ?_
+    refine ContinuousOn.div (f := fun x : ℝ => x) (g := fun x : ℝ => σ k + x)
+      (by fun_prop) (by fun_prop) ?_
     intro x hx hzero
     have hx_nonneg : 0 ≤ x := cstarMatrix_spectrum_nonneg_of_nonneg hC hx
     have hden_pos : 0 < σ k + x := by linarith [hσ k hk]
@@ -4927,7 +4934,8 @@ theorem matrix_weighted_inverse_schur_block
     rw [← add_smul]
     have habc : (a : ℂ) + (b : ℂ) = 1 := by exact_mod_cast hab
     simp [habc]
-  simpa [hone] using hsum'
+  rw [hone] at hsum'
+  exact hsum'
 
 /-- A nontrivial convex combination of positive-definite matrices is
 positive definite; endpoint weights reduce to the corresponding endpoint
@@ -5069,7 +5077,7 @@ theorem cstarMatrix_cfc_shifted_inv_eq_cfc_inv_add_smul_one
         (s • (1 : CStarMatrix ι ι ℂ) + A) := by
   have hshift :
       ContinuousOn (fun x : ℝ => (s + x)⁻¹) (spectrum ℝ A) := by
-    refine ContinuousOn.inv₀ (by fun_prop) ?_
+    refine ContinuousOn.inv₀ (f := fun x : ℝ => s + x) (by fun_prop) ?_
     intro x hx hzero
     have hx_nonneg : 0 ≤ x := cstarMatrix_spectrum_nonneg_of_nonneg hA hx
     linarith
@@ -5473,21 +5481,14 @@ theorem cstarMatrix_cfc_shifted_inv_convex_nonneg
       a • (s • (1 : CStarMatrix ι ι ℂ) + A) +
         b • (s • (1 : CStarMatrix ι ι ℂ) + B) =
       s • (1 : CStarMatrix ι ι ℂ) + (a • A + b • B) := by
-    ext i j
-    have hsabc : (a : ℂ) * (s : ℂ) + (s : ℂ) * (b : ℂ) = (s : ℂ) := by
-      have hsab : a * s + s * b = s := by nlinarith [hab]
-      exact_mod_cast hsab
-    by_cases hij : i = j
-    · subst j
-      simp [CStarMatrix.smul_apply]
-      calc
-        (a : ℂ) * ((s : ℂ) + A i i) +
-            (b : ℂ) * ((s : ℂ) + B i i) =
-            ((a : ℂ) * (s : ℂ) + (s : ℂ) * (b : ℂ)) +
-              ((a : ℂ) * A i i + (b : ℂ) * B i i) := by ring
-        _ = (s : ℂ) + ((a : ℂ) * A i i + (b : ℂ) * B i i) := by
-          rw [hsabc]
-    · simp [CStarMatrix.smul_apply, hij]
+    have hweight : a * s + b * s = s := by nlinarith [hab]
+    rw [smul_add, smul_add, smul_smul, smul_smul]
+    calc
+      (a * s) • (1 : CStarMatrix ι ι ℂ) + a • A +
+          ((b * s) • (1 : CStarMatrix ι ι ℂ) + b • B) =
+          ((a * s) • (1 : CStarMatrix ι ι ℂ) + (b * s) • (1 : CStarMatrix ι ι ℂ)) +
+            (a • A + b • B) := by abel
+      _ = _ := by rw [← add_smul, hweight]
   rw [cstarMatrix_cfc_shifted_inv_eq_cfc_inv_add_smul_one hcombo_nonneg hs,
     cstarMatrix_cfc_shifted_inv_eq_cfc_inv_add_smul_one hA hs,
     cstarMatrix_cfc_shifted_inv_eq_cfc_inv_add_smul_one hB hs]
@@ -6120,27 +6121,15 @@ theorem cstarMatrixEntropyKernelHansenPedersenJensenTarget_of_xlog
     have hAexp :
         star A * (F1 - T1 + 1) * A =
           star A * F1 * A - star A * T1 * A + star A * A := by
-      have hAone :
-          star A * (1 : CStarMatrix ι ι ℂ) * A = star A * A := by
-        ext i j
-        simp [CStarMatrix.mul_apply, CStarMatrix.one_apply]
       ext i j
       simp [F1, CStarMatrix.mul_apply, Finset.sum_add_distrib,
         add_mul, mul_add, sub_eq_add_neg, add_assoc]
-      ring_nf
-      simpa [CStarMatrix.mul_apply] using congrArg (fun M : CStarMatrix ι ι ℂ => M i j) hAone
     have hBexp :
         star B * (F2 - T2 + 1) * B =
           star B * F2 * B - star B * T2 * B + star B * B := by
-      have hBone :
-          star B * (1 : CStarMatrix ι ι ℂ) * B = star B * B := by
-        ext i j
-        simp [CStarMatrix.mul_apply, CStarMatrix.one_apply]
       ext i j
       simp [F2, CStarMatrix.mul_apply, Finset.sum_add_distrib,
         add_mul, mul_add, sub_eq_add_neg, add_assoc]
-      ring_nf
-      simpa [CStarMatrix.mul_apply] using congrArg (fun M : CStarMatrix ι ι ℂ => M i j) hBone
     calc
       star A * (F1 - T1 + 1) * A +
           star B * (F2 - T2 + 1) * B =
@@ -6448,7 +6437,8 @@ theorem cstarMatrixPositiveSqrt_commute_unit_inv
   have htarget : Commute (cfc Real.sqrt A)
       ((↑u⁻¹ : CStarMatrix ι ι ℂ)) :=
     hcomm.cfc_real Real.sqrt
-  simpa [cstarMatrixPositiveSqrt] using htarget
+  change Commute (cfc Real.sqrt A) (↑u⁻¹ : CStarMatrix ι ι ℂ)
+  exact htarget
 
 /-- Congruence by the positive inverse square root preserves strict
 positivity. -/
@@ -6817,6 +6807,7 @@ theorem cstarMatrixPerspectiveWeight_value_uncompress
     _ = ((Real.sqrt a : ℂ) • S) * F *
         ((Real.sqrt a : ℂ) • S) := by
         rw [hTW, hWT]
+        rfl
     _ = ((Real.sqrt a : ℂ) * (Real.sqrt a : ℂ)) • (S * F * S) := by
         rw [cstarMatrix_smul_mul_rect]
         rw [cstarMatrix_smul_mul_rect]
@@ -7036,7 +7027,7 @@ theorem matrixComplexQuadraticForm_re_mono_of_cstarMatrix_le
       Matrix.PosSemidef
         ((CStarMatrix.ofMatrix.symm N : Matrix ν ν ℂ) -
           (CStarMatrix.ofMatrix.symm M : Matrix ν ν ℂ)) := by
-    simpa using hpsd
+    exact hpsd
   exact matrixComplexQuadraticForm_re_mono_of_posSemidef_sub hpsd' v
 
 /-- Summing a function over the diagonal of a finite product type. -/
@@ -7269,7 +7260,7 @@ theorem exists_realPolynomial_near_realEntropyKernel_on_Icc
         |Polynomial.eval x p - realEntropyKernel x| < ε := by
   have hcont :
       ContinuousOn realEntropyKernel (Set.Icc a b) := by
-    simpa [realEntropyKernel] using
+    simpa [realEntropyKernel] using!
       (Real.continuous_mul_log.sub
         (continuous_id.sub continuous_const)).continuousOn
   exact exists_polynomial_near_of_continuousOn a b realEntropyKernel hcont ε hε
@@ -8001,7 +7992,7 @@ theorem cstarMatrixSuperoperatorLeftLift_rightLift_commute
       (cstarMatrixSuperoperatorRightLift A) := by
   ext i j
   simpa [cstarMatrixSuperoperatorLeftLift,
-    cstarMatrixSuperoperatorRightLift] using
+    cstarMatrixSuperoperatorRightLift] using!
     congrFun
       (congrFun
         (matrix_kronecker_left_right_commute
@@ -8438,7 +8429,6 @@ theorem cstarMatrixLeftMul_pow
         cstarMatrixLeftMul (A ^ (n + 1)) =
             cstarMatrixLeftMul (A ^ n * A) := by
           rw [pow_succ]
-          rfl
         _ = cstarMatrixLeftMul (A ^ n) * cstarMatrixLeftMul A :=
             cstarMatrixLeftMul_mul (A ^ n) A
         _ = (cstarMatrixLeftMul A) ^ n * cstarMatrixLeftMul A := by
@@ -8459,7 +8449,6 @@ theorem cstarMatrixRightMul_pow
         cstarMatrixRightMul (A ^ (n + 1)) =
             cstarMatrixRightMul (A ^ n * A) := by
           rw [pow_succ]
-          rfl
         _ = cstarMatrixRightMul A * cstarMatrixRightMul (A ^ n) :=
             cstarMatrixRightMul_mul (A ^ n) A
         _ = cstarMatrixRightMul A * (cstarMatrixRightMul A) ^ n := by
@@ -8474,8 +8463,10 @@ theorem cstarMatrixLeftMul_real_smul_add
     (a b : ℝ) (A B : CStarMatrix ι ι ℂ) :
     cstarMatrixLeftMul (a • A + b • B) =
       (a : ℂ) • cstarMatrixLeftMul A + (b : ℂ) • cstarMatrixLeftMul B := by
-  ext Z i j
-  simp [cstarMatrixLeftMul, add_mul]
+  apply LinearMap.ext
+  intro Z
+  change ((a : ℂ) • A + (b : ℂ) • B) * Z = (a : ℂ) • (A * Z) + (b : ℂ) • (B * Z)
+  rw [add_mul, cstarMatrix_smul_mul_rect, cstarMatrix_smul_mul_rect]
 
 /-- Right multiplication is affine in the matrix argument for real weighted
 sums.  This is the `R_{aA+bB} = a R_A + b R_B` part of the finite-dimensional
@@ -8485,8 +8476,10 @@ theorem cstarMatrixRightMul_real_smul_add
     (a b : ℝ) (A B : CStarMatrix ι ι ℂ) :
     cstarMatrixRightMul (a • A + b • B) =
       (a : ℂ) • cstarMatrixRightMul A + (b : ℂ) • cstarMatrixRightMul B := by
-  ext Z i j
-  simp [cstarMatrixRightMul, mul_add]
+  apply LinearMap.ext
+  intro Z
+  change Z * ((a : ℂ) • A + (b : ℂ) • B) = (a : ℂ) • (Z * A) + (b : ℂ) • (Z * B)
+  rw [mul_add, cstarMatrix_mul_smul_rect, cstarMatrix_mul_smul_rect]
 
 /-- Applying `L_A R_B` gives the expected two-sided product. -/
 theorem cstarMatrixLeftMul_mul_rightMul_apply
@@ -9220,7 +9213,7 @@ theorem cstarMatrixRelativeEntropyTraceRepresentationBySuperoperator_all
       mul_add]
   dsimp [cstarMatrixRelativeEntropy]
   rw [hinner, hlogX, hlogA]
-  simpa [cstarMatrixTrace, Matrix.trace, Xm, Am] using hrepr
+  simpa [cstarMatrixTrace, Matrix.trace, Xm, Am] using! hrepr
 
 /-- The local relative entropy also agrees with the ordinary product-index
 perspective trace.  This closes the equality bridge between the
@@ -9433,7 +9426,7 @@ theorem cstarMatrixEntropyTraceFirstOrderConvexityOnStrictPositive_of_hermitianC
     matrixTrace_hermitianCfc_entropy_firstOrder_compact_nonneg
       hXherm hAherm hXpos hApos
   rw [hlogX, hlogA]
-  simpa [cstarMatrixTrace, Matrix.trace] using hcompact
+  simpa [cstarMatrixTrace, Matrix.trace] using! hcompact
 
 /-- Nonnegativity of local finite-dimensional C-star matrix relative entropy
 on the strictly positive cone. -/
@@ -9561,9 +9554,9 @@ theorem liebTraceConcavityTarget_of_relativeEntropy_route
       have hmul :
           ((a • X + b • Y) * H : CStarMatrix ι ι ℂ) =
             (a : ℂ) • (X * H) + (b : ℂ) • (Y * H) := by
-        ext i j
-        simp [CStarMatrix.mul_apply, Finset.sum_add_distrib, Finset.mul_sum,
-          add_mul, mul_assoc]
+        change ((a : ℂ) • X + (b : ℂ) • Y) * H =
+          (a : ℂ) • (X * H) + (b : ℂ) • (Y * H)
+        rw [add_mul, cstarMatrix_smul_mul_rect, cstarMatrix_smul_mul_rect]
       rw [hmul, cstarMatrixTrace_add, cstarMatrixTrace_smul,
         cstarMatrixTrace_smul]
       simp
@@ -9574,11 +9567,11 @@ theorem liebTraceConcavityTarget_of_relativeEntropy_route
       have ha :
           cstarMatrixTrace (a • A) =
             (a : ℂ) * cstarMatrixTrace A := by
-        simpa using cstarMatrixTrace_smul (a := (a : ℂ)) A
+        simpa using! cstarMatrixTrace_smul (a := (a : ℂ)) A
       have hb :
           cstarMatrixTrace (b • B) =
             (b : ℂ) * cstarMatrixTrace B := by
-        simpa using cstarMatrixTrace_smul (a := (b : ℂ)) B
+        simpa using! cstarMatrixTrace_smul (a := (b : ℂ)) B
       rw [cstarMatrixTrace_add, ha, hb]
       simp
     have hobj :

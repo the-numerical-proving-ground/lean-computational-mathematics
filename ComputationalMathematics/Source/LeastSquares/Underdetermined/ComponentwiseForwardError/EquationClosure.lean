@@ -1,6 +1,6 @@
 import Mathlib.Algebra.BigOperators.Group.Finset.Basic
 import Mathlib.Algebra.Order.BigOperators.Group.Finset
-import Mathlib.Data.Real.Basic
+import Mathlib.Basic.Real.Basic
 import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.Ring
 import ComputationalMathematics.Algorithms.LinearSystems.Cholesky.Factorization.Spec
@@ -137,7 +137,7 @@ theorem firstOrder_norm_le_twoTerm_coefficient_with
       firstOrderTwoTermCoefficientWith
         A Aplus DeltaA b Deltab := by
   simpa [firstOrderWith,
-    firstOrderTwoTermCoefficientWith] using
+    firstOrderTwoTermCoefficientWith] using!
       (vecNorm2_add_le
         (nullspaceTermWith A Aplus DeltaA b)
         (dataTermWith Aplus DeltaA b Deltab))
@@ -524,7 +524,7 @@ theorem firstOrder_twoTerm_coefficient_bound_with
             Aplus DeltaA b Deltab) := by
         simp only [firstOrderTwoTermCoefficientWith, hzero,
           add_eq_right]
-        simpa only [Pi.zero_apply] using (vecNorm2_zero (n := m))
+        simpa only [Pi.zero_apply] using! (vecNorm2_zero (n := m))
       _ <= c * vecNorm2 x + h * c * vecNorm2 x := by
         simpa [c, h, x, mul_assoc] using hdata
       _ <= base + base := add_le_add honeBase hhBase

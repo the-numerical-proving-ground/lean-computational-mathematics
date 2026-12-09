@@ -595,7 +595,7 @@ theorem actual_columnwise_backward_error
     fl_householderQRPanel_R_columnwise_backward_error_gammaPanelGrowth_of_global_gammaValid
       fp n n A (by simpa using hn) (by simpa [K] using hvalid)
   obtain ⟨dA1, hR, _hAnorm, hAcol⟩ := hQR.result
-  have hQ : IsOrthogonal n Q := by simpa [Q] using hQR.orth
+  have hQ : IsOrthogonal n Q := by simpa [Q] using! hQR.orth
   have hRhs :=
     fl_householderQR_rhs_explicit_normwise_backward_error_gammaPanelGrowth
       fp n A b hn hvalid
@@ -615,10 +615,10 @@ theorem actual_columnwise_backward_error
   have hcol := orthogonalFactorColumnwise_from_components
     n hn A b (fl_householderQR_solve fp n A b) chat Q R dA1 dR db
     G gn (orthogonalFactorRhsCoeff fp n) hQ
-    (by simpa [R, Q] using hR) (by simpa [G] using hAcol)
+    (by simpa [R, Q] using! hR) (by simpa [G] using hAcol)
     (by
       intro i
-      simpa [R, chat, fl_householderQR_solve] using hSolve i)
+      simpa [R, chat, fl_householderQR_solve] using! hSolve i)
     (by simpa [gn] using hRentry)
     (by simpa [chat, Q] using hchat) hdb
     (by simpa [gn] using gamma_nonneg fp hnvalid)
@@ -904,7 +904,7 @@ theorem actual_columnwise_nonzero_rhs_of_uniform_frob_inverse_bound
     fl_householderQRPanel_R_columnwise_backward_error_gammaPanelGrowth_of_global_gammaValid
       fp n n A (by simpa using hn) (by simpa [K] using hvalid)
   obtain ⟨dA1, hR, _hAnorm, hAcol⟩ := hQR.result
-  have hQ : IsOrthogonal n Q := by simpa [Q] using hQR.orth
+  have hQ : IsOrthogonal n Q := by simpa [Q] using! hQR.orth
   have hnvalid : gammaValid fp n := by
     have hKpos : 0 < K := by
       dsimp [K, householderConstructApplyGammaIndex]
@@ -919,7 +919,7 @@ theorem actual_columnwise_nonzero_rhs_of_uniform_frob_inverse_bound
     simpa [B, orthogonalFactorRhsCoeff] using hdbGamma
   obtain ⟨dQ, hQb, hdQ⟩ :=
     vector_QplusDeltaQ_form Q hQ b chat db hb
-      (by simpa [Q, chat] using hchat) hdb
+      (by simpa [Q, chat] using! hchat) hdb
   obtain ⟨T, hleft, hT⟩ := hinverse dQ (by simpa [B] using hdQ)
   have hUT : ∀ i j : Fin n, j.val < i.val → R i j = 0 := by
     simpa [R, IsUpperTriangular] using fl_householderQR_R_upper fp n A
@@ -929,10 +929,10 @@ theorem actual_columnwise_nonzero_rhs_of_uniform_frob_inverse_bound
   have hout := columnwise_from_components
     n A b (fl_householderQR_solve fp n A b) chat Q R dA1 dR dQ T
     G gn B tau hQ
-    (by simpa [R, Q] using hR) (by simpa [G] using hAcol)
+    (by simpa [R, Q] using! hR) (by simpa [G] using hAcol)
     (by
       intro i
-      simpa [R, chat, fl_householderQR_solve] using hSolve i)
+      simpa [R, chat, fl_householderQR_solve] using! hSolve i)
     (by simpa [gn] using hRentry)
     (by simpa [Q, chat] using hQb)
     (by simpa [B] using hdQ)
@@ -975,7 +975,7 @@ theorem actual_columnwise_nonzero_rhs
     fl_householderQRPanel_R_columnwise_backward_error_gammaPanelGrowth_of_global_gammaValid
       fp n n A (by simpa using hn) (by simpa [K] using hvalid)
   obtain ⟨dA1, hR, _hAnorm, hAcol⟩ := hQR.result
-  have hQ : IsOrthogonal n Q := by simpa [Q] using hQR.orth
+  have hQ : IsOrthogonal n Q := by simpa [Q] using! hQR.orth
   have hnvalid : gammaValid fp n := by
     have hKpos : 0 < K := by
       dsimp [K, householderConstructApplyGammaIndex]
@@ -993,7 +993,7 @@ theorem actual_columnwise_nonzero_rhs
     simpa [B, orthogonalFactorRhsCoeff] using hdbGamma
   obtain ⟨dQ, hQb, hdQ⟩ :=
     vector_QplusDeltaQ_form Q hQ b chat db hb
-      (by simpa [Q, chat] using hchat) hdb
+      (by simpa [Q, chat] using! hchat) hdb
   let P : Fin n → Fin n → ℝ := fun i j => Q j i + dQ j i
   let dQt : Fin n → Fin n → ℝ := matTranspose dQ
   let M : Fin n → Fin n → ℝ := matMul n P Q
@@ -1039,7 +1039,7 @@ theorem actual_columnwise_nonzero_rhs
     ext i j
     have hij := congrFun (congrFun hmat i) j
     simpa [Minv, LeastSquaresZeroDeltaB.squareInverse,
-      matMul, idMatrix, Matrix.mul_apply] using hij
+      matMul, idMatrix, Matrix.mul_apply] using! hij
   have hPT : matMul n P T = idMatrix n := by
     dsimp [T]
     rw [← matMul_assoc, show matMul n P Q = M by rfl, hMMi]
@@ -1060,10 +1060,10 @@ theorem actual_columnwise_nonzero_rhs
   have hout := columnwise_from_components
     n A b (fl_householderQR_solve fp n A b) chat Q R dA1 dR dQ T
     G gn B tau hQ
-    (by simpa [R, Q] using hR) (by simpa [G] using hAcol)
+    (by simpa [R, Q] using! hR) (by simpa [G] using hAcol)
     (by
       intro i
-      simpa [R, chat, fl_householderQR_solve] using hSolve i)
+      simpa [R, chat, fl_householderQR_solve] using! hSolve i)
     (by simpa [gn] using hRentry)
     (by simpa [Q, chat, P] using hQb)
     (by simpa [B] using hdQ)

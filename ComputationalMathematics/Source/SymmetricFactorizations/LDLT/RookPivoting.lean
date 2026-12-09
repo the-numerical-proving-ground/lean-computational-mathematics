@@ -50,7 +50,7 @@ theorem rookColumnMax_le_next {n : ℕ}
   · rw [hri]
   · have hspec := rookColumnMax_spec A
       (rookColumnArgmax A i) i
-    rw [if_neg (Ne.symm hri)] at hspec
+    rw [ite_eq_right (Ne.symm hri)] at hspec
     rw [hA i (rookColumnArgmax A i)] at hspec
     simpa [rookColumnMax, hri] using hspec
 

@@ -5,7 +5,7 @@ import Mathlib.Analysis.Calculus.Deriv.Add
 import Mathlib.Analysis.Calculus.LocalExtr.Basic
 import Mathlib.Analysis.SpecialFunctions.Sqrt
 import Mathlib.Data.Fintype.BigOperators
-import Mathlib.Data.Real.Basic
+import Mathlib.Basic.Real.Basic
 import Mathlib.Tactic.FieldSimp
 import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.Ring
@@ -152,7 +152,7 @@ lemma xseq_punit (x0 : Fin n → ℝ) (hx0 : P.pN x0 = 1) (k : ℕ) :
     P.pN (P.xseq x0 k) = 1 := by
   cases k with
   | zero => simpa [xseq] using hx0
-  | succ k => simpa [xseq] using P.dq_punit _
+  | succ k => simpa [xseq] using! P.dq_punit _
 
 /-- The estimate sequence `γₖ = ‖yₖ‖_p = ‖A xₖ‖_p`. -/
 noncomputable def gammaSeq (x0 : Fin n → ℝ) (k : ℕ) : ℝ :=
@@ -252,7 +252,7 @@ noncomputable def two {n : ℕ} (hn : 0 < n)
   one_lt_p := by norm_num
   one_lt_q := by norm_num
   conjugate := by norm_num
-  pN_zero := by simpa using (vecNorm2_zero (n := n))
+  pN_zero := by simpa using! (vecNorm2_zero (n := n))
   pN_pos := vecNorm2_pos_of_ne
   dp_qnorm_one := fun x _hx => normalize2_unit hn x
   pN_gradient := vecNorm2_hasDirectionalGradientAt hn

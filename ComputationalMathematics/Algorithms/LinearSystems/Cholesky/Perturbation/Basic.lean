@@ -1,8 +1,8 @@
 import Mathlib.Algebra.BigOperators.Field
 import Mathlib.Algebra.BigOperators.Group.Finset.Basic
 import Mathlib.Algebra.Order.BigOperators.Group.Finset
-import Mathlib.Data.Real.Basic
-import Mathlib.Data.Real.Sqrt
+import Mathlib.Basic.Real.Basic
+import Mathlib.Analysis.Real.Sqrt
 import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.Ring
 import ComputationalMathematics.Algorithms.LU.GaussianElimination
@@ -56,18 +56,18 @@ noncomputable def upHalf {n : ℕ} (Y : Fin n → Fin n → ℝ) :
 lemma upHalf_strict_lower {n : ℕ} (Y : Fin n → Fin n → ℝ)
     (i j : Fin n) (hij : j.val < i.val) : upHalf Y i j = 0 := by
   unfold upHalf
-  rw [if_neg (by omega : ¬ i.val < j.val),
-    if_neg (fun he : i = j => by subst he; omega)]
+  rw [ite_eq_right (by omega : ¬ i.val < j.val),
+    ite_eq_right (fun he : i = j => by subst he; omega)]
 
 lemma upHalf_strict_upper {n : ℕ} (Y : Fin n → Fin n → ℝ)
     (i j : Fin n) (hij : i.val < j.val) : upHalf Y i j = Y i j := by
   unfold upHalf
-  rw [if_pos hij]
+  rw [ite_eq_left hij]
 
 lemma upHalf_diag {n : ℕ} (Y : Fin n → Fin n → ℝ) (i : Fin n) :
     upHalf Y i i = Y i i / 2 := by
   unfold upHalf
-  rw [if_neg (lt_irrefl _), if_pos rfl]
+  rw [ite_eq_right (lt_irrefl _), ite_eq_left rfl]
 
 /-- **Triangular recovery**: an upper
     triangular `X` is recovered from its symmetrization,
@@ -397,9 +397,9 @@ theorem cholesky_perturbation_symmetrized {n : ℕ}
       _ = ∑ q : Fin n, ΔR i q * Rinv q j := by
           refine Finset.sum_congr rfl fun q _ => ?_
           rw [Finset.sum_eq_single i]
-          · rw [if_pos rfl, one_mul]
+          · rw [ite_eq_left rfl, one_mul]
           · intro b _ hb
-            rw [if_neg hb, zero_mul]
+            rw [ite_eq_right hb, zero_mul]
           · intro hni
             exact absurd (Finset.mem_univ i) hni
       _ = matMul n ΔR Rinv i j := rfl
@@ -435,9 +435,9 @@ theorem cholesky_perturbation_symmetrized {n : ℕ}
       _ = ∑ p : Fin n, ΔR j p * Rinv p i := by
           refine Finset.sum_congr rfl fun p _ => ?_
           rw [Finset.sum_eq_single j]
-          · rw [if_pos rfl, one_mul]
+          · rw [ite_eq_left rfl, one_mul]
           · intro b _ hb
-            rw [if_neg hb, zero_mul]
+            rw [ite_eq_right hb, zero_mul]
           · intro hnj
             exact absurd (Finset.mem_univ j) hnj
       _ = matMul n ΔR Rinv j i := rfl
@@ -803,8 +803,8 @@ theorem spd_pivot_quadForm_bound {n : ℕ} (H Hinv : Fin n → Fin n → ℝ)
       simp only [hu, hHsym i k]
     rw [e1, Finset.sum_congr rfl fun j _ => by rw [hHHinv k j]]
     rw [Finset.sum_eq_single k]
-    · rw [if_pos rfl, one_mul]
-    · intro b _ hb; rw [if_neg (fun h => hb h.symm), zero_mul]
+    · rw [ite_eq_left rfl, one_mul]
+    · intro b _ hb; rw [ite_eq_right (fun h => hb h.symm), zero_mul]
     · intro h; exact absurd (Finset.mem_univ k) h
   -- uᵀ Hinv u = H k k, using Hinv·H = I and symmetry
   have hUU : (∑ i : Fin n, ∑ j : Fin n, u i * Hinv i j * u j) = H k k := by
@@ -816,8 +816,8 @@ theorem spd_pivot_quadForm_bound {n : ℕ} (H Hinv : Fin n → Fin n → ℝ)
       simp only [hu]; rw [hHsym i k]; ring
     rw [e1, Finset.sum_congr rfl fun i _ => by rw [hHinvH i k]]
     rw [Finset.sum_eq_single k]
-    · rw [if_pos rfl, mul_one]
-    · intro b _ hb; rw [if_neg hb, mul_zero]
+    · rw [ite_eq_left rfl, mul_one]
+    · intro b _ hb; rw [ite_eq_right hb, mul_zero]
     · intro h; exact absurd (Finset.mem_univ k) h
   rw [hUV, hUU] at hcs
   exact hcs

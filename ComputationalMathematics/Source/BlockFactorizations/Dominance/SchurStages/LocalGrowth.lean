@@ -2,8 +2,8 @@ import Mathlib.Algebra.BigOperators.Group.Finset.Basic
 import Mathlib.Algebra.BigOperators.Ring.Finset
 import Mathlib.Algebra.Order.BigOperators.Group.Finset
 import Mathlib.Analysis.Asymptotics.Lemmas
-import Mathlib.Data.Real.Basic
-import Mathlib.Data.Real.Sqrt
+import Mathlib.Basic.Real.Basic
+import Mathlib.Analysis.Real.Sqrt
 import Mathlib.LinearAlgebra.Matrix.SchurComplement
 import Mathlib.Logic.Equiv.Fin.Basic
 import Mathlib.Tactic.Abel
@@ -313,7 +313,7 @@ theorem stageLocalFlatMatrix_pos_of_invertible
     Matrix.submatrixEquivInvertible M e e
   have hpos := maxEntryNorm_pos_of_invertible (Nat.add_pos_left hr r)
     (M.submatrix e e)
-  simpa [stageLocalFlatMatrix, M, e] using hpos
+  simpa [stageLocalFlatMatrix, M, e] using! hpos
 
 /-- Table form of `stageLocalFlatMatrix_pos_of_invertible`
     for every active lower-multiplier pair. -/
@@ -570,7 +570,7 @@ theorem source_lblock_bound_from_stageLocalGrowth_le
         hpivot
         (by
           simpa [stageLocalFlatMatrix,
-            stageLocalBlockMatrix] using hLocalApos)
+            stageLocalBlockMatrix] using! hLocalApos)
         (by
           simpa [blockLUSchurStepStageLocalSchurOfInv] using
             stageLocalGrowthMatrix_contains_schurOfInv
@@ -912,8 +912,8 @@ theorem stage_local_base_comparison_counterexample :
                 (1 : Fin 3) (0 : Fin 3)
                 (finSumFinEquiv (Sum.inl (0 : Fin 1) : Fin 1 ⊕ Fin 1))
                 (finSumFinEquiv (Sum.inl (0 : Fin 1) : Fin 1 ⊕ Fin 1)) = 1 := by
-          norm_num [stageLocalFlatMatrix,
-            stageLocalBlockMatrix,
+          simp only [stageLocalFlatMatrix, Equiv.symm_apply_apply]
+          norm_num [stageLocalBlockMatrix,
             schurStageMatrixBlock,
             schurStageBlock, Ablk, pivotInv,
             Matrix.fromBlocks]
@@ -1005,8 +1005,8 @@ theorem stage_local_base_comparison_counterexample :
                 (1 : Fin 3) (0 : Fin 3)
                 (finSumFinEquiv (Sum.inl (0 : Fin 1) : Fin 1 ⊕ Fin 1))
                 (finSumFinEquiv (Sum.inl (0 : Fin 1) : Fin 1 ⊕ Fin 1)) = 1 := by
-          norm_num [stageLocalFlatMatrix,
-            stageLocalBlockMatrix,
+          simp only [stageLocalFlatMatrix, Equiv.symm_apply_apply]
+          norm_num [stageLocalBlockMatrix,
             schurStageMatrixBlock,
             schurStageBlock, Ablk, pivotInv,
             Matrix.fromBlocks]
@@ -1176,13 +1176,11 @@ theorem all_tail_inverse_entry_bound_counterexample :
     fin_cases i
     fin_cases j
     norm_num [P, Pinv, Fin.sum_univ_one]
-    rfl
   have hP_left : IsLeftInverse 1 P Pinv := by
     intro i j
     fin_cases i
     fin_cases j
     norm_num [P, Pinv, Fin.sum_univ_one]
-    rfl
   have hP_initial : ∀ i j : Fin 1, P i j = A (0 : Fin 2) (0 : Fin 2) := by
     intro i j
     fin_cases i
@@ -1349,13 +1347,11 @@ theorem
     fin_cases i
     fin_cases j
     norm_num [T, Tinv, Fin.sum_univ_one]
-    rfl
   have hT_left : IsLeftInverse 1 T Tinv := by
     intro i j
     fin_cases i
     fin_cases j
     norm_num [T, Tinv, Fin.sum_univ_one]
-    rfl
   have hG_tail : ∀ i j : Fin 2, G i j = A (Fin.succ i) (Fin.succ j) := by
     intro i j
     fin_cases i <;> fin_cases j <;> norm_num [A, G]

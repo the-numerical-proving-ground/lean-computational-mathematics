@@ -80,7 +80,6 @@ theorem binaryExpansion_ieeeSingle_oneTenth_finiteNormalRange :
     have hmax : ieeeSingleFormat.maxFiniteMagnitude =
         (340282346638528859811704183484516925440 : ℝ) := by
       norm_num [ieeeSingleFormat, maxFiniteMagnitude, betaR, zpow_neg]
-      rfl
     rw [hmax]
     norm_num
 

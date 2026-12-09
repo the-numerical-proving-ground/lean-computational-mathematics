@@ -73,7 +73,7 @@ theorem moorePenrose_mulVec_isLeastSquaresMinimizer
       congrFun (congrFun hIdemEq i) j
   have hfix (z : Fin n -> Real) :
       finiteMatVec P (rectMatMulVec A z) = rectMatMulVec A z := by
-    simpa [finiteMatVec, rectMatMulVec] using
+    simpa [finiteMatVec, rectMatMulVec] using!
       (calc
         rectMatMulVec P (rectMatMulVec A z) =
             rectMatMulVec (rectMatMul P A) z :=
@@ -87,7 +87,7 @@ theorem moorePenrose_mulVec_isLeastSquaresMinimizer
   rw [hfix y] at hbest
   have hfit :
       rectMatMulVec A (rectMatMulVec Aplus b) = finiteMatVec P b := by
-    simpa [P, finiteMatVec, rectMatMulVec] using
+    simpa [P, finiteMatVec, rectMatMulVec] using!
       (rectMatMulVec_rectMatMul A Aplus b).symm
   unfold lsObjective lsResidual
   rw [hfit]
@@ -176,7 +176,7 @@ theorem moorePenrose_mulVec_minNormLeastSquares
     finiteVecNorm2_finiteMatVec_le_of_symmetric_idempotent
       Q (by simpa [Q] using hMP.domain_projection_symmetric) hIdem z
   rw [show finiteMatVec Q z = x by
-    simpa [finiteMatVec, rectMatMulVec] using hQz] at hcontract
+    simpa [finiteMatVec, rectMatMulVec] using! hQz] at hcontract
   simpa [finiteVecNorm2_fin] using hcontract
 /-- The full-column-rank Gram formula `(A^T A)^{-1} A^T` is itself the
 Moore--Penrose pseudoinverse.  Full column rank is represented by injectivity

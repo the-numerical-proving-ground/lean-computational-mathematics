@@ -73,7 +73,7 @@ theorem burgersRarefactionProfile_lipschitz
     LipschitzWith 1 (burgersRarefactionProfile left right) := by
   have hmin : LipschitzWith 1 (fun ray : ℝ => min ray right) :=
     LipschitzWith.id.min_const right
-  simpa only [burgersRarefactionProfile, max_comm] using
+  simpa only [burgersRarefactionProfile, max_comm] using!
     hmin.max_const left
 
 /-- The forward fan field is defined for positive time, where its
@@ -87,8 +87,7 @@ theorem burgersRarefactionForward_ray
     (left right ray t : ℝ) (htime : 0 < t) :
     burgersRarefactionForward left right (ray * t) t =
       burgersRarefactionProfile left right ray := by
-  simp [burgersRarefactionForward, mul_div_cancel_right₀,
-    ne_of_gt htime]
+  simp [burgersRarefactionForward, ne_of_gt htime]
 
 /-- The forward fan agrees with its left constant state up to the
 moving left characteristic. -/
@@ -407,9 +406,8 @@ theorem burgersRarefactionForward_time_hasDerivAt_interior
       (fun τ => burgersRarefactionForward left right x τ)
       (-x / t ^ 2) t := by
   have hquot : HasDerivAt (fun τ : ℝ => x / τ) (-x / t ^ 2) t := by
-    convert (hasDerivAt_const t x).div (hasDerivAt_id t)
-      (ne_of_gt htime) using 1
-    simp
+    simpa only [id_eq, zero_mul, mul_one, zero_sub] using!
+      (hasDerivAt_const t x).div (hasDerivAt_id t) (ne_of_gt htime)
   have hxl : left < x / t := (lt_div_iff₀ htime).2 hleft
   have hxr : x / t < right := (div_lt_iff₀ htime).2 hright
   have hev : ∀ᶠ τ in nhds t, x / τ ∈ Set.Ioo left right :=

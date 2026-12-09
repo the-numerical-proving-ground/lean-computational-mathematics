@@ -40,7 +40,7 @@ def symmetricCells : FiniteVolumeCellPartition Bool ℝ where
 
 theorem symmetricCells_volume (cell : Bool) :
     volume (symmetricCells.cellRegion cell) = 1 := by
-  cases cell <;> norm_num [symmetricCells, Real.volume_Ioc] <;> rfl
+  cases cell <;> norm_num [symmetricCells, Real.volume_Ioc]
 
 theorem quadratic_integrable_on_cell (cell : Bool) :
     IntegrableOn (fun x : ℝ => x ^ 2) (symmetricCells.cellRegion cell) volume := by
@@ -55,7 +55,6 @@ theorem quadratic_cell_average (cell : Bool) :
   all_goals
     rw [cellVolumeAverage_Ioc_eq_oneDimensionalCellAverage _ (by norm_num)]
     norm_num [oneDimensionalCellAverage, integral_pow]
-    rfl
 
 /-- The scalar field varies inside each cell, although both averages are 1/3. -/
 theorem quadratic_heterogeneous_each_cell (cell : Bool) :
@@ -89,7 +88,6 @@ theorem linear_cell_average (cell : Bool) :
   all_goals
     rw [cellVolumeAverage_Ioc_eq_oneDimensionalCellAverage _ (by norm_num)]
     norm_num [oneDimensionalCellAverage, integral_id]
-    rfl
 
 theorem heterogeneous_different_average_nonvacuity :
     (∀ cell, IsCellVolumeAverage volume (symmetricCells.cellRegion cell)

@@ -59,9 +59,9 @@ import Mathlib.Data.Nat.Choose.Cast
 import Mathlib.Data.Nat.Choose.Sum
 import Mathlib.Data.Nat.Choose.Vandermonde
 import Mathlib.Data.Nat.Digits.Lemmas
-import Mathlib.Data.Real.Basic
-import Mathlib.Data.Real.Sqrt
-import Mathlib.Data.Sign.Basic
+import Mathlib.Basic.Real.Basic
+import Mathlib.Analysis.Real.Sqrt
+import Mathlib.Basic.Sign.Basic
 import Mathlib.LinearAlgebra.Basis.Flag
 import Mathlib.LinearAlgebra.Basis.VectorSpace
 import Mathlib.LinearAlgebra.Charpoly.ToMatrix
@@ -338,7 +338,7 @@ theorem pascalOscillationPascalEigenvalueSubsetProduct_le_leading
     pascalOscillationPascalEigenvalueSubsetProduct n k s ≤
       pascalLeadingEigenvalueProduct n k hkn := by
   unfold pascalOscillationPascalEigenvalueSubsetProduct pascalLeadingEigenvalueProduct
-  apply Finset.prod_le_prod
+  apply Finset.prod_le_prod₀
   · intro j _
     exact le_of_lt (pascalSortedEigenvalue_pos
       (Set.powersetCard.ofFinEmbEquiv.symm s j))
@@ -491,7 +491,7 @@ theorem boolSignChangeCount_extract
       · have htail : k ≤ boolSignChangeCount stail := by
           change k + 1 ≤ (if s 0 ≠ s 1 then 1 else 0) +
             boolSignChangeCount (fun j : Fin (n + 1) => s j.succ) at hcount
-          rw [if_pos hhead] at hcount
+          rw [ite_eq_left hhead] at hcount
           have htail' : k ≤ boolSignChangeCount
               (fun j : Fin (n + 1) => s j.succ) := by omega
           simpa [stail] using htail'
@@ -517,7 +517,7 @@ theorem boolSignChangeCount_extract
       · have htail : k + 1 ≤ boolSignChangeCount stail := by
           change k + 1 ≤ (if s 0 ≠ s 1 then 1 else 0) +
             boolSignChangeCount (fun j : Fin (n + 1) => s j.succ) at hcount
-          rw [if_neg hhead, zero_add] at hcount
+          rw [ite_eq_right hhead, zero_add] at hcount
           exact hcount
         obtain ⟨f, hfmono, hf0, hfalt⟩ := ih stail htail
         let g : Fin (k + 2) → Fin (n + 2) :=
@@ -561,7 +561,7 @@ theorem pascalOscillation_alternatingCofactor_relation
     simp [A]
   have hexp := Matrix.det_succ_column A (Fin.last k)
   rw [hdet0] at hexp
-  simpa [A, Matrix.submatrix] using hexp.symm
+  simpa [A, Matrix.submatrix] using! hexp.symm
 
 def pascalOscillationBoolToSign (b : Bool) : ℝ := if b then 1 else -1
 
@@ -712,7 +712,6 @@ theorem pascalOscillation_tSystem_column_signChangeCount_lt
         (ε * Matrix.det (fun a b : Fin k => B (f (r.succAbove a)) b))) = 0 := by
     have hscaled := congrArg
       (fun z : ℝ => (ε * (-1 : ℝ) ^ k * pascalOscillationBoolToSign (s (f 0))) * z) hrel
-    dsimp only at hscaled
     rw [mul_zero] at hscaled
     rw [Finset.mul_sum] at hscaled
     calc
@@ -803,7 +802,6 @@ theorem pascalOscillation_tSystem_column_signChangeCount_lt_local
         (ε * Matrix.det (fun a b : Fin k => B (f (r.succAbove a)) b))) = 0 := by
     have hscaled := congrArg
       (fun z : ℝ => (ε * (-1 : ℝ) ^ k * pascalOscillationBoolToSign (s (f 0))) * z) hrel
-    dsimp only at hscaled
     rw [mul_zero] at hscaled
     rw [Finset.mul_sum] at hscaled
     calc

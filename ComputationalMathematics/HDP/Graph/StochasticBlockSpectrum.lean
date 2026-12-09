@@ -78,12 +78,12 @@ theorem expectedAdjacency_nonzero_hasEigenvalue_iff
     rcases h with rfl | rfl
     · apply Module.End.hasEigenvalue_of_hasEigenvector
       exact ⟨(Module.End.mem_eigenspace_iff).2
-        (by simpa only [Matrix.mulVecLin_apply] using
+        (by simpa only [Matrix.mulVecLin_apply] using!
           expectedAdjacency_mulVec_allOnes k p q),
         (linearIndependent_allOnes_communitySign hk).ne_zero 0⟩
     · apply Module.End.hasEigenvalue_of_hasEigenvector
       exact ⟨(Module.End.mem_eigenspace_iff).2
-        (by simpa only [Matrix.mulVecLin_apply] using
+        (by simpa only [Matrix.mulVecLin_apply] using!
           expectedAdjacency_mulVec_communitySign k p q),
         (linearIndependent_allOnes_communitySign hk).ne_zero 1⟩
 

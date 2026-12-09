@@ -9,10 +9,10 @@ import Mathlib.Analysis.Calculus.LocalExtr.Basic
 import Mathlib.Analysis.InnerProductSpace.NormPow
 import Mathlib.Analysis.InnerProductSpace.Rayleigh
 import Mathlib.Analysis.Normed.Algebra.GelfandFormula
-import Mathlib.Analysis.Seminorm
+import Mathlib.Analysis.Normed.Module.Seminorm.Basic
 import Mathlib.Analysis.SpecialFunctions.Sqrt
 import Mathlib.Data.Fintype.BigOperators
-import Mathlib.Data.Real.Basic
+import Mathlib.Basic.Real.Basic
 import Mathlib.LinearAlgebra.Matrix.Irreducible.Defs
 import Mathlib.Order.Fin.Basic
 import Mathlib.Tactic.FieldSimp
@@ -733,7 +733,7 @@ theorem boydEuclideanFullDerivative_strict_contraction
     exact sub_pos.mpr hδ1
   · change (1 - δ : ℝ) < 1
     linarith
-  · simpa [c] using hnorm
+  · simpa [c] using! hnorm
 
 /-- Whole-space stable power of the full concrete derivative in the
 repository's original norm.  This includes the radial direction, which the

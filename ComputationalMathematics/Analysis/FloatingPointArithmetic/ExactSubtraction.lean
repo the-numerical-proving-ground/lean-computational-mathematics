@@ -1,5 +1,5 @@
 import Mathlib.Data.Nat.Digits.Lemmas
-import Mathlib.Data.Real.Basic
+import Mathlib.Basic.Real.Basic
 import Mathlib.Tactic.FieldSimp
 import Mathlib.Tactic.Ring
 import ComputationalMathematics.Analysis.FloatingPointArithmetic.Format
@@ -679,10 +679,10 @@ theorem guardDigitRoundedCoeff_eq_self_of_natAbs_lt_mantissaBound
   have htail := fmt.guardDigitTailMantissa_eq_natAbs_of_natAbs_lt_mantissaBound h
   unfold guardDigitRoundedCoeff
   by_cases hk : k < 0
-  · rw [if_pos hk, htail, Int.natCast_natAbs, abs_of_neg hk]
+  · rw [ite_eq_left hk, htail, Int.natCast_natAbs, abs_of_neg hk]
     ring
   · have hk_nonneg : 0 ≤ k := le_of_not_gt hk
-    rw [if_neg hk, htail, Int.natCast_natAbs, abs_of_nonneg hk_nonneg]
+    rw [ite_eq_right hk, htail, Int.natCast_natAbs, abs_of_nonneg hk_nonneg]
 theorem guardDigitRoundedCoeff_eq_self_of_natAbs_lt_minNormalMantissa
     {fmt : FloatingPointFormat} {k : ℤ}
     (h : k.natAbs < fmt.minNormalMantissa) :
@@ -1355,13 +1355,13 @@ theorem guardDigitRoundedBranchSubtractionValue_eq_sub_of_ferguson
         fmt.normalizedValue negative my ey := by
   unfold guardDigitRoundedBranchSubtractionValue
   by_cases hsame : ex = ey
-  · rw [dif_pos hsame]
+  · rw [dite_eq_left hsame]
     subst ex
     exact (fmt.normalizedValue_sub_sameSign_sameExponent_eq_guardDigitRounded
       (negative := negative) (m := mx) (n := my) (e := ey) hmx hmy).symm
-  · rw [dif_neg hsame]
+  · rw [dite_eq_right hsame]
     by_cases hx : ex = ey + 1
-    · rw [dif_pos hx]
+    · rw [dite_eq_left hx]
       subst ex
       have hcondEy : ez < ey :=
         lt_of_lt_of_le hcond (min_le_right (ey + 1) ey)
@@ -1369,9 +1369,9 @@ theorem guardDigitRoundedBranchSubtractionValue_eq_sub_of_ferguson
         (fmt.normalizedValue_sub_sameSign_adjacentExponent_eq_guardDigitRounded_of_fergusonAdjacent
           (negative := negative) (mHigh := mx) (mLow := my)
           (e := ey) (ez := ez) hz hcondEy).symm
-    · rw [dif_neg hx]
+    · rw [dite_eq_right hx]
       by_cases hy : ey = ex + 1
-      · rw [dif_pos hy]
+      · rw [dite_eq_left hy]
         subst ey
         have hcondEx : ez < ex :=
           lt_of_lt_of_le hcond (min_le_left ex (ex + 1))
@@ -1379,7 +1379,7 @@ theorem guardDigitRoundedBranchSubtractionValue_eq_sub_of_ferguson
           (fmt.normalizedValue_sub_sameSign_reversedAdjacentExponent_eq_neg_guardDigitRounded_of_fergusonAdjacent
             (negative := negative) (mHigh := my) (mLow := mx)
             (e := ex) (ez := ez) hz hcondEx).symm
-      · rw [dif_neg hy]
+      · rw [dite_eq_right hy]
 /-- A concrete branch implementation contract for Ferguson subtraction.  It
 does not assume exactness directly; it requires the routine to return the
 rounded branch value dictated by the same-sign exponent case split. -/
@@ -1503,7 +1503,7 @@ theorem guardDigitRoundedBranchSubtractionValue_finiteSystem_of_ferguson
       (fmt.guardDigitRoundedBranchSubtractionValue negative mx my ex ey) := by
   unfold guardDigitRoundedBranchSubtractionValue
   by_cases hsame : ex = ey
-  · rw [dif_pos hsame]
+  · rw [dite_eq_left hsame]
     subst ex
     have hfinite :
         fmt.finiteSystem
@@ -1519,9 +1519,9 @@ theorem guardDigitRoundedBranchSubtractionValue_finiteSystem_of_ferguson
       fmt.normalizedValue_sub_sameSign_sameExponent_eq_guardDigitRounded
         (negative := negative) (m := mx) (n := my) (e := ey) hmx hmy
     rwa [← hvalue]
-  · rw [dif_neg hsame]
+  · rw [dite_eq_right hsame]
     by_cases hx : ex = ey + 1
-    · rw [dif_pos hx]
+    · rw [dite_eq_left hx]
       subst ex
       have hcondEy : ez < ey :=
         lt_of_lt_of_le hcond (min_le_right (ey + 1) ey)
@@ -1540,9 +1540,9 @@ theorem guardDigitRoundedBranchSubtractionValue_finiteSystem_of_ferguson
         Or.inr (Or.inl
           (fmt.normalizedExponentRepresentation_normalizedSystem hz))
       rwa [← hvalue]
-    · rw [dif_neg hx]
+    · rw [dite_eq_right hx]
       by_cases hy : ey = ex + 1
-      · rw [dif_pos hy]
+      · rw [dite_eq_left hy]
         subst ey
         have hcondEx : ez < ex :=
           lt_of_lt_of_le hcond (min_le_left ex (ex + 1))
@@ -1561,7 +1561,7 @@ theorem guardDigitRoundedBranchSubtractionValue_finiteSystem_of_ferguson
           Or.inr (Or.inl
             (fmt.normalizedExponentRepresentation_normalizedSystem hz))
         rwa [← hvalue]
-      · rw [dif_neg hy]
+      · rw [dite_eq_right hy]
         exact Or.inr (Or.inl
           (fmt.normalizedExponentRepresentation_normalizedSystem hz))
 theorem GuardDigitBranchSubtractionData.branchValue_finiteSystem
@@ -1594,7 +1594,7 @@ theorem guardDigitBranchSubtractionRoutine_eq_sub_of_data
     fmt.guardDigitBranchSubtractionRoutine x y = x - y := by
   classical
   unfold guardDigitBranchSubtractionRoutine
-  rw [dif_pos ⟨d⟩]
+  rw [dite_eq_left ⟨d⟩]
   exact (Classical.choice ⟨d⟩).branchValue_eq_sub
 theorem guardDigitBranchSubtractionRoutine_branchModel
     {fmt : FloatingPointFormat} :
@@ -1667,7 +1667,6 @@ theorem decimalSingleDigitFormat_not_finiteSystem_eighteen :
   · norm_num at hzero
   · norm_num [finiteNormalRange, minNormalMagnitude, maxFiniteMagnitude,
       decimalSingleDigitFormat, betaR] at hnormal
-    exact (by norm_num : ¬ (18 : ℝ) ≤ 9) hnormal
   · norm_num [finiteUnderflowRange, minNormalMagnitude,
       decimalSingleDigitFormat, betaR] at hunder
 /-- Finite representability of operands alone does not make exact subtraction
@@ -2031,10 +2030,7 @@ theorem finiteRoundToEvenOp_sub_eq_exact_of_guardDigitBranchSubtractionData
     fmt.finiteRoundToEvenOp BasicOp.sub x y = x - y := by
   have hfin :
       fmt.finiteSystem (BasicOp.exact BasicOp.sub x y) := by
-    simpa [BasicOp.exact] using
-      (Or.inr (Or.inl
-        (fmt.normalizedExponentRepresentation_normalizedSystem d.hz)) :
-        fmt.finiteSystem (x - y))
+    exact Or.inr (Or.inl (fmt.normalizedExponentRepresentation_normalizedSystem d.hz))
   simpa [BasicOp.exact] using
     (fmt.finiteRoundToEvenOp_eq_exact_of_finiteSystem
       (op := BasicOp.sub) (x := x) (y := y) hfin)
@@ -2044,10 +2040,7 @@ theorem finiteRoundToEvenOp_sub_eq_exact_of_fergusonCondition
     fmt.finiteRoundToEvenOp BasicOp.sub x y = x - y := by
   have hfin :
       fmt.finiteSystem (BasicOp.exact BasicOp.sub x y) := by
-    simpa [BasicOp.exact] using
-      (Or.inr (Or.inl
-        (fmt.fergusonExponentCondition_sub_normalized hcond)) :
-        fmt.finiteSystem (x - y))
+    exact Or.inr (Or.inl (fmt.fergusonExponentCondition_sub_normalized hcond))
   simpa [BasicOp.exact] using
     (fmt.finiteRoundToEvenOp_eq_exact_of_finiteSystem
       (op := BasicOp.sub) (x := x) (y := y) hfin)
@@ -2083,8 +2076,7 @@ theorem finiteRoundToEvenOp_sub_eq_exact_of_fergusonMagnitudeExponentConditionLe
     fmt.fergusonMagnitudeExponentConditionLe_sub_normalized_of_not_finiteUnderflowRange
       hcond hnoUnderflow
   have hfin : fmt.finiteSystem (BasicOp.exact BasicOp.sub x y) := by
-    simpa [BasicOp.exact] using
-      (Or.inr (Or.inl hnormal) : fmt.finiteSystem (x - y))
+    exact Or.inr (Or.inl hnormal)
   simpa [BasicOp.exact] using
     (fmt.finiteRoundToEvenOp_eq_exact_of_finiteSystem
       (op := BasicOp.sub) (x := x) (y := y) hfin)
@@ -2247,8 +2239,6 @@ theorem decimalSingleDigitTwoExponentFormat_round_add_one_ninety :
         BasicOp.exact BasicOp.add (1 : ℝ) 90 := by
     norm_num [decimalSingleDigitTwoExponentFormat, maxFiniteMagnitude, betaR,
       BasicOp.exact]
-    change (90 : ℝ) < 91
-    norm_num
   have hmax :=
     nearestRoundingToFinite_eq_maxFiniteMagnitude_of_gt_maxFiniteMagnitude
       hround hgt

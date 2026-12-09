@@ -26,7 +26,7 @@
 -- estimator can *under*-estimate κ₁(A) (that is the whole point of the word
 -- "lower bound"), and nothing here silently upgrades it to an equality.
 
-import Mathlib.Data.Real.Basic
+import Mathlib.Basic.Real.Basic
 import Mathlib.LinearAlgebra.Matrix.NonsingularInverse
 import Mathlib.Tactic.Positivity
 import ComputationalMathematics.Analysis.MatrixAlgebra

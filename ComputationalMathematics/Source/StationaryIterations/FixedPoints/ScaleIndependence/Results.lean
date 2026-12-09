@@ -3,7 +3,7 @@ import Mathlib.Algebra.BigOperators.Ring.Finset
 import Mathlib.Algebra.Order.BigOperators.Group.Finset
 import Mathlib.Data.Finset.Max
 import Mathlib.Data.Fintype.BigOperators
-import Mathlib.Data.Real.Basic
+import Mathlib.Basic.Real.Basic
 import Mathlib.Tactic.FieldSimp
 import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.Ring
@@ -278,7 +278,7 @@ theorem stationaryScaledIterMatrix_charpoly_eq (n : ℕ)
       Matrix.charpoly (matMul n Dinv (matMul n G D) : Matrix (Fin n) (Fin n) ℝ) =
         Matrix.charpoly (matMul n (matMul n G D) Dinv :
           Matrix (Fin n) (Fin n) ℝ) := by
-    simpa [matMul, Matrix.mul_apply] using
+    simpa [matMul, Matrix.mul_apply] using!
       (Matrix.charpoly_mul_comm
         (A := (Dinv : Matrix (Fin n) (Fin n) ℝ))
         (B := (matMul n G D : Matrix (Fin n) (Fin n) ℝ)))

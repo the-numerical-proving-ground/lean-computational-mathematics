@@ -1,6 +1,6 @@
 import Mathlib.Analysis.MeanInequalities
 import Mathlib.Analysis.Matrix.Order
-import Mathlib.Data.Real.StarOrdered
+import Mathlib.Algebra.Order.Star.Real
 import Mathlib.LinearAlgebra.Matrix.NonsingularInverse
 
 /-!

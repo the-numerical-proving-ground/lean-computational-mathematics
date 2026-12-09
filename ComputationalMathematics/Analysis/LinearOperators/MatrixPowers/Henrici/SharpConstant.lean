@@ -1,5 +1,5 @@
 import Mathlib.Algebra.Order.BigOperators.Ring.Finset
-import Mathlib.Data.Real.Sqrt
+import Mathlib.Analysis.Real.Sqrt
 import ComputationalMathematics.Analysis.LinearOperators.MatrixPowers.Henrici.DepartureFromNormality
 import ComputationalMathematics.Analysis.LinearOperators.MatrixPowers.Henrici.Extremal
 import ComputationalMathematics.Analysis.LinearOperators.MatrixPowers.Henrici.ImprovedConstant
@@ -350,7 +350,7 @@ lemma henriciWitness_triangular (n : ℕ) :
   intro i j hji
   unfold henriciWitness
   simp only [Matrix.of_apply]
-  rw [if_neg]
+  rw [ite_eq_right]
   have : j.val < i.val := hji
   omega
 
@@ -360,11 +360,11 @@ lemma henriciWitness_strictUpper (n : ℕ) :
     ∀ i j : Fin n, henriciWitness n i j = if j > i then henriciWitness n i j else 0 := by
   intro i j
   by_cases h : j > i
-  · rw [if_pos h]
-  · rw [if_neg h]
+  · rw [ite_eq_left h]
+  · rw [ite_eq_right h]
     unfold henriciWitness
     simp only [Matrix.of_apply]
-    rw [if_neg]
+    rw [ite_eq_right]
     have : ¬ (i.val < j.val) := by
       simp only [gt_iff_lt, Fin.lt_def] at h; omega
     omega
@@ -412,17 +412,17 @@ lemma frobSq_henriciWitness (n : ℕ) :
     unfold henriciWitness; simp only [Matrix.of_apply]
     by_cases hlt : i.val + 1 < n
     · rw [Finset.sum_eq_single (⟨i.val + 1, hlt⟩ : Fin n)]
-      · rw [if_pos rfl, Complex.normSq_ofReal]
+      · rw [ite_eq_left rfl, Complex.normSq_ofReal]
         exact Real.mul_self_sqrt (witnessWeight_nonneg n i.val i.isLt)
       · intro j _ hj
-        rw [if_neg (fun hc => hj (Fin.ext hc)), Complex.normSq_zero]
+        rw [ite_eq_right (fun hc => hj (Fin.ext hc)), Complex.normSq_zero]
       · intro h; exact absurd (Finset.mem_univ _) h
     · have hn : 0 < n := i.pos
       have hival : i.val = n - 1 := by have := i.isLt; omega
       have hsum0 : (∑ j : Fin n,
           Complex.normSq (if j.val = i.val + 1 then (Real.sqrt (witnessWeight n i.val) : ℂ) else 0)) = 0 := by
         apply Finset.sum_eq_zero; intro j _
-        rw [if_neg (by have := j.isLt; omega), Complex.normSq_zero]
+        rw [ite_eq_right (by have := j.isLt; omega), Complex.normSq_zero]
       rw [hsum0, hival]
       unfold witnessWeight
       have h1 : (1 : ℕ) ≤ n := hn
@@ -446,34 +446,34 @@ lemma commDiagRe_henriciWitness (n : ℕ) (i : Fin n) :
       = (if 0 < i.val then witnessWeight n (i.val - 1) else 0) := by
     unfold henriciWitness; simp only [Matrix.of_apply]
     by_cases hpos : 0 < i.val
-    · rw [if_pos hpos]
+    · rw [ite_eq_left hpos]
       have hk : i.val - 1 < n := by have := i.isLt; omega
       rw [Finset.sum_eq_single (⟨i.val - 1, hk⟩ : Fin n)]
-      · rw [if_pos (show i.val = (⟨i.val - 1, hk⟩ : Fin n).val + 1 by simp; omega),
+      · rw [ite_eq_left (show i.val = (⟨i.val - 1, hk⟩ : Fin n).val + 1 by simp; omega),
             Complex.normSq_ofReal]
         exact Real.mul_self_sqrt (witnessWeight_nonneg n (i.val - 1) hk)
       · intro k _ hk2
-        rw [if_neg, Complex.normSq_zero]
+        rw [ite_eq_right, Complex.normSq_zero]
         intro hc; apply hk2; apply Fin.ext; show k.val = i.val - 1; omega
       · intro h; exact absurd (Finset.mem_univ _) h
-    · rw [if_neg hpos]
+    · rw [ite_eq_right hpos]
       apply Finset.sum_eq_zero; intro k _
-      rw [if_neg (by omega), Complex.normSq_zero]
+      rw [ite_eq_right (by omega), Complex.normSq_zero]
   have hrow : (∑ k, Complex.normSq (henriciWitness n i k)) = witnessWeight n i.val := by
     unfold henriciWitness; simp only [Matrix.of_apply]
     by_cases hlt : i.val + 1 < n
     · rw [Finset.sum_eq_single (⟨i.val + 1, hlt⟩ : Fin n)]
-      · rw [if_pos rfl, Complex.normSq_ofReal]
+      · rw [ite_eq_left rfl, Complex.normSq_ofReal]
         exact Real.mul_self_sqrt (witnessWeight_nonneg n i.val i.isLt)
       · intro j _ hj
-        rw [if_neg (fun hc => hj (Fin.ext hc)), Complex.normSq_zero]
+        rw [ite_eq_right (fun hc => hj (Fin.ext hc)), Complex.normSq_zero]
       · intro h; exact absurd (Finset.mem_univ _) h
     · have hn : 0 < n := i.pos
       have hival : i.val = n - 1 := by have := i.isLt; omega
       have hsum0 : (∑ j : Fin n,
           Complex.normSq (if j.val = i.val + 1 then (Real.sqrt (witnessWeight n i.val) : ℂ) else 0)) = 0 := by
         apply Finset.sum_eq_zero; intro j _
-        rw [if_neg (by have := j.isLt; omega), Complex.normSq_zero]
+        rw [ite_eq_right (by have := j.isLt; omega), Complex.normSq_zero]
       rw [hsum0, hival]
       unfold witnessWeight
       have h1 : (1 : ℕ) ≤ n := hn
@@ -483,12 +483,12 @@ lemma commDiagRe_henriciWitness (n : ℕ) (i : Fin n) :
   unfold commDiagRe
   rw [hcol, hrow]
   by_cases hpos : 0 < i.val
-  · rw [if_pos hpos]
+  · rw [ite_eq_left hpos]
     unfold witnessWeight
     have hcast : ((i.val - 1 : ℕ) : ℝ) = (i.val : ℝ) - 1 := by
       rw [Nat.cast_sub (by omega : 1 ≤ i.val)]; push_cast; ring
     rw [hcast]; ring
-  · rw [if_neg hpos]
+  · rw [ite_eq_right hpos]
     have : i.val = 0 := by omega
     rw [this]; unfold witnessWeight; push_cast; ring
 
@@ -508,8 +508,8 @@ lemma selfComm_henriciWitness_offdiag (n : ℕ) (i j : Fin n) (hij : i ≠ j) :
     by_cases h1 : i.val = k.val + 1
     · by_cases h2 : j.val = k.val + 1
       · exact absurd (Fin.ext (by omega : i.val = j.val)) hij
-      · rw [if_neg h2, mul_zero]
-    · rw [if_neg h1, star_zero, zero_mul]
+      · rw [ite_eq_right h2, mul_zero]
+    · rw [ite_eq_right h1, star_zero, zero_mul]
   have hWWh : ((henriciWitness n) * (henriciWitness n)ᴴ) i j = 0 := by
     rw [Matrix.mul_apply]
     apply Finset.sum_eq_zero
@@ -519,8 +519,8 @@ lemma selfComm_henriciWitness_offdiag (n : ℕ) (i j : Fin n) (hij : i ≠ j) :
     by_cases h1 : k.val = i.val + 1
     · by_cases h2 : k.val = j.val + 1
       · exact absurd (Fin.ext (by omega : i.val = j.val)) hij
-      · rw [if_neg h2, star_zero, mul_zero]
-    · rw [if_neg h1, zero_mul]
+      · rw [ite_eq_right h2, star_zero, mul_zero]
+    · rw [ite_eq_right h1, zero_mul]
   unfold selfComm
   rw [Matrix.sub_apply, hWhW, hWWh, sub_zero]
 

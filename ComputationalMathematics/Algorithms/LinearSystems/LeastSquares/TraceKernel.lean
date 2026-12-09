@@ -119,7 +119,7 @@ theorem applyProd_rawHouseholderDirectTerm {m : ℕ}
   have h := applyProd_smul
     (fun q => householder m (v q) (β q)) 0 k
     (β k * (∑ s : Fin m, v k s * f s)) (v k)
-  simpa [rawHouseholderDirectTerm] using congrFun h r
+  simpa [rawHouseholderDirectTerm] using! congrFun h r
 theorem fl_householderCoxHighamStoredPanelStep_pivot_eq
     (fp : FPModel) {m n k : ℕ} (alpha : ℝ)
     (v : Fin m → ℝ) (beta : ℝ) (A : Fin m → Fin n → ℝ)

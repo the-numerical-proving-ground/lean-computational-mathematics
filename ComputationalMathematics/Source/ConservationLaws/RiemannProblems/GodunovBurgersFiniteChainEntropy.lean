@@ -33,7 +33,7 @@ theorem burgersSelectedField_entropy_flux_integrable_positive
       left right reference x s t hs ht).congr
     intro τ hτ
     have hτpos : 0 < τ := (lt_min hs ht).trans_le (Set.uIoc_subset_uIcc hτ).1
-    simp only [burgersSelectedField, if_pos horder,
+    simp only [burgersSelectedField, ite_eq_left horder,
       burgersRarefactionGlobalCandidate_positive left right x τ hτpos]
   · have heq : (fun τ => burgersKruzkovFlux reference
         (burgersSelectedField left right x τ)) =
@@ -41,7 +41,7 @@ theorem burgersSelectedField_entropy_flux_integrable_positive
           (riemannData (burgersKruzkovFlux reference left) (burgersKruzkovFlux reference right)
             (burgersKruzkovFlux reference right)) ((left + right) / 2) x τ) := by
       funext τ
-      simp only [burgersSelectedField, if_neg horder, travelingWave, riemannData]
+      simp only [burgersSelectedField, ite_eq_right horder, travelingWave, riemannData]
       split_ifs <;> rfl
     rw [heq]
     exact travelingWave_intervalIntegrable_time _ (riemannData_intervalIntegrable _ _ _)

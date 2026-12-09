@@ -88,7 +88,11 @@ lemma psiOneAdmissible_neg_iff
     PsiOneAdmissible μ (fun ω => -X ω) t ↔ PsiOneAdmissible μ X t := by
   constructor <;> intro h
   · rcases h with ⟨hX, ht0, htTop, hInt, hBound⟩
-    refine ⟨by simpa using hX.neg, ht0, htTop, ?_, ?_⟩
+    have hXmeas : Measurable X := by
+      have hneg := hX.neg
+      change Measurable (fun ω => -(-X ω)) at hneg
+      simpa only [neg_neg] using hneg
+    refine ⟨hXmeas, ht0, htTop, ?_, ?_⟩
     · simpa using hInt
     · simpa using hBound
   · rcases h with ⟨hX, ht0, htTop, hInt, hBound⟩

@@ -62,7 +62,7 @@ theorem standardizedFairBinomial_zero (n : ℕ) (hn : 0 < n) :
         (fun x : ℝ => x / Real.sqrt ((n : ℝ) / 2))
             (((b : ℕ) : ℝ) - (n : ℝ)) ≠ 0 := by
       exact div_ne_zero hbReal hsqrt
-    rw [if_neg (Ne.symm hvalue)]
+    rw [ite_eq_right (Ne.symm hvalue)]
   · simp
 
 /-- The real Stirling comparison term `sqrt(2πn) (n/e)^n`. -/
@@ -85,7 +85,7 @@ theorem centralBinom_isEquivalent_stirlingRatio :
   have hden :
       (fun n : ℕ => (n.factorial : ℝ) ^ 2) ~[Filter.atTop]
         (fun n : ℕ => stirlingTerm n ^ 2) := by
-    simpa [stirlingTerm] using hfactorial.pow 2
+    simpa [stirlingTerm] using! hfactorial.pow 2
   have hratio := hnum.div hden
   have hleft :
       (fun n : ℕ => ((2 * n).factorial : ℝ) / (n.factorial : ℝ) ^ 2) =ᶠ[Filter.atTop]
@@ -178,7 +178,6 @@ theorem fairCentralMassReal_isEquivalent_inv_sqrt_pi :
   have hcancel : (2 : ℝ)⁻¹ ^ (2 * n) * 4 ^ n = 1 := by
     rw [← htwo, ← mul_pow]
     norm_num
-    exact one_pow _
   calc
     (2 : ℝ)⁻¹ ^ (2 * n) *
           ((4 : ℝ) ^ n / Real.sqrt (Real.pi * (n : ℝ))) =

@@ -133,9 +133,9 @@ private theorem blockTwo_absProduct_pp {n : Nat}
       (embedTwo n p) (embedTwo n q) = |E p q| := by
   fin_cases p <;> fin_cases q
   · simpa [embedTwo] using blockTwo_absProduct_00 W Ls E Ds
-  · simpa [embedTwo] using blockTwo_absProduct_01 W Ls E Ds
-  · simpa [embedTwo] using blockTwo_absProduct_10 W Ls E Ds
-  · simpa [embedTwo] using blockTwo_absProduct_11 W Ls E Ds
+  · simpa [embedTwo] using! blockTwo_absProduct_01 W Ls E Ds
+  · simpa [embedTwo] using! blockTwo_absProduct_10 W Ls E Ds
+  · simpa [embedTwo] using! blockTwo_absProduct_11 W Ls E Ds
 
 private theorem blockTwo_absProduct_pt {n : Nat}
     (W : Fin n -> Fin 2 -> Real) (Ls : Fin n -> Fin n -> Real)
@@ -148,7 +148,7 @@ private theorem blockTwo_absProduct_pt {n : Nat}
   fin_cases p
   · simpa [embedTwo] using
       blockTwo_absProduct_0t' W Ls E Ds j
-  · simpa [embedTwo] using
+  · simpa [embedTwo] using!
       blockTwo_absProduct_1t' W Ls E Ds j
 
 private theorem blockTwo_absProduct_tp {n : Nat}
@@ -162,7 +162,7 @@ private theorem blockTwo_absProduct_tp {n : Nat}
   fin_cases q
   · simpa [embedTwo] using
       blockTwo_absProduct_t0' W Ls E Ds i
-  · simpa [embedTwo] using
+  · simpa [embedTwo] using!
       blockTwo_absProduct_t1' W Ls E Ds i
 
 private theorem blockOne_global_budget_thirtySix {n : Nat}
@@ -248,18 +248,18 @@ private theorem blockTwo_global_budget_thirtySix {n : Nat}
   · refine Fin.cases ?_ (fun L => ?_) J
     · simpa [embedTwo] using (hpp (0 : Fin 2) 0).trans hppBudget
     · refine Fin.cases ?_ (fun j => ?_) L
-      · simpa [embedTwo] using (hpp (0 : Fin 2) 1).trans hppBudget
+      · simpa [embedTwo] using! (hpp (0 : Fin 2) 1).trans hppBudget
       · simpa [embedTwo] using (hpt (0 : Fin 2) j).trans hptBudget
   · refine Fin.cases ?_ (fun L => ?_) J
     · refine Fin.cases ?_ (fun i => ?_) K
-      · simpa [embedTwo] using (hpp (1 : Fin 2) 0).trans hppBudget
+      · simpa [embedTwo] using! (hpp (1 : Fin 2) 0).trans hppBudget
       · simpa [embedTwo] using (htp i (0 : Fin 2)).trans hptBudget
     · refine Fin.cases ?_ (fun j => ?_) L
       · refine Fin.cases ?_ (fun i => ?_) K
-        · simpa [embedTwo] using (hpp (1 : Fin 2) 1).trans hppBudget
-        · simpa [embedTwo] using (htp i (1 : Fin 2)).trans hptBudget
+        · simpa [embedTwo] using! (hpp (1 : Fin 2) 1).trans hppBudget
+        · simpa [embedTwo] using! (htp i (1 : Fin 2)).trans hptBudget
       · refine Fin.cases ?_ (fun i => ?_) K
-        · simpa [embedTwo] using (hpt (1 : Fin 2) j).trans hptBudget
+        · simpa [embedTwo] using! (hpt (1 : Fin 2) j).trans hptBudget
         · exact (htt i j).trans httBudget
 
 namespace RoundedBunchKaufmanPivotExecution

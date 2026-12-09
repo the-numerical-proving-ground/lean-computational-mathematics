@@ -1,6 +1,6 @@
 -- Algorithms/MatMul.lean
 
-import Mathlib.Data.Real.Basic
+import Mathlib.Basic.Real.Basic
 import Mathlib.Algebra.BigOperators.Group.Finset.Basic
 import Mathlib.Algebra.Order.BigOperators.Group.Finset
 import Mathlib.Tactic.FinCases
@@ -447,9 +447,9 @@ theorem matMul_error_bound_frobNorm (fp : FPModel) (n : ℕ)
       gamma fp n * frobNormRect M := by
     simpa [M] using matMul_error_bound_frobNorm_majorant fp n n n A B hn
   have hAabs_rect : frobNormRect (absMatrix n A) = frobNormRect A := by
-    simpa [absMatrix] using (frobNormRect_abs A)
+    simpa [absMatrix] using! (frobNormRect_abs A)
   have hBabs_rect : frobNormRect (absMatrix n B) = frobNormRect B := by
-    simpa [absMatrix] using (frobNormRect_abs B)
+    simpa [absMatrix] using! (frobNormRect_abs B)
   have hAabs : frobNorm (absMatrix n A) = frobNorm A := by
     rw [← frobNormRect_eq_frobNorm (absMatrix n A), hAabs_rect,
       frobNormRect_eq_frobNorm A]

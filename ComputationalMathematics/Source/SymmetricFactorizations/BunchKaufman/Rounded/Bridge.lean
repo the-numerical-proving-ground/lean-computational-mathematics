@@ -213,6 +213,7 @@ theorem flSelectedTwoByTwoSolve_residual
       (fun _ => bunchKaufmanMaxRow hn A) p))
     hstable heq
 
+set_option maxHeartbeats 900000 in
 /-- The actual selected GEPP solve supplies the corrected absolute coupling,
 including the unavoidable `(1 + 36 u)` factor. -/
 theorem flSelectedTwoByTwoSolve_abs_coupling
@@ -383,7 +384,6 @@ theorem stable_solve_does_not_imply_exact_abs_coupling :
   · intro p
     fin_cases p <;>
       norm_num [E, DeltaE, y, f, Fin.sum_univ_two]
-    rfl
   · norm_num [E, y, f, Fin.sum_univ_two]
 
 end NumStability

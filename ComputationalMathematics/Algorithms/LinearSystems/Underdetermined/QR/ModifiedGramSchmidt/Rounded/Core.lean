@@ -1121,7 +1121,7 @@ theorem mgs_rounded_forwardSub_actual_output
       (finiteTranspose A)
       (MGSFoldedDeltaAT Qrepair DeltaAT DeltaR) hfoldColumn
     intro i
-    simpa [etaBase] using hrows i
+    simpa [etaBase] using! hrows i
   have hcomparison : forall i,
       |FlMGSCorrectedOutput fp Qhat y i -
           MGSNaiveFormation Qrepair y i| <=

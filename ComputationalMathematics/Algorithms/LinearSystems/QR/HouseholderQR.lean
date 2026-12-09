@@ -8,8 +8,8 @@
 -- Householder QR gives A + ΔA = Q·R̂ with
 --   ‖ΔA‖_F ≤ n·c·‖A‖_F where c = γ̃_{cm}.
 
-import Mathlib.Data.Real.Basic
-import Mathlib.Data.Real.Sqrt
+import Mathlib.Basic.Real.Basic
+import Mathlib.Analysis.Real.Sqrt
 import Mathlib.Algebra.BigOperators.Group.Finset.Basic
 import Mathlib.Algebra.Order.BigOperators.Group.Finset
 import Mathlib.Tactic.Linarith

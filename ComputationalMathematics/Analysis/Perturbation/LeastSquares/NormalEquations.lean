@@ -1,7 +1,7 @@
 import Mathlib.Algebra.BigOperators.Group.Finset.Basic
 import Mathlib.Algebra.Order.BigOperators.Group.Finset
 import Mathlib.Analysis.Matrix.Spectrum
-import Mathlib.Data.Real.Basic
+import Mathlib.Basic.Real.Basic
 import Mathlib.LinearAlgebra.Matrix.Rank
 import Mathlib.Tactic.FieldSimp
 import Mathlib.Tactic.FinCases
@@ -567,7 +567,7 @@ theorem NormalEqAbsGram_frobNormRect_le {m n : Nat}
     _ = frobNormRect A ^ 2 := by
       rw [frobNormRect_finiteTranspose]
       have habs : frobNormRect Aabs = frobNormRect A := by
-        simpa [Aabs, absMatrixRect] using frobNormRect_abs A
+        simpa [Aabs, absMatrixRect] using! frobNormRect_abs A
       rw [habs]
       ring
     _ <= (n : Real) * complexMatrixOp2 (realRectToCMatrix A) ^ 2 :=
@@ -640,7 +640,7 @@ theorem NormalEqAbsRhs_vecNorm2_le {m n : Nat}
     _ = Real.sqrt (n : Real) *
         complexMatrixOp2 (realRectToCMatrix A) * vecNorm2 b := by
       rw [show vecNorm2 (absVec m b) = vecNorm2 b by
-        simpa [absVec] using vecNorm2_abs b]
+        simpa [absVec] using! vecNorm2_abs b]
 /-- The absolute Gram majorant of a square factor is bounded by the square
 of its Frobenius norm. -/
 theorem NormalEqAbsGram_frobNormRect_le_frobNormRect_sq {n : Nat}
@@ -661,7 +661,7 @@ theorem NormalEqAbsGram_frobNormRect_le_frobNormRect_sq {n : Nat}
     _ = frobNormRect R ^ 2 := by
       rw [frobNormRect_finiteTranspose]
       have habs : frobNormRect Rabs = frobNormRect R := by
-        simpa [Rabs, absMatrixRect] using frobNormRect_abs R
+        simpa [Rabs, absMatrixRect] using! frobNormRect_abs R
       rw [habs]
       ring
 

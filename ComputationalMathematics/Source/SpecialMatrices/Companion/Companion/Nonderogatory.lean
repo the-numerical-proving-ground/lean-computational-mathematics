@@ -32,17 +32,17 @@ private theorem companion_transpose_reverseBasis_step
     simp [Fin.rev]
     omega
   rw [companionMatrix]
-  simp only [if_neg (ne_of_gt hjpos)]
+  simp only [ite_eq_right (ne_of_gt hjpos)]
   simp only [Pi.single_apply]
   by_cases hidx : (Fin.rev ⟨k, by omega⟩ : Fin n).val = i.val + 1
-  · rw [if_pos hidx]
-    rw [if_pos]
+  · rw [ite_eq_left hidx]
+    rw [ite_eq_left]
     apply Fin.ext
     change i.val = n - ((k + 1) + 1)
     change n - (k + 1) = i.val + 1 at hidx
     omega
-  · rw [if_neg hidx]
-    rw [if_neg]
+  · rw [ite_eq_right hidx]
+    rw [ite_eq_right]
     intro hi
     apply hidx
     change n - (k + 1) = i.val + 1
@@ -106,14 +106,11 @@ private theorem companionMatrix_sub_scalar_rank_ge_succ
   let B : Matrix (Fin n) (Fin (n + 1)) ℂ :=
     A.submatrix Fin.succ (Equiv.refl _)
   have hrows : Matrix.rank B ≤ Matrix.rank A := by
-    exact Matrix.rank_submatrix_le Fin.succ (Equiv.refl _) A
-  have hcols :
-      Matrix.rank
-          (B.transpose.submatrix Fin.castSucc (Equiv.refl (Fin n))) ≤
-        Matrix.rank B.transpose := by
-    exact Matrix.rank_submatrix_le Fin.castSucc (Equiv.refl (Fin n)) B.transpose
+    exact Matrix.rank_submatrix_le A Fin.succ (Equiv.refl _)
+  have hcols :=
+    Matrix.rank_submatrix_le B.transpose (Fin.castSucc : Fin n → Fin (n + 1)) id
   have hminor :
-      B.transpose.submatrix Fin.castSucc (Equiv.refl (Fin n)) =
+      B.transpose.submatrix Fin.castSucc id =
         (companionRankMinor n a lambda).transpose := by
     ext i j
     rfl

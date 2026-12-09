@@ -120,7 +120,7 @@ theorem neg_one_pow_rootRank_mul_abs_det
     rw [ginibreCoordinatesFinMatrix_charpoly,
       ginibreCoordinatesMatrix_chart, hfullRoots,
       Multiset.filter_add, Multiset.card_add,
-      Multiset.filter_singleton, if_neg (lt_irrefl l)]
+      Multiset.filter_singleton, ite_eq_right (lt_irrefl l)]
     rfl
   have hdet :
       (-1 : ℝ) ^ P.natDegree * P.eval l =
@@ -189,7 +189,7 @@ theorem mem_ginibreIncidenceRankImage_iff_lt_rootCount
       change j.val < P.roots.card
       rw [← hrankCard]
       exact hstrict.trans_le hfilterLe
-    simpa [S, countFin] using hjCount
+    simpa [S, countFin] using! hjCount
   have hKcard : K.card = count := by
     have hmult := ginibreRegularFiberMultiplicity_eq_realEigenvalueCount
       p hboundary hcritical
@@ -693,7 +693,7 @@ theorem integral_ginibreAlternatingBelow_eq_signedIncidenceBelow
       · simp [hmem]
     _ = ∑ k : Fin (m + 2),
           ∫ p, (image k).indicator (fun p => c k * h p) p ∂μ := by
-      exact integral_finset_sum Finset.univ (fun k hk => himageInt k)
+      exact integral_finsetSum Finset.univ (fun k hk => himageInt k)
     _ = ∑ k : Fin (m + 2),
           ∫ p in image k, c k * h p ∂μ := by
       apply Finset.sum_congr rfl

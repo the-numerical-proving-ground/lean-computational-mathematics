@@ -33,12 +33,12 @@ theorem riemannSolution_offRays
   apply Finset.sum_congr rfl
   intro p _
   rcases lt_trichotomy (X - speeds p * T) 0 with hneg | heq | hpos
-  · rw [if_neg (not_lt.mpr hneg.le), hdata.1 _ hneg]
+  · rw [ite_eq_right (not_lt.mpr hneg.le), hdata.1 _ hneg]
     exact congrArg (fun c => c • eigenbasis p)
       (characteristicVariable_leftEigenvector eigenbasis
         (fun _ _ => left) p 0 0).symm
   · exact False.elim ((hoff p) heq)
-  · rw [if_pos hpos, hdata.2 _ hpos]
+  · rw [ite_eq_left hpos, hdata.2 _ hpos]
     exact congrArg (fun c => c • eigenbasis p)
       (characteristicVariable_leftEigenvector eigenbasis
         (fun _ _ => right) p 0 0).symm

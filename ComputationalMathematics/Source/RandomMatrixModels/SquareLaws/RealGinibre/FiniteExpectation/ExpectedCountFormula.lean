@@ -117,7 +117,7 @@ theorem realGinibreFiniteExpectationFormula_of_shift
     RealGinibreFiniteExpectationFormula := by
   intro n hn
   induction n using Nat.strong_induction_on with
-  | h n ih =>
+  | ind n ih =>
       by_cases hn1 : n = 1
       · subst n
         exact expectedRealEigenvalueCount_eq_closedForm_one
@@ -419,7 +419,7 @@ theorem integrable_sliceIntegrand (m : ℕ) (x : ℝ) :
   filter_upwards with p
   simp only [Pi.add_apply]
   by_cases hux : p.2 < x
-  · rw [if_pos hux, Real.norm_eq_abs, abs_mul, abs_mul,
+  · rw [ite_eq_left hux, Real.norm_eq_abs, abs_mul, abs_mul,
       ← sq_abs (p.1 - p.2 • (1 : RSqMat m)).det,
       ← sq_abs (p.1 - x • (1 : RSqMat m)).det]
     have h1 : |p.2 - x| ≤ |p.2| + |x| := by
@@ -447,7 +447,7 @@ theorem integrable_sliceIntegrand (m : ℕ) (x : ℝ) :
           mul_le_mul_of_nonneg_left hab hw0
       _ = (|p.2| + |x|) / 2 * |(p.1 - p.2 • (1 : RSqMat m)).det| ^ 2 +
             |(p.1 - x • (1 : RSqMat m)).det| ^ 2 * ((|p.2| + |x|) / 2) := by ring
-  · rw [if_neg hux, norm_zero]
+  · rw [ite_eq_right hux, norm_zero]
     have h1 : (0 : ℝ) ≤ (|p.2| + |x|) / 2 * (p.1 - p.2 • (1 : RSqMat m)).det ^ 2 := by
       positivity
     have h2 : (0 : ℝ) ≤ (p.1 - x • (1 : RSqMat m)).det ^ 2 * ((|p.2| + |x|) / 2) := by
@@ -478,7 +478,7 @@ theorem slice_eq (m : ℕ) (x : ℝ) :
   apply integral_congr_ae
   filter_upwards with u
   by_cases huc : u < x
-  · rw [if_pos huc]
+  · rw [ite_eq_left huc]
     calc
       (∫ B : RSqMat m,
           (if u < x then
@@ -490,20 +490,20 @@ theorem slice_eq (m : ℕ) (x : ℝ) :
                 (B - x • (1 : RSqMat m)).det) ∂realGinibreMeasure m := by
             apply integral_congr_ae
             filter_upwards with B
-            rw [if_pos huc]
+            rw [ite_eq_left huc]
             ring
       _ = (u - x) * ∫ B : RSqMat m,
             (B - u • (1 : RSqMat m)).det * (B - x • (1 : RSqMat m)).det
             ∂realGinibreMeasure m := integral_const_mul _ _
       _ = (u - x) * ginibreCharacteristicProductKernel m (u * x) := by
             rw [integral_detShift_prod_eq_kernel]
-  · rw [if_neg huc]
+  · rw [ite_eq_right huc]
     rw [show (fun B : RSqMat m =>
         (if u < x then
           (u - x) * (B - u • (1 : RSqMat m)).det *
             (B - x • (1 : RSqMat m)).det
         else 0)) = fun _ => (0 : ℝ) from by
-      funext B; exact if_neg huc]
+      funext B; exact ite_eq_right huc]
     rw [integral_zero]
 
 /-- **Second assembly.** The Gaussian integral of the signed two-root slice is

@@ -141,7 +141,7 @@ lemma conj_eigenvector_col_zero {N : ℕ} (A Q : Matrix (Fin (N + 1)) (Fin (N + 
   have hfull : (Qᴴ * A * Q) *ᵥ (Pi.single (0 : Fin (N + 1)) 1)
       = μ • (Pi.single (0 : Fin (N + 1)) (1 : ℂ) : Fin (N + 1) → ℂ) := by
     rw [← Matrix.mulVec_mulVec, ← Matrix.mulVec_mulVec, hQe, hev, Matrix.mulVec_smul, hQhv]
-  rw [hfull, Pi.smul_apply, Pi.single_apply, if_neg hi, smul_zero]
+  rw [hfull, Pi.smul_apply, Pi.single_apply, ite_eq_right hi, smul_zero]
 
 /-! ### Unit eigenvector and its unitary completion -/
 
@@ -180,7 +180,9 @@ lemma exists_unitary_first_col {n : ℕ} (w : EuclideanSpace ℂ (Fin (n + 1))) 
     simp only [Set.mem_singleton_iff] at hi hj
     subst hi; subst hj
     simp only [Set.restrict_apply, hf]
-    rw [inner_self_eq_norm_sq_to_K]; simp [hw]
+    change inner ℂ w w = (if (0 : Fin (n + 1)) = 0 then 1 else 0)
+    rw [inner_self_eq_norm_sq_to_K, hw]
+    norm_num
   obtain ⟨b, hb⟩ := horth.exists_orthonormalBasis_extension_of_card_eq hcard
   refine ⟨(EuclideanSpace.basisFun (Fin (n + 1)) ℂ).toBasis.toMatrix b.toBasis,
     (EuclideanSpace.basisFun (Fin (n + 1)) ℂ).toMatrix_orthonormalBasis_mem_unitary b, ?_⟩

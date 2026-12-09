@@ -42,9 +42,9 @@ theorem quadraticProfile_hasDerivAt (curvature linear constant x : ℝ) :
     HasDerivAt (quadraticProfile curvature linear constant)
       (2 * curvature * x + linear) x := by
   unfold quadraticProfile
-  convert ((((hasDerivAt_id x).pow 2).const_mul curvature).add
+  convert! ((((hasDerivAt_id x).pow 2).const_mul curvature).add
     ((hasDerivAt_id x).const_mul linear)).add_const constant using 1
-  simp only [id_eq]
+  norm_num [id_eq]
   ring
 
 theorem quadraticTaylorPath_initial (speed curvature linear constant x : ℝ) :
@@ -56,7 +56,7 @@ theorem quadraticTaylorPath_hasDerivAt_time
     (speed curvature linear constant x t : ℝ) :
     HasDerivAt (fun τ => quadraticTaylorPath speed curvature linear constant x τ)
       (-speed * (2 * curvature * x + linear)) t := by
-  simpa [quadraticTaylorPath] using
+  simpa [quadraticTaylorPath] using!
     (hasDerivAt_const t (quadraticProfile curvature linear constant x)).sub
       (((hasDerivAt_id t).const_mul speed).mul_const (2 * curvature * x + linear))
 
@@ -67,9 +67,8 @@ theorem quadraticTaylorPath_hasDerivAt_space
   have hlinear : HasDerivAt (fun y : ℝ => 2 * curvature * y + linear)
       (2 * curvature) x := by
     simpa using ((hasDerivAt_id x).const_mul (2 * curvature)).add_const linear
-  convert (quadraticProfile_hasDerivAt curvature linear constant x).sub
+  convert! (quadraticProfile_hasDerivAt curvature linear constant x).sub
     (hlinear.const_mul (speed * t)) using 1
-  dsimp only [quadraticTaylorPath]
   ring
 
 theorem quadraticTaylorPath_contDiff (speed curvature linear constant : ℝ) :

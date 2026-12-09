@@ -23,7 +23,7 @@ theorem symmetricStrictHyperbolicity : symmetricStrictHyperbolicityTarget := by
         (EuclideanSpace.equiv (Fin m) ℝ).toLinearEquiv
     refine ⟨hhermitian.eigenvalues, b, ?_⟩
     intro p
-    simpa only [b, Module.Basis.map_apply] using
+    simpa only [b, Module.Basis.map_apply] using!
       hhermitian.mulVec_eigenvectorBasis p
   · intro m coefficient eigenvalues eigenvectors hinjective hnonzero heigen
     have heigenvectors : ∀ p,

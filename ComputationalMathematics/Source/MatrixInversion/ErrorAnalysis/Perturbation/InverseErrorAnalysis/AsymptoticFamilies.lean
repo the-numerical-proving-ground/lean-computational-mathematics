@@ -2,7 +2,7 @@ import Mathlib.Algebra.BigOperators.Group.Finset.Basic
 import Mathlib.Algebra.BigOperators.Ring.Finset
 import Mathlib.Algebra.Order.BigOperators.Group.Finset
 import Mathlib.Analysis.Asymptotics.Lemmas
-import Mathlib.Data.Real.Basic
+import Mathlib.Basic.Real.Basic
 import Mathlib.LinearAlgebra.Matrix.Orthogonal
 import Mathlib.Tactic.FieldSimp
 import Mathlib.Tactic.Linarith
@@ -126,7 +126,7 @@ theorem family_bound {ι : Type*} {l : Filter ι}
         (∑ k2 : Fin n, |A k1 k2| * |A_inv k2 j|)) +
       familyRemainder n A A_inv F i j t := by
   intro t i j
-  simpa only [familyRemainder] using
+  simpa only [familyRemainder] using!
     forward_error_endpoint n A A_inv (F.approxInverse t)
       (F.perturbation t) (F.scale t) (F.scale_nonneg t)
       (F.perturbation_bound t) hInv hRInv (F.perturbed_inverse_equation t) i j

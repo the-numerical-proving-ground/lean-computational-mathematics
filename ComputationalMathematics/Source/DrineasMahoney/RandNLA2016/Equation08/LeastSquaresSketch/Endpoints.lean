@@ -3337,7 +3337,7 @@ theorem leverageTraceProbability_eventProb_fl_rowSampleLSObjective_le_one_add_et
       (hoff samples)
   simpa [hxHat samples, hcG samples, hcg samples,
     storedQRBackSubSolution, storedQRFinalR, storedQRFinalTopRhs,
-    lsNormalMatrix, lsNormalRhs, rectLSGram, rectLSRhs] using hBack
+    lsNormalMatrix, lsNormalRhs, rectLSGram, rectLSRhs] using! hBack
 
 /-- Source-aligned Bennett sample-budget theorem for the route-1 packaged
     off-diagonal-control QR handoff, with the packaged invariant built from
@@ -12980,7 +12980,7 @@ theorem leverageTraceProbability_eventProb_fl_rowSampleLSObjective_le_one_add_et
       (hdetLead samples) (hDD samples) (hsmall samples)
   simpa [hxHat samples, hcG samples, hcg samples,
     storedQRBackSubSolution, storedQRFinalR, storedQRFinalTopRhs,
-    lsNormalMatrix, lsNormalRhs, rectLSGram, rectLSRhs] using hBack
+    lsNormalMatrix, lsNormalRhs, rectLSGram, rectLSRhs] using! hBack
 
 /-- Source-aligned Bennett sample-budget theorem for literal rounded
     sampled/scaled least squares whose stored-QR solver is discharged by the
@@ -13160,7 +13160,7 @@ theorem leverageTraceProbability_eventProb_fl_rowSampleLSObjective_le_one_add_et
       (hDD samples) (hsmall samples)
   simpa [hxHat samples, hcG samples, hcg samples,
     storedQRBackSubSolution, storedQRFinalR, storedQRFinalTopRhs,
-    lsNormalMatrix, lsNormalRhs, rectLSGram, rectLSRhs] using hBack
+    lsNormalMatrix, lsNormalRhs, rectLSGram, rectLSRhs] using! hBack
 
 /-- Source-aligned Bennett sample-budget theorem for literal rounded
     sampled/scaled least squares when the downstream solver is the concrete

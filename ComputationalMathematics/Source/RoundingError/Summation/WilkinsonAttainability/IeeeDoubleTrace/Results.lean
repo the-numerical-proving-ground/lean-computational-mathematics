@@ -703,97 +703,17 @@ private theorem wilkinsonSharpness_ieeeDouble_second_block_first_add_rounds_to_t
     FloatingPointFormat.ieeeDoubleFormat.finiteRoundToEvenOp BasicOp.add
         (2 : ℝ) (wilkinsonSharpnessBlockValue 53 1) =
       3 := by
-  let fmt := FloatingPointFormat.ieeeDoubleFormat
-  let x : ℝ := (3 : ℝ) - (2 : ℝ) ^ (-52 : ℤ)
-  let a : ℝ := fmt.normalizedValue false 6755399441055743 (2 : ℤ)
-  let b : ℝ := fmt.normalizedValue false 6755399441055744 (2 : ℤ)
-  have harg :
-      (2 : ℝ) + wilkinsonSharpnessBlockValue 53 1 = x := by
-    norm_num [x, wilkinsonSharpnessBlockValue]
-  have hxnormal : fmt.finiteNormalRange x := by
-    rw [FloatingPointFormat.finiteNormalRange]
-    have hxnonneg : 0 ≤ x := by
-      norm_num [x, zpow_neg]
-    rw [abs_of_nonneg hxnonneg]
-    constructor
-    · have hmin_le_tail :
-          fmt.minNormalMagnitude ≤ (2 : ℝ) ^ (-52 : ℤ) := by
-        norm_num [fmt, FloatingPointFormat.ieeeDoubleFormat,
-          FloatingPointFormat.minNormalMagnitude, FloatingPointFormat.betaR,
-          zpow_neg]
-        have hden : (2 : ℝ) ^ (52 : ℕ) ≤ (2 : ℝ) ^ (1022 : ℕ) := by
-          exact pow_le_pow_right₀ (by norm_num : (1 : ℝ) ≤ 2) (by norm_num)
-        have hpos : (0 : ℝ) < (2 : ℝ) ^ (52 : ℕ) := by positivity
-        have hpow52 : (2 : ℝ) ^ (52 : ℕ) = 4503599627370496 := by
-          norm_num
-        simpa [one_div, hpow52] using one_div_le_one_div_of_le hpos hden
-      have htail_le_x : (2 : ℝ) ^ (-52 : ℤ) ≤ x := by
-        norm_num [x, zpow_neg]
-      exact le_trans hmin_le_tail htail_le_x
-    · have hle_two :
-          x ≤ (2 : ℝ) ^ (2 : ℕ) := by
-        have htail_nonneg : 0 ≤ (2 : ℝ) ^ (-52 : ℤ) :=
-          le_of_lt (zpow_pos (by norm_num : (0 : ℝ) < 2) _)
-        norm_num [x]
-      exact le_trans hle_two
-        (FloatingPointFormat.divisionRoundTrip_ieeeDouble_two_pow_le_maxFiniteMagnitude
-          (k := 2) (by norm_num))
-  have hleftMantissa : fmt.normalizedMantissa 6755399441055743 := by
-    norm_num [fmt, FloatingPointFormat.ieeeDoubleFormat,
-      FloatingPointFormat.normalizedMantissa,
-      FloatingPointFormat.mantissaInRange,
-      FloatingPointFormat.minNormalMantissa]
-  have hrightMantissa :
-      fmt.normalizedMantissa (6755399441055743 + 1) := by
-    norm_num [fmt, FloatingPointFormat.ieeeDoubleFormat,
-      FloatingPointFormat.normalizedMantissa,
-      FloatingPointFormat.mantissaInRange,
-      FloatingPointFormat.minNormalMantissa]
-  have ha_value : a = (3 : ℝ) - (2 : ℝ) ^ (-51 : ℤ) := by
-    norm_num [a, fmt, FloatingPointFormat.ieeeDoubleFormat,
-      FloatingPointFormat.normalizedValue,
-      FloatingPointFormat.signValue, FloatingPointFormat.betaR, zpow_neg]
-  have hb_value : b = (3 : ℝ) := by
-    norm_num [b, fmt, FloatingPointFormat.ieeeDoubleFormat,
-      FloatingPointFormat.normalizedValue,
-      FloatingPointFormat.signValue, FloatingPointFormat.betaR, zpow_neg]
-    rfl
-  have hstrict : a < x ∧ x < b := by
-    rw [ha_value, hb_value]
-    norm_num [x, zpow_neg]
-  have hleft : a = fmt.normalizedValue false 6755399441055743 (2 : ℤ) := rfl
-  have hright :
-      b = fmt.normalizedValue false (6755399441055743 + 1) (2 : ℤ) := by
-    norm_num [b]
-  have htie : |x - a| = |x - b| := by
-    rw [ha_value, hb_value]
-    norm_num [x, zpow_neg]
-  have hodd : ¬ FloatingPointFormat.evenMantissa 6755399441055743 := by
-    norm_num [FloatingPointFormat.evenMantissa]
-  change fmt.finiteRoundToEven ((2 : ℝ) + wilkinsonSharpnessBlockValue 53 1) = 3
-  rw [harg]
-  simpa [hb_value] using
-    finiteRoundToEven_eq_right_of_pos_same_exp_tie_odd
-      (fmt := fmt) hxnormal hleftMantissa hrightMantissa hleft hright
-      hstrict htie hodd
+  exact wilkinsonSharpness_ieeeDouble_sameBinade_add_rounds_to_nat
+    (j := 1) (N := 3) (by decide) (by decide) (by decide)
 
 private theorem wilkinsonSharpness_ieeeDouble_second_block_second_add_rounds_to_four :
     FloatingPointFormat.ieeeDoubleFormat.finiteRoundToEvenOp BasicOp.add
         (3 : ℝ) (wilkinsonSharpnessBlockValue 53 1) =
       4 := by
-  change FloatingPointFormat.ieeeDoubleFormat.finiteRoundToEven
-      ((3 : ℝ) + wilkinsonSharpnessBlockValue 53 1) = 4
-  have harg :
-      (3 : ℝ) + wilkinsonSharpnessBlockValue 53 1 =
-        (2 : ℝ) ^ (2 : ℕ) - (2 : ℝ) ^ (((2 : ℕ) : ℤ) - 54) := by
-    norm_num [wilkinsonSharpnessBlockValue]
-  rw [harg]
-  have hround :=
-    (FloatingPointFormat.divisionRoundTrip_ieeeDouble_midpoint_below_two_pow_rounds_to_two_pow
-      (k := 2) (by norm_num))
-  have hpow : (2 : ℝ) ^ (2 : ℕ) = 4 := by norm_num
-  rw [← hpow]
-  exact hround
+  have h := wilkinsonSharpness_ieeeDouble_block_boundary_add_rounds_to_pow (j := 1) (by decide)
+  rw [show (2 ^ (1 + 1) - 1 : ℕ) = 3 by decide, Nat.cast_ofNat,
+    show (2 : ℝ) ^ (1 + 1 : ℕ) = 4 by norm_num] at h
+  exact h
 
 /-- Concrete IEEE-double recursive trace for the second positive Wilkinson
 length.  This covers the first same-binade midpoint and the following
@@ -802,13 +722,6 @@ theorem wilkinsonSharpness_ieeeDouble_finiteRecursiveSum_eq_pow_two :
     finiteRoundToEvenRecursiveSum FloatingPointFormat.ieeeDoubleFormat
         (2 ^ 2) (wilkinsonSharpnessVector 53 2) =
       (2 : ℝ) ^ 2 := by
-  simp [finiteRoundToEvenRecursiveSum, wilkinsonSharpnessVector,
-    wilkinsonSharpnessInput, Fin.foldl_succ,
-    FloatingPointFormat.finiteRoundToEvenOp_add_zero_of_finiteSystem,
-    FloatingPointFormat.divisionRoundTrip_ieeeDouble_finiteSystem_one,
-    wilkinsonSharpness_ieeeDouble_first_block_rounds_to_two,
-    wilkinsonSharpness_ieeeDouble_second_block_first_add_rounds_to_three,
-    wilkinsonSharpness_ieeeDouble_second_block_second_add_rounds_to_four]
-  norm_num
+  exact wilkinsonSharpness_ieeeDouble_finiteRecursiveSum_eq_pow (r := 2) (by decide)
 
 end NumStability

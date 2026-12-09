@@ -436,7 +436,7 @@ theorem matrix_nonneg_lu_growthFactorEntry_le_one_of_det_ne_zero
     ∃ hAmax : 0 < maxEntryNorm hn A,
       growthFactorEntry hn A U hAmax ≤ 1 :=
   nonneg_lu_growthFactorEntry_le_one_of_det_ne_zero
-    hn A L U (by simpa using hdetA) hNonneg
+    hn A L U (by simpa using! hdetA) hNonneg
 
 /-- native Matrix form of the M-matrix no-growth
 endpoint with the positive max-entry denominator derived from source
@@ -452,7 +452,7 @@ theorem matrix_mmatrix_lu_growthFactorEntry_le_one_of_det_ne_zero
     ∃ hAmax : 0 < maxEntryNorm hn A,
       growthFactorEntry hn A U hAmax ≤ 1 :=
   mmatrix_lu_growthFactorEntry_le_one_of_det_ne_zero
-    hn A L U (by simpa using hdetA) hM hLU hL_nn hU_nn
+    hn A L U (by simpa using! hdetA) hM hLU hL_nn hU_nn
 
 /-- native Matrix form of sign-equivalent no-growth
 with explicit sign-diagonal witnesses and nonsingular source denominator. -/
@@ -474,7 +474,7 @@ theorem matrix_sign_equiv_growthFactorEntry_le_one_of_det_ne_zero
       growthFactorEntry hn A U_A hAmax ≤ 1 :=
   sign_equiv_growthFactorEntry_le_one_of_det_ne_zero
     hn B L_B U_B D₁ D₂ hD₁ hD₂ hB_growth hLBdiag_abs
-    A (by simpa using hdetA) hA_eq L_A U_A hLA_abs hUA_abs
+    A (by simpa using! hdetA) hA_eq L_A U_A hLA_abs hUA_abs
 
 /-- native Matrix form of source-predicate
 sign-equivalent no-growth with the positive denominator derived from
@@ -493,7 +493,7 @@ theorem matrix_sign_equiv_growthFactorEntry_le_one_of_IsSignEquiv_det_ne_zero
       growthFactorEntry hn A U_A hAmax ≤ 1 :=
   sign_equiv_growthFactorEntry_le_one_of_IsSignEquiv_det_ne_zero
     hn A B L_B U_B L_A U_A hAB hB_growth hLBdiag_abs
-    (by simpa using hdetA) hLA_abs hUA_abs
+    (by simpa using! hdetA) hLA_abs hUA_abs
 
 /-- **--**: tridiagonal source data. -/
 abbrev tridiagData (n : ℕ) : Type :=
@@ -7494,7 +7494,7 @@ theorem spd_tridiag_positive_DLT_source_f_bound_of_spd_RectDoolittleRoundedStage
       (∀ i, ∑ j : Fin n, (A i j + DeltaA i j) * x_hat j = b i) :=
   spd_tridiag_positive_DLT_source_f_bound_of_RectDoolittleRoundedStageTrace_square_fl_triangular_solves_gamma_le
     fp n A L_hat U_hat d b u hu hn hT hStruct hLU_eq
-    (by simpa using isSymPosDef_det_ne_zero A hSPD)
+    (by simpa using! isSymPosDef_det_ne_zero A hSPD)
     hd_pos hDLT hU_budget_le hL_budget_le hγ_le_u
 
 /-- SPD positive-`D L^T` rounded-stage final `h(u)` bound,
@@ -7527,7 +7527,7 @@ theorem spd_tridiag_positive_DLT_source_h_bound_of_spd_RectDoolittleRoundedStage
       (∀ i, ∑ j : Fin n, (A i j + DeltaA i j) * x_hat j = b i) :=
   spd_tridiag_positive_DLT_source_h_bound_of_RectDoolittleRoundedStageTrace_square_fl_triangular_solves_gamma_le
     fp n A L_hat U_hat d b u hu hu_lt_one hn hT hStruct hLU_eq
-    (by simpa using isSymPosDef_det_ne_zero A hSPD)
+    (by simpa using! isSymPosDef_det_ne_zero A hSPD)
     hd_pos hDLT hU_budget_le hL_budget_le hγ_le_u
 
 /-- SPD positive-`D L^T` rounded-stage source
@@ -7559,7 +7559,7 @@ theorem spd_tridiag_positive_DLT_source_f_bound_of_spd_RectDoolittleRoundedStage
       (∀ i, ∑ j : Fin n, (A i j + DeltaA i j) * x_hat j = b i) :=
   spd_tridiag_positive_DLT_source_f_bound_of_RectDoolittleRoundedStageTrace_square_fl_triangular_solves_gamma
     fp n A L_hat U_hat d b hn hT hStruct hLU_eq
-    (by simpa using isSymPosDef_det_ne_zero A hSPD)
+    (by simpa using! isSymPosDef_det_ne_zero A hSPD)
     hd_pos hDLT hU_budget_le hL_budget_le
 
 /-- SPD positive-`D L^T` rounded-stage final `h(γ_n)`
@@ -7592,7 +7592,7 @@ theorem spd_tridiag_positive_DLT_source_h_bound_of_spd_RectDoolittleRoundedStage
       (∀ i, ∑ j : Fin n, (A i j + DeltaA i j) * x_hat j = b i) :=
   spd_tridiag_positive_DLT_source_h_bound_of_RectDoolittleRoundedStageTrace_square_fl_triangular_solves_gamma
     fp n A L_hat U_hat d b hn hγ_lt_one hT hStruct hLU_eq
-    (by simpa using isSymPosDef_det_ne_zero A hSPD)
+    (by simpa using! isSymPosDef_det_ne_zero A hSPD)
     hd_pos hDLT hU_budget_le hL_budget_le
 
 /-- nonnegative-LU rounded-stage source `f(u)` bound.
@@ -11100,7 +11100,7 @@ theorem spd_tridiag_positive_DLT_source_f_bound_of_spd_rectRoundedLoop_square_fl
       (∀ i, ∑ j : Fin n, (A i j + DeltaA i j) * x_hat j = b i) :=
   spd_tridiag_positive_DLT_source_f_bound_of_rectRoundedLoop_square_fl_triangular_solves_gamma_le
     fp n A d b u hu hn hStruct hLU_eq
-    (by simpa using isSymPosDef_det_ne_zero A hSPD)
+    (by simpa using! isSymPosDef_det_ne_zero A hSPD)
     hd_pos hDLT hU_budget_le hL_budget_le hγ_le_u
 
 /-- SPD positive-`D L^T` executable rounded-loop final
@@ -11147,7 +11147,7 @@ theorem spd_tridiag_positive_DLT_source_h_bound_of_spd_rectRoundedLoop_square_fl
       (∀ i, ∑ j : Fin n, (A i j + DeltaA i j) * x_hat j = b i) :=
   spd_tridiag_positive_DLT_source_h_bound_of_rectRoundedLoop_square_fl_triangular_solves_gamma_le
     fp n A d b u hu hu_lt_one hn hStruct hLU_eq
-    (by simpa using isSymPosDef_det_ne_zero A hSPD)
+    (by simpa using! isSymPosDef_det_ne_zero A hSPD)
     hd_pos hDLT hU_budget_le hL_budget_le hγ_le_u
 
 /-- SPD positive-`D L^T` executable rounded-loop source
@@ -11193,7 +11193,7 @@ theorem spd_tridiag_positive_DLT_source_f_bound_of_spd_rectRoundedLoop_square_fl
       (∀ i, ∑ j : Fin n, (A i j + DeltaA i j) * x_hat j = b i) :=
   spd_tridiag_positive_DLT_source_f_bound_of_rectRoundedLoop_square_fl_triangular_solves_gamma
     fp n A d b hn hStruct hLU_eq
-    (by simpa using isSymPosDef_det_ne_zero A hSPD)
+    (by simpa using! isSymPosDef_det_ne_zero A hSPD)
     hd_pos hDLT hU_budget_le hL_budget_le
 
 /-- SPD positive-`D L^T` executable rounded-loop final
@@ -11240,7 +11240,7 @@ theorem spd_tridiag_positive_DLT_source_h_bound_of_spd_rectRoundedLoop_square_fl
       (∀ i, ∑ j : Fin n, (A i j + DeltaA i j) * x_hat j = b i) :=
   spd_tridiag_positive_DLT_source_h_bound_of_rectRoundedLoop_square_fl_triangular_solves_gamma
     fp n A d b hn hγ_lt_one hStruct hLU_eq
-    (by simpa using isSymPosDef_det_ne_zero A hSPD)
+    (by simpa using! isSymPosDef_det_ne_zero A hSPD)
     hd_pos hDLT hU_budget_le hL_budget_le
 
 /-- nonnegative-LU executable rounded-loop source `f(u)`
@@ -16510,7 +16510,7 @@ theorem spd_tridiag_positive_DLT_source_f_bound_actual_triangular_solves_of_spd
       (∀ i, ∑ j : Fin n, (A i j + DeltaA i j) * x_hat j = b i) :=
   spd_tridiag_positive_DLT_source_f_bound_actual_triangular_solves
     fp n A L_hat U_hat d b u hu hn hγ_le_u hStruct hLU_eq
-    (by simpa using isSymPosDef_det_ne_zero A hSPD)
+    (by simpa using! isSymPosDef_det_ne_zero A hSPD)
     hd_pos hDLT
 
 /-- SPD positive-`D L^T` exact-recurrence package with
@@ -16583,7 +16583,7 @@ theorem spd_tridiag_positive_DLT_source_f_bound_actual_triangular_solves_of_spd_
   spd_tridiag_positive_DLT_source_f_bound_actual_triangular_solves_of_recurrence
     fp n T l_hat u_hat d b u hu hn hγ_le_u hrec
     (by
-      simpa using
+      simpa using!
         isSymPosDef_det_ne_zero (luFactorTridiag_to_matrix T) hSPD)
     hd_pos hDLT
 
@@ -16915,7 +16915,7 @@ theorem spd_tridiag_positive_DLT_source_h_bound_actual_triangular_solves_of_spd
       (∀ i, ∑ j : Fin n, (A i j + DeltaA i j) * x_hat j = b i) :=
   spd_tridiag_positive_DLT_source_h_bound_actual_triangular_solves
     fp n A L_hat U_hat d b u hu hu_lt_one hn hγ_le_u hStruct hLU_eq
-    (by simpa using isSymPosDef_det_ne_zero A hSPD)
+    (by simpa using! isSymPosDef_det_ne_zero A hSPD)
     hd_pos hDLT
 
 /-- SPD positive-`D L^T` exact-recurrence package with
@@ -16982,7 +16982,7 @@ theorem spd_tridiag_positive_DLT_source_h_bound_actual_triangular_solves_of_spd_
   spd_tridiag_positive_DLT_source_h_bound_actual_triangular_solves_of_recurrence
     fp n T l_hat u_hat d b u hu hu_lt_one hn hγ_le_u hrec
     (by
-      simpa using
+      simpa using!
         isSymPosDef_det_ne_zero (luFactorTridiag_to_matrix T) hSPD)
     hd_pos hDLT
 
@@ -17518,7 +17518,7 @@ theorem forward_error_exact_condSkeel {n : ℕ} (hn : 0 < n)
   have hsolution_cond :
       ForwardBoundEF n hn A_inv (fun i j => |A i j|) (fun _ => 0) x /
           infNormVec x ≤ condSkeel n hn A A_inv := by
-    simpa [SkeelCondAtSolutionInf] using
+    simpa [SkeelCondAtSolutionInf] using!
       SkeelCondAtSolutionInf_le_condSkeel n hn A A_inv x hx
   have hden_pos : 0 < 1 - η * condSkeel n hn A A_inv := by linarith
   have hcoef_nonneg :

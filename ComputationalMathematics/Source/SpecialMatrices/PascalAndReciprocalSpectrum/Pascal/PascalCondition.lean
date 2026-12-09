@@ -63,7 +63,7 @@ theorem abs_matrix_entry_le_opNorm2 {n : ℕ} (A : RSqMat n)
       (finiteVecNorm2_finiteBasisVec j)
   have haction := opNorm2Le_opNorm2 A e
   have hcol : Matrix.mulVec A e = fun k => A k j := by
-    simpa [finiteMatVec, matMulVec] using finiteMatVec_finiteBasisVec A j
+    simpa [finiteMatVec, matMulVec] using! finiteMatVec_finiteBasisVec A j
   change vecNorm2 (Matrix.mulVec A e) ≤ opNorm2 A * vecNorm2 e at haction
   rw [hcol, he, mul_one] at haction
   exact (abs_coord_le_vecNorm2 (fun k => A k j) i).trans haction

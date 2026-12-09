@@ -38,7 +38,7 @@ theorem fanIn7CoefficientRemainder_isBigO_unit_sq
   have hcoeff :
       (fun t => triangularGammaUnitCoefficient n (u t)) =O[l]
         (fun _ : ι => (1 : ℝ)) := by
-    simpa only [Function.comp_apply, u] using
+    simpa only [Function.comp_apply, u] using!
       (gammaUnitCoefficient_continuousAt_zero n).tendsto.isBigO_one
         ℝ |>.comp_tendsto hu
   have hg : g =O[l] u := by
@@ -50,25 +50,15 @@ theorem fanIn7CoefficientRemainder_isBigO_unit_sq
   have hg2 : (fun t => g t ^ 2) =O[l] (fun t => u t ^ 2) := by
     simpa only [pow_two] using hg.mul hg
   have hg3 : (fun t => g t ^ 3) =O[l] (fun t => u t ^ 2) := by
-    convert hg2.mul hg_one using 1
-    funext t
-    ring
+    convert hg2.mul hg_one using 1 <;> funext t <;> ring
   have hg4 : (fun t => g t ^ 4) =O[l] (fun t => u t ^ 2) := by
-    convert hg3.mul hg_one using 1
-    funext t
-    ring
+    convert hg3.mul hg_one using 1 <;> funext t <;> ring
   have hg5 : (fun t => g t ^ 5) =O[l] (fun t => u t ^ 2) := by
-    convert hg4.mul hg_one using 1
-    funext t
-    ring
+    convert hg4.mul hg_one using 1 <;> funext t <;> ring
   have hg6 : (fun t => g t ^ 6) =O[l] (fun t => u t ^ 2) := by
-    convert hg5.mul hg_one using 1
-    funext t
-    ring
+    convert hg5.mul hg_one using 1 <;> funext t <;> ring
   have hg7 : (fun t => g t ^ 7) =O[l] (fun t => u t ^ 2) := by
-    convert hg6.mul hg_one using 1
-    funext t
-    ring
+    convert hg6.mul hg_one using 1 <;> funext t <;> ring
   have hgammaRemainder :
       (fun t => (((n : ℝ) * u t) ^ 2) / (1 - (n : ℝ) * u t)) =O[l]
         (fun t => u t ^ 2) := by
@@ -87,7 +77,7 @@ theorem fanIn7CoefficientRemainder_isBigO_unit_sq
       (hg4.const_mul_left 35)).add
       (hg5.const_mul_left 21)).add
       (hg6.const_mul_left 7) |>.add hg7
-  convert hsum using 1
+  convert hsum using 1 <;> rfl
 
 /-- The five terms of the fan-in tree that are linear in one local
 perturbation.  Here `A=M₇M₆`, `B=M₅M₄`, `C=M₃M₂`, and `D=M₁`, while
@@ -205,7 +195,7 @@ theorem fl_matMul_family_isBigO_one
       Finset.sum_nonneg (fun k _ => mul_nonneg (abs_nonneg _) (abs_nonneg _))
     have herr := matMul_error_bound (fp t) n n n (A t) (B t) (hvalid t) i j
     simpa only [Real.norm_eq_abs, one_mul, abs_of_nonneg hγ,
-      abs_of_nonneg hE0, abs_mul, E, matMul_eq_matrix_mul] using herr
+      abs_of_nonneg hE0, abs_mul, E, matMul_eq_matrix_mul] using! herr
   have herrOne := (herrBudget.trans hbudget).trans hu_one
   have hsum := herrOne.add (hprod i j)
   convert hsum using 1
@@ -395,9 +385,9 @@ theorem fanIn7Executor_has_local_O_unit_expansion
     apply localDelta_family_isBigO_unit_of_gamma_envelope
       fp hu n hvalid Δ32 E32 hE32
     · intro t i j
-      exact add_nonneg
-        (Finset.sum_nonneg (fun k _ => mul_nonneg (abs_nonneg _) (abs_nonneg _)))
-        (abs_nonneg (C32 t i j))
+      have hsum : 0 ≤ ∑ k : Fin n, |M3 i k| * |M2 k j| :=
+        Finset.sum_nonneg (fun k _ => mul_nonneg (abs_nonneg _) (abs_nonneg _))
+      exact add_nonneg hsum (abs_nonneg (C32 t i j))
     · intro t i j
       calc
         |Δ32 t i j| ≤

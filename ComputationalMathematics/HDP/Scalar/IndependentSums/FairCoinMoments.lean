@@ -76,7 +76,7 @@ theorem fairBernoulliSum_mean_variance
     exact hXindep.indepFun hij
   constructor
   · change (∫ ω, ∑ i, X i ω ∂μ) = _
-    rw [integral_finset_sum]
+    rw [integral_finsetSum]
     · simp_rw [hXmean]
       simp [div_eq_mul_inv]
     · intro i _

@@ -34,7 +34,7 @@ theorem firstOrderTaylorError_le_of_lipschitzDeriv
       convert (hasDerivAt_const y (f center)).add
         ((hasDerivAt_const y (f' center)).mul
           ((hasDerivAt_id y).sub (hasDerivAt_const y center))) using 1
-      all_goals simp
+      all_goals first | rfl | simp
     exact (hf y).sub hlin
   have hec : e center = 0 := by simp [e]
   rcases le_total center x with hcx | hxc
@@ -98,6 +98,6 @@ theorem vectorFirstOrderTaylorError_le_of_lipschitzDeriv
   have h := firstOrderTaylorError_le_of_lipschitzDeriv
     (fun y => f y p) (fun y => f' y p) K center x hK hpDeriv hpLip
   simpa only [Pi.sub_apply, Pi.add_apply, Pi.smul_apply, smul_eq_mul,
-    mul_comm (x - center) (f' center p)] using h
+    mul_comm (x - center) (f' center p)] using! h
 
 end NumStability

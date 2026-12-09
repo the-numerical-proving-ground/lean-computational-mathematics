@@ -3824,7 +3824,7 @@ theorem sylvester_schur_transform_identity (m n : Nat)
       rectMatMul U (rectMatMul (sylvesterOpRect m n R S Y) (matTranspose V)) =
         fun i j => rectMatMul U (rectMatMul (rectMatMul R Y) (matTranspose V)) i j -
           rectMatMul U (rectMatMul (rectMatMul Y S) (matTranspose V)) i j := by
-    simpa [sylvesterOpRect, matMulRect_eq_rectMatMul] using
+    simpa [sylvesterOpRect, matMulRect_eq_rectMatMul] using!
       (rectMatMul_left_right_sub U (rectMatMul R Y) (rectMatMul Y S) (matTranspose V))
   unfold sylvesterOpRect
   simp only [matMulRect_eq_rectMatMul]
@@ -3962,11 +3962,11 @@ theorem frobNormRect_sylvesterResidualRect_schur_transform (m n : Nat)
   calc
     frobNormRect (rectMatMul U (rectMatMul Rs (matTranspose V))) =
         frobNormRect (rectMatMul Rs (matTranspose V)) := by
-          simpa [Rs, matMulRectLeft] using
+          simpa [Rs, matMulRectLeft] using!
             frobNormRect_orthogonal_left U
               (rectMatMul Rs (matTranspose V)) hU
     _ = frobNormRect Rs := by
-          simpa [Rs, matMulRectRight] using
+          simpa [Rs, matMulRectRight] using!
             frobNormRect_orthogonal_right Rs (matTranspose V) hV.transpose
 
 /-- source-alias
@@ -4065,11 +4065,11 @@ theorem sylvesterComputedResidualBudget_of_schur_frobenius_error_model
       calc
         frobNormRect dR =
             frobNormRect (rectMatMul dRs (matTranspose V)) := by
-            simpa [dR, matMulRectLeft] using
+            simpa [dR, matMulRectLeft] using!
               frobNormRect_orthogonal_left U
                 (rectMatMul dRs (matTranspose V)) hU
         _ = frobNormRect dRs := by
-            simpa [matMulRectRight] using
+            simpa [matMulRectRight] using!
               frobNormRect_orthogonal_right dRs (matTranspose V) hV.transpose
     have hnorm : frobNorm dR = frobNorm dRs := by
       rw [← frobNormRect_eq_frobNormFn dR, hrect,
@@ -4628,7 +4628,7 @@ theorem sylvesterVecCoeff_schurDiagonal_mulVec_eq_zero_iff (m n : Nat)
     intro h
     have hsol : IsSylvesterSolutionRect m n A B (0 : RMatFn m n) X :=
       (sylvester_vec_system_iff_solution m n A B (0 : RMatFn m n) X).mp
-        (by simpa using h)
+        (by simpa using! h)
     have hX :
         X = sylvesterSchurDiagonalSolution m n U V a b (0 : RMatFn m n) :=
       sylvesterSchurDiagonalSolution_unique m n U A V B a b
@@ -5823,7 +5823,7 @@ private theorem sylvesterVecCoeff_det_ne_zero_of_sepLowerBound (n : Nat)
           simpa [hvecX] using hxzero
         have hsyl : IsSylvesterSolutionRect n n A B (0 : RMatFn n n) X :=
           (sylvester_vec_system_iff_solution n n A B (0 : RMatFn n n) X).mp
-            (by simpa using hxzero')
+            (by simpa using! hxzero')
         ext i j
         have hrect := hsyl i j
         simpa [sylvesterOpRect_square_eq_sylvesterOp n A B X] using hrect

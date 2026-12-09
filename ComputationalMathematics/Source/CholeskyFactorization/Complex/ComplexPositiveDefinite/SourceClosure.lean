@@ -2,10 +2,10 @@ import Mathlib.Algebra.BigOperators.Field
 import Mathlib.Algebra.BigOperators.Group.Finset.Basic
 import Mathlib.Algebra.Order.BigOperators.Group.Finset
 import Mathlib.Analysis.SpecialFunctions.Pow.Real
-import Mathlib.Data.Complex.Basic
-import Mathlib.Data.Complex.BigOperators
-import Mathlib.Data.Real.Basic
-import Mathlib.Data.Real.Sqrt
+import Mathlib.Basic.Complex.Basic
+import Mathlib.Basic.Complex.BigOperators
+import Mathlib.Basic.Real.Basic
+import Mathlib.Analysis.Real.Sqrt
 import Mathlib.LinearAlgebra.Matrix.Block
 import Mathlib.LinearAlgebra.Matrix.NonsingularInverse
 import Mathlib.LinearAlgebra.Matrix.Rank
@@ -252,12 +252,12 @@ theorem complexLU_exists_of_leadingPrincipalBlock_det_ne_zero :
             simpa [Ak, Fin.castLE] using hpivot
           have hdetAk :
               Matrix.det (Matrix.of Ak : Matrix (Fin (k + 1)) (Fin (k + 1)) ℂ) ≠ 0 := by
-            simpa [Ak] using hlead (k + 1) hk1
+            simpa [Ak] using! hlead (k + 1) hk1
           have hdetSchur :=
             complexFirstSchurComplement_det_ne_zero
               Ak hpivotAk hdetAk
           simpa [S, Ak, complexFirstSchurComplement,
-            Fin.castLE] using hdetSchur
+            Fin.castLE] using! hdetSchur
       obtain ⟨L₁, U₁, hLU₁⟩ := ih S hSlead
       exact
         ⟨complexLUFirstStepL A L₁,

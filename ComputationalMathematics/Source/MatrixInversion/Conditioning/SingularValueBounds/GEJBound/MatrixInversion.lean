@@ -1,7 +1,7 @@
 import Mathlib.Algebra.BigOperators.Group.Finset.Basic
 import Mathlib.Algebra.BigOperators.Ring.Finset
 import Mathlib.Algebra.Order.BigOperators.Group.Finset
-import Mathlib.Data.Real.Basic
+import Mathlib.Basic.Real.Basic
 import Mathlib.LinearAlgebra.Matrix.Orthogonal
 import Mathlib.Tactic.FieldSimp
 import Mathlib.Tactic.Linarith
@@ -260,7 +260,7 @@ theorem lowerNorm_eq_complex_last_singularValue
       have hAx_sq : vecNorm2 (matMulVec (k + 1) A x) ^ 2 =
           sigma ^ 2 * vecNorm2 x ^ 2 := by
         rw [vecNorm2_sq, vecNorm2_sq]
-        simpa [sigma, matMulVec, rectMatMulVec] using hx_eq
+        simpa [sigma, matMulVec, rectMatMulVec] using! hx_eq
       have hAy_eq : matMulVec (k + 1) A y =
           fun i => (vecNorm2 x)⁻¹ * matMulVec (k + 1) A x i := by
         simpa [y] using matMulVec_const_mul_right (k + 1) A (vecNorm2 x)⁻¹ x
@@ -289,7 +289,7 @@ theorem lowerNorm_eq_complex_last_singularValue
     have hsigma_le : sigma ≤ vecNorm2 (matMulVec (k + 1) A y) := by
       simpa [sigma, realVecToEuclidean_norm,
         realRectToCMatrix_euclideanLin_realVecToEuclidean_norm, hy_unit,
-        matMulVec, rectMatMulVec] using hlower
+        matMulVec, rectMatMulVec] using! hlower
     rwa [← hy_eq] at hsigma_le
 
 /-- support:
@@ -352,10 +352,10 @@ theorem complexGramLin_det_eq_prod_gramEigenvalues
     rw [map_smul, OrthonormalBasis.repr_self]
     by_cases hji : j = i
     · subst i
-      rw [WithLp.ofLp_smul, Pi.smul_apply, EuclideanSpace.single_apply]
+      rw [WithLp.ofLp_smul, Pi.smul_apply, PiLp.single_apply]
       simp
     · have hij : i ≠ j := fun h => hji h.symm
-      rw [WithLp.ofLp_smul, Pi.smul_apply, EuclideanSpace.single_apply]
+      rw [WithLp.ofLp_smul, Pi.smul_apply, PiLp.single_apply]
       simp [Matrix.diagonal, hij]
   rw [← LinearMap.det_toMatrix b (complexMatrixGramLin A), hmat,
     Matrix.det_diagonal]
@@ -449,7 +449,7 @@ theorem abs_det_pos_of_isRightInverse
   have hmat :
       AM * AinvM = 1 := by
     ext i j
-    simpa [AM, AinvM, Matrix.mul_apply] using hRight i j
+    simpa [AM, AinvM, Matrix.mul_apply] using! hRight i j
   have hdet_prod : Matrix.det AM * Matrix.det AinvM = 1 := by
     calc
       Matrix.det AM * Matrix.det AinvM = Matrix.det (AM * AinvM) := by

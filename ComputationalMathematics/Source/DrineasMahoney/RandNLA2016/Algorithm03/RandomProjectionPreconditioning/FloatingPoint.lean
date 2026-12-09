@@ -1,4 +1,4 @@
-import Mathlib.Data.Real.Sqrt
+import Mathlib.Analysis.Real.Sqrt
 import Mathlib.Tactic.FieldSimp
 import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.Ring
@@ -4695,7 +4695,7 @@ theorem countSketchUniformRowTraceProbability_eventProb_sparseComputedPreconditi
   have hVentry : ∀ i j, |Vhat i j - V i j| ≤ E i j := by
     intro i j
     simpa [V, Vhat, E, countSketchSparseComputedPreconditionedBasis]
-      using
+      using!
         fl_countSketchSparseApply_entry_error_bound
           fp hash sign U hb i j
   have hFp :
@@ -4801,7 +4801,7 @@ theorem countSketchUniformRowTraceProbability_eventProb_sparseComputedPreconditi
   have hVentry : ∀ i j, |Vhat i j - V i j| ≤ E i j := by
     intro i j
     simpa [V, Vhat, E, countSketchSparseComputedPreconditionedBasis]
-      using
+      using!
         fl_countSketchSparseApply_entry_error_bound
           fp hash sign U hb i j
   have hFp :

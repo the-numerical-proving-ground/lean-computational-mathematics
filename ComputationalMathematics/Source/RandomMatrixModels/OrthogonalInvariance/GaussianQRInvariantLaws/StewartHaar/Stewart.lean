@@ -71,7 +71,7 @@ theorem rectangularDiagonal_gram_apply {m n : ℕ}
     randsvdSingularValueSq]
   by_cases hij : i = j
   · subst j
-    simp only [if_pos]
+    simp only [ite_eq_left]
     by_cases hi : i.val < m
     · let ii : Fin m := ⟨i.val, hi⟩
       have hidx : ∀ x : Fin m, x.val = i.val ↔ x = ii := by
@@ -82,10 +82,10 @@ theorem rectangularDiagonal_gram_apply {m n : ℕ}
     · have hnone : ∀ x : Fin m, x.val ≠ i.val := by
         intro x hx
         omega
-      simp_rw [if_neg (hnone _)]
+      simp_rw [ite_eq_right (hnone _)]
       simp [hi]
   · have hval : i.val ≠ j.val := fun h => hij (Fin.ext h)
-    rw [if_neg hij]
+    rw [ite_eq_right hij]
     apply Finset.sum_eq_zero
     intro x _
     by_cases hxi : x.val = i.val
@@ -93,11 +93,11 @@ theorem rectangularDiagonal_gram_apply {m n : ℕ}
       change
         (if x.val = i.val then sigma x.val else 0) *
             (if x.val = j.val then sigma x.val else 0) = 0
-      rw [if_pos hxi, if_neg hxj, mul_zero]
+      rw [ite_eq_left hxi, ite_eq_right hxj, mul_zero]
     · change
         (if x.val = i.val then sigma x.val else 0) *
             (if x.val = j.val then sigma x.val else 0) = 0
-      rw [if_neg hxi, zero_mul]
+      rw [ite_eq_right hxi, zero_mul]
 
 /-- The columns of the right orthogonal factor are actual Gram eigenvectors
 with the scheduled squared singular values. -/

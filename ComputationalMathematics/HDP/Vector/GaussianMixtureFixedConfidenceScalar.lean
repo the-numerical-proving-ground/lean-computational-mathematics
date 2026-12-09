@@ -22,7 +22,6 @@ theorem three_exp_neg_nine_mul_dim_lt_one_percent (n : ℕ) (hn : 0 < n) :
   have hmul : Real.exp (-9) * Real.exp 9 = 1 := by
     rw [← Real.exp_add]
     norm_num
-    rfl
   have hbase : 3 * Real.exp (-9) < (1 : ℝ) / 100 := by
     have hdiff : 0 < (Real.exp 9 - 300) * Real.exp (-9) :=
       mul_pos (sub_pos.mpr hbig) hpos

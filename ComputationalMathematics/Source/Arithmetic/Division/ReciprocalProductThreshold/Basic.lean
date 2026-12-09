@@ -228,6 +228,7 @@ theorem reciprocalProductThreshold_sourceX_between_one_two_of_pos_lt_candidateJ 
   · exact lt_trans (reciprocalProductThreshold_sourceX_lt_candidateX_of_lt_candidateJ hj)
       reciprocalProductThreshold_candidateX_between_one_two.2
 
+set_option maxRecDepth 1200 in
 theorem reciprocalProductThreshold_sourceX_reciprocal_strict_between_of_scaled_interval
     {j k : ℕ}
     (hlo :
@@ -344,6 +345,7 @@ theorem reciprocalProductThreshold_sourceX_reciprocal_strict_between_of_quotient
     reciprocalProductThreshold_sourceX_reciprocal_strict_between_of_nat_scaled_interval
       (j := j) (k := reciprocalProductThreshold_reciprocalCellQuotient j) hlo hhi
 
+set_option maxRecDepth 1200 in
 theorem reciprocalProductThreshold_sourceX_reciprocal_left_closer_of_scaled_midpoint
     {j k : ℕ}
     (hstrict :
@@ -396,6 +398,7 @@ theorem reciprocalProductThreshold_sourceX_reciprocal_left_closer_of_scaled_midp
     nlinarith [hmidR2, hk1]
   linarith
 
+set_option maxRecDepth 1200 in
 theorem reciprocalProductThreshold_sourceX_reciprocal_right_closer_of_scaled_midpoint
     {j k : ℕ}
     (hstrict :

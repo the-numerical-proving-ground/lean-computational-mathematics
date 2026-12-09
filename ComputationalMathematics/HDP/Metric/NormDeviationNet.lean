@@ -227,9 +227,9 @@ theorem norm_deviation_le_three_mul_inv_mul_sSup_net
   have hglobal (z : EuclideanSpace ℝ (Fin n)) (hz : ‖z‖ = 1) :
       dev z ≤ dev u := humax hz
   have hLu : ‖T u‖ ≤ L := by
-    simpa [T, L] using hAbound u hu
+    exact hAbound u hu
   have hLv : ‖T v‖ = L := by
-    simpa [T, L] using hAv
+    exact hAv
   have hsq := norm_sq_deviation_le_sSup_net hn A (μ ^ 2) ε N hε0 hεhalf hN
   have hmain : dev u ≤ 3 * F * M := by
     by_cases hμ : 0 ≤ μ
@@ -244,7 +244,7 @@ theorem norm_deviation_le_three_mul_inv_mul_sSup_net
         have hxnorm : ‖Matrix.toEuclideanLin A x‖ ≤ L := by
           simpa [L] using hAbound x hxunit
         have hxdev : |‖Matrix.toEuclideanLin A x‖ - μ| ≤ M := by
-          simpa [dev, T] using hsample x hxN
+          exact hsample x hxN
         have hfac :
             |‖Matrix.toEuclideanLin A x‖ ^ 2 - μ ^ 2| =
               |‖Matrix.toEuclideanLin A x‖ - μ| *

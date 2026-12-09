@@ -1,6 +1,6 @@
 import Mathlib.Algebra.BigOperators.Group.Finset.Basic
 import Mathlib.Algebra.Order.BigOperators.Group.Finset
-import Mathlib.Data.Real.Basic
+import Mathlib.Basic.Real.Basic
 import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.Ring
 import ComputationalMathematics.Algorithms.LinearSystems.Cholesky.Factorization.Spec
@@ -188,7 +188,7 @@ theorem sne_householder_economyQ_orthonormal
     fp A hm hvalidQR
   intro i j
   simpa [SNEHouseholderEconomyQ,
-    GramSchmidtOrthonormalColumns, rectangularGram, idMatrix] using
+    GramSchmidtOrthonormalColumns, rectangularGram, idMatrix] using!
       hQ.col_orthonormal (Fin.castAdd k i) (Fin.castAdd k j)
 
 /-- The concrete QR perturbation, economy witness, and actual top factor obey
@@ -210,7 +210,7 @@ theorem sne_householder_economy_factor
   have hblock :
       SNEHouseholderRTall fp A =
         lsQRTallBlock (k := k) (SNEHouseholderRHat fp A) := by
-    simpa [SNEHouseholderRHat] using
+    simpa [SNEHouseholderRHat] using!
       lsQRTallBlock_of_upper_trapezoidal
         (SNEHouseholderRTall fp A) hupper
   ext i j
@@ -420,7 +420,7 @@ theorem sne_source_dual_action_at_perturbed_vector
       _ = frobNormRect A * vecNorm2 d := by
         rw [frobNormRect_finiteTranspose]
         rw [show frobNormRect (absMatrixRect A) = frobNormRect A by
-          simpa [absMatrixRect] using frobNormRect_abs A]
+          simpa [absMatrixRect] using! frobNormRect_abs A]
         rw [vecNorm2_abs]
   calc
     vecNorm2
@@ -710,7 +710,7 @@ theorem dh1993_signed_output_bound_separate
           _ <= (vecNorm2 (rectMatMulVec Q lead) +
                 vecNorm2 (rectTransposeMulVec F ybar)) + vecNorm2 g := by
             gcongr
-            simpa [vecNorm2_neg] using htri1
+            simpa [vecNorm2_neg] using! htri1
       _ <=
           (theta * ((m : Real) + Real.sqrt (m : Real)) *
               underdeterminedCond2With B (undetAplusOfGramNonsingInv B) *
@@ -920,7 +920,7 @@ theorem sne_householder_referenceOutput_eq_nearby_pseudoinverse
           rectMatMulVec (undetGramNonsingInv B) b by
         simpa [F, B] using hy]
     _ = rectMatMulVec (undetAplusOfGramNonsingInv B) b := by
-      simpa [undetAplusOfGramNonsingInv] using
+      simpa [undetAplusOfGramNonsingInv] using!
         (rectMatMulVec_undetAplusOfGramInv B
           (undetGramNonsingInv B) b).symm
 
@@ -942,7 +942,7 @@ theorem sne_exact_dual_eq_pseudoinverse_transpose
       rect_pseudoinverse_right_inverse_of_gram_det_ne_zero
         A hdet
   have hx : x = rectTransposeMulVec A y := by
-    simpa [x, y, Aplus, undetAplusOfGramNonsingInv] using
+    simpa [x, y, Aplus, undetAplusOfGramNonsingInv] using!
       rectMatMulVec_undetAplusOfGramInv A (undetGramNonsingInv A) b
   have hleft :=
     transpose_left_inverse_of_right_inverse
@@ -2338,7 +2338,7 @@ theorem sne_householder_reference_forward_error
       fp A b hm hvalidQR hdiag).2
   have hexpand := exact_finite_forward_expansion
     A F b xbar ybar hdet (by simpa [B, F, xbar] using hsystem)
-      (by simpa [B, F, ybar, xbar] using hrange)
+      (by simpa [B, F, ybar, xbar] using! hrange)
   have heta : 0 <= etaQR := by
     simpa [etaQR] using
       OrthogonalFactor.HouseholderQRNormwiseBackwardError.gamma_tilde_nonneg fp hvalidQR

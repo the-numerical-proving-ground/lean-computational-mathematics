@@ -11,7 +11,7 @@ independent uniformly distributed unoriented directions in the plane is
 `Real.pi / 4`. -/
 theorem plane_angle_mean :
     plane_angle_mean__contract_type := by
-  simpa [NumStability.HDP.Vector.acuteAngle] using
+  simpa [NumStability.HDP.Vector.acuteAngle] using!
     NumStability.HDP.Vector.integral_acuteAngle_planeDirectionMeasure_prod
 
 set_option linter.style.nameCheck false in
