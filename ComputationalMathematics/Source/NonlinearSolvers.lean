@@ -1,0 +1,15 @@
+import ComputationalMathematics.Source.NonlinearSolvers.Cubics.Cardano
+import ComputationalMathematics.Source.NonlinearSolvers.Cubics.Conditioning
+import ComputationalMathematics.Source.NonlinearSolvers.Cubics.PolynomialForms
+import ComputationalMathematics.Source.NonlinearSolvers.Cubics.ResidualMeasure
+import ComputationalMathematics.Source.NonlinearSolvers.Cubics.StableBranch
+import ComputationalMathematics.Source.NonlinearSolvers.EigenvalueResiduals
+import ComputationalMathematics.Source.NonlinearSolvers.FixedPointInvariance
+import ComputationalMathematics.Source.NonlinearSolvers.HalleyIteration
+import ComputationalMathematics.Source.NonlinearSolvers.Newton
+
+/-!
+# Nonlinear solvers
+
+Newton and Halley iteration, nonlinear eigenvalue residuals, and stable cubic roots.
+-/

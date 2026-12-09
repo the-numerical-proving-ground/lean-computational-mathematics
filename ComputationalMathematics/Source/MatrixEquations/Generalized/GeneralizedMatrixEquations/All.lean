@@ -1,0 +1,9 @@
+import ComputationalMathematics.Source.MatrixEquations.Generalized.GeneralizedMatrixEquations.CoupledSylvesterResidual
+import ComputationalMathematics.Source.MatrixEquations.Generalized.GeneralizedMatrixEquations.GeneralizedSylvesterResidual
+import ComputationalMathematics.Source.MatrixEquations.Generalized.GeneralizedMatrixEquations.RiccatiResidual
+
+/-!
+# Generalized Matrix Equations
+
+W05 reviewed discovery entry point.
+-/

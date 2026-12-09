@@ -1,0 +1,22 @@
+import Mathlib.Algebra.BigOperators.Fin
+import Mathlib.Tactic.FieldSimp
+import Mathlib.Tactic.FinCases
+import Mathlib.Tactic.NormNum
+import Mathlib.Tactic.Ring
+import ComputationalMathematics.Analysis.Error.Measures.ScalarDefinitions
+import ComputationalMathematics.Analysis.FloatingPointArithmetic.Format
+import ComputationalMathematics.Analysis.FloatingPointArithmetic.IeeeSpecialValueOperations.Results
+import ComputationalMathematics.Analysis.FloatingPointArithmetic.NearestRoundingError
+import ComputationalMathematics.Analysis.FloatingPointArithmetic.RoundToEvenLocalError
+import ComputationalMathematics.Analysis.FloatingPointArithmetic.Rounding
+import ComputationalMathematics.Analysis.MatrixAlgebra
+import ComputationalMathematics.Analysis.ProblemDependentStability.HessenbergDeterminant
+import ComputationalMathematics.Analysis.Rounding
+import ComputationalMathematics.FloatingPoint.Model
+import ComputationalMathematics.Source.RoundingError.Stability.ProblemDependentStability.ExactExample
+
+/-!
+
+and its Lean reproduction are held in the private archive. This import
+provides the general Hessenberg determinant results.
+-/

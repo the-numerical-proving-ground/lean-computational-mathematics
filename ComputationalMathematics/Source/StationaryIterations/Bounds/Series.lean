@@ -1,0 +1,13 @@
+import ComputationalMathematics.Source.StationaryIterations.Bounds.GeometricForwardError.GeometricSummability
+import ComputationalMathematics.Source.StationaryIterations.Bounds.JacobiError.JacobiForwardBound
+import ComputationalMathematics.Source.StationaryIterations.Bounds.PartialSumAttainment.AttainedPartialSumBound
+import ComputationalMathematics.Source.StationaryIterations.Bounds.ResidualSums.ResidualSigmaEnvelope
+import ComputationalMathematics.Source.StationaryIterations.Bounds.SORError.SORForwardBound
+import ComputationalMathematics.Source.StationaryIterations.Bounds.UniformForwardError.UniformForwardBound
+
+/-!
+# Stationary-iteration series results
+
+Import-only aggregate for the six canonical source-correspondence modules that
+formed the historical stationary-iteration series surface.
+-/

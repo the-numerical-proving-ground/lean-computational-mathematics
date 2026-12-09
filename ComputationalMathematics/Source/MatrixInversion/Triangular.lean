@@ -1,0 +1,10 @@
+import ComputationalMathematics.Source.MatrixInversion.Triangular.TriangularInversion
+import ComputationalMathematics.Source.MatrixInversion.Triangular.TriangularInversion.Method1B.BlockResidual.WholeMatrixBounds
+import ComputationalMathematics.Source.MatrixInversion.Triangular.TriangularInversion.Method2C.BlockResidual.LeftResidualBounds
+import ComputationalMathematics.Source.MatrixInversion.Triangular.TriangularInversion.Method2C.WholeMatrixResidual.LeftResidualBounds
+
+/-!
+# ComputationalMathematics.Source.MatrixInversion.Triangular
+
+Declaration-free W08 discovery aggregate.
+-/

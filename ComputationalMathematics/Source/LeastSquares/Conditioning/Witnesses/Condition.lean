@@ -1,0 +1,17 @@
+import ComputationalMathematics.Algorithms.LinearSystems.Underdetermined.MinimumNorm.Solvers.UnderdeterminedSpec
+import ComputationalMathematics.Algorithms.LinearSystems.Underdetermined.MinimumNorm.Specifications.UnderdeterminedSpec
+import ComputationalMathematics.Source.LeastSquares.Underdetermined.Pseudoinverse.UnderdeterminedSpec
+import ComputationalMathematics.Source.LeastSquares.Underdetermined.SeminormalForm.UnderdeterminedSpec
+import ComputationalMathematics.Source.LeastSquares.Underdetermined.BackwardError.Symmetrization.UnderdeterminedSpec
+import ComputationalMathematics.Source.LeastSquares.Underdetermined.ComponentwiseSensitivity.ComponentwisePerturbation.UnderdeterminedSpec
+import ComputationalMathematics.Source.LinearSystemConditioning.Perturbation.LinearizedComponentwiseSensitivity
+import ComputationalMathematics.Analysis.MatrixAlgebra
+import ComputationalMathematics.Analysis.SingularValues.Basic
+import ComputationalMathematics.Analysis.SingularValues.Realification
+import ComputationalMathematics.Source.LeastSquares.Pseudoinverse.SolutionCharacterization
+
+/-! # Least-squares condition analysis compatibility import
+
+This historical path re-exports the general analysis. The exact
+worked illustration from, was removed.
+-/

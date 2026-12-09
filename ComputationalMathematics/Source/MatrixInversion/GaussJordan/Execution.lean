@@ -1,0 +1,10 @@
+import ComputationalMathematics.Source.MatrixInversion.GaussJordan.Execution.GaussJordanSourceClosure
+import ComputationalMathematics.Source.MatrixInversion.GaussJordan.Execution.GJEActualDoolittleAdapter
+import ComputationalMathematics.Source.MatrixInversion.GaussJordan.Execution.GJEFinalDivisionClosure
+import ComputationalMathematics.Source.MatrixInversion.GaussJordan.Execution.GJEOperationalBridge
+
+/-!
+# ComputationalMathematics.Source.MatrixInversion.GaussJordan.Execution
+
+Declaration-free W08 discovery aggregate.
+-/

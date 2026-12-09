@@ -1,0 +1,45 @@
+/.lake
+/.venv/
+.DS_Store
+__pycache__/
+/.agents/
+/.codex/
+
+# Local auto-formalization workspace. Do not commit or push.
+/chapter_splitting/
+/benchmark/
+/benchmark-results/
+/scratch/
+/tmp/
+/worktrees/
+/docs/chapter13/
+/scripts/*
+!/scripts/nolints.json
+*.aux
+*.log
+*.out
+/docs/benchmarking/higham_exercise_candidates.pdf
+thesis/
+references/
+References/
+
+# Session working artifacts. Evidence is what a gate binds, not the working
+# tree that produced it: raw command dumps, agent transcripts, rerun histories
+# and rendered source pages are not committed. Enforced by
+# tools/architecture/check_layout.py.
+gates/**/faithfulness/orchestration/
+audits/**/faithfulness/orchestration/
+gates/**/faithfulness/history/
+audits/**/faithfulness/history/
+*.bin
+*.pstats
+
+# Formalization working state. The campaign's gates, issue ledgers and audit
+# evidence are local runtime files: the workflow reads and writes them in the
+# checkout, and they are never committed to main or to a work lane.
+/gates/
+/ledgers/
+/audits/
+/.faithfulness-audit/
+/.faithfulness-audit-v2/
+/.formalization/

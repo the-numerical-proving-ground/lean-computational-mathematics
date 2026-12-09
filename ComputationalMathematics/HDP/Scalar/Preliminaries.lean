@@ -1,0 +1,29 @@
+import ComputationalMathematics.HDP.Scalar.Preliminaries.Basic
+import ComputationalMathematics.Source.Probability.Inequalities.ChebyshevInequality.Contract.Theorem
+import ComputationalMathematics.Source.Probability.Laws.DistributionDetermined.Contract
+import ComputationalMathematics.Source.Probability.MomentNorms.ConvexFunction.Contract
+import ComputationalMathematics.Source.Probability.MomentNorms.HolderInequality.Contract
+import ComputationalMathematics.Source.Probability.MomentNorms.JensenInequality.Contract.Theorem
+import ComputationalMathematics.Source.Probability.MomentNorms.LpBanachSpace.Contract
+import ComputationalMathematics.Source.Probability.MomentNorms.LpNormedSpace.Contract
+import ComputationalMathematics.Source.Probability.MomentNorms.LpNormMonotonicity.Contract
+import ComputationalMathematics.Source.Probability.MomentNorms.LpQuasinorm.Contract
+import ComputationalMathematics.Source.Probability.MomentNorms.MinkowskiInequality.Contract
+import ComputationalMathematics.Source.Probability.Moments.AbsoluteMomentTailIntegral.Contract
+import ComputationalMathematics.Source.Probability.Moments.CentralMomentTailBound.Contract
+import ComputationalMathematics.Source.Probability.Moments.CovarianceBound.Contract
+import ComputationalMathematics.Source.Probability.Moments.Indicator.Contract
+import ComputationalMathematics.Source.Probability.Moments.LayerCakePointwise.Contract
+import ComputationalMathematics.Source.Probability.Moments.MomentGeneratingFunction.Contract
+import ComputationalMathematics.Source.Probability.Moments.Moments.Contract
+import ComputationalMathematics.Source.Probability.Moments.NonnegativeLayerCake.Contract.Theorem
+import ComputationalMathematics.Source.Probability.Moments.SignedLayerCake.Contract.Theorem
+import ComputationalMathematics.Source.Probability.Sums.MarkovInequality.Decomposition.Contract
+
+/-!
+# Public preliminary probability interfaces
+
+This import-only facade preserves the historical scalar import surface. Its
+semantic definitions and proofs are owned by `Basic`; the imported
+contract leaves own the aliases and their source specifications.
+-/

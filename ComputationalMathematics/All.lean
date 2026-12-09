@@ -1,0 +1,20 @@
+import ComputationalMathematics.Algorithms
+import ComputationalMathematics.Analysis
+import ComputationalMathematics.FloatingPoint
+import ComputationalMathematics.HDP
+import ComputationalMathematics.Optimization.Convex.Basic
+import ComputationalMathematics.Optimization.Convex.Euclidean
+import ComputationalMathematics.Optimization.Discrete.Basic
+import ComputationalMathematics.Optimization.Discrete.Convexity
+import ComputationalMathematics.Optimization.Discrete.Domain
+import ComputationalMathematics.Optimization.Modeling.Basic
+import ComputationalMathematics.Optimization.Modeling.Domains
+import ComputationalMathematics.Optimization.Modeling.VolumeDiscount
+import ComputationalMathematics.Source
+
+/-!
+# Complete computational mathematics library
+
+Imports the full library, including the reusable foundations and all specialized
+mathematical developments.
+-/

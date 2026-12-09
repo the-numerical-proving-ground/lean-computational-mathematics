@@ -1,0 +1,103 @@
+\documentclass[11pt]{article}
+
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb}
+\usepackage{xcolor}
+\usepackage[colorlinks=true,linkcolor=blue!60!black,urlcolor=blue!60!black]{hyperref}
+
+\title{Benchmark Tasks for Numerical Stability}
+\author{Lean Computational Mathematics Benchmarking}
+\date{}
+
+\begin{document}
+\maketitle
+
+\section{Protocol}
+
+This benchmark measures whether the library helps formalize and prove
+numerical stability results. The tasks below use project-chosen perturbation
+models, matrices, and test inputs. Fix the number system, norm, parameters, and
+interpretation of arithmetic before running either condition.
+
+\paragraph{Statement discovery.}
+Give both conditions the same task and a minimal Lean scaffold. Condition A uses
+that scaffold. Condition C can also use the Lean Computational Mathematics
+library. Compare the hypotheses and conclusions of the resulting statements
+before comparing the proofs.
+
+\paragraph{Fixed statement.}
+Use the same frozen Lean theorem statement in both conditions. Give Condition A
+only the imports and definitions needed to state it. Condition C can also use
+relevant library lemmas. Record compilation status, wall time, proof size, and
+which library lemmas were used. Record failures to state the intended result
+separately from failures to prove it.
+
+\section{Accumulation and cancellation}
+
+\subsection*{Opposite perturbations in a weighted sum}
+Let $a,b,t,e_0,e_1\in\mathbb R$ with $|e_i|\le u$ and $u\ge0$. Compare
+$s=at-bt$ with $\widehat{s}=a(t+e_0)-b(t+e_1)$. Prove an absolute error
+bound in terms of $|a|+|b|$. Give the bound for the more restrictive model
+$e_0=e_1$. Use $a=b=3$ and $t=1/8$ to show why relative error is unsuitable
+when the exact result is zero.
+
+\subsection*{A streaming checksum with a skipped update}
+Start two sums at zero. The first adds every value of a finite sequence
+$(x_i)$ exactly. The second has an additive error $e_i$ on every executed
+update and skips the update at an index $j$. Assume $|e_i|\le u_i$ for the
+executed updates. Derive a final absolute error bound that isolates the cost
+of the skip from the arithmetic errors. Use the sequence
+$3/8,-1/4,3/8,1/16$ with the second update skipped as a test case.
+
+\section{Residuals and linear systems}
+
+\subsection*{A residual bound with an inexact observation}
+Let $A$ be invertible, $x$ solve $Ax=b$, and $y$ be an approximation to $x$.
+Suppose $r$ is an observed residual with $\|r-(b-Ay)\|\le\eta$ for a
+subordinate matrix norm and its vector norm. Prove
+\[
+ \|x-y\|\le \|A^{-1}\|\bigl(\|r\|+\eta\bigr).
+\]
+Demonstrate the statement for the infinity norm with
+$A=\operatorname{diag}(1,1/4)$, $b=(1,1/2)^T$,
+$y=(1,7/4)^T$, $r=(0,1/8)^T$, and $\eta=1/16$.
+
+\subsection*{One damped residual correction}
+Given $Ax=b$, define an update $y'=y+B(b-Ay)+d$, where $B$ is a correction
+operator and $d$ is an additive update error. Derive the resulting error
+identity. With $\|I-BA\|\le q<1$ and $\|d\|\le\varepsilon$, bound the
+error after $k$ steps when those two bounds hold at every step. Test the
+first step for $A=\operatorname{diag}(2,4)$, $B=I/4$, $y=0$,
+$b=(1,-1)^T$, and $d=0$.
+
+\section{Error propagation in composite operations}
+
+\subsection*{Block scaling before matrix multiplication}
+Let $S$ be a square diagonal scaling matrix of the appropriate size. Compare
+$SAB$ with $S(A+E)(B+F)$ in a submultiplicative norm. Bound their difference
+with separate terms for $E$, $F$, and their interaction. For the concrete
+case use $S=\operatorname{diag}(1,1/2)$ and test at $E=0$ and $F=0$ as
+well as with nonzero perturbations.
+
+\subsection*{A shifted polynomial with perturbed coefficients}
+Let $p(z)=c_0+c_1(z-1/2)+c_2(z-1/2)^2$. At a fixed real input $z$,
+replace $c_i$ by $c_i+\delta_i$ with $|\delta_i|\le\rho_i$. Derive an
+absolute evaluation error bound. Specialize it to $z=3/4$ and compare
+it with the result at $z=1/2$, where the terms with $c_1$ and $c_2$ vanish.
+
+\section{Sensitivity and recovery}
+
+\subsection*{A norm estimate from two noisy coordinates}
+Let $v=(3,4)$ and suppose $\widehat v$ is real-valued with coordinate
+errors bounded by $1/8$ and $1/16$. Bound
+$|\|\widehat v\|_2-\|v\|_2|$ from those bounds. First prove the corresponding
+bound for arbitrary vectors in a real normed space, assuming a bound on
+$\|\widehat v-v\|$. Use that formulation for the concrete case.
+
+\subsection*{Integer recovery with a known offset}
+Suppose $n\in\mathbb Z$ and an observation $z$ represents $n+1/4$ with
+absolute error at most $3/16$. Prove that $n$ is the unique integer within
+$3/16$ of $z-1/4$. Check the lower endpoint for $n=-2$. Explain in the
+formal statement which inequality rules out a tie.
+
+\end{document}

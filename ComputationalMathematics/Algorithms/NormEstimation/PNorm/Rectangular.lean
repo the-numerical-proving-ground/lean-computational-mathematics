@@ -1,0 +1,13 @@
+import ComputationalMathematics.Algorithms.NormEstimation.PNorm.OneAndInfinityNorms.Rectangular
+import ComputationalMathematics.Algorithms.NormEstimation.PNorm.Rectangular.BoydInterface
+import ComputationalMathematics.Algorithms.NormEstimation.PNorm.Rectangular.PNormGeneral
+import ComputationalMathematics.Algorithms.NormEstimation.PNorm.Rectangular.PNormRectangular
+import ComputationalMathematics.Algorithms.NormEstimation.PNorm.Rectangular.RectangularTermination
+import ComputationalMathematics.Source.ConditionEstimation.PowerMethods.Iteration.PNormPowerMethod.PNormRectangular
+import ComputationalMathematics.Source.ConditionEstimation.PowerMethods.Monotonicity.PNormPowerMethod.PNormRectangular
+
+/-!
+# Rectangular p-norm estimation
+
+Semantic entry point for rectangular p-norm estimation and its source results.
+-/

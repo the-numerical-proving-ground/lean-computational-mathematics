@@ -1,0 +1,30 @@
+import ComputationalMathematics.Algorithms.Summation.Compensated.Alternative
+import ComputationalMathematics.Algorithms.Summation.Compensated.CorrectionFormula
+import ComputationalMathematics.Algorithms.Summation.Compensated.FastTwoSum
+import ComputationalMathematics.Algorithms.Summation.Compensated.FiniteFormat
+import ComputationalMathematics.Algorithms.Summation.Compensated.Kahan
+import ComputationalMathematics.Algorithms.Summation.Compensated.Neumaier.All
+import ComputationalMathematics.Algorithms.Summation.Compensated.NoGuard
+import ComputationalMathematics.Algorithms.Summation.Compensated.Priest.All
+import ComputationalMathematics.Source.RoundingError.Summation.AlternativeCompensation
+import ComputationalMathematics.Source.RoundingError.Summation.CompensatedForwardError.Correction
+import ComputationalMathematics.Source.RoundingError.Summation.CompensatedForwardError.ModelStrength
+import ComputationalMathematics.Source.RoundingError.Summation.CompensatedInitialization.InitializationModelLimitations
+import ComputationalMathematics.Source.RoundingError.Summation.CompensatedOperations
+import ComputationalMathematics.Source.RoundingError.Summation.CompensatedReturnedSum.FiniteRouteLimitations
+import ComputationalMathematics.Source.RoundingError.Summation.CompensatedReturnedSum.ModelStrength
+import ComputationalMathematics.Source.RoundingError.Summation.CompensatedReturnedSum.ReturnedSum
+import ComputationalMathematics.Source.RoundingError.Summation.CorrectionExactness.AbstractModelCounterexample
+import ComputationalMathematics.Source.RoundingError.Summation.CorrectionExactness.NoGuardCounterexample
+import ComputationalMathematics.Source.RoundingError.Summation.CorrectionExactness.SterbenzCounterexamples
+import ComputationalMathematics.Source.RoundingError.Summation.FiniteCompensation.FiniteFormat
+import ComputationalMathematics.Source.RoundingError.Summation.FiniteCompensation.NoGuardKahanCounterexample
+
+/-!
+# Compensated summation
+
+Declaration-free complete entry point for the reusable compensated-summation
+families and the source-correspondence declarations historically exported by
+this module. Reusable clients should import a narrow semantic family or leaf;
+the source imports here preserve the supported historical surface.
+-/

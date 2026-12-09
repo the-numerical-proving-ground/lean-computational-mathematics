@@ -1,0 +1,23 @@
+import ComputationalMathematics.Source.SpecialMatrices.CauchyAndHilbert
+import ComputationalMathematics.Source.SpecialMatrices.CauchyAndHilbert.Cauchy.Cauchy
+import ComputationalMathematics.Source.SpecialMatrices.CauchyAndHilbert.HilbertConditioning.Cauchy
+import ComputationalMathematics.Source.SpecialMatrices.CauchyAndHilbert.HilbertConditioning.HilbertCondition
+import ComputationalMathematics.Source.SpecialMatrices.Companion
+import ComputationalMathematics.Source.SpecialMatrices.Companion.Companion.Companion
+import ComputationalMathematics.Source.SpecialMatrices.Companion.Companion.CompanionSpectral
+import ComputationalMathematics.Source.SpecialMatrices.Hilbert.Determinants
+import ComputationalMathematics.Source.SpecialMatrices.PascalAndReciprocalSpectrum
+import ComputationalMathematics.Source.SpecialMatrices.PascalAndReciprocalSpectrum.Pascal.Pascal
+import ComputationalMathematics.Source.SpecialMatrices.PascalAndReciprocalSpectrum.Pascal.PascalCondition
+import ComputationalMathematics.Source.SpecialMatrices.PascalAndReciprocalSpectrum.Pascal.PascalOscillation
+import ComputationalMathematics.Source.SpecialMatrices.PascalAndReciprocalSpectrum.Pascal.PascalSpectral
+import ComputationalMathematics.Source.SpecialMatrices.PascalAndReciprocalSpectrum.ReciprocalSpectrumSPD.ReciprocalSPD
+import ComputationalMathematics.Source.SpecialMatrices.Toeplitz
+import ComputationalMathematics.Source.SpecialMatrices.Toeplitz.TridiagonalToeplitz.ToeplitzCondition
+import ComputationalMathematics.Source.SpecialMatrices.Toeplitz.TridiagonalToeplitz.ToeplitzGeneral
+
+/-!
+# Special matrices
+
+Explicit formulas and conditioning results for Cauchy, Hilbert, Pascal, Toeplitz, and companion matrices.
+-/

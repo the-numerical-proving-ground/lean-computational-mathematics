@@ -1,0 +1,12 @@
+import ComputationalMathematics.Source.SpecialMatrices.Toeplitz.TridiagonalToeplitz.CharacteristicPolynomial
+import ComputationalMathematics.Source.SpecialMatrices.Toeplitz.TridiagonalToeplitz.SecondDifferenceCondition
+import ComputationalMathematics.Source.SpecialMatrices.Toeplitz.TridiagonalToeplitz.SineEigenpairs
+import ComputationalMathematics.Source.SpecialMatrices.Toeplitz.TridiagonalToeplitz.SineEigenvectors
+import ComputationalMathematics.Source.SpecialMatrices.Toeplitz.TridiagonalToeplitz.ToeplitzCondition
+import ComputationalMathematics.Source.SpecialMatrices.Toeplitz.TridiagonalToeplitz.ToeplitzGeneral
+
+/-!
+# Toeplitz
+
+Declaration-free aggregate for the subtree.
+-/

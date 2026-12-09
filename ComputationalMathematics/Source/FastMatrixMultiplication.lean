@@ -1,0 +1,20 @@
+import ComputationalMathematics.Source.FastMatrixMultiplication.Bilinear.Basic
+import ComputationalMathematics.Source.FastMatrixMultiplication.Bilinear.BiniLotti
+import ComputationalMathematics.Source.FastMatrixMultiplication.Bilinear.MillerWeights
+import ComputationalMathematics.Source.FastMatrixMultiplication.BlockMultiplication
+import ComputationalMathematics.Source.FastMatrixMultiplication.ClassicalError
+import ComputationalMathematics.Source.FastMatrixMultiplication.Complex.RecursiveThreeProduct
+import ComputationalMathematics.Source.FastMatrixMultiplication.Complex.ThreeProduct
+import ComputationalMathematics.Source.FastMatrixMultiplication.ErrorAnalysis.GammaAsymptotics
+import ComputationalMathematics.Source.FastMatrixMultiplication.RecursiveInversion
+import ComputationalMathematics.Source.FastMatrixMultiplication.Strassen.BackwardError
+import ComputationalMathematics.Source.FastMatrixMultiplication.Strassen.Recurrences
+import ComputationalMathematics.Source.FastMatrixMultiplication.Winograd.BackwardError
+import ComputationalMathematics.Source.FastMatrixMultiplication.Winograd.BalancedScaling
+import ComputationalMathematics.Source.FastMatrixMultiplication.Winograd.InnerProducts
+
+/-!
+# Fast matrix multiplication
+
+Bilinear multiplication, Strassen and Winograd recurrences, and rounding error.
+-/

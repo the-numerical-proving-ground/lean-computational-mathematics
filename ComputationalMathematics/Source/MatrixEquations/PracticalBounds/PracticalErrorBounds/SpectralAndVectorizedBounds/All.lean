@@ -1,0 +1,9 @@
+import ComputationalMathematics.Source.MatrixEquations.PracticalBounds.PracticalErrorBounds.SpectralAndVectorizedBounds.Minimizers
+import ComputationalMathematics.Source.MatrixEquations.PracticalBounds.PracticalErrorBounds.SpectralAndVectorizedBounds.Spectrum
+import ComputationalMathematics.Source.MatrixEquations.PracticalBounds.PracticalErrorBounds.SpectralAndVectorizedBounds.Vectorized
+
+/-!
+# Spectral And Vectorized Bounds
+
+W06 reviewed discovery entry point.
+-/

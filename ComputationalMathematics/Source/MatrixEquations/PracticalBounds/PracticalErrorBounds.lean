@@ -1,0 +1,9 @@
+import ComputationalMathematics.Source.MatrixEquations.PracticalBounds.PracticalErrorBounds.All
+import ComputationalMathematics.Source.MatrixEquations.PracticalBounds.PracticalErrorBounds.NormEstimator
+import ComputationalMathematics.Source.MatrixEquations.PracticalBounds.PracticalErrorBounds.SpectralAndVectorizedBounds
+
+/-!
+# ComputationalMathematics.Source.MatrixEquations.PracticalBounds.PracticalErrorBounds
+
+Declaration-free W06 discovery aggregate.
+-/

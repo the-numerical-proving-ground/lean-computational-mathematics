@@ -1,0 +1,19 @@
+import ComputationalMathematics.Source.StationaryIterations.Bounds.DrazinInverse.DrazinConsequences
+import ComputationalMathematics.Source.StationaryIterations.Bounds.GeometricForwardError.GeometricSummability
+import ComputationalMathematics.Source.StationaryIterations.Bounds.JacobiError.JacobiForwardBound
+import ComputationalMathematics.Source.StationaryIterations.Bounds.PartialSumAttainment.AttainedPartialSumBound
+import ComputationalMathematics.Source.StationaryIterations.Bounds.ResidualSums.DiagonalizableBounds
+import ComputationalMathematics.Source.StationaryIterations.Bounds.ResidualSums.ResidualSigmaEnvelope
+import ComputationalMathematics.Source.StationaryIterations.Bounds.RoundedIterates.RoundedExecution
+import ComputationalMathematics.Source.StationaryIterations.Bounds.Series
+import ComputationalMathematics.Source.StationaryIterations.Bounds.SingularErrorBounds.SingularBounds
+import ComputationalMathematics.Source.StationaryIterations.Bounds.SingularErrorRecurrence.SingularErrorSplit
+import ComputationalMathematics.Source.StationaryIterations.Bounds.SORError.SORForwardBound
+import ComputationalMathematics.Source.StationaryIterations.Bounds.UniformForwardError.UniformForwardBound
+
+/-!
+# Canonical residual results
+
+Declaration-free aggregate for every canonical source-correspondence leaf
+created by the R01 stationary-iteration and semiconvergence migration.
+-/

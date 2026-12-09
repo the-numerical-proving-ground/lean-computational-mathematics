@@ -1,0 +1,10 @@
+import ComputationalMathematics.Source.MatrixInversion.ErrorAnalysis.Perturbation.InverseErrorAnalysis
+import ComputationalMathematics.Source.MatrixInversion.ErrorAnalysis.Perturbation.InverseErrorAnalysis.ComposedCoefficientFamilies.RemainderAsymptotics
+import ComputationalMathematics.Source.MatrixInversion.ErrorAnalysis.Perturbation.InverseErrorAnalysis.ScaledPerturbationEndpoints.ForwardError
+import ComputationalMathematics.Source.MatrixInversion.ErrorAnalysis.Perturbation.ProductErrorNotation
+
+/-!
+# ComputationalMathematics.Source.MatrixInversion.ErrorAnalysis.Perturbation
+
+Declaration-free W08 discovery aggregate.
+-/

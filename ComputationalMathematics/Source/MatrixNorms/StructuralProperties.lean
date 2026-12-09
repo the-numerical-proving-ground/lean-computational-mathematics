@@ -1,0 +1,13 @@
+import ComputationalMathematics.Source.MatrixNorms.BlockMatrices.Antidiagonal.OperatorTwo
+import ComputationalMathematics.Source.MatrixNorms.StructuralProperties.ConditionNumberBounds
+import ComputationalMathematics.Source.MatrixNorms.StructuralProperties.EuclideanNormDifferentiability
+import ComputationalMathematics.Source.MatrixNorms.StructuralProperties.MaxNormInconsistency
+import ComputationalMathematics.Source.MatrixNorms.StructuralProperties.UnitaryInvariance
+import ComputationalMathematics.Source.MatrixNorms.VectorNorms.HolderEquality
+
+/-!
+# Historical asides surface
+
+Declaration-free canonical aggregate for the six semantic source topics
+historically published by the related development.
+-/

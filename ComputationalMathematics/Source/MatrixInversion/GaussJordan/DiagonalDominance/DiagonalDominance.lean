@@ -1,0 +1,13 @@
+import ComputationalMathematics.Source.MatrixInversion.GaussJordan.DiagonalDominance.DiagonalDominance.Basic
+import ComputationalMathematics.Source.MatrixInversion.GaussJordan.DiagonalDominance.DiagonalDominance.Closure
+import ComputationalMathematics.Source.MatrixInversion.GaussJordan.DiagonalDominance.DiagonalDominance.Concrete
+import ComputationalMathematics.Source.MatrixInversion.GaussJordan.DiagonalDominance.DiagonalDominance.FinalDivisionFamilyClosure
+import ComputationalMathematics.Source.MatrixInversion.GaussJordan.DiagonalDominance.DiagonalDominance.SourceClosure
+import ComputationalMathematics.Source.MatrixInversion.GaussJordan.DiagonalDominance.DiagonalDominance.SourceDomainConstructor
+import ComputationalMathematics.Source.MatrixInversion.GaussJordan.DiagonalDominance.DiagonalDominance.WeakFamily
+
+/-!
+# ComputationalMathematics.Source.MatrixInversion.GaussJordan.DiagonalDominance.DiagonalDominance
+
+Declaration-free W08 discovery aggregate.
+-/

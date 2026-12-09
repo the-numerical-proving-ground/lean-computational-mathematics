@@ -1,0 +1,11 @@
+import ComputationalMathematics.Source.MatrixPowers.ExactBounds.MatrixPowerBounds.JordanBounds.LpDiagonal
+import ComputationalMathematics.Source.MatrixPowers.ExactBounds.MatrixPowerBounds.JordanBounds.LpJordan
+import ComputationalMathematics.Source.MatrixPowers.ExactBounds.MatrixPowerBounds.JordanBounds.RealDiagonal
+import ComputationalMathematics.Source.MatrixPowers.ExactBounds.MatrixPowerBounds.JordanBounds.RealJordan
+import ComputationalMathematics.Source.MatrixPowers.ExactBounds.MatrixPowerBounds.JordanBounds.SimilarityNormUpperBound
+
+/-!
+# Jordan Bounds
+
+W06 reviewed discovery entry point.
+-/

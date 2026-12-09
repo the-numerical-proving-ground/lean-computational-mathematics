@@ -1,0 +1,11 @@
+import ComputationalMathematics.Source.MatrixInversion.GaussJordan.PositiveDefinite.SPD.Closure
+import ComputationalMathematics.Source.MatrixInversion.GaussJordan.PositiveDefinite.SPD.Concrete
+import ComputationalMathematics.Source.MatrixInversion.GaussJordan.PositiveDefinite.SPD.GaussJordanSPDCorollary
+import ComputationalMathematics.Source.MatrixInversion.GaussJordan.PositiveDefinite.SPD.SourceClosure
+import ComputationalMathematics.Source.MatrixInversion.GaussJordan.PositiveDefinite.SPD.UniformInverseBridge
+
+/-!
+# ComputationalMathematics.Source.MatrixInversion.GaussJordan.PositiveDefinite.SPD
+
+Declaration-free W08 discovery aggregate.
+-/

@@ -1,0 +1,11 @@
+import ComputationalMathematics.Source.StatisticalComputation.Variance.Conditioning.SampleVarianceConditioning.All
+import ComputationalMathematics.Source.StatisticalComputation.Variance.SampleVariance.All
+import ComputationalMathematics.Source.StatisticalComputation.Variance.SampleVariance.IeeeSingleOnePassCounterexample.Results
+import ComputationalMathematics.Source.StatisticalComputation.Variance.TwoPassSampleVariance.All
+import ComputationalMathematics.Source.StatisticalComputation.Variance.TwoPassSampleVariance.RemainderBound.Theorem
+
+/-!
+# Statistical computation
+
+Conditioning and finite-arithmetic error in sample variance.
+-/

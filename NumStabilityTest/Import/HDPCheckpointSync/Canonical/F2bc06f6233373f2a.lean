@@ -1,0 +1,5 @@
+import ComputationalMathematics.Source.Probability.SubExponentialBounds.EffectiveSubExponentialEquivalence.Signature
+
+/-! Isolated HDP checkpoint import regression for `ComputationalMathematics.Source.Probability.SubExponentialBounds.EffectiveSubExponentialEquivalence.Signature`. -/
+
+#check NumStability.HDP.Contract.effective_sub_exponential_equivalence_contract_type

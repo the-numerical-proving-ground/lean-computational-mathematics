@@ -1,0 +1,11 @@
+import ComputationalMathematics.Source.MatrixInversion.GaussJordan.ForwardError.ForwardError.GaussJordanForwardStability
+import ComputationalMathematics.Source.MatrixInversion.GaussJordan.ForwardError.ForwardError.GaussJordanQConstruction
+import ComputationalMathematics.Source.MatrixInversion.GaussJordan.ForwardError.ForwardError.GJEAsymptoticFamilies
+import ComputationalMathematics.Source.MatrixInversion.GaussJordan.ForwardError.ForwardError.GJEFinalDivisionClosure
+import ComputationalMathematics.Source.MatrixInversion.GaussJordan.ForwardError.ForwardError.GJEPrintedEnvelopeClosure
+
+/-!
+# ComputationalMathematics.Source.MatrixInversion.GaussJordan.ForwardError.ForwardError
+
+Declaration-free W08 discovery aggregate.
+-/

@@ -1,0 +1,18 @@
+import ComputationalMathematics.Source.RoundingError.Summation.AdditionTrees
+import ComputationalMathematics.Source.RoundingError.Summation.AlternativeCompensation
+import ComputationalMathematics.Source.RoundingError.Summation.CompensatedOperations
+import ComputationalMathematics.Source.RoundingError.Summation.DoubleCompensation.Priest.All
+import ComputationalMathematics.Source.RoundingError.Summation.DoubleCompensation.SourceClosure.Basic
+import ComputationalMathematics.Source.RoundingError.Summation.FiniteCompensation
+import ComputationalMathematics.Source.RoundingError.Summation.OrderedPartialSums
+import ComputationalMathematics.Source.RoundingError.Summation.OrderingExamples.Basic
+import ComputationalMathematics.Source.RoundingError.Summation.Pairwise
+import ComputationalMathematics.Source.RoundingError.Summation.RecursiveErrorWeights
+import ComputationalMathematics.Source.RoundingError.Summation.WilkinsonAttainability.Basic
+import ComputationalMathematics.Source.RoundingError.Summation.WilkinsonAttainability.IeeeDoubleTrace.Results
+
+/-!
+# Summation error
+
+Error bounds for recursive, pairwise, and compensated summation.
+-/

@@ -1,0 +1,12 @@
+import ComputationalMathematics.Source.MatrixPowers.FloatingPoint.FinitePrecisionPowers.MatrixPowerConvergence.ComplexJordan
+import ComputationalMathematics.Source.MatrixPowers.FloatingPoint.FinitePrecisionPowers.MatrixPowerConvergence.PseudospectralCriterion
+import ComputationalMathematics.Source.MatrixPowers.FloatingPoint.FinitePrecisionPowers.MatrixPowerConvergence.PseudospectralPackaging
+import ComputationalMathematics.Source.MatrixPowers.FloatingPoint.FinitePrecisionPowers.MatrixPowerConvergence.RealCases
+import ComputationalMathematics.Source.MatrixPowers.FloatingPoint.FinitePrecisionPowers.MatrixPowerConvergence.RealJordan
+import ComputationalMathematics.Source.MatrixPowers.FloatingPoint.FinitePrecisionPowers.MatrixPowerConvergence.SpectralCriterion
+
+/-!
+# Matrix Power Convergence
+
+W06 reviewed discovery entry point.
+-/

@@ -1,0 +1,10 @@
+import ComputationalMathematics.Source.BlockFactorizations.ErrorAnalysis.ModelErrorComparisons.BackwardErrorBounds.Endpoints
+import ComputationalMathematics.Source.BlockFactorizations.ErrorAnalysis.ModelErrorComparisons.DiagonalDominance.Bounds
+import ComputationalMathematics.Source.BlockFactorizations.ErrorAnalysis.ModelErrorComparisons.Families
+import ComputationalMathematics.Source.BlockFactorizations.ErrorAnalysis.ModelErrorComparisons.ProductTransfers.Families
+
+/-!
+# Model Error Comparisons
+
+Complete compatibility aggregate for the canonical child modules. This module intentionally declares nothing.
+-/

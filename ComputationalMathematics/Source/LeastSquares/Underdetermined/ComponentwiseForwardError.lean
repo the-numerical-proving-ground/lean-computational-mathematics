@@ -1,0 +1,5 @@
+import ComputationalMathematics.Source.LeastSquares.Underdetermined.ComponentwiseForwardError.EquationClosure
+import ComputationalMathematics.Source.LeastSquares.Underdetermined.ComponentwiseForwardError.ProjectorNorm
+import ComputationalMathematics.Source.LeastSquares.Underdetermined.ComponentwiseForwardError.Results.Core
+
+/-! # Componentwise Forward Error-/

@@ -1,0 +1,11 @@
+import ComputationalMathematics.Source.MatrixInversion.GaussJordan.Accumulation
+import ComputationalMathematics.Source.MatrixInversion.GaussJordan.Execution
+import ComputationalMathematics.Source.MatrixInversion.GaussJordan.FinalDivisionStage.FinalizedErrorFamilies
+import ComputationalMathematics.Source.MatrixInversion.GaussJordan.Pivoting
+import ComputationalMathematics.Source.MatrixInversion.GaussJordan.SecondStage
+
+/-!
+# ComputationalMathematics.Source.MatrixInversion.GaussJordan
+
+Declaration-free W08 discovery aggregate.
+-/

@@ -1,0 +1,10 @@
+import ComputationalMathematics.Source.BlockFactorizations.ErrorAnalysis.PositiveDefiniteProduct.BackwardError.Bounds
+import ComputationalMathematics.Source.BlockFactorizations.ErrorAnalysis.PositiveDefiniteProduct.Factorization
+import ComputationalMathematics.Source.BlockFactorizations.ErrorAnalysis.PositiveDefiniteProduct.Families
+import ComputationalMathematics.Source.BlockFactorizations.ErrorAnalysis.PositiveDefiniteProduct.PartitionedComputation.Implementation1
+
+/-!
+# Positive Definite Product
+
+Complete compatibility aggregate for the canonical child modules. This module intentionally declares nothing.
+-/

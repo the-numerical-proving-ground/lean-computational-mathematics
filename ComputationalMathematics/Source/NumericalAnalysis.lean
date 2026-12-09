@@ -1,0 +1,32 @@
+import ComputationalMathematics.Source.Arithmetic
+import ComputationalMathematics.Source.BlockFactorizations
+import ComputationalMathematics.Source.CholeskyFactorization
+import ComputationalMathematics.Source.ConditionEstimation
+import ComputationalMathematics.Source.DirectSearch
+import ComputationalMathematics.Source.FastMatrixMultiplication
+import ComputationalMathematics.Source.FourierMethods
+import ComputationalMathematics.Source.IterativeRefinement
+import ComputationalMathematics.Source.LeastSquares
+import ComputationalMathematics.Source.LinearSystemConditioning
+import ComputationalMathematics.Source.LUFactorization
+import ComputationalMathematics.Source.MatrixEquations
+import ComputationalMathematics.Source.MatrixInversion
+import ComputationalMathematics.Source.MatrixNorms
+import ComputationalMathematics.Source.MatrixPowers
+import ComputationalMathematics.Source.NonlinearSolvers
+import ComputationalMathematics.Source.OrthogonalFactorizations
+import ComputationalMathematics.Source.PolynomialEvaluation
+import ComputationalMathematics.Source.RandomMatrixModels
+import ComputationalMathematics.Source.RoundingError
+import ComputationalMathematics.Source.SpecialMatrices
+import ComputationalMathematics.Source.StationaryIterations
+import ComputationalMathematics.Source.StatisticalComputation
+import ComputationalMathematics.Source.StructuredLinearSystems
+import ComputationalMathematics.Source.SymmetricFactorizations
+import ComputationalMathematics.Source.TriangularSolves
+
+/-!
+# Numerical analysis
+
+Floating-point error, matrix computations, numerical linear algebra, and nonlinear solvers.
+-/

@@ -1,0 +1,11 @@
+import ComputationalMathematics.Source.MatrixInversion.GaussJordan.DiagonalDominance.DiagonalDominance
+import ComputationalMathematics.Source.MatrixInversion.GaussJordan.DiagonalDominance.FinalizedRunFamilies.ResidualAndForwardEnvelopes
+import ComputationalMathematics.Source.MatrixInversion.GaussJordan.DiagonalDominance.PrintedTraceFamilies.ResidualAndForwardEndpoints
+import ComputationalMathematics.Source.MatrixInversion.GaussJordan.DiagonalDominance.RowDominantCertificates.CumulativeProductBounds
+import ComputationalMathematics.Source.MatrixInversion.GaussJordan.DiagonalDominance.WeakDominanceFamilies.ResidualAndForwardBounds
+
+/-!
+# ComputationalMathematics.Source.MatrixInversion.GaussJordan.DiagonalDominance
+
+Declaration-free W08 discovery aggregate.
+-/

@@ -1,0 +1,9 @@
+import ComputationalMathematics.Source.MatrixInversion.Triangular.BlockInversion.TriangularInversion.Basic
+import ComputationalMathematics.Source.MatrixInversion.Triangular.BlockInversion.TriangularInversion.Families
+import ComputationalMathematics.Source.MatrixInversion.Triangular.BlockInversion.TriangularInversion.Method2B
+
+/-!
+# ComputationalMathematics.Source.MatrixInversion.Triangular.BlockInversion.TriangularInversion
+
+Declaration-free W08 discovery aggregate.
+-/

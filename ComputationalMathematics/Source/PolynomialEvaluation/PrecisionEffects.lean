@@ -1,0 +1,11 @@
+import ComputationalMathematics.Source.PolynomialEvaluation.PrecisionEffects.ErrorSpread
+import ComputationalMathematics.Source.PolynomialEvaluation.PrecisionEffects.GridVariation
+import ComputationalMathematics.Source.PolynomialEvaluation.PrecisionEffects.HornerEvaluation
+import ComputationalMathematics.Source.PolynomialEvaluation.PrecisionEffects.SourceInterval
+import ComputationalMathematics.Source.PolynomialEvaluation.PrecisionEffects.StoredGrid
+
+/-!
+# Precision Effects
+
+Import surface for the IEEE double finite-normal range lemma.
+-/

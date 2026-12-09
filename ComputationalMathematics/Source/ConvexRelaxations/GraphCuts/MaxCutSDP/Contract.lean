@@ -1,0 +1,24 @@
+import ComputationalMathematics.Source.ConvexRelaxations.GraphCuts.MaxCutSDP.Signature
+
+/-! The unit-vector maximum-cut relaxation is equivalent to a correlation-matrix SDP. -/
+
+namespace NumStability.HDP.Contract
+
+theorem maxcut_sdp :
+    maxcut_sdp__contract_type := by
+  intro n G _
+  constructor
+  · exact fun X ↦
+      NumStability.HDP.Graph.exists_correlationMatrix_value_eq
+        (G.adjMatrix ℝ) X
+  · exact fun M hM ↦
+      NumStability.HDP.Graph.exists_unitVectorFamily_matrixValue_eq
+        (G.adjMatrix ℝ) M hM
+
+set_option linter.style.nameCheck false in
+theorem maxcut_sdp__contract :
+    maxcut_sdp__contract_type :=
+  maxcut_sdp
+
+
+end NumStability.HDP.Contract

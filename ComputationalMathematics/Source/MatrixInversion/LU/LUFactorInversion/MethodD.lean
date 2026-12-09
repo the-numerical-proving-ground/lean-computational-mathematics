@@ -1,0 +1,10 @@
+import ComputationalMathematics.Source.MatrixInversion.LU.LUFactorInversion.MethodD.MatrixInversion
+import ComputationalMathematics.Source.MatrixInversion.LU.LUFactorInversion.MethodD.MethodDLeftResidual
+import ComputationalMathematics.Source.MatrixInversion.LU.LUFactorInversion.MethodD.MethodDProductDischarge
+import ComputationalMathematics.Source.MatrixInversion.LU.LUFactorInversion.MethodD.MethodDUpperCertificate
+
+/-!
+# ComputationalMathematics.Source.MatrixInversion.LU.LUFactorInversion.MethodD
+
+Declaration-free W08 discovery aggregate.
+-/

@@ -1,0 +1,16 @@
+import ComputationalMathematics.Algorithms.PolynomialEvaluation.DerivativeEvaluation.ErrorBounds
+import ComputationalMathematics.Algorithms.PolynomialEvaluation.ElementaryErrorBounds
+import ComputationalMathematics.Algorithms.PolynomialEvaluation.MatrixNorms
+import ComputationalMathematics.Algorithms.PolynomialEvaluation.RootProduct
+import ComputationalMathematics.Source.PolynomialEvaluation.Complex.ComplexHorner.ErrorBounds.Theorems
+import ComputationalMathematics.Source.PolynomialEvaluation.Derivatives.BidiagonalDerivativeAnalysis.Results.Theorems
+import ComputationalMathematics.Source.PolynomialEvaluation.Derivatives.DerivativeError.Results.Theorems
+import ComputationalMathematics.Source.PolynomialEvaluation.Matrix.PatersonStockmeyer.Results.Theorems
+import ComputationalMathematics.Source.PolynomialEvaluation.PowerMethods.FastPolynomialEvaluation.Results.Theorems
+
+/-!
+# Polynomial evaluation algorithms
+
+Semantic aggregate for reusable polynomial-evaluation infrastructure and
+the current theorem providers represented by checkpoint C2.
+-/

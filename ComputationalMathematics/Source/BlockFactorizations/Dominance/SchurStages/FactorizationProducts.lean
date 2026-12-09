@@ -1,0 +1,11 @@
+import ComputationalMathematics.Source.BlockFactorizations.Dominance.SchurStages.FactorizationProducts.ComparisonUpdates
+import ComputationalMathematics.Source.BlockFactorizations.Dominance.SchurStages.FactorizationProducts.DeterminantBounds
+import ComputationalMathematics.Source.BlockFactorizations.Dominance.SchurStages.FactorizationProducts.InverseBounds
+import ComputationalMathematics.Source.BlockFactorizations.Dominance.SchurStages.FactorizationProducts.LocalComparisons
+import ComputationalMathematics.Source.BlockFactorizations.Dominance.SchurStages.FactorizationProducts.LowerBlockBudgets
+
+/-!
+# .FactorizationProducts
+
+Declaration-free source aggregate for the `.FactorizationProducts` family.
+-/

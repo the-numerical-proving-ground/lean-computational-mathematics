@@ -1,0 +1,11 @@
+import ComputationalMathematics.Source.MatrixInversion.Triangular.TriangularInversion.Method1
+import ComputationalMathematics.Source.MatrixInversion.Triangular.TriangularInversion.Method1B
+import ComputationalMathematics.Source.MatrixInversion.Triangular.TriangularInversion.Method2
+import ComputationalMathematics.Source.MatrixInversion.Triangular.TriangularInversion.Method2B
+import ComputationalMathematics.Source.MatrixInversion.Triangular.TriangularInversion.Method2C
+
+/-!
+# ComputationalMathematics.Source.MatrixInversion.Triangular.TriangularInversion
+
+Declaration-free W08 discovery aggregate.
+-/

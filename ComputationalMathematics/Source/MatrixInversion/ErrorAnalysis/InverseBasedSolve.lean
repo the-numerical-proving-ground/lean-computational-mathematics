@@ -1,0 +1,9 @@
+import ComputationalMathematics.Source.MatrixInversion.ErrorAnalysis.InverseBasedSolve.AsymptoticFamilies
+import ComputationalMathematics.Source.MatrixInversion.ErrorAnalysis.InverseBasedSolve.ForwardErrorEndpoint
+import ComputationalMathematics.Source.MatrixInversion.ErrorAnalysis.InverseBasedSolve.MatrixInversion
+
+/-!
+# ComputationalMathematics.Source.MatrixInversion.ErrorAnalysis.InverseBasedSolve
+
+Declaration-free W08 discovery aggregate.
+-/

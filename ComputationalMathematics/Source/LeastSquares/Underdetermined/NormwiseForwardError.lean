@@ -1,0 +1,5 @@
+import ComputationalMathematics.Source.LeastSquares.Underdetermined.NormwiseForwardError.EquationClosure
+import ComputationalMathematics.Source.LeastSquares.Underdetermined.NormwiseForwardError.ProjectorNorm
+import ComputationalMathematics.Source.LeastSquares.Underdetermined.NormwiseForwardError.Results.Core
+
+/-! # Normwise Forward Error-/

@@ -1,0 +1,42 @@
+import ComputationalMathematics.HDP.Scalar.AsymptoticComparisons
+import ComputationalMathematics.HDP.Scalar.BerryEsseen
+import ComputationalMathematics.HDP.Scalar.CentralLimit
+import ComputationalMathematics.HDP.Scalar.GaussianAtoms
+import ComputationalMathematics.HDP.Scalar.GaussianSquareTail
+import ComputationalMathematics.HDP.Scalar.GaussianTails
+import ComputationalMathematics.HDP.Scalar.IndependentSums
+import ComputationalMathematics.HDP.Scalar.LimitTheorems
+import ComputationalMathematics.HDP.Scalar.MGFLocalTaylor
+import ComputationalMathematics.HDP.Scalar.NonSubGaussian
+import ComputationalMathematics.HDP.Scalar.PoissonLimit
+import ComputationalMathematics.HDP.Scalar.PoissonNormal
+import ComputationalMathematics.HDP.Scalar.Preliminaries
+import ComputationalMathematics.HDP.Scalar.SquareDeviation
+import ComputationalMathematics.HDP.Scalar.Standardization
+import ComputationalMathematics.HDP.Scalar.SubExponential
+import ComputationalMathematics.HDP.Scalar.SubExponentialCentering
+import ComputationalMathematics.HDP.Scalar.SubExponentialCharacterization
+import ComputationalMathematics.HDP.Scalar.SubExponentialExamples
+import ComputationalMathematics.HDP.Scalar.SubExponentialOrliczComplete
+import ComputationalMathematics.HDP.Scalar.SubExponentialOrliczDefinitions
+import ComputationalMathematics.HDP.Scalar.SubExponentialOrliczNorm
+import ComputationalMathematics.HDP.Scalar.SubExponentialPowerOrlicz
+import ComputationalMathematics.HDP.Scalar.SubExponentialPropertyThreeGauge
+import ComputationalMathematics.HDP.Scalar.SubExponentialTailGauge
+import ComputationalMathematics.HDP.Scalar.SubGaussian
+import ComputationalMathematics.HDP.Scalar.SubGaussian.ZeroFiniteFamily
+import ComputationalMathematics.HDP.Scalar.SubGaussianCentering
+import ComputationalMathematics.HDP.Scalar.SubGaussianDomination
+import ComputationalMathematics.HDP.Scalar.SubGaussianMaxima
+import ComputationalMathematics.HDP.Scalar.SubGaussianMinimality
+import ComputationalMathematics.HDP.Scalar.SubGaussianMomentLowerBound
+import ComputationalMathematics.HDP.Scalar.SubGaussianToSubExponential
+
+/-!
+# Scalar high-dimensional probability
+
+Complete family entry point for the current scalar probability development,
+including preliminary probability interfaces, limit theorems, independent
+sums, and sub-Gaussian and sub-exponential results.
+
+-/

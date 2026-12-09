@@ -1,0 +1,10 @@
+import ComputationalMathematics.Source.MatrixInversion.GaussJordan.ForwardError.EliminationFamilies.CoefficientAsymptotics
+import ComputationalMathematics.Source.MatrixInversion.GaussJordan.ForwardError.ForwardError
+import ComputationalMathematics.Source.MatrixInversion.GaussJordan.ForwardError.PrintedEnvelopes.CorrectionBounds
+import ComputationalMathematics.Source.MatrixInversion.GaussJordan.ForwardError.PrintedTrace.VanishingEndpoints
+
+/-!
+# ComputationalMathematics.Source.MatrixInversion.GaussJordan.ForwardError
+
+Declaration-free W08 discovery aggregate.
+-/
