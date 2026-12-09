@@ -118,6 +118,7 @@ KNOWN_LINTERS = (
     "checkType",
     "checkUnivs",
     "defLemma",
+    "defsWithUnderscore",
     "docBlame",
     "docBlameThm",
     "dupNamespace",
@@ -138,6 +139,10 @@ LINTER_RATIONALE: dict[str, str] = {
         "Pre-existing `def` whose type is a proposition (or `theorem` whose "
         "type is data); changing the keyword is mechanical but alters "
         "reducibility, so each site must be re-elaborated with its users."
+    ),
+    "defsWithUnderscore": (
+        "Mathlib's naming linter flags a definition with an underscore. "
+        "Renaming a public definition requires migrating its callers."
     ),
     "docBlame": (
         "Pre-existing definition without a docstring; writing one requires "
