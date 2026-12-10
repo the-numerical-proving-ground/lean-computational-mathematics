@@ -6,6 +6,9 @@ import ComputationalMathematics.HDP.Convex
 import ComputationalMathematics.HDP.Graph
 import ComputationalMathematics.HDP.Kernel
 import ComputationalMathematics.HDP.Matrix.LiteralBilinearMaximum
+import ComputationalMathematics.HDP.Matrix.RealSpectral.Defs
+import ComputationalMathematics.HDP.Matrix.RealSpectral.FunctionalCalculus
+import ComputationalMathematics.HDP.Matrix.RealSpectral.GoldenThompson
 import ComputationalMathematics.HDP.Matrix.RealSVDFullBases
 import ComputationalMathematics.HDP.Matrix.RealSVDOrderedGram
 import ComputationalMathematics.HDP.Matrix.SignedEigenvalueOrdering

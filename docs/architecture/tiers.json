@@ -3,15 +3,15 @@
   "by_role": {
    "aggregate": 458,
    "internal": 5,
-   "reusable": 1377,
-   "source": 3222,
+   "reusable": 1381,
+   "source": 3226,
    "upstream": 5
   },
-  "exact_rules": 2138,
+  "exact_rules": 2139,
   "exact_rules_with_absent_file": 0,
   "prefix_rules": 28,
   "prefix_rules_deciding_nothing": 0,
-  "production_modules": 5067
+  "production_modules": 5075
  },
  "exact": {
   "ComputationalMathematics": "aggregate",
@@ -663,6 +663,7 @@
   "ComputationalMathematics.Analysis.MatrixInequalities.LiebTrace": "aggregate",
   "ComputationalMathematics.Analysis.MatrixInequalities.LiebTrace.All": "aggregate",
   "ComputationalMathematics.Analysis.MatrixInequalities.LiebTrace.Concavity": "reusable",
+  "ComputationalMathematics.Analysis.MatrixInequalities.GoldenThompson": "reusable",
   "ComputationalMathematics.Analysis.MatrixNorms": "aggregate",
   "ComputationalMathematics.Analysis.MatrixNorms.Attainment": "reusable",
   "ComputationalMathematics.Analysis.MatrixNorms.Basic": "reusable",
@@ -20607,6 +20608,27 @@
    },
    "role": "reusable",
    "rule_id": "exact:ComputationalMathematics.Analysis.MatrixInequalities.LiebTrace.Concavity"
+  },
+  {
+   "exception": null,
+   "file_present": true,
+   "introduction": {
+    "base_commit": "c64fd4545c452141c7a921c069d00e51e2cbd61c",
+    "commit": "uncommitted",
+    "date": "2026-12-10T16:20:17.799697+00:00",
+    "determined_by": "reviewed_working_tree_addition"
+   },
+   "match_kind": "exact",
+   "module": "ComputationalMathematics.Analysis.MatrixInequalities.GoldenThompson",
+   "rationale": "General-purpose matrix trace inequality built on Lieb concavity; must not depend on source contracts.",
+   "review": {
+    "evidence": "ARCHITECTURE.md",
+    "review_date": "2026-12-10T16:20:17.799697+00:00",
+    "reviewer": "Claude organization review",
+    "status": "accepted"
+   },
+   "role": "reusable",
+   "rule_id": "exact:ComputationalMathematics.Analysis.MatrixInequalities.GoldenThompson"
   },
   {
    "exception": null,

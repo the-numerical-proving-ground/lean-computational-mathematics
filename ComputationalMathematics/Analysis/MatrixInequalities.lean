@@ -1,3 +1,4 @@
+import ComputationalMathematics.Analysis.MatrixInequalities.GoldenThompson
 import ComputationalMathematics.Analysis.MatrixInequalities.LiebTrace
 
 /-!
