@@ -1,4 +1,4 @@
-import ComputationalMathematics.HDP.Scalar.SubGaussian
+import ComputationalMathematics.HDP.Scalar.SubGaussian.Basic
 
 /-!
 # Centering a sub-Gaussian random variable

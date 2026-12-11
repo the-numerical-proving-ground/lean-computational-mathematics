@@ -1,5 +1,5 @@
 import ComputationalMathematics.HDP.Scalar.LimitTheorems.Basic
-import ComputationalMathematics.HDP.Scalar.SubGaussian
+import ComputationalMathematics.HDP.Scalar.SubGaussian.Basic
 import Mathlib.MeasureTheory.Function.LpSeminorm.LpNorm
 
 /-!

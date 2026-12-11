@@ -1,4 +1,4 @@
-import ComputationalMathematics.HDP.Scalar.SubGaussian
+import ComputationalMathematics.HDP.Scalar.SubGaussian.Basic
 
 /-!
 # Absolute minimality bounds for sub-Gaussian scales

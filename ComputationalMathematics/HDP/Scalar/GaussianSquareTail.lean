@@ -1,5 +1,5 @@
 import ComputationalMathematics.HDP.Scalar.GaussianAtoms
-import ComputationalMathematics.HDP.Scalar.GaussianTails
+import ComputationalMathematics.HDP.Scalar.GaussianTails.Basic
 
 /-!
 # Tails of the square of a standard normal

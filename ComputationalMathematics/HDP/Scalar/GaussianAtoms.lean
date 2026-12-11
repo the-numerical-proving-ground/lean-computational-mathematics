@@ -1,4 +1,4 @@
-import ComputationalMathematics.HDP.Scalar.LimitTheorems
+import ComputationalMathematics.HDP.Scalar.LimitTheorems.Basic
 
 /-!
 # Gaussian atomlessness

@@ -1,12 +1,25 @@
 import ComputationalMathematics.Analysis.OperatorNorms.RealMatrix
 
 /-!
-# Submultiplicativity of the finite real matrix operator norm
+# Submultiplicativity and subadditivity of the finite real matrix operator norm
 -/
 
 noncomputable section
 
 namespace NumStability.HDP.Matrix
+
+/-- The Euclidean matrix operator norm is subadditive over finite families. -/
+theorem realMatrixOperatorNorm_sum_le {m n : ℕ} {κ : Type*} [Fintype κ]
+    (A : κ → Matrix (Fin m) (Fin n) ℝ) :
+    NumStability.realMatrixOperatorNorm (∑ i, A i) ≤
+      ∑ i, NumStability.realMatrixOperatorNorm (A i) := by
+  have hsum : NumStability.realMatrixContinuousLinearMap (∑ i, A i) =
+      ∑ i, NumStability.realMatrixContinuousLinearMap (A i) := by
+    simp only [NumStability.realMatrixContinuousLinearMap, map_sum]
+  change ‖NumStability.realMatrixContinuousLinearMap (∑ i, A i)‖ ≤
+    ∑ i, ‖NumStability.realMatrixContinuousLinearMap (A i)‖
+  rw [hsum]
+  exact norm_sum_le _ _
 
 /-- The Euclidean matrix operator norm is submultiplicative. -/
 theorem realMatrixOperatorNorm_mul_le {l m n : ℕ}

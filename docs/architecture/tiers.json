@@ -1,17 +1,17 @@
 {
  "counts": {
   "by_role": {
-   "aggregate": 458,
+   "aggregate": 459,
    "internal": 5,
-   "reusable": 1381,
-   "source": 3226,
+   "reusable": 2046,
+   "source": 3519,
    "upstream": 5
   },
-  "exact_rules": 2139,
+  "exact_rules": 2289,
   "exact_rules_with_absent_file": 0,
-  "prefix_rules": 28,
+  "prefix_rules": 29,
   "prefix_rules_deciding_nothing": 0,
-  "production_modules": 5075
+  "production_modules": 6034
  },
  "exact": {
   "ComputationalMathematics": "aggregate",
@@ -1169,9 +1169,9 @@
   "ComputationalMathematics.HDP.Scalar.BerryEsseen": "source",
   "ComputationalMathematics.HDP.Scalar.BoundedHoeffdingFromSubGaussian": "source",
   "ComputationalMathematics.HDP.Scalar.CentralLimit": "source",
-  "ComputationalMathematics.HDP.Scalar.GaussianAtoms": "source",
+  "ComputationalMathematics.HDP.Scalar.GaussianAtoms": "reusable",
   "ComputationalMathematics.HDP.Scalar.GaussianMaxima": "source",
-  "ComputationalMathematics.HDP.Scalar.GaussianSquareTail": "source",
+  "ComputationalMathematics.HDP.Scalar.GaussianSquareTail": "reusable",
   "ComputationalMathematics.HDP.Scalar.GaussianTails": "source",
   "ComputationalMathematics.HDP.Scalar.IndependentSums": "aggregate",
   "ComputationalMathematics.HDP.Scalar.IndependentSums.Bennett": "source",
@@ -1197,7 +1197,7 @@
   "ComputationalMathematics.HDP.Scalar.IndependentSums.SampleMeanChebyshev": "source",
   "ComputationalMathematics.HDP.Scalar.IndependentSums.TwoSidedTail": "source",
   "ComputationalMathematics.HDP.Scalar.IndependentSums.VerySparseDegreeLower": "source",
-  "ComputationalMathematics.HDP.Scalar.Khintchine": "source",
+  "ComputationalMathematics.HDP.Scalar.Khintchine": "reusable",
   "ComputationalMathematics.HDP.Scalar.KhintchineLowMoments": "source",
   "ComputationalMathematics.HDP.Scalar.KhintchinePositiveMoments": "source",
   "ComputationalMathematics.HDP.Scalar.LimitTheorems": "aggregate",
@@ -1217,9 +1217,9 @@
   "ComputationalMathematics.HDP.Scalar.SubExponentialPowerOrlicz": "source",
   "ComputationalMathematics.HDP.Scalar.SubExponentialPropertyThreeGauge": "source",
   "ComputationalMathematics.HDP.Scalar.SubGaussian": "source",
-  "ComputationalMathematics.HDP.Scalar.SubGaussianCentering": "source",
+  "ComputationalMathematics.HDP.Scalar.SubGaussianCentering": "reusable",
   "ComputationalMathematics.HDP.Scalar.SubGaussianMaxima": "source",
-  "ComputationalMathematics.HDP.Scalar.SubGaussianMinimality": "source",
+  "ComputationalMathematics.HDP.Scalar.SubGaussianMinimality": "reusable",
   "ComputationalMathematics.HDP.Scalar.SubGaussianToSubExponential": "source",
   "ComputationalMathematics.HDP.Tensor": "aggregate",
   "ComputationalMathematics.HDP.Vector": "aggregate",
@@ -2152,7 +2152,157 @@
   "ComputationalMathematics.Source.TriangularSolves.InverseBounds.SingleEntrySingularity.Results.Theorems": "source",
   "ComputationalMathematics.Source.TriangularSolves.ResidualBounds.TriangularSubstitution.RelativeInfinityNormBounds.Theorems": "source",
   "ComputationalMathematics.Topology.Order.Jump": "reusable",
-  "ComputationalMathematics.Topology.Order.LocallyConstantJump": "reusable"
+  "ComputationalMathematics.Topology.Order.LocallyConstantJump": "reusable",
+  "ComputationalMathematics.Analysis.CStarMatrices.Expectation.StrictPositive": "reusable",
+  "ComputationalMathematics.Analysis.Calculus.BoundedDerivativeSecants": "reusable",
+  "ComputationalMathematics.Analysis.Calculus.CumulativeIntegral": "reusable",
+  "ComputationalMathematics.Analysis.Calculus.CumulativeTransport": "reusable",
+  "ComputationalMathematics.Analysis.Calculus.FiniteCoordinateReplacement": "reusable",
+  "ComputationalMathematics.Analysis.Calculus.LipschitzCurvePrimitiveExtension": "reusable",
+  "ComputationalMathematics.Analysis.Calculus.LipschitzPositiveConvolution": "reusable",
+  "ComputationalMathematics.Analysis.Calculus.PositiveConvolutionDirectionalControl": "reusable",
+  "ComputationalMathematics.Analysis.Calculus.PositiveCurvature": "reusable",
+  "ComputationalMathematics.Analysis.Calculus.QuadraticLowerBound": "reusable",
+  "ComputationalMathematics.Analysis.Calculus.WeakDerivativePrimitives": "reusable",
+  "ComputationalMathematics.Analysis.Calculus.WeakDerivativeRepresentative": "reusable",
+  "ComputationalMathematics.Analysis.InnerProductSpace.BilinearMatrix": "reusable",
+  "ComputationalMathematics.Analysis.InnerProductSpace.ContractiveInclusionResolvent": "reusable",
+  "ComputationalMathematics.Analysis.InnerProductSpace.ContractiveResolventAffine": "reusable",
+  "ComputationalMathematics.Analysis.InnerProductSpace.CoordinateMaps": "reusable",
+  "ComputationalMathematics.Analysis.InnerProductSpace.CoordinateProjection": "reusable",
+  "ComputationalMathematics.Analysis.InnerProductSpace.DenseSymmetricGraph": "reusable",
+  "ComputationalMathematics.Analysis.InnerProductSpace.DirichletCFCEulerConvergence": "reusable",
+  "ComputationalMathematics.Analysis.InnerProductSpace.DirichletCFCFixedVector": "reusable",
+  "ComputationalMathematics.Analysis.InnerProductSpace.DirichletCFCHeat": "reusable",
+  "ComputationalMathematics.Analysis.InnerProductSpace.DirichletCFCHeatDerivative": "reusable",
+  "ComputationalMathematics.Analysis.InnerProductSpace.DirichletCFCHeatPreimage": "reusable",
+  "ComputationalMathematics.Analysis.InnerProductSpace.DirichletCFCHeatRegularization": "reusable",
+  "ComputationalMathematics.Analysis.InnerProductSpace.DirichletCFCResolvent": "reusable",
+  "ComputationalMathematics.Analysis.InnerProductSpace.DirichletEnergyCompletion": "reusable",
+  "ComputationalMathematics.Analysis.InnerProductSpace.DirichletEnergyCore": "reusable",
+  "ComputationalMathematics.Analysis.InnerProductSpace.DirichletEnergyEmbedding": "reusable",
+  "ComputationalMathematics.Analysis.InnerProductSpace.DirichletEulerUniformConvergence": "reusable",
+  "ComputationalMathematics.Analysis.InnerProductSpace.DirichletHeatInversePowers": "reusable",
+  "ComputationalMathematics.Analysis.InnerProductSpace.DirichletHeatMultiplier": "reusable",
+  "ComputationalMathematics.Analysis.InnerProductSpace.DirichletHeatMultiplierDerivative": "reusable",
+  "ComputationalMathematics.Analysis.InnerProductSpace.DirichletResolvent": "reusable",
+  "ComputationalMathematics.Analysis.InnerProductSpace.DirichletResolventMultiplier": "reusable",
+  "ComputationalMathematics.Analysis.InnerProductSpace.GramDensity": "reusable",
+  "ComputationalMathematics.Analysis.InnerProductSpace.HilbertWeakCompactness": "reusable",
+  "ComputationalMathematics.Analysis.InnerProductSpace.HilbertWeakStrongEnergyLimits": "reusable",
+  "ComputationalMathematics.Analysis.InnerProductSpace.MetricDensityDerivative": "reusable",
+  "ComputationalMathematics.Analysis.InnerProductSpace.MetricSelfAdjointTrace": "reusable",
+  "ComputationalMathematics.Analysis.InnerProductSpace.MetricSkewTrace": "reusable",
+  "ComputationalMathematics.Analysis.InnerProductSpace.PullbackInner": "reusable",
+  "ComputationalMathematics.Analysis.InnerProductSpace.RealInstanceCoherence": "reusable",
+  "ComputationalMathematics.Analysis.InnerProductSpace.RealProjectionMatrices": "reusable",
+  "ComputationalMathematics.Analysis.InnerProductSpace.RegularizedAngle": "reusable",
+  "ComputationalMathematics.Analysis.Normed.Module.RadialMap": "reusable",
+  "ComputationalMathematics.Analysis.OperatorNorms.ContinuousLinearMapMetric": "reusable",
+  "ComputationalMathematics.Analysis.OperatorNorms.CoordinateFormula": "reusable",
+  "ComputationalMathematics.Analysis.OperatorNorms.RealMatrixAction": "reusable",
+  "ComputationalMathematics.Analysis.PartialDifferentialEquations.CoordinateLocalizedMollification": "reusable",
+  "ComputationalMathematics.Analysis.PartialDifferentialEquations.CoordinateMollifiedCutoffEnergy": "reusable",
+  "ComputationalMathematics.Analysis.PartialDifferentialEquations.CoordinateMollifiedDivergence": "reusable",
+  "ComputationalMathematics.Analysis.PartialDifferentialEquations.CoordinateUniformRemainder": "reusable",
+  "ComputationalMathematics.Analysis.PartialDifferentialEquations.DivergenceMollifierCommutator": "reusable",
+  "ComputationalMathematics.Analysis.PartialDifferentialEquations.FriedrichsCommutator": "reusable",
+  "ComputationalMathematics.Analysis.PartialDifferentialEquations.FriedrichsCommutatorL2": "reusable",
+  "ComputationalMathematics.Analysis.PartialDifferentialEquations.FriedrichsCommutatorStrong": "reusable",
+  "ComputationalMathematics.Analysis.PartialDifferentialEquations.FriedrichsKernelDilation": "reusable",
+  "ComputationalMathematics.Analysis.PartialDifferentialEquations.HaarMollificationL2": "reusable",
+  "ComputationalMathematics.Analysis.PartialDifferentialEquations.HaarMollificationLocalControl": "reusable",
+  "ComputationalMathematics.Analysis.Probability.EntropyDissipationComparison": "reusable",
+  "ComputationalMathematics.Analysis.Probability.Expectation.Bochner": "reusable",
+  "ComputationalMathematics.Analysis.Probability.Expectation.Defs": "reusable",
+  "ComputationalMathematics.Analysis.Probability.Herbst": "reusable",
+  "ComputationalMathematics.Analysis.SpecialFunctions.CompactEntropyExtension": "reusable",
+  "ComputationalMathematics.Analysis.SpecialFunctions.EulerLogMonotonicity": "reusable",
+  "ComputationalMathematics.Analysis.SpecialFunctions.Gaussian.RadialProfile": "reusable",
+  "ComputationalMathematics.Analysis.SpecialFunctions.Log.Integral": "reusable",
+  "ComputationalMathematics.Analysis.SpecialFunctions.PositiveIntervalScalarExtensions": "reusable",
+  "ComputationalMathematics.Analysis.SpecialFunctions.SmoothBoundedClip": "reusable",
+  "ComputationalMathematics.Analysis.SpecialFunctions.SmoothPositivePart": "reusable",
+  "ComputationalMathematics.Analysis.Convex.Exponential": "reusable",
+  "ComputationalMathematics.Analysis.Convex.ExponentialTilt": "reusable",
+  "ComputationalMathematics.Analysis.Convex.JensenOnDomain": "reusable",
+  "ComputationalMathematics.Analysis.Convex.PrekopaLeindler.GaussianDominated": "reusable",
+  "ComputationalMathematics.Analysis.Convex.PrekopaLeindler.OneDimensional": "reusable",
+  "ComputationalMathematics.Analysis.Convex.SecondDerivative": "reusable",
+  "ComputationalMathematics.Analysis.FiniteDimensional.Basis": "reusable",
+  "ComputationalMathematics.Analysis.FiniteDimensional.BilinearOrthonormalTrace": "reusable",
+  "ComputationalMathematics.Analysis.Geometry.CompactMetricEllipsoids": "reusable",
+  "ComputationalMathematics.Analysis.Geometry.ConnectionUniqueness": "reusable",
+  "ComputationalMathematics.Analysis.Geometry.CoordinateBochnerContraction": "reusable",
+  "ComputationalMathematics.Analysis.Geometry.CoordinateCoefficientRegularity": "reusable",
+  "ComputationalMathematics.Analysis.Geometry.CoordinateConnectionTrace": "reusable",
+  "ComputationalMathematics.Analysis.Geometry.CoordinateCovariantDerivative": "reusable",
+  "ComputationalMathematics.Analysis.Geometry.CoordinateCovariantDivergence": "reusable",
+  "ComputationalMathematics.Analysis.Geometry.CoordinateCovariantHessian": "reusable",
+  "ComputationalMathematics.Analysis.Geometry.CoordinateCurvature": "reusable",
+  "ComputationalMathematics.Analysis.Geometry.CoordinateCurvatureBianchi": "reusable",
+  "ComputationalMathematics.Analysis.Geometry.CoordinateCurvaturePointValues": "reusable",
+  "ComputationalMathematics.Analysis.Geometry.CoordinateCurvatureTensoriality": "reusable",
+  "ComputationalMathematics.Analysis.Geometry.CoordinateCutoffProductEnergy": "reusable",
+  "ComputationalMathematics.Analysis.Geometry.CoordinateKoszul": "reusable",
+  "ComputationalMathematics.Analysis.Geometry.CoordinateLaplacianGreen": "reusable",
+  "ComputationalMathematics.Analysis.Geometry.CoordinateMetricBochner": "reusable",
+  "ComputationalMathematics.Analysis.Geometry.CoordinateMetricCompatibility": "reusable",
+  "ComputationalMathematics.Analysis.Geometry.CoordinateMetricDerivative": "reusable",
+  "ComputationalMathematics.Analysis.Geometry.CoordinateMetricGradient": "reusable",
+  "ComputationalMathematics.Analysis.Geometry.CoordinateMetricIntegrationByParts": "reusable",
+  "ComputationalMathematics.Analysis.Geometry.CoordinateMetricProductCalculus": "reusable",
+  "ComputationalMathematics.Analysis.Geometry.CoordinateRicciContraction": "reusable",
+  "ComputationalMathematics.Analysis.Geometry.CoordinateRicciSymmetry": "reusable",
+  "ComputationalMathematics.Analysis.Geometry.DyadicUnitInterval": "reusable",
+  "ComputationalMathematics.Analysis.Geometry.EuclideanWeightedDivergence": "reusable",
+  "ComputationalMathematics.Analysis.Geometry.FrozenGramChordIntegral": "reusable",
+  "ComputationalMathematics.Analysis.Geometry.ImmersionMetric": "reusable",
+  "ComputationalMathematics.Analysis.Geometry.IntrinsicKoszul": "reusable",
+  "ComputationalMathematics.Analysis.Geometry.MatrixQuadraticSeminorm": "reusable",
+  "ComputationalMathematics.Analysis.Geometry.MetricChainRigidity": "reusable",
+  "ComputationalMathematics.Analysis.Geometry.OpenCoordinateWeightedIBP": "reusable",
+  "ComputationalMathematics.Analysis.Geometry.SmoothConnection": "reusable",
+  "ComputationalMathematics.Analysis.Geometry.SmoothConnectionCurvature": "reusable",
+  "ComputationalMathematics.Analysis.Geometry.StereographicCoefficientDerivative": "reusable",
+  "ComputationalMathematics.Analysis.Geometry.StereographicConformalFactor": "reusable",
+  "ComputationalMathematics.Analysis.Geometry.StereographicConformalMatrix": "reusable",
+  "ComputationalMathematics.Analysis.Geometry.StereographicConformalPullback": "reusable",
+  "ComputationalMathematics.Analysis.Geometry.StereographicCoordinateCoefficient": "reusable",
+  "ComputationalMathematics.Analysis.Geometry.StereographicCoordinateCurvature": "reusable",
+  "ComputationalMathematics.Analysis.MatrixBernstein.BernsteinMGF": "reusable",
+  "ComputationalMathematics.Analysis.MatrixBernstein.BernsteinTail": "reusable",
+  "ComputationalMathematics.Analysis.MatrixBernstein.LawTransport": "reusable",
+  "ComputationalMathematics.Analysis.MatrixBernstein.LiebJensen": "reusable",
+  "ComputationalMathematics.Analysis.MatrixBernstein.LiebJensenIntegrable": "reusable",
+  "ComputationalMathematics.Analysis.MatrixBernstein.RealBernstein": "reusable",
+  "ComputationalMathematics.Analysis.MatrixExponentialSeries": "reusable",
+  "ComputationalMathematics.Analysis.ODE.SmoothArcExtension": "reusable",
+  "ComputationalMathematics.MeasureTheory.BoundedDensityComparison": "reusable",
+  "ComputationalMathematics.MeasureTheory.FiniteProductCoordinateSwap": "reusable",
+  "ComputationalMathematics.MeasureTheory.Function.BoundedL2Product": "reusable",
+  "ComputationalMathematics.MeasureTheory.Function.BoundedL2ProductFilterLimit": "reusable",
+  "ComputationalMathematics.MeasureTheory.Function.ContinuousMapCenteredExponential": "reusable",
+  "ComputationalMathematics.MeasureTheory.Function.HaarYoungL1L2": "reusable",
+  "ComputationalMathematics.MeasureTheory.Function.L2CFCRealInvariance": "reusable",
+  "ComputationalMathematics.MeasureTheory.Function.L2ComplexCoordinates": "reusable",
+  "ComputationalMathematics.MeasureTheory.Function.L2ComplexOperator": "reusable",
+  "ComputationalMathematics.MeasureTheory.Function.L2CompositionPathDerivative": "reusable",
+  "ComputationalMathematics.MeasureTheory.Function.L2CompositionSecants": "reusable",
+  "ComputationalMathematics.MeasureTheory.Function.L2IntegralTaylor": "reusable",
+  "ComputationalMathematics.MeasureTheory.Function.L2PositiveEntropyContinuity": "reusable",
+  "ComputationalMathematics.MeasureTheory.Function.LocalAEConstant": "reusable",
+  "ComputationalMathematics.MeasureTheory.Function.LpOrderIntervalClosed": "reusable",
+  "ComputationalMathematics.MeasureTheory.LocalL2Oscillation": "reusable",
+  "ComputationalMathematics.MeasureTheory.Measure.EuclideanIsoperimetry.Compact": "reusable",
+  "ComputationalMathematics.MeasureTheory.Measure.EuclideanIsoperimetry.Comparison": "reusable",
+  "ComputationalMathematics.MeasureTheory.Measure.EuclideanIsoperimetry.MinkowskiContent": "reusable",
+  "ComputationalMathematics.MeasureTheory.Measure.EuclideanIsoperimetry.Outer": "reusable",
+  "ComputationalMathematics.MeasureTheory.Measure.Lebesgue.EuclideanBall": "reusable",
+  "ComputationalMathematics.MeasureTheory.Measure.MinkowskiContent.Basic": "reusable",
+  "ComputationalMathematics.MeasureTheory.Measure.MinkowskiContent.Defs": "reusable",
+  "ComputationalMathematics.Source.MeasureConcentration": "aggregate",
+  "ComputationalMathematics.Probability.Independence.ConditionalIntegration": "reusable"
  },
  "exact_rules": [
   {
@@ -31888,24 +32038,24 @@
   },
   {
    "exception": null,
+   "extends": "prefix:ComputationalMathematics.HDP",
    "file_present": true,
    "introduction": {
-    "commit": "c4591a820467a0f665bf3cfc40dd553d67638f66",
-    "date": "2026-08-31T15:57:04-04:00",
-    "determined_by": "Historical checkpoint content adapted to the current canonical layout"
+    "base_commit": "c64fd4545c452141c7a921c069d00e51e2cbd61c",
+    "commit": "uncommitted",
+    "date": "2026-12-11T05:36:46.752207+00:00",
+    "determined_by": "reviewed_working_tree_change"
    },
    "match_kind": "exact",
    "module": "ComputationalMathematics.HDP.Scalar.GaussianAtoms",
-   "override_of": "prefix:ComputationalMathematics.HDP",
-   "override_rationale": "This module is classified source although the enclosing prefix rule ComputationalMathematics.HDP defaults to reusable.",
-   "rationale": "Checkpoint scalar development depends on the current source-tier HDP interfaces; retain that dependency boundary without declaration renaming.",
+   "rationale": "General-purpose scalar probability result; imports only reusable modules.",
    "review": {
-    "evidence": "docs/migrations/hdp-checkpoint-main-sync/c4591a820467.md",
-    "review_date": "2026-09-06T13:54:43.565054+00:00",
-    "reviewer": "Codex checkpoint synchronization under the repository owner's request",
+    "evidence": "ARCHITECTURE.md",
+    "review_date": "2026-12-11T05:36:46.752207+00:00",
+    "reviewer": "Claude organization review",
     "status": "accepted"
    },
-   "role": "source",
+   "role": "reusable",
    "rule_id": "exact:ComputationalMathematics.HDP.Scalar.GaussianAtoms"
   },
   {
@@ -31932,24 +32082,24 @@
   },
   {
    "exception": null,
+   "extends": "prefix:ComputationalMathematics.HDP",
    "file_present": true,
    "introduction": {
-    "commit": "c4591a820467a0f665bf3cfc40dd553d67638f66",
-    "date": "2026-08-31T15:57:04-04:00",
-    "determined_by": "Historical checkpoint content adapted to the current canonical layout"
+    "base_commit": "c64fd4545c452141c7a921c069d00e51e2cbd61c",
+    "commit": "uncommitted",
+    "date": "2026-12-11T05:36:46.752207+00:00",
+    "determined_by": "reviewed_working_tree_change"
    },
    "match_kind": "exact",
    "module": "ComputationalMathematics.HDP.Scalar.GaussianSquareTail",
-   "override_of": "prefix:ComputationalMathematics.HDP",
-   "override_rationale": "This module is classified source although the enclosing prefix rule ComputationalMathematics.HDP defaults to reusable.",
-   "rationale": "Checkpoint scalar development depends on the current source-tier HDP interfaces; retain that dependency boundary without declaration renaming.",
+   "rationale": "General-purpose scalar probability result; imports only reusable modules.",
    "review": {
-    "evidence": "docs/migrations/hdp-checkpoint-main-sync/c4591a820467.md",
-    "review_date": "2026-09-06T13:54:43.565054+00:00",
-    "reviewer": "Codex checkpoint synchronization under the repository owner's request",
+    "evidence": "ARCHITECTURE.md",
+    "review_date": "2026-12-11T05:36:46.752207+00:00",
+    "reviewer": "Claude organization review",
     "status": "accepted"
    },
-   "role": "source",
+   "role": "reusable",
    "rule_id": "exact:ComputationalMathematics.HDP.Scalar.GaussianSquareTail"
   },
   {
@@ -32526,24 +32676,24 @@
   },
   {
    "exception": null,
+   "extends": "prefix:ComputationalMathematics.HDP",
    "file_present": true,
    "introduction": {
-    "commit": "dbeb0e4ab1079f546c60d17a25ed80129d969cfe",
-    "date": "2026-09-10T16:04:23Z",
-    "determined_by": "The Chapter 2 lane checkpoint immediately preceding this module increment"
+    "base_commit": "c64fd4545c452141c7a921c069d00e51e2cbd61c",
+    "commit": "uncommitted",
+    "date": "2026-12-11T05:36:46.752207+00:00",
+    "determined_by": "reviewed_working_tree_change"
    },
    "match_kind": "exact",
    "module": "ComputationalMathematics.HDP.Scalar.Khintchine",
-   "override_of": "prefix:ComputationalMathematics.HDP",
-   "override_rationale": "This module is classified source although the enclosing prefix rule ComputationalMathematics.HDP defaults to reusable.",
-   "rationale": "The module packages the source-directed two-sided estimate of Exercise 2.6.5. It reuses the canonical independent-variance and sub-Gaussian-sum producers; those selected dependencies and duplicate-avoidance decisions are recorded in the Chapter 2 gate.",
+   "rationale": "General-purpose scalar probability result; imports only reusable modules.",
    "review": {
-    "evidence": "gates/ch02.json: Exercise 2.6.5 producer selection and current-tree organization scan",
-    "review_date": "2026-09-10T16:04:23Z",
-    "reviewer": "Codex organization review under the repository owner's Chapter 2 continuation request",
+    "evidence": "ARCHITECTURE.md",
+    "review_date": "2026-12-11T05:36:46.752207+00:00",
+    "reviewer": "Claude organization review",
     "status": "accepted"
    },
-   "role": "source",
+   "role": "reusable",
    "rule_id": "exact:ComputationalMathematics.HDP.Scalar.Khintchine"
   },
   {
@@ -32991,24 +33141,24 @@
   },
   {
    "exception": null,
+   "extends": "prefix:ComputationalMathematics.HDP",
    "file_present": true,
    "introduction": {
-    "commit": "c4591a820467a0f665bf3cfc40dd553d67638f66",
-    "date": "2026-08-31T15:57:04-04:00",
-    "determined_by": "Historical checkpoint content adapted to the current canonical layout"
+    "base_commit": "c64fd4545c452141c7a921c069d00e51e2cbd61c",
+    "commit": "uncommitted",
+    "date": "2026-12-11T05:36:46.752207+00:00",
+    "determined_by": "reviewed_working_tree_change"
    },
    "match_kind": "exact",
    "module": "ComputationalMathematics.HDP.Scalar.SubGaussianCentering",
-   "override_of": "prefix:ComputationalMathematics.HDP",
-   "override_rationale": "This module is classified source although the enclosing prefix rule ComputationalMathematics.HDP defaults to reusable.",
-   "rationale": "Checkpoint scalar development depends on the current source-tier HDP interfaces; retain that dependency boundary without declaration renaming.",
+   "rationale": "General-purpose scalar probability result; imports only reusable modules.",
    "review": {
-    "evidence": "docs/migrations/hdp-checkpoint-main-sync/c4591a820467.md",
-    "review_date": "2026-09-06T13:54:43.565054+00:00",
-    "reviewer": "Codex checkpoint synchronization under the repository owner's request",
+    "evidence": "ARCHITECTURE.md",
+    "review_date": "2026-12-11T05:36:46.752207+00:00",
+    "reviewer": "Claude organization review",
     "status": "accepted"
    },
-   "role": "source",
+   "role": "reusable",
    "rule_id": "exact:ComputationalMathematics.HDP.Scalar.SubGaussianCentering"
   },
   {
@@ -33035,24 +33185,24 @@
   },
   {
    "exception": null,
+   "extends": "prefix:ComputationalMathematics.HDP",
    "file_present": true,
    "introduction": {
-    "commit": "c4591a820467a0f665bf3cfc40dd553d67638f66",
-    "date": "2026-08-31T15:57:04-04:00",
-    "determined_by": "Historical checkpoint content adapted to the current canonical layout"
+    "base_commit": "c64fd4545c452141c7a921c069d00e51e2cbd61c",
+    "commit": "uncommitted",
+    "date": "2026-12-11T05:36:46.752207+00:00",
+    "determined_by": "reviewed_working_tree_change"
    },
    "match_kind": "exact",
    "module": "ComputationalMathematics.HDP.Scalar.SubGaussianMinimality",
-   "override_of": "prefix:ComputationalMathematics.HDP",
-   "override_rationale": "This module is classified source although the enclosing prefix rule ComputationalMathematics.HDP defaults to reusable.",
-   "rationale": "Checkpoint scalar development depends on the current source-tier HDP interfaces; retain that dependency boundary without declaration renaming.",
+   "rationale": "General-purpose scalar probability result; imports only reusable modules.",
    "review": {
-    "evidence": "docs/migrations/hdp-checkpoint-main-sync/c4591a820467.md",
-    "review_date": "2026-09-06T13:54:43.565054+00:00",
-    "reviewer": "Codex checkpoint synchronization under the repository owner's request",
+    "evidence": "ARCHITECTURE.md",
+    "review_date": "2026-12-11T05:36:46.752207+00:00",
+    "reviewer": "Claude organization review",
     "status": "accepted"
    },
-   "role": "source",
+   "role": "reusable",
    "rule_id": "exact:ComputationalMathematics.HDP.Scalar.SubGaussianMinimality"
   },
   {
@@ -60341,6 +60491,3158 @@
    },
    "role": "reusable",
    "rule_id": "exact:ComputationalMathematics.Topology.Order.LocallyConstantJump"
+  },
+  {
+   "exception": null,
+   "file_present": true,
+   "introduction": {
+    "base_commit": "c64fd4545c452141c7a921c069d00e51e2cbd61c",
+    "commit": "uncommitted",
+    "date": "2026-12-11T05:33:15.948413+00:00",
+    "determined_by": "reviewed_working_tree_addition"
+   },
+   "match_kind": "exact",
+   "module": "ComputationalMathematics.Analysis.CStarMatrices.Expectation.StrictPositive",
+   "rationale": "General-purpose analysis result used by the concentration and random-matrix developments; must not depend on source contracts.",
+   "review": {
+    "evidence": "ARCHITECTURE.md",
+    "review_date": "2026-12-11T05:33:15.948413+00:00",
+    "reviewer": "Claude organization review",
+    "status": "accepted"
+   },
+   "role": "reusable",
+   "rule_id": "exact:ComputationalMathematics.Analysis.CStarMatrices.Expectation.StrictPositive"
+  },
+  {
+   "exception": null,
+   "file_present": true,
+   "introduction": {
+    "base_commit": "c64fd4545c452141c7a921c069d00e51e2cbd61c",
+    "commit": "uncommitted",
+    "date": "2026-12-11T05:33:15.948413+00:00",
+    "determined_by": "reviewed_working_tree_addition"
+   },
+   "match_kind": "exact",
+   "module": "ComputationalMathematics.Analysis.Calculus.BoundedDerivativeSecants",
+   "rationale": "General-purpose analysis result used by the concentration and random-matrix developments; must not depend on source contracts.",
+   "review": {
+    "evidence": "ARCHITECTURE.md",
+    "review_date": "2026-12-11T05:33:15.948413+00:00",
+    "reviewer": "Claude organization review",
+    "status": "accepted"
+   },
+   "role": "reusable",
+   "rule_id": "exact:ComputationalMathematics.Analysis.Calculus.BoundedDerivativeSecants"
+  },
+  {
+   "exception": null,
+   "file_present": true,
+   "introduction": {
+    "base_commit": "c64fd4545c452141c7a921c069d00e51e2cbd61c",
+    "commit": "uncommitted",
+    "date": "2026-12-11T05:33:15.948413+00:00",
+    "determined_by": "reviewed_working_tree_addition"
+   },
+   "match_kind": "exact",
+   "module": "ComputationalMathematics.Analysis.Calculus.CumulativeIntegral",
+   "rationale": "General-purpose analysis result used by the concentration and random-matrix developments; must not depend on source contracts.",
+   "review": {
+    "evidence": "ARCHITECTURE.md",
+    "review_date": "2026-12-11T05:33:15.948413+00:00",
+    "reviewer": "Claude organization review",
+    "status": "accepted"
+   },
+   "role": "reusable",
+   "rule_id": "exact:ComputationalMathematics.Analysis.Calculus.CumulativeIntegral"
+  },
+  {
+   "exception": null,
+   "file_present": true,
+   "introduction": {
+    "base_commit": "c64fd4545c452141c7a921c069d00e51e2cbd61c",
+    "commit": "uncommitted",
+    "date": "2026-12-11T05:33:15.948413+00:00",
+    "determined_by": "reviewed_working_tree_addition"
+   },
+   "match_kind": "exact",
+   "module": "ComputationalMathematics.Analysis.Calculus.CumulativeTransport",
+   "rationale": "General-purpose analysis result used by the concentration and random-matrix developments; must not depend on source contracts.",
+   "review": {
+    "evidence": "ARCHITECTURE.md",
+    "review_date": "2026-12-11T05:33:15.948413+00:00",
+    "reviewer": "Claude organization review",
+    "status": "accepted"
+   },
+   "role": "reusable",
+   "rule_id": "exact:ComputationalMathematics.Analysis.Calculus.CumulativeTransport"
+  },
+  {
+   "exception": null,
+   "file_present": true,
+   "introduction": {
+    "base_commit": "c64fd4545c452141c7a921c069d00e51e2cbd61c",
+    "commit": "uncommitted",
+    "date": "2026-12-11T05:33:15.948413+00:00",
+    "determined_by": "reviewed_working_tree_addition"
+   },
+   "match_kind": "exact",
+   "module": "ComputationalMathematics.Analysis.Calculus.FiniteCoordinateReplacement",
+   "rationale": "General-purpose analysis result used by the concentration and random-matrix developments; must not depend on source contracts.",
+   "review": {
+    "evidence": "ARCHITECTURE.md",
+    "review_date": "2026-12-11T05:33:15.948413+00:00",
+    "reviewer": "Claude organization review",
+    "status": "accepted"
+   },
+   "role": "reusable",
+   "rule_id": "exact:ComputationalMathematics.Analysis.Calculus.FiniteCoordinateReplacement"
+  },
+  {
+   "exception": null,
+   "file_present": true,
+   "introduction": {
+    "base_commit": "c64fd4545c452141c7a921c069d00e51e2cbd61c",
+    "commit": "uncommitted",
+    "date": "2026-12-11T05:33:15.948413+00:00",
+    "determined_by": "reviewed_working_tree_addition"
+   },
+   "match_kind": "exact",
+   "module": "ComputationalMathematics.Analysis.Calculus.LipschitzCurvePrimitiveExtension",
+   "rationale": "General-purpose analysis result used by the concentration and random-matrix developments; must not depend on source contracts.",
+   "review": {
+    "evidence": "ARCHITECTURE.md",
+    "review_date": "2026-12-11T05:33:15.948413+00:00",
+    "reviewer": "Claude organization review",
+    "status": "accepted"
+   },
+   "role": "reusable",
+   "rule_id": "exact:ComputationalMathematics.Analysis.Calculus.LipschitzCurvePrimitiveExtension"
+  },
+  {
+   "exception": null,
+   "file_present": true,
+   "introduction": {
+    "base_commit": "c64fd4545c452141c7a921c069d00e51e2cbd61c",
+    "commit": "uncommitted",
+    "date": "2026-12-11T05:33:15.948413+00:00",
+    "determined_by": "reviewed_working_tree_addition"
+   },
+   "match_kind": "exact",
+   "module": "ComputationalMathematics.Analysis.Calculus.LipschitzPositiveConvolution",
+   "rationale": "General-purpose analysis result used by the concentration and random-matrix developments; must not depend on source contracts.",
+   "review": {
+    "evidence": "ARCHITECTURE.md",
+    "review_date": "2026-12-11T05:33:15.948413+00:00",
+    "reviewer": "Claude organization review",
+    "status": "accepted"
+   },
+   "role": "reusable",
+   "rule_id": "exact:ComputationalMathematics.Analysis.Calculus.LipschitzPositiveConvolution"
+  },
+  {
+   "exception": null,
+   "file_present": true,
+   "introduction": {
+    "base_commit": "c64fd4545c452141c7a921c069d00e51e2cbd61c",
+    "commit": "uncommitted",
+    "date": "2026-12-11T05:33:15.948413+00:00",
+    "determined_by": "reviewed_working_tree_addition"
+   },
+   "match_kind": "exact",
+   "module": "ComputationalMathematics.Analysis.Calculus.PositiveConvolutionDirectionalControl",
+   "rationale": "General-purpose analysis result used by the concentration and random-matrix developments; must not depend on source contracts.",
+   "review": {
+    "evidence": "ARCHITECTURE.md",
+    "review_date": "2026-12-11T05:33:15.948413+00:00",
+    "reviewer": "Claude organization review",
+    "status": "accepted"
+   },
+   "role": "reusable",
+   "rule_id": "exact:ComputationalMathematics.Analysis.Calculus.PositiveConvolutionDirectionalControl"
+  },
+  {
+   "exception": null,
+   "file_present": true,
+   "introduction": {
+    "base_commit": "c64fd4545c452141c7a921c069d00e51e2cbd61c",
+    "commit": "uncommitted",
+    "date": "2026-12-11T05:33:15.948413+00:00",
+    "determined_by": "reviewed_working_tree_addition"
+   },
+   "match_kind": "exact",
+   "module": "ComputationalMathematics.Analysis.Calculus.PositiveCurvature",
+   "rationale": "General-purpose analysis result used by the concentration and random-matrix developments; must not depend on source contracts.",
+   "review": {
+    "evidence": "ARCHITECTURE.md",
+    "review_date": "2026-12-11T05:33:15.948413+00:00",
+    "reviewer": "Claude organization review",
+    "status": "accepted"
+   },
+   "role": "reusable",
+   "rule_id": "exact:ComputationalMathematics.Analysis.Calculus.PositiveCurvature"
+  },
+  {
+   "exception": null,
+   "file_present": true,
+   "introduction": {
+    "base_commit": "c64fd4545c452141c7a921c069d00e51e2cbd61c",
+    "commit": "uncommitted",
+    "date": "2026-12-11T05:33:15.948413+00:00",
+    "determined_by": "reviewed_working_tree_addition"
+   },
+   "match_kind": "exact",
+   "module": "ComputationalMathematics.Analysis.Calculus.QuadraticLowerBound",
+   "rationale": "General-purpose analysis result used by the concentration and random-matrix developments; must not depend on source contracts.",
+   "review": {
+    "evidence": "ARCHITECTURE.md",
+    "review_date": "2026-12-11T05:33:15.948413+00:00",
+    "reviewer": "Claude organization review",
+    "status": "accepted"
+   },
+   "role": "reusable",
+   "rule_id": "exact:ComputationalMathematics.Analysis.Calculus.QuadraticLowerBound"
+  },
+  {
+   "exception": null,
+   "file_present": true,
+   "introduction": {
+    "base_commit": "c64fd4545c452141c7a921c069d00e51e2cbd61c",
+    "commit": "uncommitted",
+    "date": "2026-12-11T05:33:15.948413+00:00",
+    "determined_by": "reviewed_working_tree_addition"
+   },
+   "match_kind": "exact",
+   "module": "ComputationalMathematics.Analysis.Calculus.WeakDerivativePrimitives",
+   "rationale": "General-purpose analysis result used by the concentration and random-matrix developments; must not depend on source contracts.",
+   "review": {
+    "evidence": "ARCHITECTURE.md",
+    "review_date": "2026-12-11T05:33:15.948413+00:00",
+    "reviewer": "Claude organization review",
+    "status": "accepted"
+   },
+   "role": "reusable",
+   "rule_id": "exact:ComputationalMathematics.Analysis.Calculus.WeakDerivativePrimitives"
+  },
+  {
+   "exception": null,
+   "file_present": true,
+   "introduction": {
+    "base_commit": "c64fd4545c452141c7a921c069d00e51e2cbd61c",
+    "commit": "uncommitted",
+    "date": "2026-12-11T05:33:15.948413+00:00",
+    "determined_by": "reviewed_working_tree_addition"
+   },
+   "match_kind": "exact",
+   "module": "ComputationalMathematics.Analysis.Calculus.WeakDerivativeRepresentative",
+   "rationale": "General-purpose analysis result used by the concentration and random-matrix developments; must not depend on source contracts.",
+   "review": {
+    "evidence": "ARCHITECTURE.md",
+    "review_date": "2026-12-11T05:33:15.948413+00:00",
+    "reviewer": "Claude organization review",
+    "status": "accepted"
+   },
+   "role": "reusable",
+   "rule_id": "exact:ComputationalMathematics.Analysis.Calculus.WeakDerivativeRepresentative"
+  },
+  {
+   "exception": null,
+   "file_present": true,
+   "introduction": {
+    "base_commit": "c64fd4545c452141c7a921c069d00e51e2cbd61c",
+    "commit": "uncommitted",
+    "date": "2026-12-11T05:33:15.948413+00:00",
+    "determined_by": "reviewed_working_tree_addition"
+   },
+   "match_kind": "exact",
+   "module": "ComputationalMathematics.Analysis.InnerProductSpace.BilinearMatrix",
+   "rationale": "General-purpose analysis result used by the concentration and random-matrix developments; must not depend on source contracts.",
+   "review": {
+    "evidence": "ARCHITECTURE.md",
+    "review_date": "2026-12-11T05:33:15.948413+00:00",
+    "reviewer": "Claude organization review",
+    "status": "accepted"
+   },
+   "role": "reusable",
+   "rule_id": "exact:ComputationalMathematics.Analysis.InnerProductSpace.BilinearMatrix"
+  },
+  {
+   "exception": null,
+   "file_present": true,
+   "introduction": {
+    "base_commit": "c64fd4545c452141c7a921c069d00e51e2cbd61c",
+    "commit": "uncommitted",
+    "date": "2026-12-11T05:33:15.948413+00:00",
+    "determined_by": "reviewed_working_tree_addition"
+   },
+   "match_kind": "exact",
+   "module": "ComputationalMathematics.Analysis.InnerProductSpace.ContractiveInclusionResolvent",
+   "rationale": "General-purpose analysis result used by the concentration and random-matrix developments; must not depend on source contracts.",
+   "review": {
+    "evidence": "ARCHITECTURE.md",
+    "review_date": "2026-12-11T05:33:15.948413+00:00",
+    "reviewer": "Claude organization review",
+    "status": "accepted"
+   },
+   "role": "reusable",
+   "rule_id": "exact:ComputationalMathematics.Analysis.InnerProductSpace.ContractiveInclusionResolvent"
+  },
+  {
+   "exception": null,
+   "file_present": true,
+   "introduction": {
+    "base_commit": "c64fd4545c452141c7a921c069d00e51e2cbd61c",
+    "commit": "uncommitted",
+    "date": "2026-12-11T05:33:15.948413+00:00",
+    "determined_by": "reviewed_working_tree_addition"
+   },
+   "match_kind": "exact",
+   "module": "ComputationalMathematics.Analysis.InnerProductSpace.ContractiveResolventAffine",
+   "rationale": "General-purpose analysis result used by the concentration and random-matrix developments; must not depend on source contracts.",
+   "review": {
+    "evidence": "ARCHITECTURE.md",
+    "review_date": "2026-12-11T05:33:15.948413+00:00",
+    "reviewer": "Claude organization review",
+    "status": "accepted"
+   },
+   "role": "reusable",
+   "rule_id": "exact:ComputationalMathematics.Analysis.InnerProductSpace.ContractiveResolventAffine"
+  },
+  {
+   "exception": null,
+   "file_present": true,
+   "introduction": {
+    "base_commit": "c64fd4545c452141c7a921c069d00e51e2cbd61c",
+    "commit": "uncommitted",
+    "date": "2026-12-11T05:33:15.948413+00:00",
+    "determined_by": "reviewed_working_tree_addition"
+   },
+   "match_kind": "exact",
+   "module": "ComputationalMathematics.Analysis.InnerProductSpace.CoordinateMaps",
+   "rationale": "General-purpose analysis result used by the concentration and random-matrix developments; must not depend on source contracts.",
+   "review": {
+    "evidence": "ARCHITECTURE.md",
+    "review_date": "2026-12-11T05:33:15.948413+00:00",
+    "reviewer": "Claude organization review",
+    "status": "accepted"
+   },
+   "role": "reusable",
+   "rule_id": "exact:ComputationalMathematics.Analysis.InnerProductSpace.CoordinateMaps"
+  },
+  {
+   "exception": null,
+   "file_present": true,
+   "introduction": {
+    "base_commit": "c64fd4545c452141c7a921c069d00e51e2cbd61c",
+    "commit": "uncommitted",
+    "date": "2026-12-11T05:33:15.948413+00:00",
+    "determined_by": "reviewed_working_tree_addition"
+   },
+   "match_kind": "exact",
+   "module": "ComputationalMathematics.Analysis.InnerProductSpace.CoordinateProjection",
+   "rationale": "General-purpose analysis result used by the concentration and random-matrix developments; must not depend on source contracts.",
+   "review": {
+    "evidence": "ARCHITECTURE.md",
+    "review_date": "2026-12-11T05:33:15.948413+00:00",
+    "reviewer": "Claude organization review",
+    "status": "accepted"
+   },
+   "role": "reusable",
+   "rule_id": "exact:ComputationalMathematics.Analysis.InnerProductSpace.CoordinateProjection"
+  },
+  {
+   "exception": null,
+   "file_present": true,
+   "introduction": {
+    "base_commit": "c64fd4545c452141c7a921c069d00e51e2cbd61c",
+    "commit": "uncommitted",
+    "date": "2026-12-11T05:33:15.948413+00:00",
+    "determined_by": "reviewed_working_tree_addition"
+   },
+   "match_kind": "exact",
+   "module": "ComputationalMathematics.Analysis.InnerProductSpace.DenseSymmetricGraph",
+   "rationale": "General-purpose analysis result used by the concentration and random-matrix developments; must not depend on source contracts.",
+   "review": {
+    "evidence": "ARCHITECTURE.md",
+    "review_date": "2026-12-11T05:33:15.948413+00:00",
+    "reviewer": "Claude organization review",
+    "status": "accepted"
+   },
+   "role": "reusable",
+   "rule_id": "exact:ComputationalMathematics.Analysis.InnerProductSpace.DenseSymmetricGraph"
+  },
+  {
+   "exception": null,
+   "file_present": true,
+   "introduction": {
+    "base_commit": "c64fd4545c452141c7a921c069d00e51e2cbd61c",
+    "commit": "uncommitted",
+    "date": "2026-12-11T05:33:15.948413+00:00",
+    "determined_by": "reviewed_working_tree_addition"
+   },
+   "match_kind": "exact",
+   "module": "ComputationalMathematics.Analysis.InnerProductSpace.DirichletCFCEulerConvergence",
+   "rationale": "General-purpose analysis result used by the concentration and random-matrix developments; must not depend on source contracts.",
+   "review": {
+    "evidence": "ARCHITECTURE.md",
+    "review_date": "2026-12-11T05:33:15.948413+00:00",
+    "reviewer": "Claude organization review",
+    "status": "accepted"
+   },
+   "role": "reusable",
+   "rule_id": "exact:ComputationalMathematics.Analysis.InnerProductSpace.DirichletCFCEulerConvergence"
+  },
+  {
+   "exception": null,
+   "file_present": true,
+   "introduction": {
+    "base_commit": "c64fd4545c452141c7a921c069d00e51e2cbd61c",
+    "commit": "uncommitted",
+    "date": "2026-12-11T05:33:15.948413+00:00",
+    "determined_by": "reviewed_working_tree_addition"
+   },
+   "match_kind": "exact",
+   "module": "ComputationalMathematics.Analysis.InnerProductSpace.DirichletCFCFixedVector",
+   "rationale": "General-purpose analysis result used by the concentration and random-matrix developments; must not depend on source contracts.",
+   "review": {
+    "evidence": "ARCHITECTURE.md",
+    "review_date": "2026-12-11T05:33:15.948413+00:00",
+    "reviewer": "Claude organization review",
+    "status": "accepted"
+   },
+   "role": "reusable",
+   "rule_id": "exact:ComputationalMathematics.Analysis.InnerProductSpace.DirichletCFCFixedVector"
+  },
+  {
+   "exception": null,
+   "file_present": true,
+   "introduction": {
+    "base_commit": "c64fd4545c452141c7a921c069d00e51e2cbd61c",
+    "commit": "uncommitted",
+    "date": "2026-12-11T05:33:15.948413+00:00",
+    "determined_by": "reviewed_working_tree_addition"
+   },
+   "match_kind": "exact",
+   "module": "ComputationalMathematics.Analysis.InnerProductSpace.DirichletCFCHeat",
+   "rationale": "General-purpose analysis result used by the concentration and random-matrix developments; must not depend on source contracts.",
+   "review": {
+    "evidence": "ARCHITECTURE.md",
+    "review_date": "2026-12-11T05:33:15.948413+00:00",
+    "reviewer": "Claude organization review",
+    "status": "accepted"
+   },
+   "role": "reusable",
+   "rule_id": "exact:ComputationalMathematics.Analysis.InnerProductSpace.DirichletCFCHeat"
+  },
+  {
+   "exception": null,
+   "file_present": true,
+   "introduction": {
+    "base_commit": "c64fd4545c452141c7a921c069d00e51e2cbd61c",
+    "commit": "uncommitted",
+    "date": "2026-12-11T05:33:15.948413+00:00",
+    "determined_by": "reviewed_working_tree_addition"
+   },
+   "match_kind": "exact",
+   "module": "ComputationalMathematics.Analysis.InnerProductSpace.DirichletCFCHeatDerivative",
+   "rationale": "General-purpose analysis result used by the concentration and random-matrix developments; must not depend on source contracts.",
+   "review": {
+    "evidence": "ARCHITECTURE.md",
+    "review_date": "2026-12-11T05:33:15.948413+00:00",
+    "reviewer": "Claude organization review",
+    "status": "accepted"
+   },
+   "role": "reusable",
+   "rule_id": "exact:ComputationalMathematics.Analysis.InnerProductSpace.DirichletCFCHeatDerivative"
+  },
+  {
+   "exception": null,
+   "file_present": true,
+   "introduction": {
+    "base_commit": "c64fd4545c452141c7a921c069d00e51e2cbd61c",
+    "commit": "uncommitted",
+    "date": "2026-12-11T05:33:15.948413+00:00",
+    "determined_by": "reviewed_working_tree_addition"
+   },
+   "match_kind": "exact",
+   "module": "ComputationalMathematics.Analysis.InnerProductSpace.DirichletCFCHeatPreimage",
+   "rationale": "General-purpose analysis result used by the concentration and random-matrix developments; must not depend on source contracts.",
+   "review": {
+    "evidence": "ARCHITECTURE.md",
+    "review_date": "2026-12-11T05:33:15.948413+00:00",
+    "reviewer": "Claude organization review",
+    "status": "accepted"
+   },
+   "role": "reusable",
+   "rule_id": "exact:ComputationalMathematics.Analysis.InnerProductSpace.DirichletCFCHeatPreimage"
+  },
+  {
+   "exception": null,
+   "file_present": true,
+   "introduction": {
+    "base_commit": "c64fd4545c452141c7a921c069d00e51e2cbd61c",
+    "commit": "uncommitted",
+    "date": "2026-12-11T05:33:15.948413+00:00",
+    "determined_by": "reviewed_working_tree_addition"
+   },
+   "match_kind": "exact",
+   "module": "ComputationalMathematics.Analysis.InnerProductSpace.DirichletCFCHeatRegularization",
+   "rationale": "General-purpose analysis result used by the concentration and random-matrix developments; must not depend on source contracts.",
+   "review": {
+    "evidence": "ARCHITECTURE.md",
+    "review_date": "2026-12-11T05:33:15.948413+00:00",
+    "reviewer": "Claude organization review",
+    "status": "accepted"
+   },
+   "role": "reusable",
+   "rule_id": "exact:ComputationalMathematics.Analysis.InnerProductSpace.DirichletCFCHeatRegularization"
+  },
+  {
+   "exception": null,
+   "file_present": true,
+   "introduction": {
+    "base_commit": "c64fd4545c452141c7a921c069d00e51e2cbd61c",
+    "commit": "uncommitted",
+    "date": "2026-12-11T05:33:15.948413+00:00",
+    "determined_by": "reviewed_working_tree_addition"
+   },
+   "match_kind": "exact",
+   "module": "ComputationalMathematics.Analysis.InnerProductSpace.DirichletCFCResolvent",
+   "rationale": "General-purpose analysis result used by the concentration and random-matrix developments; must not depend on source contracts.",
+   "review": {
+    "evidence": "ARCHITECTURE.md",
+    "review_date": "2026-12-11T05:33:15.948413+00:00",
+    "reviewer": "Claude organization review",
+    "status": "accepted"
+   },
+   "role": "reusable",
+   "rule_id": "exact:ComputationalMathematics.Analysis.InnerProductSpace.DirichletCFCResolvent"
+  },
+  {
+   "exception": null,
+   "file_present": true,
+   "introduction": {
+    "base_commit": "c64fd4545c452141c7a921c069d00e51e2cbd61c",
+    "commit": "uncommitted",
+    "date": "2026-12-11T05:33:15.948413+00:00",
+    "determined_by": "reviewed_working_tree_addition"
+   },
+   "match_kind": "exact",
+   "module": "ComputationalMathematics.Analysis.InnerProductSpace.DirichletEnergyCompletion",
+   "rationale": "General-purpose analysis result used by the concentration and random-matrix developments; must not depend on source contracts.",
+   "review": {
+    "evidence": "ARCHITECTURE.md",
+    "review_date": "2026-12-11T05:33:15.948413+00:00",
+    "reviewer": "Claude organization review",
+    "status": "accepted"
+   },
+   "role": "reusable",
+   "rule_id": "exact:ComputationalMathematics.Analysis.InnerProductSpace.DirichletEnergyCompletion"
+  },
+  {
+   "exception": null,
+   "file_present": true,
+   "introduction": {
+    "base_commit": "c64fd4545c452141c7a921c069d00e51e2cbd61c",
+    "commit": "uncommitted",
+    "date": "2026-12-11T05:33:15.948413+00:00",
+    "determined_by": "reviewed_working_tree_addition"
+   },
+   "match_kind": "exact",
+   "module": "ComputationalMathematics.Analysis.InnerProductSpace.DirichletEnergyCore",
+   "rationale": "General-purpose analysis result used by the concentration and random-matrix developments; must not depend on source contracts.",
+   "review": {
+    "evidence": "ARCHITECTURE.md",
+    "review_date": "2026-12-11T05:33:15.948413+00:00",
+    "reviewer": "Claude organization review",
+    "status": "accepted"
+   },
+   "role": "reusable",
+   "rule_id": "exact:ComputationalMathematics.Analysis.InnerProductSpace.DirichletEnergyCore"
+  },
+  {
+   "exception": null,
+   "file_present": true,
+   "introduction": {
+    "base_commit": "c64fd4545c452141c7a921c069d00e51e2cbd61c",
+    "commit": "uncommitted",
+    "date": "2026-12-11T05:33:15.948413+00:00",
+    "determined_by": "reviewed_working_tree_addition"
+   },
+   "match_kind": "exact",
+   "module": "ComputationalMathematics.Analysis.InnerProductSpace.DirichletEnergyEmbedding",
+   "rationale": "General-purpose analysis result used by the concentration and random-matrix developments; must not depend on source contracts.",
+   "review": {
+    "evidence": "ARCHITECTURE.md",
+    "review_date": "2026-12-11T05:33:15.948413+00:00",
+    "reviewer": "Claude organization review",
+    "status": "accepted"
+   },
+   "role": "reusable",
+   "rule_id": "exact:ComputationalMathematics.Analysis.InnerProductSpace.DirichletEnergyEmbedding"
+  },
+  {
+   "exception": null,
+   "file_present": true,
+   "introduction": {
+    "base_commit": "c64fd4545c452141c7a921c069d00e51e2cbd61c",
+    "commit": "uncommitted",
+    "date": "2026-12-11T05:33:15.948413+00:00",
+    "determined_by": "reviewed_working_tree_addition"
+   },
+   "match_kind": "exact",
+   "module": "ComputationalMathematics.Analysis.InnerProductSpace.DirichletEulerUniformConvergence",
+   "rationale": "General-purpose analysis result used by the concentration and random-matrix developments; must not depend on source contracts.",
+   "review": {
+    "evidence": "ARCHITECTURE.md",
+    "review_date": "2026-12-11T05:33:15.948413+00:00",
+    "reviewer": "Claude organization review",
+    "status": "accepted"
+   },
+   "role": "reusable",
+   "rule_id": "exact:ComputationalMathematics.Analysis.InnerProductSpace.DirichletEulerUniformConvergence"
+  },
+  {
+   "exception": null,
+   "file_present": true,
+   "introduction": {
+    "base_commit": "c64fd4545c452141c7a921c069d00e51e2cbd61c",
+    "commit": "uncommitted",
+    "date": "2026-12-11T05:33:15.948413+00:00",
+    "determined_by": "reviewed_working_tree_addition"
+   },
+   "match_kind": "exact",
+   "module": "ComputationalMathematics.Analysis.InnerProductSpace.DirichletHeatInversePowers",
+   "rationale": "General-purpose analysis result used by the concentration and random-matrix developments; must not depend on source contracts.",
+   "review": {
+    "evidence": "ARCHITECTURE.md",
+    "review_date": "2026-12-11T05:33:15.948413+00:00",
+    "reviewer": "Claude organization review",
+    "status": "accepted"
+   },
+   "role": "reusable",
+   "rule_id": "exact:ComputationalMathematics.Analysis.InnerProductSpace.DirichletHeatInversePowers"
+  },
+  {
+   "exception": null,
+   "file_present": true,
+   "introduction": {
+    "base_commit": "c64fd4545c452141c7a921c069d00e51e2cbd61c",
+    "commit": "uncommitted",
+    "date": "2026-12-11T05:33:15.948413+00:00",
+    "determined_by": "reviewed_working_tree_addition"
+   },
+   "match_kind": "exact",
+   "module": "ComputationalMathematics.Analysis.InnerProductSpace.DirichletHeatMultiplier",
+   "rationale": "General-purpose analysis result used by the concentration and random-matrix developments; must not depend on source contracts.",
+   "review": {
+    "evidence": "ARCHITECTURE.md",
+    "review_date": "2026-12-11T05:33:15.948413+00:00",
+    "reviewer": "Claude organization review",
+    "status": "accepted"
+   },
+   "role": "reusable",
+   "rule_id": "exact:ComputationalMathematics.Analysis.InnerProductSpace.DirichletHeatMultiplier"
+  },
+  {
+   "exception": null,
+   "file_present": true,
+   "introduction": {
+    "base_commit": "c64fd4545c452141c7a921c069d00e51e2cbd61c",
+    "commit": "uncommitted",
+    "date": "2026-12-11T05:33:15.948413+00:00",
+    "determined_by": "reviewed_working_tree_addition"
+   },
+   "match_kind": "exact",
+   "module": "ComputationalMathematics.Analysis.InnerProductSpace.DirichletHeatMultiplierDerivative",
+   "rationale": "General-purpose analysis result used by the concentration and random-matrix developments; must not depend on source contracts.",
+   "review": {
+    "evidence": "ARCHITECTURE.md",
+    "review_date": "2026-12-11T05:33:15.948413+00:00",
+    "reviewer": "Claude organization review",
+    "status": "accepted"
+   },
+   "role": "reusable",
+   "rule_id": "exact:ComputationalMathematics.Analysis.InnerProductSpace.DirichletHeatMultiplierDerivative"
+  },
+  {
+   "exception": null,
+   "file_present": true,
+   "introduction": {
+    "base_commit": "c64fd4545c452141c7a921c069d00e51e2cbd61c",
+    "commit": "uncommitted",
+    "date": "2026-12-11T05:33:15.948413+00:00",
+    "determined_by": "reviewed_working_tree_addition"
+   },
+   "match_kind": "exact",
+   "module": "ComputationalMathematics.Analysis.InnerProductSpace.DirichletResolvent",
+   "rationale": "General-purpose analysis result used by the concentration and random-matrix developments; must not depend on source contracts.",
+   "review": {
+    "evidence": "ARCHITECTURE.md",
+    "review_date": "2026-12-11T05:33:15.948413+00:00",
+    "reviewer": "Claude organization review",
+    "status": "accepted"
+   },
+   "role": "reusable",
+   "rule_id": "exact:ComputationalMathematics.Analysis.InnerProductSpace.DirichletResolvent"
+  },
+  {
+   "exception": null,
+   "file_present": true,
+   "introduction": {
+    "base_commit": "c64fd4545c452141c7a921c069d00e51e2cbd61c",
+    "commit": "uncommitted",
+    "date": "2026-12-11T05:33:15.948413+00:00",
+    "determined_by": "reviewed_working_tree_addition"
+   },
+   "match_kind": "exact",
+   "module": "ComputationalMathematics.Analysis.InnerProductSpace.DirichletResolventMultiplier",
+   "rationale": "General-purpose analysis result used by the concentration and random-matrix developments; must not depend on source contracts.",
+   "review": {
+    "evidence": "ARCHITECTURE.md",
+    "review_date": "2026-12-11T05:33:15.948413+00:00",
+    "reviewer": "Claude organization review",
+    "status": "accepted"
+   },
+   "role": "reusable",
+   "rule_id": "exact:ComputationalMathematics.Analysis.InnerProductSpace.DirichletResolventMultiplier"
+  },
+  {
+   "exception": null,
+   "file_present": true,
+   "introduction": {
+    "base_commit": "c64fd4545c452141c7a921c069d00e51e2cbd61c",
+    "commit": "uncommitted",
+    "date": "2026-12-11T05:33:15.948413+00:00",
+    "determined_by": "reviewed_working_tree_addition"
+   },
+   "match_kind": "exact",
+   "module": "ComputationalMathematics.Analysis.InnerProductSpace.GramDensity",
+   "rationale": "General-purpose analysis result used by the concentration and random-matrix developments; must not depend on source contracts.",
+   "review": {
+    "evidence": "ARCHITECTURE.md",
+    "review_date": "2026-12-11T05:33:15.948413+00:00",
+    "reviewer": "Claude organization review",
+    "status": "accepted"
+   },
+   "role": "reusable",
+   "rule_id": "exact:ComputationalMathematics.Analysis.InnerProductSpace.GramDensity"
+  },
+  {
+   "exception": null,
+   "file_present": true,
+   "introduction": {
+    "base_commit": "c64fd4545c452141c7a921c069d00e51e2cbd61c",
+    "commit": "uncommitted",
+    "date": "2026-12-11T05:33:15.948413+00:00",
+    "determined_by": "reviewed_working_tree_addition"
+   },
+   "match_kind": "exact",
+   "module": "ComputationalMathematics.Analysis.InnerProductSpace.HilbertWeakCompactness",
+   "rationale": "General-purpose analysis result used by the concentration and random-matrix developments; must not depend on source contracts.",
+   "review": {
+    "evidence": "ARCHITECTURE.md",
+    "review_date": "2026-12-11T05:33:15.948413+00:00",
+    "reviewer": "Claude organization review",
+    "status": "accepted"
+   },
+   "role": "reusable",
+   "rule_id": "exact:ComputationalMathematics.Analysis.InnerProductSpace.HilbertWeakCompactness"
+  },
+  {
+   "exception": null,
+   "file_present": true,
+   "introduction": {
+    "base_commit": "c64fd4545c452141c7a921c069d00e51e2cbd61c",
+    "commit": "uncommitted",
+    "date": "2026-12-11T05:33:15.948413+00:00",
+    "determined_by": "reviewed_working_tree_addition"
+   },
+   "match_kind": "exact",
+   "module": "ComputationalMathematics.Analysis.InnerProductSpace.HilbertWeakStrongEnergyLimits",
+   "rationale": "General-purpose analysis result used by the concentration and random-matrix developments; must not depend on source contracts.",
+   "review": {
+    "evidence": "ARCHITECTURE.md",
+    "review_date": "2026-12-11T05:33:15.948413+00:00",
+    "reviewer": "Claude organization review",
+    "status": "accepted"
+   },
+   "role": "reusable",
+   "rule_id": "exact:ComputationalMathematics.Analysis.InnerProductSpace.HilbertWeakStrongEnergyLimits"
+  },
+  {
+   "exception": null,
+   "file_present": true,
+   "introduction": {
+    "base_commit": "c64fd4545c452141c7a921c069d00e51e2cbd61c",
+    "commit": "uncommitted",
+    "date": "2026-12-11T05:33:15.948413+00:00",
+    "determined_by": "reviewed_working_tree_addition"
+   },
+   "match_kind": "exact",
+   "module": "ComputationalMathematics.Analysis.InnerProductSpace.MetricDensityDerivative",
+   "rationale": "General-purpose analysis result used by the concentration and random-matrix developments; must not depend on source contracts.",
+   "review": {
+    "evidence": "ARCHITECTURE.md",
+    "review_date": "2026-12-11T05:33:15.948413+00:00",
+    "reviewer": "Claude organization review",
+    "status": "accepted"
+   },
+   "role": "reusable",
+   "rule_id": "exact:ComputationalMathematics.Analysis.InnerProductSpace.MetricDensityDerivative"
+  },
+  {
+   "exception": null,
+   "file_present": true,
+   "introduction": {
+    "base_commit": "c64fd4545c452141c7a921c069d00e51e2cbd61c",
+    "commit": "uncommitted",
+    "date": "2026-12-11T05:33:15.948413+00:00",
+    "determined_by": "reviewed_working_tree_addition"
+   },
+   "match_kind": "exact",
+   "module": "ComputationalMathematics.Analysis.InnerProductSpace.MetricSelfAdjointTrace",
+   "rationale": "General-purpose analysis result used by the concentration and random-matrix developments; must not depend on source contracts.",
+   "review": {
+    "evidence": "ARCHITECTURE.md",
+    "review_date": "2026-12-11T05:33:15.948413+00:00",
+    "reviewer": "Claude organization review",
+    "status": "accepted"
+   },
+   "role": "reusable",
+   "rule_id": "exact:ComputationalMathematics.Analysis.InnerProductSpace.MetricSelfAdjointTrace"
+  },
+  {
+   "exception": null,
+   "file_present": true,
+   "introduction": {
+    "base_commit": "c64fd4545c452141c7a921c069d00e51e2cbd61c",
+    "commit": "uncommitted",
+    "date": "2026-12-11T05:33:15.948413+00:00",
+    "determined_by": "reviewed_working_tree_addition"
+   },
+   "match_kind": "exact",
+   "module": "ComputationalMathematics.Analysis.InnerProductSpace.MetricSkewTrace",
+   "rationale": "General-purpose analysis result used by the concentration and random-matrix developments; must not depend on source contracts.",
+   "review": {
+    "evidence": "ARCHITECTURE.md",
+    "review_date": "2026-12-11T05:33:15.948413+00:00",
+    "reviewer": "Claude organization review",
+    "status": "accepted"
+   },
+   "role": "reusable",
+   "rule_id": "exact:ComputationalMathematics.Analysis.InnerProductSpace.MetricSkewTrace"
+  },
+  {
+   "exception": null,
+   "file_present": true,
+   "introduction": {
+    "base_commit": "c64fd4545c452141c7a921c069d00e51e2cbd61c",
+    "commit": "uncommitted",
+    "date": "2026-12-11T05:33:15.948413+00:00",
+    "determined_by": "reviewed_working_tree_addition"
+   },
+   "match_kind": "exact",
+   "module": "ComputationalMathematics.Analysis.InnerProductSpace.PullbackInner",
+   "rationale": "General-purpose analysis result used by the concentration and random-matrix developments; must not depend on source contracts.",
+   "review": {
+    "evidence": "ARCHITECTURE.md",
+    "review_date": "2026-12-11T05:33:15.948413+00:00",
+    "reviewer": "Claude organization review",
+    "status": "accepted"
+   },
+   "role": "reusable",
+   "rule_id": "exact:ComputationalMathematics.Analysis.InnerProductSpace.PullbackInner"
+  },
+  {
+   "exception": null,
+   "file_present": true,
+   "introduction": {
+    "base_commit": "c64fd4545c452141c7a921c069d00e51e2cbd61c",
+    "commit": "uncommitted",
+    "date": "2026-12-11T05:33:15.948413+00:00",
+    "determined_by": "reviewed_working_tree_addition"
+   },
+   "match_kind": "exact",
+   "module": "ComputationalMathematics.Analysis.InnerProductSpace.RealInstanceCoherence",
+   "rationale": "General-purpose analysis result used by the concentration and random-matrix developments; must not depend on source contracts.",
+   "review": {
+    "evidence": "ARCHITECTURE.md",
+    "review_date": "2026-12-11T05:33:15.948413+00:00",
+    "reviewer": "Claude organization review",
+    "status": "accepted"
+   },
+   "role": "reusable",
+   "rule_id": "exact:ComputationalMathematics.Analysis.InnerProductSpace.RealInstanceCoherence"
+  },
+  {
+   "exception": null,
+   "file_present": true,
+   "introduction": {
+    "base_commit": "c64fd4545c452141c7a921c069d00e51e2cbd61c",
+    "commit": "uncommitted",
+    "date": "2026-12-11T05:33:15.948413+00:00",
+    "determined_by": "reviewed_working_tree_addition"
+   },
+   "match_kind": "exact",
+   "module": "ComputationalMathematics.Analysis.InnerProductSpace.RealProjectionMatrices",
+   "rationale": "General-purpose analysis result used by the concentration and random-matrix developments; must not depend on source contracts.",
+   "review": {
+    "evidence": "ARCHITECTURE.md",
+    "review_date": "2026-12-11T05:33:15.948413+00:00",
+    "reviewer": "Claude organization review",
+    "status": "accepted"
+   },
+   "role": "reusable",
+   "rule_id": "exact:ComputationalMathematics.Analysis.InnerProductSpace.RealProjectionMatrices"
+  },
+  {
+   "exception": null,
+   "file_present": true,
+   "introduction": {
+    "base_commit": "c64fd4545c452141c7a921c069d00e51e2cbd61c",
+    "commit": "uncommitted",
+    "date": "2026-12-11T05:33:15.948413+00:00",
+    "determined_by": "reviewed_working_tree_addition"
+   },
+   "match_kind": "exact",
+   "module": "ComputationalMathematics.Analysis.InnerProductSpace.RegularizedAngle",
+   "rationale": "General-purpose analysis result used by the concentration and random-matrix developments; must not depend on source contracts.",
+   "review": {
+    "evidence": "ARCHITECTURE.md",
+    "review_date": "2026-12-11T05:33:15.948413+00:00",
+    "reviewer": "Claude organization review",
+    "status": "accepted"
+   },
+   "role": "reusable",
+   "rule_id": "exact:ComputationalMathematics.Analysis.InnerProductSpace.RegularizedAngle"
+  },
+  {
+   "exception": null,
+   "file_present": true,
+   "introduction": {
+    "base_commit": "c64fd4545c452141c7a921c069d00e51e2cbd61c",
+    "commit": "uncommitted",
+    "date": "2026-12-11T05:33:15.948413+00:00",
+    "determined_by": "reviewed_working_tree_addition"
+   },
+   "match_kind": "exact",
+   "module": "ComputationalMathematics.Analysis.Normed.Module.RadialMap",
+   "rationale": "General-purpose analysis result used by the concentration and random-matrix developments; must not depend on source contracts.",
+   "review": {
+    "evidence": "ARCHITECTURE.md",
+    "review_date": "2026-12-11T05:33:15.948413+00:00",
+    "reviewer": "Claude organization review",
+    "status": "accepted"
+   },
+   "role": "reusable",
+   "rule_id": "exact:ComputationalMathematics.Analysis.Normed.Module.RadialMap"
+  },
+  {
+   "exception": null,
+   "file_present": true,
+   "introduction": {
+    "base_commit": "c64fd4545c452141c7a921c069d00e51e2cbd61c",
+    "commit": "uncommitted",
+    "date": "2026-12-11T05:33:15.948413+00:00",
+    "determined_by": "reviewed_working_tree_addition"
+   },
+   "match_kind": "exact",
+   "module": "ComputationalMathematics.Analysis.OperatorNorms.ContinuousLinearMapMetric",
+   "rationale": "General-purpose analysis result used by the concentration and random-matrix developments; must not depend on source contracts.",
+   "review": {
+    "evidence": "ARCHITECTURE.md",
+    "review_date": "2026-12-11T05:33:15.948413+00:00",
+    "reviewer": "Claude organization review",
+    "status": "accepted"
+   },
+   "role": "reusable",
+   "rule_id": "exact:ComputationalMathematics.Analysis.OperatorNorms.ContinuousLinearMapMetric"
+  },
+  {
+   "exception": null,
+   "file_present": true,
+   "introduction": {
+    "base_commit": "c64fd4545c452141c7a921c069d00e51e2cbd61c",
+    "commit": "uncommitted",
+    "date": "2026-12-11T05:33:15.948413+00:00",
+    "determined_by": "reviewed_working_tree_addition"
+   },
+   "match_kind": "exact",
+   "module": "ComputationalMathematics.Analysis.OperatorNorms.CoordinateFormula",
+   "rationale": "General-purpose analysis result used by the concentration and random-matrix developments; must not depend on source contracts.",
+   "review": {
+    "evidence": "ARCHITECTURE.md",
+    "review_date": "2026-12-11T05:33:15.948413+00:00",
+    "reviewer": "Claude organization review",
+    "status": "accepted"
+   },
+   "role": "reusable",
+   "rule_id": "exact:ComputationalMathematics.Analysis.OperatorNorms.CoordinateFormula"
+  },
+  {
+   "exception": null,
+   "file_present": true,
+   "introduction": {
+    "base_commit": "c64fd4545c452141c7a921c069d00e51e2cbd61c",
+    "commit": "uncommitted",
+    "date": "2026-12-11T05:33:15.948413+00:00",
+    "determined_by": "reviewed_working_tree_addition"
+   },
+   "match_kind": "exact",
+   "module": "ComputationalMathematics.Analysis.OperatorNorms.RealMatrixAction",
+   "rationale": "General-purpose analysis result used by the concentration and random-matrix developments; must not depend on source contracts.",
+   "review": {
+    "evidence": "ARCHITECTURE.md",
+    "review_date": "2026-12-11T05:33:15.948413+00:00",
+    "reviewer": "Claude organization review",
+    "status": "accepted"
+   },
+   "role": "reusable",
+   "rule_id": "exact:ComputationalMathematics.Analysis.OperatorNorms.RealMatrixAction"
+  },
+  {
+   "exception": null,
+   "file_present": true,
+   "introduction": {
+    "base_commit": "c64fd4545c452141c7a921c069d00e51e2cbd61c",
+    "commit": "uncommitted",
+    "date": "2026-12-11T05:33:15.948413+00:00",
+    "determined_by": "reviewed_working_tree_addition"
+   },
+   "match_kind": "exact",
+   "module": "ComputationalMathematics.Analysis.PartialDifferentialEquations.CoordinateLocalizedMollification",
+   "rationale": "General-purpose analysis result used by the concentration and random-matrix developments; must not depend on source contracts.",
+   "review": {
+    "evidence": "ARCHITECTURE.md",
+    "review_date": "2026-12-11T05:33:15.948413+00:00",
+    "reviewer": "Claude organization review",
+    "status": "accepted"
+   },
+   "role": "reusable",
+   "rule_id": "exact:ComputationalMathematics.Analysis.PartialDifferentialEquations.CoordinateLocalizedMollification"
+  },
+  {
+   "exception": null,
+   "file_present": true,
+   "introduction": {
+    "base_commit": "c64fd4545c452141c7a921c069d00e51e2cbd61c",
+    "commit": "uncommitted",
+    "date": "2026-12-11T05:33:15.948413+00:00",
+    "determined_by": "reviewed_working_tree_addition"
+   },
+   "match_kind": "exact",
+   "module": "ComputationalMathematics.Analysis.PartialDifferentialEquations.CoordinateMollifiedCutoffEnergy",
+   "rationale": "General-purpose analysis result used by the concentration and random-matrix developments; must not depend on source contracts.",
+   "review": {
+    "evidence": "ARCHITECTURE.md",
+    "review_date": "2026-12-11T05:33:15.948413+00:00",
+    "reviewer": "Claude organization review",
+    "status": "accepted"
+   },
+   "role": "reusable",
+   "rule_id": "exact:ComputationalMathematics.Analysis.PartialDifferentialEquations.CoordinateMollifiedCutoffEnergy"
+  },
+  {
+   "exception": null,
+   "file_present": true,
+   "introduction": {
+    "base_commit": "c64fd4545c452141c7a921c069d00e51e2cbd61c",
+    "commit": "uncommitted",
+    "date": "2026-12-11T05:33:15.948413+00:00",
+    "determined_by": "reviewed_working_tree_addition"
+   },
+   "match_kind": "exact",
+   "module": "ComputationalMathematics.Analysis.PartialDifferentialEquations.CoordinateMollifiedDivergence",
+   "rationale": "General-purpose analysis result used by the concentration and random-matrix developments; must not depend on source contracts.",
+   "review": {
+    "evidence": "ARCHITECTURE.md",
+    "review_date": "2026-12-11T05:33:15.948413+00:00",
+    "reviewer": "Claude organization review",
+    "status": "accepted"
+   },
+   "role": "reusable",
+   "rule_id": "exact:ComputationalMathematics.Analysis.PartialDifferentialEquations.CoordinateMollifiedDivergence"
+  },
+  {
+   "exception": null,
+   "file_present": true,
+   "introduction": {
+    "base_commit": "c64fd4545c452141c7a921c069d00e51e2cbd61c",
+    "commit": "uncommitted",
+    "date": "2026-12-11T05:33:15.948413+00:00",
+    "determined_by": "reviewed_working_tree_addition"
+   },
+   "match_kind": "exact",
+   "module": "ComputationalMathematics.Analysis.PartialDifferentialEquations.CoordinateUniformRemainder",
+   "rationale": "General-purpose analysis result used by the concentration and random-matrix developments; must not depend on source contracts.",
+   "review": {
+    "evidence": "ARCHITECTURE.md",
+    "review_date": "2026-12-11T05:33:15.948413+00:00",
+    "reviewer": "Claude organization review",
+    "status": "accepted"
+   },
+   "role": "reusable",
+   "rule_id": "exact:ComputationalMathematics.Analysis.PartialDifferentialEquations.CoordinateUniformRemainder"
+  },
+  {
+   "exception": null,
+   "file_present": true,
+   "introduction": {
+    "base_commit": "c64fd4545c452141c7a921c069d00e51e2cbd61c",
+    "commit": "uncommitted",
+    "date": "2026-12-11T05:33:15.948413+00:00",
+    "determined_by": "reviewed_working_tree_addition"
+   },
+   "match_kind": "exact",
+   "module": "ComputationalMathematics.Analysis.PartialDifferentialEquations.DivergenceMollifierCommutator",
+   "rationale": "General-purpose analysis result used by the concentration and random-matrix developments; must not depend on source contracts.",
+   "review": {
+    "evidence": "ARCHITECTURE.md",
+    "review_date": "2026-12-11T05:33:15.948413+00:00",
+    "reviewer": "Claude organization review",
+    "status": "accepted"
+   },
+   "role": "reusable",
+   "rule_id": "exact:ComputationalMathematics.Analysis.PartialDifferentialEquations.DivergenceMollifierCommutator"
+  },
+  {
+   "exception": null,
+   "file_present": true,
+   "introduction": {
+    "base_commit": "c64fd4545c452141c7a921c069d00e51e2cbd61c",
+    "commit": "uncommitted",
+    "date": "2026-12-11T05:33:15.948413+00:00",
+    "determined_by": "reviewed_working_tree_addition"
+   },
+   "match_kind": "exact",
+   "module": "ComputationalMathematics.Analysis.PartialDifferentialEquations.FriedrichsCommutator",
+   "rationale": "General-purpose analysis result used by the concentration and random-matrix developments; must not depend on source contracts.",
+   "review": {
+    "evidence": "ARCHITECTURE.md",
+    "review_date": "2026-12-11T05:33:15.948413+00:00",
+    "reviewer": "Claude organization review",
+    "status": "accepted"
+   },
+   "role": "reusable",
+   "rule_id": "exact:ComputationalMathematics.Analysis.PartialDifferentialEquations.FriedrichsCommutator"
+  },
+  {
+   "exception": null,
+   "file_present": true,
+   "introduction": {
+    "base_commit": "c64fd4545c452141c7a921c069d00e51e2cbd61c",
+    "commit": "uncommitted",
+    "date": "2026-12-11T05:33:15.948413+00:00",
+    "determined_by": "reviewed_working_tree_addition"
+   },
+   "match_kind": "exact",
+   "module": "ComputationalMathematics.Analysis.PartialDifferentialEquations.FriedrichsCommutatorL2",
+   "rationale": "General-purpose analysis result used by the concentration and random-matrix developments; must not depend on source contracts.",
+   "review": {
+    "evidence": "ARCHITECTURE.md",
+    "review_date": "2026-12-11T05:33:15.948413+00:00",
+    "reviewer": "Claude organization review",
+    "status": "accepted"
+   },
+   "role": "reusable",
+   "rule_id": "exact:ComputationalMathematics.Analysis.PartialDifferentialEquations.FriedrichsCommutatorL2"
+  },
+  {
+   "exception": null,
+   "file_present": true,
+   "introduction": {
+    "base_commit": "c64fd4545c452141c7a921c069d00e51e2cbd61c",
+    "commit": "uncommitted",
+    "date": "2026-12-11T05:33:15.948413+00:00",
+    "determined_by": "reviewed_working_tree_addition"
+   },
+   "match_kind": "exact",
+   "module": "ComputationalMathematics.Analysis.PartialDifferentialEquations.FriedrichsCommutatorStrong",
+   "rationale": "General-purpose analysis result used by the concentration and random-matrix developments; must not depend on source contracts.",
+   "review": {
+    "evidence": "ARCHITECTURE.md",
+    "review_date": "2026-12-11T05:33:15.948413+00:00",
+    "reviewer": "Claude organization review",
+    "status": "accepted"
+   },
+   "role": "reusable",
+   "rule_id": "exact:ComputationalMathematics.Analysis.PartialDifferentialEquations.FriedrichsCommutatorStrong"
+  },
+  {
+   "exception": null,
+   "file_present": true,
+   "introduction": {
+    "base_commit": "c64fd4545c452141c7a921c069d00e51e2cbd61c",
+    "commit": "uncommitted",
+    "date": "2026-12-11T05:33:15.948413+00:00",
+    "determined_by": "reviewed_working_tree_addition"
+   },
+   "match_kind": "exact",
+   "module": "ComputationalMathematics.Analysis.PartialDifferentialEquations.FriedrichsKernelDilation",
+   "rationale": "General-purpose analysis result used by the concentration and random-matrix developments; must not depend on source contracts.",
+   "review": {
+    "evidence": "ARCHITECTURE.md",
+    "review_date": "2026-12-11T05:33:15.948413+00:00",
+    "reviewer": "Claude organization review",
+    "status": "accepted"
+   },
+   "role": "reusable",
+   "rule_id": "exact:ComputationalMathematics.Analysis.PartialDifferentialEquations.FriedrichsKernelDilation"
+  },
+  {
+   "exception": null,
+   "file_present": true,
+   "introduction": {
+    "base_commit": "c64fd4545c452141c7a921c069d00e51e2cbd61c",
+    "commit": "uncommitted",
+    "date": "2026-12-11T05:33:15.948413+00:00",
+    "determined_by": "reviewed_working_tree_addition"
+   },
+   "match_kind": "exact",
+   "module": "ComputationalMathematics.Analysis.PartialDifferentialEquations.HaarMollificationL2",
+   "rationale": "General-purpose analysis result used by the concentration and random-matrix developments; must not depend on source contracts.",
+   "review": {
+    "evidence": "ARCHITECTURE.md",
+    "review_date": "2026-12-11T05:33:15.948413+00:00",
+    "reviewer": "Claude organization review",
+    "status": "accepted"
+   },
+   "role": "reusable",
+   "rule_id": "exact:ComputationalMathematics.Analysis.PartialDifferentialEquations.HaarMollificationL2"
+  },
+  {
+   "exception": null,
+   "file_present": true,
+   "introduction": {
+    "base_commit": "c64fd4545c452141c7a921c069d00e51e2cbd61c",
+    "commit": "uncommitted",
+    "date": "2026-12-11T05:33:15.948413+00:00",
+    "determined_by": "reviewed_working_tree_addition"
+   },
+   "match_kind": "exact",
+   "module": "ComputationalMathematics.Analysis.PartialDifferentialEquations.HaarMollificationLocalControl",
+   "rationale": "General-purpose analysis result used by the concentration and random-matrix developments; must not depend on source contracts.",
+   "review": {
+    "evidence": "ARCHITECTURE.md",
+    "review_date": "2026-12-11T05:33:15.948413+00:00",
+    "reviewer": "Claude organization review",
+    "status": "accepted"
+   },
+   "role": "reusable",
+   "rule_id": "exact:ComputationalMathematics.Analysis.PartialDifferentialEquations.HaarMollificationLocalControl"
+  },
+  {
+   "exception": null,
+   "file_present": true,
+   "introduction": {
+    "base_commit": "c64fd4545c452141c7a921c069d00e51e2cbd61c",
+    "commit": "uncommitted",
+    "date": "2026-12-11T05:33:15.948413+00:00",
+    "determined_by": "reviewed_working_tree_addition"
+   },
+   "match_kind": "exact",
+   "module": "ComputationalMathematics.Analysis.Probability.EntropyDissipationComparison",
+   "rationale": "General-purpose analysis result used by the concentration and random-matrix developments; must not depend on source contracts.",
+   "review": {
+    "evidence": "ARCHITECTURE.md",
+    "review_date": "2026-12-11T05:33:15.948413+00:00",
+    "reviewer": "Claude organization review",
+    "status": "accepted"
+   },
+   "role": "reusable",
+   "rule_id": "exact:ComputationalMathematics.Analysis.Probability.EntropyDissipationComparison"
+  },
+  {
+   "exception": null,
+   "file_present": true,
+   "introduction": {
+    "base_commit": "c64fd4545c452141c7a921c069d00e51e2cbd61c",
+    "commit": "uncommitted",
+    "date": "2026-12-11T05:33:15.948413+00:00",
+    "determined_by": "reviewed_working_tree_addition"
+   },
+   "match_kind": "exact",
+   "module": "ComputationalMathematics.Analysis.Probability.Expectation.Bochner",
+   "rationale": "General-purpose analysis result used by the concentration and random-matrix developments; must not depend on source contracts.",
+   "review": {
+    "evidence": "ARCHITECTURE.md",
+    "review_date": "2026-12-11T05:33:15.948413+00:00",
+    "reviewer": "Claude organization review",
+    "status": "accepted"
+   },
+   "role": "reusable",
+   "rule_id": "exact:ComputationalMathematics.Analysis.Probability.Expectation.Bochner"
+  },
+  {
+   "exception": null,
+   "file_present": true,
+   "introduction": {
+    "base_commit": "c64fd4545c452141c7a921c069d00e51e2cbd61c",
+    "commit": "uncommitted",
+    "date": "2026-12-11T05:33:15.948413+00:00",
+    "determined_by": "reviewed_working_tree_addition"
+   },
+   "match_kind": "exact",
+   "module": "ComputationalMathematics.Analysis.Probability.Expectation.Defs",
+   "rationale": "General-purpose analysis result used by the concentration and random-matrix developments; must not depend on source contracts.",
+   "review": {
+    "evidence": "ARCHITECTURE.md",
+    "review_date": "2026-12-11T05:33:15.948413+00:00",
+    "reviewer": "Claude organization review",
+    "status": "accepted"
+   },
+   "role": "reusable",
+   "rule_id": "exact:ComputationalMathematics.Analysis.Probability.Expectation.Defs"
+  },
+  {
+   "exception": null,
+   "file_present": true,
+   "introduction": {
+    "base_commit": "c64fd4545c452141c7a921c069d00e51e2cbd61c",
+    "commit": "uncommitted",
+    "date": "2026-12-11T05:33:15.948413+00:00",
+    "determined_by": "reviewed_working_tree_addition"
+   },
+   "match_kind": "exact",
+   "module": "ComputationalMathematics.Analysis.Probability.Herbst",
+   "rationale": "General-purpose analysis result used by the concentration and random-matrix developments; must not depend on source contracts.",
+   "review": {
+    "evidence": "ARCHITECTURE.md",
+    "review_date": "2026-12-11T05:33:15.948413+00:00",
+    "reviewer": "Claude organization review",
+    "status": "accepted"
+   },
+   "role": "reusable",
+   "rule_id": "exact:ComputationalMathematics.Analysis.Probability.Herbst"
+  },
+  {
+   "exception": null,
+   "file_present": true,
+   "introduction": {
+    "base_commit": "c64fd4545c452141c7a921c069d00e51e2cbd61c",
+    "commit": "uncommitted",
+    "date": "2026-12-11T05:33:15.948413+00:00",
+    "determined_by": "reviewed_working_tree_addition"
+   },
+   "match_kind": "exact",
+   "module": "ComputationalMathematics.Analysis.SpecialFunctions.CompactEntropyExtension",
+   "rationale": "General-purpose analysis result used by the concentration and random-matrix developments; must not depend on source contracts.",
+   "review": {
+    "evidence": "ARCHITECTURE.md",
+    "review_date": "2026-12-11T05:33:15.948413+00:00",
+    "reviewer": "Claude organization review",
+    "status": "accepted"
+   },
+   "role": "reusable",
+   "rule_id": "exact:ComputationalMathematics.Analysis.SpecialFunctions.CompactEntropyExtension"
+  },
+  {
+   "exception": null,
+   "file_present": true,
+   "introduction": {
+    "base_commit": "c64fd4545c452141c7a921c069d00e51e2cbd61c",
+    "commit": "uncommitted",
+    "date": "2026-12-11T05:33:15.948413+00:00",
+    "determined_by": "reviewed_working_tree_addition"
+   },
+   "match_kind": "exact",
+   "module": "ComputationalMathematics.Analysis.SpecialFunctions.EulerLogMonotonicity",
+   "rationale": "General-purpose analysis result used by the concentration and random-matrix developments; must not depend on source contracts.",
+   "review": {
+    "evidence": "ARCHITECTURE.md",
+    "review_date": "2026-12-11T05:33:15.948413+00:00",
+    "reviewer": "Claude organization review",
+    "status": "accepted"
+   },
+   "role": "reusable",
+   "rule_id": "exact:ComputationalMathematics.Analysis.SpecialFunctions.EulerLogMonotonicity"
+  },
+  {
+   "exception": null,
+   "file_present": true,
+   "introduction": {
+    "base_commit": "c64fd4545c452141c7a921c069d00e51e2cbd61c",
+    "commit": "uncommitted",
+    "date": "2026-12-11T05:33:15.948413+00:00",
+    "determined_by": "reviewed_working_tree_addition"
+   },
+   "match_kind": "exact",
+   "module": "ComputationalMathematics.Analysis.SpecialFunctions.Gaussian.RadialProfile",
+   "rationale": "General-purpose analysis result used by the concentration and random-matrix developments; must not depend on source contracts.",
+   "review": {
+    "evidence": "ARCHITECTURE.md",
+    "review_date": "2026-12-11T05:33:15.948413+00:00",
+    "reviewer": "Claude organization review",
+    "status": "accepted"
+   },
+   "role": "reusable",
+   "rule_id": "exact:ComputationalMathematics.Analysis.SpecialFunctions.Gaussian.RadialProfile"
+  },
+  {
+   "exception": null,
+   "file_present": true,
+   "introduction": {
+    "base_commit": "c64fd4545c452141c7a921c069d00e51e2cbd61c",
+    "commit": "uncommitted",
+    "date": "2026-12-11T05:33:15.948413+00:00",
+    "determined_by": "reviewed_working_tree_addition"
+   },
+   "match_kind": "exact",
+   "module": "ComputationalMathematics.Analysis.SpecialFunctions.Log.Integral",
+   "rationale": "General-purpose analysis result used by the concentration and random-matrix developments; must not depend on source contracts.",
+   "review": {
+    "evidence": "ARCHITECTURE.md",
+    "review_date": "2026-12-11T05:33:15.948413+00:00",
+    "reviewer": "Claude organization review",
+    "status": "accepted"
+   },
+   "role": "reusable",
+   "rule_id": "exact:ComputationalMathematics.Analysis.SpecialFunctions.Log.Integral"
+  },
+  {
+   "exception": null,
+   "file_present": true,
+   "introduction": {
+    "base_commit": "c64fd4545c452141c7a921c069d00e51e2cbd61c",
+    "commit": "uncommitted",
+    "date": "2026-12-11T05:33:15.948413+00:00",
+    "determined_by": "reviewed_working_tree_addition"
+   },
+   "match_kind": "exact",
+   "module": "ComputationalMathematics.Analysis.SpecialFunctions.PositiveIntervalScalarExtensions",
+   "rationale": "General-purpose analysis result used by the concentration and random-matrix developments; must not depend on source contracts.",
+   "review": {
+    "evidence": "ARCHITECTURE.md",
+    "review_date": "2026-12-11T05:33:15.948413+00:00",
+    "reviewer": "Claude organization review",
+    "status": "accepted"
+   },
+   "role": "reusable",
+   "rule_id": "exact:ComputationalMathematics.Analysis.SpecialFunctions.PositiveIntervalScalarExtensions"
+  },
+  {
+   "exception": null,
+   "file_present": true,
+   "introduction": {
+    "base_commit": "c64fd4545c452141c7a921c069d00e51e2cbd61c",
+    "commit": "uncommitted",
+    "date": "2026-12-11T05:33:15.948413+00:00",
+    "determined_by": "reviewed_working_tree_addition"
+   },
+   "match_kind": "exact",
+   "module": "ComputationalMathematics.Analysis.SpecialFunctions.SmoothBoundedClip",
+   "rationale": "General-purpose analysis result used by the concentration and random-matrix developments; must not depend on source contracts.",
+   "review": {
+    "evidence": "ARCHITECTURE.md",
+    "review_date": "2026-12-11T05:33:15.948413+00:00",
+    "reviewer": "Claude organization review",
+    "status": "accepted"
+   },
+   "role": "reusable",
+   "rule_id": "exact:ComputationalMathematics.Analysis.SpecialFunctions.SmoothBoundedClip"
+  },
+  {
+   "exception": null,
+   "file_present": true,
+   "introduction": {
+    "base_commit": "c64fd4545c452141c7a921c069d00e51e2cbd61c",
+    "commit": "uncommitted",
+    "date": "2026-12-11T05:33:15.948413+00:00",
+    "determined_by": "reviewed_working_tree_addition"
+   },
+   "match_kind": "exact",
+   "module": "ComputationalMathematics.Analysis.SpecialFunctions.SmoothPositivePart",
+   "rationale": "General-purpose analysis result used by the concentration and random-matrix developments; must not depend on source contracts.",
+   "review": {
+    "evidence": "ARCHITECTURE.md",
+    "review_date": "2026-12-11T05:33:15.948413+00:00",
+    "reviewer": "Claude organization review",
+    "status": "accepted"
+   },
+   "role": "reusable",
+   "rule_id": "exact:ComputationalMathematics.Analysis.SpecialFunctions.SmoothPositivePart"
+  },
+  {
+   "exception": null,
+   "file_present": true,
+   "introduction": {
+    "base_commit": "c64fd4545c452141c7a921c069d00e51e2cbd61c",
+    "commit": "uncommitted",
+    "date": "2026-12-11T05:33:15.948413+00:00",
+    "determined_by": "reviewed_working_tree_addition"
+   },
+   "match_kind": "exact",
+   "module": "ComputationalMathematics.Analysis.Convex.Exponential",
+   "rationale": "General-purpose analysis result used by the concentration and random-matrix developments; must not depend on source contracts.",
+   "review": {
+    "evidence": "ARCHITECTURE.md",
+    "review_date": "2026-12-11T05:33:15.948413+00:00",
+    "reviewer": "Claude organization review",
+    "status": "accepted"
+   },
+   "role": "reusable",
+   "rule_id": "exact:ComputationalMathematics.Analysis.Convex.Exponential"
+  },
+  {
+   "exception": null,
+   "file_present": true,
+   "introduction": {
+    "base_commit": "c64fd4545c452141c7a921c069d00e51e2cbd61c",
+    "commit": "uncommitted",
+    "date": "2026-12-11T05:33:15.948413+00:00",
+    "determined_by": "reviewed_working_tree_addition"
+   },
+   "match_kind": "exact",
+   "module": "ComputationalMathematics.Analysis.Convex.ExponentialTilt",
+   "rationale": "General-purpose analysis result used by the concentration and random-matrix developments; must not depend on source contracts.",
+   "review": {
+    "evidence": "ARCHITECTURE.md",
+    "review_date": "2026-12-11T05:33:15.948413+00:00",
+    "reviewer": "Claude organization review",
+    "status": "accepted"
+   },
+   "role": "reusable",
+   "rule_id": "exact:ComputationalMathematics.Analysis.Convex.ExponentialTilt"
+  },
+  {
+   "exception": null,
+   "file_present": true,
+   "introduction": {
+    "base_commit": "c64fd4545c452141c7a921c069d00e51e2cbd61c",
+    "commit": "uncommitted",
+    "date": "2026-12-11T05:33:15.948413+00:00",
+    "determined_by": "reviewed_working_tree_addition"
+   },
+   "match_kind": "exact",
+   "module": "ComputationalMathematics.Analysis.Convex.JensenOnDomain",
+   "rationale": "General-purpose analysis result used by the concentration and random-matrix developments; must not depend on source contracts.",
+   "review": {
+    "evidence": "ARCHITECTURE.md",
+    "review_date": "2026-12-11T05:33:15.948413+00:00",
+    "reviewer": "Claude organization review",
+    "status": "accepted"
+   },
+   "role": "reusable",
+   "rule_id": "exact:ComputationalMathematics.Analysis.Convex.JensenOnDomain"
+  },
+  {
+   "exception": null,
+   "file_present": true,
+   "introduction": {
+    "base_commit": "c64fd4545c452141c7a921c069d00e51e2cbd61c",
+    "commit": "uncommitted",
+    "date": "2026-12-11T05:33:15.948413+00:00",
+    "determined_by": "reviewed_working_tree_addition"
+   },
+   "match_kind": "exact",
+   "module": "ComputationalMathematics.Analysis.Convex.PrekopaLeindler.GaussianDominated",
+   "rationale": "General-purpose analysis result used by the concentration and random-matrix developments; must not depend on source contracts.",
+   "review": {
+    "evidence": "ARCHITECTURE.md",
+    "review_date": "2026-12-11T05:33:15.948413+00:00",
+    "reviewer": "Claude organization review",
+    "status": "accepted"
+   },
+   "role": "reusable",
+   "rule_id": "exact:ComputationalMathematics.Analysis.Convex.PrekopaLeindler.GaussianDominated"
+  },
+  {
+   "exception": null,
+   "file_present": true,
+   "introduction": {
+    "base_commit": "c64fd4545c452141c7a921c069d00e51e2cbd61c",
+    "commit": "uncommitted",
+    "date": "2026-12-11T05:33:15.948413+00:00",
+    "determined_by": "reviewed_working_tree_addition"
+   },
+   "match_kind": "exact",
+   "module": "ComputationalMathematics.Analysis.Convex.PrekopaLeindler.OneDimensional",
+   "rationale": "General-purpose analysis result used by the concentration and random-matrix developments; must not depend on source contracts.",
+   "review": {
+    "evidence": "ARCHITECTURE.md",
+    "review_date": "2026-12-11T05:33:15.948413+00:00",
+    "reviewer": "Claude organization review",
+    "status": "accepted"
+   },
+   "role": "reusable",
+   "rule_id": "exact:ComputationalMathematics.Analysis.Convex.PrekopaLeindler.OneDimensional"
+  },
+  {
+   "exception": null,
+   "file_present": true,
+   "introduction": {
+    "base_commit": "c64fd4545c452141c7a921c069d00e51e2cbd61c",
+    "commit": "uncommitted",
+    "date": "2026-12-11T05:33:15.948413+00:00",
+    "determined_by": "reviewed_working_tree_addition"
+   },
+   "match_kind": "exact",
+   "module": "ComputationalMathematics.Analysis.Convex.SecondDerivative",
+   "rationale": "General-purpose analysis result used by the concentration and random-matrix developments; must not depend on source contracts.",
+   "review": {
+    "evidence": "ARCHITECTURE.md",
+    "review_date": "2026-12-11T05:33:15.948413+00:00",
+    "reviewer": "Claude organization review",
+    "status": "accepted"
+   },
+   "role": "reusable",
+   "rule_id": "exact:ComputationalMathematics.Analysis.Convex.SecondDerivative"
+  },
+  {
+   "exception": null,
+   "file_present": true,
+   "introduction": {
+    "base_commit": "c64fd4545c452141c7a921c069d00e51e2cbd61c",
+    "commit": "uncommitted",
+    "date": "2026-12-11T05:33:15.948413+00:00",
+    "determined_by": "reviewed_working_tree_addition"
+   },
+   "match_kind": "exact",
+   "module": "ComputationalMathematics.Analysis.FiniteDimensional.Basis",
+   "rationale": "General-purpose analysis result used by the concentration and random-matrix developments; must not depend on source contracts.",
+   "review": {
+    "evidence": "ARCHITECTURE.md",
+    "review_date": "2026-12-11T05:33:15.948413+00:00",
+    "reviewer": "Claude organization review",
+    "status": "accepted"
+   },
+   "role": "reusable",
+   "rule_id": "exact:ComputationalMathematics.Analysis.FiniteDimensional.Basis"
+  },
+  {
+   "exception": null,
+   "file_present": true,
+   "introduction": {
+    "base_commit": "c64fd4545c452141c7a921c069d00e51e2cbd61c",
+    "commit": "uncommitted",
+    "date": "2026-12-11T05:33:15.948413+00:00",
+    "determined_by": "reviewed_working_tree_addition"
+   },
+   "match_kind": "exact",
+   "module": "ComputationalMathematics.Analysis.FiniteDimensional.BilinearOrthonormalTrace",
+   "rationale": "General-purpose analysis result used by the concentration and random-matrix developments; must not depend on source contracts.",
+   "review": {
+    "evidence": "ARCHITECTURE.md",
+    "review_date": "2026-12-11T05:33:15.948413+00:00",
+    "reviewer": "Claude organization review",
+    "status": "accepted"
+   },
+   "role": "reusable",
+   "rule_id": "exact:ComputationalMathematics.Analysis.FiniteDimensional.BilinearOrthonormalTrace"
+  },
+  {
+   "exception": null,
+   "file_present": true,
+   "introduction": {
+    "base_commit": "c64fd4545c452141c7a921c069d00e51e2cbd61c",
+    "commit": "uncommitted",
+    "date": "2026-12-11T05:33:15.948413+00:00",
+    "determined_by": "reviewed_working_tree_addition"
+   },
+   "match_kind": "exact",
+   "module": "ComputationalMathematics.Analysis.Geometry.CompactMetricEllipsoids",
+   "rationale": "General-purpose analysis result used by the concentration and random-matrix developments; must not depend on source contracts.",
+   "review": {
+    "evidence": "ARCHITECTURE.md",
+    "review_date": "2026-12-11T05:33:15.948413+00:00",
+    "reviewer": "Claude organization review",
+    "status": "accepted"
+   },
+   "role": "reusable",
+   "rule_id": "exact:ComputationalMathematics.Analysis.Geometry.CompactMetricEllipsoids"
+  },
+  {
+   "exception": null,
+   "file_present": true,
+   "introduction": {
+    "base_commit": "c64fd4545c452141c7a921c069d00e51e2cbd61c",
+    "commit": "uncommitted",
+    "date": "2026-12-11T05:33:15.948413+00:00",
+    "determined_by": "reviewed_working_tree_addition"
+   },
+   "match_kind": "exact",
+   "module": "ComputationalMathematics.Analysis.Geometry.ConnectionUniqueness",
+   "rationale": "General-purpose analysis result used by the concentration and random-matrix developments; must not depend on source contracts.",
+   "review": {
+    "evidence": "ARCHITECTURE.md",
+    "review_date": "2026-12-11T05:33:15.948413+00:00",
+    "reviewer": "Claude organization review",
+    "status": "accepted"
+   },
+   "role": "reusable",
+   "rule_id": "exact:ComputationalMathematics.Analysis.Geometry.ConnectionUniqueness"
+  },
+  {
+   "exception": null,
+   "file_present": true,
+   "introduction": {
+    "base_commit": "c64fd4545c452141c7a921c069d00e51e2cbd61c",
+    "commit": "uncommitted",
+    "date": "2026-12-11T05:33:15.948413+00:00",
+    "determined_by": "reviewed_working_tree_addition"
+   },
+   "match_kind": "exact",
+   "module": "ComputationalMathematics.Analysis.Geometry.CoordinateBochnerContraction",
+   "rationale": "General-purpose analysis result used by the concentration and random-matrix developments; must not depend on source contracts.",
+   "review": {
+    "evidence": "ARCHITECTURE.md",
+    "review_date": "2026-12-11T05:33:15.948413+00:00",
+    "reviewer": "Claude organization review",
+    "status": "accepted"
+   },
+   "role": "reusable",
+   "rule_id": "exact:ComputationalMathematics.Analysis.Geometry.CoordinateBochnerContraction"
+  },
+  {
+   "exception": null,
+   "file_present": true,
+   "introduction": {
+    "base_commit": "c64fd4545c452141c7a921c069d00e51e2cbd61c",
+    "commit": "uncommitted",
+    "date": "2026-12-11T05:33:15.948413+00:00",
+    "determined_by": "reviewed_working_tree_addition"
+   },
+   "match_kind": "exact",
+   "module": "ComputationalMathematics.Analysis.Geometry.CoordinateCoefficientRegularity",
+   "rationale": "General-purpose analysis result used by the concentration and random-matrix developments; must not depend on source contracts.",
+   "review": {
+    "evidence": "ARCHITECTURE.md",
+    "review_date": "2026-12-11T05:33:15.948413+00:00",
+    "reviewer": "Claude organization review",
+    "status": "accepted"
+   },
+   "role": "reusable",
+   "rule_id": "exact:ComputationalMathematics.Analysis.Geometry.CoordinateCoefficientRegularity"
+  },
+  {
+   "exception": null,
+   "file_present": true,
+   "introduction": {
+    "base_commit": "c64fd4545c452141c7a921c069d00e51e2cbd61c",
+    "commit": "uncommitted",
+    "date": "2026-12-11T05:33:15.948413+00:00",
+    "determined_by": "reviewed_working_tree_addition"
+   },
+   "match_kind": "exact",
+   "module": "ComputationalMathematics.Analysis.Geometry.CoordinateConnectionTrace",
+   "rationale": "General-purpose analysis result used by the concentration and random-matrix developments; must not depend on source contracts.",
+   "review": {
+    "evidence": "ARCHITECTURE.md",
+    "review_date": "2026-12-11T05:33:15.948413+00:00",
+    "reviewer": "Claude organization review",
+    "status": "accepted"
+   },
+   "role": "reusable",
+   "rule_id": "exact:ComputationalMathematics.Analysis.Geometry.CoordinateConnectionTrace"
+  },
+  {
+   "exception": null,
+   "file_present": true,
+   "introduction": {
+    "base_commit": "c64fd4545c452141c7a921c069d00e51e2cbd61c",
+    "commit": "uncommitted",
+    "date": "2026-12-11T05:33:15.948413+00:00",
+    "determined_by": "reviewed_working_tree_addition"
+   },
+   "match_kind": "exact",
+   "module": "ComputationalMathematics.Analysis.Geometry.CoordinateCovariantDerivative",
+   "rationale": "General-purpose analysis result used by the concentration and random-matrix developments; must not depend on source contracts.",
+   "review": {
+    "evidence": "ARCHITECTURE.md",
+    "review_date": "2026-12-11T05:33:15.948413+00:00",
+    "reviewer": "Claude organization review",
+    "status": "accepted"
+   },
+   "role": "reusable",
+   "rule_id": "exact:ComputationalMathematics.Analysis.Geometry.CoordinateCovariantDerivative"
+  },
+  {
+   "exception": null,
+   "file_present": true,
+   "introduction": {
+    "base_commit": "c64fd4545c452141c7a921c069d00e51e2cbd61c",
+    "commit": "uncommitted",
+    "date": "2026-12-11T05:33:15.948413+00:00",
+    "determined_by": "reviewed_working_tree_addition"
+   },
+   "match_kind": "exact",
+   "module": "ComputationalMathematics.Analysis.Geometry.CoordinateCovariantDivergence",
+   "rationale": "General-purpose analysis result used by the concentration and random-matrix developments; must not depend on source contracts.",
+   "review": {
+    "evidence": "ARCHITECTURE.md",
+    "review_date": "2026-12-11T05:33:15.948413+00:00",
+    "reviewer": "Claude organization review",
+    "status": "accepted"
+   },
+   "role": "reusable",
+   "rule_id": "exact:ComputationalMathematics.Analysis.Geometry.CoordinateCovariantDivergence"
+  },
+  {
+   "exception": null,
+   "file_present": true,
+   "introduction": {
+    "base_commit": "c64fd4545c452141c7a921c069d00e51e2cbd61c",
+    "commit": "uncommitted",
+    "date": "2026-12-11T05:33:15.948413+00:00",
+    "determined_by": "reviewed_working_tree_addition"
+   },
+   "match_kind": "exact",
+   "module": "ComputationalMathematics.Analysis.Geometry.CoordinateCovariantHessian",
+   "rationale": "General-purpose analysis result used by the concentration and random-matrix developments; must not depend on source contracts.",
+   "review": {
+    "evidence": "ARCHITECTURE.md",
+    "review_date": "2026-12-11T05:33:15.948413+00:00",
+    "reviewer": "Claude organization review",
+    "status": "accepted"
+   },
+   "role": "reusable",
+   "rule_id": "exact:ComputationalMathematics.Analysis.Geometry.CoordinateCovariantHessian"
+  },
+  {
+   "exception": null,
+   "file_present": true,
+   "introduction": {
+    "base_commit": "c64fd4545c452141c7a921c069d00e51e2cbd61c",
+    "commit": "uncommitted",
+    "date": "2026-12-11T05:33:15.948413+00:00",
+    "determined_by": "reviewed_working_tree_addition"
+   },
+   "match_kind": "exact",
+   "module": "ComputationalMathematics.Analysis.Geometry.CoordinateCurvature",
+   "rationale": "General-purpose analysis result used by the concentration and random-matrix developments; must not depend on source contracts.",
+   "review": {
+    "evidence": "ARCHITECTURE.md",
+    "review_date": "2026-12-11T05:33:15.948413+00:00",
+    "reviewer": "Claude organization review",
+    "status": "accepted"
+   },
+   "role": "reusable",
+   "rule_id": "exact:ComputationalMathematics.Analysis.Geometry.CoordinateCurvature"
+  },
+  {
+   "exception": null,
+   "file_present": true,
+   "introduction": {
+    "base_commit": "c64fd4545c452141c7a921c069d00e51e2cbd61c",
+    "commit": "uncommitted",
+    "date": "2026-12-11T05:33:15.948413+00:00",
+    "determined_by": "reviewed_working_tree_addition"
+   },
+   "match_kind": "exact",
+   "module": "ComputationalMathematics.Analysis.Geometry.CoordinateCurvatureBianchi",
+   "rationale": "General-purpose analysis result used by the concentration and random-matrix developments; must not depend on source contracts.",
+   "review": {
+    "evidence": "ARCHITECTURE.md",
+    "review_date": "2026-12-11T05:33:15.948413+00:00",
+    "reviewer": "Claude organization review",
+    "status": "accepted"
+   },
+   "role": "reusable",
+   "rule_id": "exact:ComputationalMathematics.Analysis.Geometry.CoordinateCurvatureBianchi"
+  },
+  {
+   "exception": null,
+   "file_present": true,
+   "introduction": {
+    "base_commit": "c64fd4545c452141c7a921c069d00e51e2cbd61c",
+    "commit": "uncommitted",
+    "date": "2026-12-11T05:33:15.948413+00:00",
+    "determined_by": "reviewed_working_tree_addition"
+   },
+   "match_kind": "exact",
+   "module": "ComputationalMathematics.Analysis.Geometry.CoordinateCurvaturePointValues",
+   "rationale": "General-purpose analysis result used by the concentration and random-matrix developments; must not depend on source contracts.",
+   "review": {
+    "evidence": "ARCHITECTURE.md",
+    "review_date": "2026-12-11T05:33:15.948413+00:00",
+    "reviewer": "Claude organization review",
+    "status": "accepted"
+   },
+   "role": "reusable",
+   "rule_id": "exact:ComputationalMathematics.Analysis.Geometry.CoordinateCurvaturePointValues"
+  },
+  {
+   "exception": null,
+   "file_present": true,
+   "introduction": {
+    "base_commit": "c64fd4545c452141c7a921c069d00e51e2cbd61c",
+    "commit": "uncommitted",
+    "date": "2026-12-11T05:33:15.948413+00:00",
+    "determined_by": "reviewed_working_tree_addition"
+   },
+   "match_kind": "exact",
+   "module": "ComputationalMathematics.Analysis.Geometry.CoordinateCurvatureTensoriality",
+   "rationale": "General-purpose analysis result used by the concentration and random-matrix developments; must not depend on source contracts.",
+   "review": {
+    "evidence": "ARCHITECTURE.md",
+    "review_date": "2026-12-11T05:33:15.948413+00:00",
+    "reviewer": "Claude organization review",
+    "status": "accepted"
+   },
+   "role": "reusable",
+   "rule_id": "exact:ComputationalMathematics.Analysis.Geometry.CoordinateCurvatureTensoriality"
+  },
+  {
+   "exception": null,
+   "file_present": true,
+   "introduction": {
+    "base_commit": "c64fd4545c452141c7a921c069d00e51e2cbd61c",
+    "commit": "uncommitted",
+    "date": "2026-12-11T05:33:15.948413+00:00",
+    "determined_by": "reviewed_working_tree_addition"
+   },
+   "match_kind": "exact",
+   "module": "ComputationalMathematics.Analysis.Geometry.CoordinateCutoffProductEnergy",
+   "rationale": "General-purpose analysis result used by the concentration and random-matrix developments; must not depend on source contracts.",
+   "review": {
+    "evidence": "ARCHITECTURE.md",
+    "review_date": "2026-12-11T05:33:15.948413+00:00",
+    "reviewer": "Claude organization review",
+    "status": "accepted"
+   },
+   "role": "reusable",
+   "rule_id": "exact:ComputationalMathematics.Analysis.Geometry.CoordinateCutoffProductEnergy"
+  },
+  {
+   "exception": null,
+   "file_present": true,
+   "introduction": {
+    "base_commit": "c64fd4545c452141c7a921c069d00e51e2cbd61c",
+    "commit": "uncommitted",
+    "date": "2026-12-11T05:33:15.948413+00:00",
+    "determined_by": "reviewed_working_tree_addition"
+   },
+   "match_kind": "exact",
+   "module": "ComputationalMathematics.Analysis.Geometry.CoordinateKoszul",
+   "rationale": "General-purpose analysis result used by the concentration and random-matrix developments; must not depend on source contracts.",
+   "review": {
+    "evidence": "ARCHITECTURE.md",
+    "review_date": "2026-12-11T05:33:15.948413+00:00",
+    "reviewer": "Claude organization review",
+    "status": "accepted"
+   },
+   "role": "reusable",
+   "rule_id": "exact:ComputationalMathematics.Analysis.Geometry.CoordinateKoszul"
+  },
+  {
+   "exception": null,
+   "file_present": true,
+   "introduction": {
+    "base_commit": "c64fd4545c452141c7a921c069d00e51e2cbd61c",
+    "commit": "uncommitted",
+    "date": "2026-12-11T05:33:15.948413+00:00",
+    "determined_by": "reviewed_working_tree_addition"
+   },
+   "match_kind": "exact",
+   "module": "ComputationalMathematics.Analysis.Geometry.CoordinateLaplacianGreen",
+   "rationale": "General-purpose analysis result used by the concentration and random-matrix developments; must not depend on source contracts.",
+   "review": {
+    "evidence": "ARCHITECTURE.md",
+    "review_date": "2026-12-11T05:33:15.948413+00:00",
+    "reviewer": "Claude organization review",
+    "status": "accepted"
+   },
+   "role": "reusable",
+   "rule_id": "exact:ComputationalMathematics.Analysis.Geometry.CoordinateLaplacianGreen"
+  },
+  {
+   "exception": null,
+   "file_present": true,
+   "introduction": {
+    "base_commit": "c64fd4545c452141c7a921c069d00e51e2cbd61c",
+    "commit": "uncommitted",
+    "date": "2026-12-11T05:33:15.948413+00:00",
+    "determined_by": "reviewed_working_tree_addition"
+   },
+   "match_kind": "exact",
+   "module": "ComputationalMathematics.Analysis.Geometry.CoordinateMetricBochner",
+   "rationale": "General-purpose analysis result used by the concentration and random-matrix developments; must not depend on source contracts.",
+   "review": {
+    "evidence": "ARCHITECTURE.md",
+    "review_date": "2026-12-11T05:33:15.948413+00:00",
+    "reviewer": "Claude organization review",
+    "status": "accepted"
+   },
+   "role": "reusable",
+   "rule_id": "exact:ComputationalMathematics.Analysis.Geometry.CoordinateMetricBochner"
+  },
+  {
+   "exception": null,
+   "file_present": true,
+   "introduction": {
+    "base_commit": "c64fd4545c452141c7a921c069d00e51e2cbd61c",
+    "commit": "uncommitted",
+    "date": "2026-12-11T05:33:15.948413+00:00",
+    "determined_by": "reviewed_working_tree_addition"
+   },
+   "match_kind": "exact",
+   "module": "ComputationalMathematics.Analysis.Geometry.CoordinateMetricCompatibility",
+   "rationale": "General-purpose analysis result used by the concentration and random-matrix developments; must not depend on source contracts.",
+   "review": {
+    "evidence": "ARCHITECTURE.md",
+    "review_date": "2026-12-11T05:33:15.948413+00:00",
+    "reviewer": "Claude organization review",
+    "status": "accepted"
+   },
+   "role": "reusable",
+   "rule_id": "exact:ComputationalMathematics.Analysis.Geometry.CoordinateMetricCompatibility"
+  },
+  {
+   "exception": null,
+   "file_present": true,
+   "introduction": {
+    "base_commit": "c64fd4545c452141c7a921c069d00e51e2cbd61c",
+    "commit": "uncommitted",
+    "date": "2026-12-11T05:33:15.948413+00:00",
+    "determined_by": "reviewed_working_tree_addition"
+   },
+   "match_kind": "exact",
+   "module": "ComputationalMathematics.Analysis.Geometry.CoordinateMetricDerivative",
+   "rationale": "General-purpose analysis result used by the concentration and random-matrix developments; must not depend on source contracts.",
+   "review": {
+    "evidence": "ARCHITECTURE.md",
+    "review_date": "2026-12-11T05:33:15.948413+00:00",
+    "reviewer": "Claude organization review",
+    "status": "accepted"
+   },
+   "role": "reusable",
+   "rule_id": "exact:ComputationalMathematics.Analysis.Geometry.CoordinateMetricDerivative"
+  },
+  {
+   "exception": null,
+   "file_present": true,
+   "introduction": {
+    "base_commit": "c64fd4545c452141c7a921c069d00e51e2cbd61c",
+    "commit": "uncommitted",
+    "date": "2026-12-11T05:33:15.948413+00:00",
+    "determined_by": "reviewed_working_tree_addition"
+   },
+   "match_kind": "exact",
+   "module": "ComputationalMathematics.Analysis.Geometry.CoordinateMetricGradient",
+   "rationale": "General-purpose analysis result used by the concentration and random-matrix developments; must not depend on source contracts.",
+   "review": {
+    "evidence": "ARCHITECTURE.md",
+    "review_date": "2026-12-11T05:33:15.948413+00:00",
+    "reviewer": "Claude organization review",
+    "status": "accepted"
+   },
+   "role": "reusable",
+   "rule_id": "exact:ComputationalMathematics.Analysis.Geometry.CoordinateMetricGradient"
+  },
+  {
+   "exception": null,
+   "file_present": true,
+   "introduction": {
+    "base_commit": "c64fd4545c452141c7a921c069d00e51e2cbd61c",
+    "commit": "uncommitted",
+    "date": "2026-12-11T05:33:15.948413+00:00",
+    "determined_by": "reviewed_working_tree_addition"
+   },
+   "match_kind": "exact",
+   "module": "ComputationalMathematics.Analysis.Geometry.CoordinateMetricIntegrationByParts",
+   "rationale": "General-purpose analysis result used by the concentration and random-matrix developments; must not depend on source contracts.",
+   "review": {
+    "evidence": "ARCHITECTURE.md",
+    "review_date": "2026-12-11T05:33:15.948413+00:00",
+    "reviewer": "Claude organization review",
+    "status": "accepted"
+   },
+   "role": "reusable",
+   "rule_id": "exact:ComputationalMathematics.Analysis.Geometry.CoordinateMetricIntegrationByParts"
+  },
+  {
+   "exception": null,
+   "file_present": true,
+   "introduction": {
+    "base_commit": "c64fd4545c452141c7a921c069d00e51e2cbd61c",
+    "commit": "uncommitted",
+    "date": "2026-12-11T05:33:15.948413+00:00",
+    "determined_by": "reviewed_working_tree_addition"
+   },
+   "match_kind": "exact",
+   "module": "ComputationalMathematics.Analysis.Geometry.CoordinateMetricProductCalculus",
+   "rationale": "General-purpose analysis result used by the concentration and random-matrix developments; must not depend on source contracts.",
+   "review": {
+    "evidence": "ARCHITECTURE.md",
+    "review_date": "2026-12-11T05:33:15.948413+00:00",
+    "reviewer": "Claude organization review",
+    "status": "accepted"
+   },
+   "role": "reusable",
+   "rule_id": "exact:ComputationalMathematics.Analysis.Geometry.CoordinateMetricProductCalculus"
+  },
+  {
+   "exception": null,
+   "file_present": true,
+   "introduction": {
+    "base_commit": "c64fd4545c452141c7a921c069d00e51e2cbd61c",
+    "commit": "uncommitted",
+    "date": "2026-12-11T05:33:15.948413+00:00",
+    "determined_by": "reviewed_working_tree_addition"
+   },
+   "match_kind": "exact",
+   "module": "ComputationalMathematics.Analysis.Geometry.CoordinateRicciContraction",
+   "rationale": "General-purpose analysis result used by the concentration and random-matrix developments; must not depend on source contracts.",
+   "review": {
+    "evidence": "ARCHITECTURE.md",
+    "review_date": "2026-12-11T05:33:15.948413+00:00",
+    "reviewer": "Claude organization review",
+    "status": "accepted"
+   },
+   "role": "reusable",
+   "rule_id": "exact:ComputationalMathematics.Analysis.Geometry.CoordinateRicciContraction"
+  },
+  {
+   "exception": null,
+   "file_present": true,
+   "introduction": {
+    "base_commit": "c64fd4545c452141c7a921c069d00e51e2cbd61c",
+    "commit": "uncommitted",
+    "date": "2026-12-11T05:33:15.948413+00:00",
+    "determined_by": "reviewed_working_tree_addition"
+   },
+   "match_kind": "exact",
+   "module": "ComputationalMathematics.Analysis.Geometry.CoordinateRicciSymmetry",
+   "rationale": "General-purpose analysis result used by the concentration and random-matrix developments; must not depend on source contracts.",
+   "review": {
+    "evidence": "ARCHITECTURE.md",
+    "review_date": "2026-12-11T05:33:15.948413+00:00",
+    "reviewer": "Claude organization review",
+    "status": "accepted"
+   },
+   "role": "reusable",
+   "rule_id": "exact:ComputationalMathematics.Analysis.Geometry.CoordinateRicciSymmetry"
+  },
+  {
+   "exception": null,
+   "file_present": true,
+   "introduction": {
+    "base_commit": "c64fd4545c452141c7a921c069d00e51e2cbd61c",
+    "commit": "uncommitted",
+    "date": "2026-12-11T05:33:15.948413+00:00",
+    "determined_by": "reviewed_working_tree_addition"
+   },
+   "match_kind": "exact",
+   "module": "ComputationalMathematics.Analysis.Geometry.DyadicUnitInterval",
+   "rationale": "General-purpose analysis result used by the concentration and random-matrix developments; must not depend on source contracts.",
+   "review": {
+    "evidence": "ARCHITECTURE.md",
+    "review_date": "2026-12-11T05:33:15.948413+00:00",
+    "reviewer": "Claude organization review",
+    "status": "accepted"
+   },
+   "role": "reusable",
+   "rule_id": "exact:ComputationalMathematics.Analysis.Geometry.DyadicUnitInterval"
+  },
+  {
+   "exception": null,
+   "file_present": true,
+   "introduction": {
+    "base_commit": "c64fd4545c452141c7a921c069d00e51e2cbd61c",
+    "commit": "uncommitted",
+    "date": "2026-12-11T05:33:15.948413+00:00",
+    "determined_by": "reviewed_working_tree_addition"
+   },
+   "match_kind": "exact",
+   "module": "ComputationalMathematics.Analysis.Geometry.EuclideanWeightedDivergence",
+   "rationale": "General-purpose analysis result used by the concentration and random-matrix developments; must not depend on source contracts.",
+   "review": {
+    "evidence": "ARCHITECTURE.md",
+    "review_date": "2026-12-11T05:33:15.948413+00:00",
+    "reviewer": "Claude organization review",
+    "status": "accepted"
+   },
+   "role": "reusable",
+   "rule_id": "exact:ComputationalMathematics.Analysis.Geometry.EuclideanWeightedDivergence"
+  },
+  {
+   "exception": null,
+   "file_present": true,
+   "introduction": {
+    "base_commit": "c64fd4545c452141c7a921c069d00e51e2cbd61c",
+    "commit": "uncommitted",
+    "date": "2026-12-11T05:33:15.948413+00:00",
+    "determined_by": "reviewed_working_tree_addition"
+   },
+   "match_kind": "exact",
+   "module": "ComputationalMathematics.Analysis.Geometry.FrozenGramChordIntegral",
+   "rationale": "General-purpose analysis result used by the concentration and random-matrix developments; must not depend on source contracts.",
+   "review": {
+    "evidence": "ARCHITECTURE.md",
+    "review_date": "2026-12-11T05:33:15.948413+00:00",
+    "reviewer": "Claude organization review",
+    "status": "accepted"
+   },
+   "role": "reusable",
+   "rule_id": "exact:ComputationalMathematics.Analysis.Geometry.FrozenGramChordIntegral"
+  },
+  {
+   "exception": null,
+   "file_present": true,
+   "introduction": {
+    "base_commit": "c64fd4545c452141c7a921c069d00e51e2cbd61c",
+    "commit": "uncommitted",
+    "date": "2026-12-11T05:33:15.948413+00:00",
+    "determined_by": "reviewed_working_tree_addition"
+   },
+   "match_kind": "exact",
+   "module": "ComputationalMathematics.Analysis.Geometry.ImmersionMetric",
+   "rationale": "General-purpose analysis result used by the concentration and random-matrix developments; must not depend on source contracts.",
+   "review": {
+    "evidence": "ARCHITECTURE.md",
+    "review_date": "2026-12-11T05:33:15.948413+00:00",
+    "reviewer": "Claude organization review",
+    "status": "accepted"
+   },
+   "role": "reusable",
+   "rule_id": "exact:ComputationalMathematics.Analysis.Geometry.ImmersionMetric"
+  },
+  {
+   "exception": null,
+   "file_present": true,
+   "introduction": {
+    "base_commit": "c64fd4545c452141c7a921c069d00e51e2cbd61c",
+    "commit": "uncommitted",
+    "date": "2026-12-11T05:33:15.948413+00:00",
+    "determined_by": "reviewed_working_tree_addition"
+   },
+   "match_kind": "exact",
+   "module": "ComputationalMathematics.Analysis.Geometry.IntrinsicKoszul",
+   "rationale": "General-purpose analysis result used by the concentration and random-matrix developments; must not depend on source contracts.",
+   "review": {
+    "evidence": "ARCHITECTURE.md",
+    "review_date": "2026-12-11T05:33:15.948413+00:00",
+    "reviewer": "Claude organization review",
+    "status": "accepted"
+   },
+   "role": "reusable",
+   "rule_id": "exact:ComputationalMathematics.Analysis.Geometry.IntrinsicKoszul"
+  },
+  {
+   "exception": null,
+   "file_present": true,
+   "introduction": {
+    "base_commit": "c64fd4545c452141c7a921c069d00e51e2cbd61c",
+    "commit": "uncommitted",
+    "date": "2026-12-11T05:33:15.948413+00:00",
+    "determined_by": "reviewed_working_tree_addition"
+   },
+   "match_kind": "exact",
+   "module": "ComputationalMathematics.Analysis.Geometry.MatrixQuadraticSeminorm",
+   "rationale": "General-purpose analysis result used by the concentration and random-matrix developments; must not depend on source contracts.",
+   "review": {
+    "evidence": "ARCHITECTURE.md",
+    "review_date": "2026-12-11T05:33:15.948413+00:00",
+    "reviewer": "Claude organization review",
+    "status": "accepted"
+   },
+   "role": "reusable",
+   "rule_id": "exact:ComputationalMathematics.Analysis.Geometry.MatrixQuadraticSeminorm"
+  },
+  {
+   "exception": null,
+   "file_present": true,
+   "introduction": {
+    "base_commit": "c64fd4545c452141c7a921c069d00e51e2cbd61c",
+    "commit": "uncommitted",
+    "date": "2026-12-11T05:33:15.948413+00:00",
+    "determined_by": "reviewed_working_tree_addition"
+   },
+   "match_kind": "exact",
+   "module": "ComputationalMathematics.Analysis.Geometry.MetricChainRigidity",
+   "rationale": "General-purpose analysis result used by the concentration and random-matrix developments; must not depend on source contracts.",
+   "review": {
+    "evidence": "ARCHITECTURE.md",
+    "review_date": "2026-12-11T05:33:15.948413+00:00",
+    "reviewer": "Claude organization review",
+    "status": "accepted"
+   },
+   "role": "reusable",
+   "rule_id": "exact:ComputationalMathematics.Analysis.Geometry.MetricChainRigidity"
+  },
+  {
+   "exception": null,
+   "file_present": true,
+   "introduction": {
+    "base_commit": "c64fd4545c452141c7a921c069d00e51e2cbd61c",
+    "commit": "uncommitted",
+    "date": "2026-12-11T05:33:15.948413+00:00",
+    "determined_by": "reviewed_working_tree_addition"
+   },
+   "match_kind": "exact",
+   "module": "ComputationalMathematics.Analysis.Geometry.OpenCoordinateWeightedIBP",
+   "rationale": "General-purpose analysis result used by the concentration and random-matrix developments; must not depend on source contracts.",
+   "review": {
+    "evidence": "ARCHITECTURE.md",
+    "review_date": "2026-12-11T05:33:15.948413+00:00",
+    "reviewer": "Claude organization review",
+    "status": "accepted"
+   },
+   "role": "reusable",
+   "rule_id": "exact:ComputationalMathematics.Analysis.Geometry.OpenCoordinateWeightedIBP"
+  },
+  {
+   "exception": null,
+   "file_present": true,
+   "introduction": {
+    "base_commit": "c64fd4545c452141c7a921c069d00e51e2cbd61c",
+    "commit": "uncommitted",
+    "date": "2026-12-11T05:33:15.948413+00:00",
+    "determined_by": "reviewed_working_tree_addition"
+   },
+   "match_kind": "exact",
+   "module": "ComputationalMathematics.Analysis.Geometry.SmoothConnection",
+   "rationale": "General-purpose analysis result used by the concentration and random-matrix developments; must not depend on source contracts.",
+   "review": {
+    "evidence": "ARCHITECTURE.md",
+    "review_date": "2026-12-11T05:33:15.948413+00:00",
+    "reviewer": "Claude organization review",
+    "status": "accepted"
+   },
+   "role": "reusable",
+   "rule_id": "exact:ComputationalMathematics.Analysis.Geometry.SmoothConnection"
+  },
+  {
+   "exception": null,
+   "file_present": true,
+   "introduction": {
+    "base_commit": "c64fd4545c452141c7a921c069d00e51e2cbd61c",
+    "commit": "uncommitted",
+    "date": "2026-12-11T05:33:15.948413+00:00",
+    "determined_by": "reviewed_working_tree_addition"
+   },
+   "match_kind": "exact",
+   "module": "ComputationalMathematics.Analysis.Geometry.SmoothConnectionCurvature",
+   "rationale": "General-purpose analysis result used by the concentration and random-matrix developments; must not depend on source contracts.",
+   "review": {
+    "evidence": "ARCHITECTURE.md",
+    "review_date": "2026-12-11T05:33:15.948413+00:00",
+    "reviewer": "Claude organization review",
+    "status": "accepted"
+   },
+   "role": "reusable",
+   "rule_id": "exact:ComputationalMathematics.Analysis.Geometry.SmoothConnectionCurvature"
+  },
+  {
+   "exception": null,
+   "file_present": true,
+   "introduction": {
+    "base_commit": "c64fd4545c452141c7a921c069d00e51e2cbd61c",
+    "commit": "uncommitted",
+    "date": "2026-12-11T05:33:15.948413+00:00",
+    "determined_by": "reviewed_working_tree_addition"
+   },
+   "match_kind": "exact",
+   "module": "ComputationalMathematics.Analysis.Geometry.StereographicCoefficientDerivative",
+   "rationale": "General-purpose analysis result used by the concentration and random-matrix developments; must not depend on source contracts.",
+   "review": {
+    "evidence": "ARCHITECTURE.md",
+    "review_date": "2026-12-11T05:33:15.948413+00:00",
+    "reviewer": "Claude organization review",
+    "status": "accepted"
+   },
+   "role": "reusable",
+   "rule_id": "exact:ComputationalMathematics.Analysis.Geometry.StereographicCoefficientDerivative"
+  },
+  {
+   "exception": null,
+   "file_present": true,
+   "introduction": {
+    "base_commit": "c64fd4545c452141c7a921c069d00e51e2cbd61c",
+    "commit": "uncommitted",
+    "date": "2026-12-11T05:33:15.948413+00:00",
+    "determined_by": "reviewed_working_tree_addition"
+   },
+   "match_kind": "exact",
+   "module": "ComputationalMathematics.Analysis.Geometry.StereographicConformalFactor",
+   "rationale": "General-purpose analysis result used by the concentration and random-matrix developments; must not depend on source contracts.",
+   "review": {
+    "evidence": "ARCHITECTURE.md",
+    "review_date": "2026-12-11T05:33:15.948413+00:00",
+    "reviewer": "Claude organization review",
+    "status": "accepted"
+   },
+   "role": "reusable",
+   "rule_id": "exact:ComputationalMathematics.Analysis.Geometry.StereographicConformalFactor"
+  },
+  {
+   "exception": null,
+   "file_present": true,
+   "introduction": {
+    "base_commit": "c64fd4545c452141c7a921c069d00e51e2cbd61c",
+    "commit": "uncommitted",
+    "date": "2026-12-11T05:33:15.948413+00:00",
+    "determined_by": "reviewed_working_tree_addition"
+   },
+   "match_kind": "exact",
+   "module": "ComputationalMathematics.Analysis.Geometry.StereographicConformalMatrix",
+   "rationale": "General-purpose analysis result used by the concentration and random-matrix developments; must not depend on source contracts.",
+   "review": {
+    "evidence": "ARCHITECTURE.md",
+    "review_date": "2026-12-11T05:33:15.948413+00:00",
+    "reviewer": "Claude organization review",
+    "status": "accepted"
+   },
+   "role": "reusable",
+   "rule_id": "exact:ComputationalMathematics.Analysis.Geometry.StereographicConformalMatrix"
+  },
+  {
+   "exception": null,
+   "file_present": true,
+   "introduction": {
+    "base_commit": "c64fd4545c452141c7a921c069d00e51e2cbd61c",
+    "commit": "uncommitted",
+    "date": "2026-12-11T05:33:15.948413+00:00",
+    "determined_by": "reviewed_working_tree_addition"
+   },
+   "match_kind": "exact",
+   "module": "ComputationalMathematics.Analysis.Geometry.StereographicConformalPullback",
+   "rationale": "General-purpose analysis result used by the concentration and random-matrix developments; must not depend on source contracts.",
+   "review": {
+    "evidence": "ARCHITECTURE.md",
+    "review_date": "2026-12-11T05:33:15.948413+00:00",
+    "reviewer": "Claude organization review",
+    "status": "accepted"
+   },
+   "role": "reusable",
+   "rule_id": "exact:ComputationalMathematics.Analysis.Geometry.StereographicConformalPullback"
+  },
+  {
+   "exception": null,
+   "file_present": true,
+   "introduction": {
+    "base_commit": "c64fd4545c452141c7a921c069d00e51e2cbd61c",
+    "commit": "uncommitted",
+    "date": "2026-12-11T05:33:15.948413+00:00",
+    "determined_by": "reviewed_working_tree_addition"
+   },
+   "match_kind": "exact",
+   "module": "ComputationalMathematics.Analysis.Geometry.StereographicCoordinateCoefficient",
+   "rationale": "General-purpose analysis result used by the concentration and random-matrix developments; must not depend on source contracts.",
+   "review": {
+    "evidence": "ARCHITECTURE.md",
+    "review_date": "2026-12-11T05:33:15.948413+00:00",
+    "reviewer": "Claude organization review",
+    "status": "accepted"
+   },
+   "role": "reusable",
+   "rule_id": "exact:ComputationalMathematics.Analysis.Geometry.StereographicCoordinateCoefficient"
+  },
+  {
+   "exception": null,
+   "file_present": true,
+   "introduction": {
+    "base_commit": "c64fd4545c452141c7a921c069d00e51e2cbd61c",
+    "commit": "uncommitted",
+    "date": "2026-12-11T05:33:15.948413+00:00",
+    "determined_by": "reviewed_working_tree_addition"
+   },
+   "match_kind": "exact",
+   "module": "ComputationalMathematics.Analysis.Geometry.StereographicCoordinateCurvature",
+   "rationale": "General-purpose analysis result used by the concentration and random-matrix developments; must not depend on source contracts.",
+   "review": {
+    "evidence": "ARCHITECTURE.md",
+    "review_date": "2026-12-11T05:33:15.948413+00:00",
+    "reviewer": "Claude organization review",
+    "status": "accepted"
+   },
+   "role": "reusable",
+   "rule_id": "exact:ComputationalMathematics.Analysis.Geometry.StereographicCoordinateCurvature"
+  },
+  {
+   "exception": null,
+   "file_present": true,
+   "introduction": {
+    "base_commit": "c64fd4545c452141c7a921c069d00e51e2cbd61c",
+    "commit": "uncommitted",
+    "date": "2026-12-11T05:33:15.948413+00:00",
+    "determined_by": "reviewed_working_tree_addition"
+   },
+   "match_kind": "exact",
+   "module": "ComputationalMathematics.Analysis.MatrixBernstein.BernsteinMGF",
+   "rationale": "General-purpose analysis result used by the concentration and random-matrix developments; must not depend on source contracts.",
+   "review": {
+    "evidence": "ARCHITECTURE.md",
+    "review_date": "2026-12-11T05:33:15.948413+00:00",
+    "reviewer": "Claude organization review",
+    "status": "accepted"
+   },
+   "role": "reusable",
+   "rule_id": "exact:ComputationalMathematics.Analysis.MatrixBernstein.BernsteinMGF"
+  },
+  {
+   "exception": null,
+   "file_present": true,
+   "introduction": {
+    "base_commit": "c64fd4545c452141c7a921c069d00e51e2cbd61c",
+    "commit": "uncommitted",
+    "date": "2026-12-11T05:33:15.948413+00:00",
+    "determined_by": "reviewed_working_tree_addition"
+   },
+   "match_kind": "exact",
+   "module": "ComputationalMathematics.Analysis.MatrixBernstein.BernsteinTail",
+   "rationale": "General-purpose analysis result used by the concentration and random-matrix developments; must not depend on source contracts.",
+   "review": {
+    "evidence": "ARCHITECTURE.md",
+    "review_date": "2026-12-11T05:33:15.948413+00:00",
+    "reviewer": "Claude organization review",
+    "status": "accepted"
+   },
+   "role": "reusable",
+   "rule_id": "exact:ComputationalMathematics.Analysis.MatrixBernstein.BernsteinTail"
+  },
+  {
+   "exception": null,
+   "file_present": true,
+   "introduction": {
+    "base_commit": "c64fd4545c452141c7a921c069d00e51e2cbd61c",
+    "commit": "uncommitted",
+    "date": "2026-12-11T05:33:15.948413+00:00",
+    "determined_by": "reviewed_working_tree_addition"
+   },
+   "match_kind": "exact",
+   "module": "ComputationalMathematics.Analysis.MatrixBernstein.LawTransport",
+   "rationale": "General-purpose analysis result used by the concentration and random-matrix developments; must not depend on source contracts.",
+   "review": {
+    "evidence": "ARCHITECTURE.md",
+    "review_date": "2026-12-11T05:33:15.948413+00:00",
+    "reviewer": "Claude organization review",
+    "status": "accepted"
+   },
+   "role": "reusable",
+   "rule_id": "exact:ComputationalMathematics.Analysis.MatrixBernstein.LawTransport"
+  },
+  {
+   "exception": null,
+   "file_present": true,
+   "introduction": {
+    "base_commit": "c64fd4545c452141c7a921c069d00e51e2cbd61c",
+    "commit": "uncommitted",
+    "date": "2026-12-11T05:33:15.948413+00:00",
+    "determined_by": "reviewed_working_tree_addition"
+   },
+   "match_kind": "exact",
+   "module": "ComputationalMathematics.Analysis.MatrixBernstein.LiebJensen",
+   "rationale": "General-purpose analysis result used by the concentration and random-matrix developments; must not depend on source contracts.",
+   "review": {
+    "evidence": "ARCHITECTURE.md",
+    "review_date": "2026-12-11T05:33:15.948413+00:00",
+    "reviewer": "Claude organization review",
+    "status": "accepted"
+   },
+   "role": "reusable",
+   "rule_id": "exact:ComputationalMathematics.Analysis.MatrixBernstein.LiebJensen"
+  },
+  {
+   "exception": null,
+   "file_present": true,
+   "introduction": {
+    "base_commit": "c64fd4545c452141c7a921c069d00e51e2cbd61c",
+    "commit": "uncommitted",
+    "date": "2026-12-11T05:33:15.948413+00:00",
+    "determined_by": "reviewed_working_tree_addition"
+   },
+   "match_kind": "exact",
+   "module": "ComputationalMathematics.Analysis.MatrixBernstein.LiebJensenIntegrable",
+   "rationale": "General-purpose analysis result used by the concentration and random-matrix developments; must not depend on source contracts.",
+   "review": {
+    "evidence": "ARCHITECTURE.md",
+    "review_date": "2026-12-11T05:33:15.948413+00:00",
+    "reviewer": "Claude organization review",
+    "status": "accepted"
+   },
+   "role": "reusable",
+   "rule_id": "exact:ComputationalMathematics.Analysis.MatrixBernstein.LiebJensenIntegrable"
+  },
+  {
+   "exception": null,
+   "file_present": true,
+   "introduction": {
+    "base_commit": "c64fd4545c452141c7a921c069d00e51e2cbd61c",
+    "commit": "uncommitted",
+    "date": "2026-12-11T05:33:15.948413+00:00",
+    "determined_by": "reviewed_working_tree_addition"
+   },
+   "match_kind": "exact",
+   "module": "ComputationalMathematics.Analysis.MatrixBernstein.RealBernstein",
+   "rationale": "General-purpose analysis result used by the concentration and random-matrix developments; must not depend on source contracts.",
+   "review": {
+    "evidence": "ARCHITECTURE.md",
+    "review_date": "2026-12-11T05:33:15.948413+00:00",
+    "reviewer": "Claude organization review",
+    "status": "accepted"
+   },
+   "role": "reusable",
+   "rule_id": "exact:ComputationalMathematics.Analysis.MatrixBernstein.RealBernstein"
+  },
+  {
+   "exception": null,
+   "file_present": true,
+   "introduction": {
+    "base_commit": "c64fd4545c452141c7a921c069d00e51e2cbd61c",
+    "commit": "uncommitted",
+    "date": "2026-12-11T05:33:15.948413+00:00",
+    "determined_by": "reviewed_working_tree_addition"
+   },
+   "match_kind": "exact",
+   "module": "ComputationalMathematics.Analysis.MatrixExponentialSeries",
+   "rationale": "General-purpose analysis result used by the concentration and random-matrix developments; must not depend on source contracts.",
+   "review": {
+    "evidence": "ARCHITECTURE.md",
+    "review_date": "2026-12-11T05:33:15.948413+00:00",
+    "reviewer": "Claude organization review",
+    "status": "accepted"
+   },
+   "role": "reusable",
+   "rule_id": "exact:ComputationalMathematics.Analysis.MatrixExponentialSeries"
+  },
+  {
+   "exception": null,
+   "file_present": true,
+   "introduction": {
+    "base_commit": "c64fd4545c452141c7a921c069d00e51e2cbd61c",
+    "commit": "uncommitted",
+    "date": "2026-12-11T05:33:15.948413+00:00",
+    "determined_by": "reviewed_working_tree_addition"
+   },
+   "match_kind": "exact",
+   "module": "ComputationalMathematics.Analysis.ODE.SmoothArcExtension",
+   "rationale": "General-purpose analysis result used by the concentration and random-matrix developments; must not depend on source contracts.",
+   "review": {
+    "evidence": "ARCHITECTURE.md",
+    "review_date": "2026-12-11T05:33:15.948413+00:00",
+    "reviewer": "Claude organization review",
+    "status": "accepted"
+   },
+   "role": "reusable",
+   "rule_id": "exact:ComputationalMathematics.Analysis.ODE.SmoothArcExtension"
+  },
+  {
+   "exception": null,
+   "file_present": true,
+   "introduction": {
+    "base_commit": "c64fd4545c452141c7a921c069d00e51e2cbd61c",
+    "commit": "uncommitted",
+    "date": "2026-12-11T05:33:15.948413+00:00",
+    "determined_by": "reviewed_working_tree_addition"
+   },
+   "match_kind": "exact",
+   "module": "ComputationalMathematics.MeasureTheory.BoundedDensityComparison",
+   "rationale": "General-purpose measure-theory result; must not depend on source contracts.",
+   "review": {
+    "evidence": "ARCHITECTURE.md",
+    "review_date": "2026-12-11T05:33:15.948413+00:00",
+    "reviewer": "Claude organization review",
+    "status": "accepted"
+   },
+   "role": "reusable",
+   "rule_id": "exact:ComputationalMathematics.MeasureTheory.BoundedDensityComparison"
+  },
+  {
+   "exception": null,
+   "file_present": true,
+   "introduction": {
+    "base_commit": "c64fd4545c452141c7a921c069d00e51e2cbd61c",
+    "commit": "uncommitted",
+    "date": "2026-12-11T05:33:15.948413+00:00",
+    "determined_by": "reviewed_working_tree_addition"
+   },
+   "match_kind": "exact",
+   "module": "ComputationalMathematics.MeasureTheory.FiniteProductCoordinateSwap",
+   "rationale": "General-purpose measure-theory result; must not depend on source contracts.",
+   "review": {
+    "evidence": "ARCHITECTURE.md",
+    "review_date": "2026-12-11T05:33:15.948413+00:00",
+    "reviewer": "Claude organization review",
+    "status": "accepted"
+   },
+   "role": "reusable",
+   "rule_id": "exact:ComputationalMathematics.MeasureTheory.FiniteProductCoordinateSwap"
+  },
+  {
+   "exception": null,
+   "file_present": true,
+   "introduction": {
+    "base_commit": "c64fd4545c452141c7a921c069d00e51e2cbd61c",
+    "commit": "uncommitted",
+    "date": "2026-12-11T05:33:15.948413+00:00",
+    "determined_by": "reviewed_working_tree_addition"
+   },
+   "match_kind": "exact",
+   "module": "ComputationalMathematics.MeasureTheory.Function.BoundedL2Product",
+   "rationale": "General-purpose measure-theory result; must not depend on source contracts.",
+   "review": {
+    "evidence": "ARCHITECTURE.md",
+    "review_date": "2026-12-11T05:33:15.948413+00:00",
+    "reviewer": "Claude organization review",
+    "status": "accepted"
+   },
+   "role": "reusable",
+   "rule_id": "exact:ComputationalMathematics.MeasureTheory.Function.BoundedL2Product"
+  },
+  {
+   "exception": null,
+   "file_present": true,
+   "introduction": {
+    "base_commit": "c64fd4545c452141c7a921c069d00e51e2cbd61c",
+    "commit": "uncommitted",
+    "date": "2026-12-11T05:33:15.948413+00:00",
+    "determined_by": "reviewed_working_tree_addition"
+   },
+   "match_kind": "exact",
+   "module": "ComputationalMathematics.MeasureTheory.Function.BoundedL2ProductFilterLimit",
+   "rationale": "General-purpose measure-theory result; must not depend on source contracts.",
+   "review": {
+    "evidence": "ARCHITECTURE.md",
+    "review_date": "2026-12-11T05:33:15.948413+00:00",
+    "reviewer": "Claude organization review",
+    "status": "accepted"
+   },
+   "role": "reusable",
+   "rule_id": "exact:ComputationalMathematics.MeasureTheory.Function.BoundedL2ProductFilterLimit"
+  },
+  {
+   "exception": null,
+   "file_present": true,
+   "introduction": {
+    "base_commit": "c64fd4545c452141c7a921c069d00e51e2cbd61c",
+    "commit": "uncommitted",
+    "date": "2026-12-11T05:33:15.948413+00:00",
+    "determined_by": "reviewed_working_tree_addition"
+   },
+   "match_kind": "exact",
+   "module": "ComputationalMathematics.MeasureTheory.Function.ContinuousMapCenteredExponential",
+   "rationale": "General-purpose measure-theory result; must not depend on source contracts.",
+   "review": {
+    "evidence": "ARCHITECTURE.md",
+    "review_date": "2026-12-11T05:33:15.948413+00:00",
+    "reviewer": "Claude organization review",
+    "status": "accepted"
+   },
+   "role": "reusable",
+   "rule_id": "exact:ComputationalMathematics.MeasureTheory.Function.ContinuousMapCenteredExponential"
+  },
+  {
+   "exception": null,
+   "file_present": true,
+   "introduction": {
+    "base_commit": "c64fd4545c452141c7a921c069d00e51e2cbd61c",
+    "commit": "uncommitted",
+    "date": "2026-12-11T05:33:15.948413+00:00",
+    "determined_by": "reviewed_working_tree_addition"
+   },
+   "match_kind": "exact",
+   "module": "ComputationalMathematics.MeasureTheory.Function.HaarYoungL1L2",
+   "rationale": "General-purpose measure-theory result; must not depend on source contracts.",
+   "review": {
+    "evidence": "ARCHITECTURE.md",
+    "review_date": "2026-12-11T05:33:15.948413+00:00",
+    "reviewer": "Claude organization review",
+    "status": "accepted"
+   },
+   "role": "reusable",
+   "rule_id": "exact:ComputationalMathematics.MeasureTheory.Function.HaarYoungL1L2"
+  },
+  {
+   "exception": null,
+   "file_present": true,
+   "introduction": {
+    "base_commit": "c64fd4545c452141c7a921c069d00e51e2cbd61c",
+    "commit": "uncommitted",
+    "date": "2026-12-11T05:33:15.948413+00:00",
+    "determined_by": "reviewed_working_tree_addition"
+   },
+   "match_kind": "exact",
+   "module": "ComputationalMathematics.MeasureTheory.Function.L2CFCRealInvariance",
+   "rationale": "General-purpose measure-theory result; must not depend on source contracts.",
+   "review": {
+    "evidence": "ARCHITECTURE.md",
+    "review_date": "2026-12-11T05:33:15.948413+00:00",
+    "reviewer": "Claude organization review",
+    "status": "accepted"
+   },
+   "role": "reusable",
+   "rule_id": "exact:ComputationalMathematics.MeasureTheory.Function.L2CFCRealInvariance"
+  },
+  {
+   "exception": null,
+   "file_present": true,
+   "introduction": {
+    "base_commit": "c64fd4545c452141c7a921c069d00e51e2cbd61c",
+    "commit": "uncommitted",
+    "date": "2026-12-11T05:33:15.948413+00:00",
+    "determined_by": "reviewed_working_tree_addition"
+   },
+   "match_kind": "exact",
+   "module": "ComputationalMathematics.MeasureTheory.Function.L2ComplexCoordinates",
+   "rationale": "General-purpose measure-theory result; must not depend on source contracts.",
+   "review": {
+    "evidence": "ARCHITECTURE.md",
+    "review_date": "2026-12-11T05:33:15.948413+00:00",
+    "reviewer": "Claude organization review",
+    "status": "accepted"
+   },
+   "role": "reusable",
+   "rule_id": "exact:ComputationalMathematics.MeasureTheory.Function.L2ComplexCoordinates"
+  },
+  {
+   "exception": null,
+   "file_present": true,
+   "introduction": {
+    "base_commit": "c64fd4545c452141c7a921c069d00e51e2cbd61c",
+    "commit": "uncommitted",
+    "date": "2026-12-11T05:33:15.948413+00:00",
+    "determined_by": "reviewed_working_tree_addition"
+   },
+   "match_kind": "exact",
+   "module": "ComputationalMathematics.MeasureTheory.Function.L2ComplexOperator",
+   "rationale": "General-purpose measure-theory result; must not depend on source contracts.",
+   "review": {
+    "evidence": "ARCHITECTURE.md",
+    "review_date": "2026-12-11T05:33:15.948413+00:00",
+    "reviewer": "Claude organization review",
+    "status": "accepted"
+   },
+   "role": "reusable",
+   "rule_id": "exact:ComputationalMathematics.MeasureTheory.Function.L2ComplexOperator"
+  },
+  {
+   "exception": null,
+   "file_present": true,
+   "introduction": {
+    "base_commit": "c64fd4545c452141c7a921c069d00e51e2cbd61c",
+    "commit": "uncommitted",
+    "date": "2026-12-11T05:33:15.948413+00:00",
+    "determined_by": "reviewed_working_tree_addition"
+   },
+   "match_kind": "exact",
+   "module": "ComputationalMathematics.MeasureTheory.Function.L2CompositionPathDerivative",
+   "rationale": "General-purpose measure-theory result; must not depend on source contracts.",
+   "review": {
+    "evidence": "ARCHITECTURE.md",
+    "review_date": "2026-12-11T05:33:15.948413+00:00",
+    "reviewer": "Claude organization review",
+    "status": "accepted"
+   },
+   "role": "reusable",
+   "rule_id": "exact:ComputationalMathematics.MeasureTheory.Function.L2CompositionPathDerivative"
+  },
+  {
+   "exception": null,
+   "file_present": true,
+   "introduction": {
+    "base_commit": "c64fd4545c452141c7a921c069d00e51e2cbd61c",
+    "commit": "uncommitted",
+    "date": "2026-12-11T05:33:15.948413+00:00",
+    "determined_by": "reviewed_working_tree_addition"
+   },
+   "match_kind": "exact",
+   "module": "ComputationalMathematics.MeasureTheory.Function.L2CompositionSecants",
+   "rationale": "General-purpose measure-theory result; must not depend on source contracts.",
+   "review": {
+    "evidence": "ARCHITECTURE.md",
+    "review_date": "2026-12-11T05:33:15.948413+00:00",
+    "reviewer": "Claude organization review",
+    "status": "accepted"
+   },
+   "role": "reusable",
+   "rule_id": "exact:ComputationalMathematics.MeasureTheory.Function.L2CompositionSecants"
+  },
+  {
+   "exception": null,
+   "file_present": true,
+   "introduction": {
+    "base_commit": "c64fd4545c452141c7a921c069d00e51e2cbd61c",
+    "commit": "uncommitted",
+    "date": "2026-12-11T05:33:15.948413+00:00",
+    "determined_by": "reviewed_working_tree_addition"
+   },
+   "match_kind": "exact",
+   "module": "ComputationalMathematics.MeasureTheory.Function.L2IntegralTaylor",
+   "rationale": "General-purpose measure-theory result; must not depend on source contracts.",
+   "review": {
+    "evidence": "ARCHITECTURE.md",
+    "review_date": "2026-12-11T05:33:15.948413+00:00",
+    "reviewer": "Claude organization review",
+    "status": "accepted"
+   },
+   "role": "reusable",
+   "rule_id": "exact:ComputationalMathematics.MeasureTheory.Function.L2IntegralTaylor"
+  },
+  {
+   "exception": null,
+   "file_present": true,
+   "introduction": {
+    "base_commit": "c64fd4545c452141c7a921c069d00e51e2cbd61c",
+    "commit": "uncommitted",
+    "date": "2026-12-11T05:33:15.948413+00:00",
+    "determined_by": "reviewed_working_tree_addition"
+   },
+   "match_kind": "exact",
+   "module": "ComputationalMathematics.MeasureTheory.Function.L2PositiveEntropyContinuity",
+   "rationale": "General-purpose measure-theory result; must not depend on source contracts.",
+   "review": {
+    "evidence": "ARCHITECTURE.md",
+    "review_date": "2026-12-11T05:33:15.948413+00:00",
+    "reviewer": "Claude organization review",
+    "status": "accepted"
+   },
+   "role": "reusable",
+   "rule_id": "exact:ComputationalMathematics.MeasureTheory.Function.L2PositiveEntropyContinuity"
+  },
+  {
+   "exception": null,
+   "file_present": true,
+   "introduction": {
+    "base_commit": "c64fd4545c452141c7a921c069d00e51e2cbd61c",
+    "commit": "uncommitted",
+    "date": "2026-12-11T05:33:15.948413+00:00",
+    "determined_by": "reviewed_working_tree_addition"
+   },
+   "match_kind": "exact",
+   "module": "ComputationalMathematics.MeasureTheory.Function.LocalAEConstant",
+   "rationale": "General-purpose measure-theory result; must not depend on source contracts.",
+   "review": {
+    "evidence": "ARCHITECTURE.md",
+    "review_date": "2026-12-11T05:33:15.948413+00:00",
+    "reviewer": "Claude organization review",
+    "status": "accepted"
+   },
+   "role": "reusable",
+   "rule_id": "exact:ComputationalMathematics.MeasureTheory.Function.LocalAEConstant"
+  },
+  {
+   "exception": null,
+   "file_present": true,
+   "introduction": {
+    "base_commit": "c64fd4545c452141c7a921c069d00e51e2cbd61c",
+    "commit": "uncommitted",
+    "date": "2026-12-11T05:33:15.948413+00:00",
+    "determined_by": "reviewed_working_tree_addition"
+   },
+   "match_kind": "exact",
+   "module": "ComputationalMathematics.MeasureTheory.Function.LpOrderIntervalClosed",
+   "rationale": "General-purpose measure-theory result; must not depend on source contracts.",
+   "review": {
+    "evidence": "ARCHITECTURE.md",
+    "review_date": "2026-12-11T05:33:15.948413+00:00",
+    "reviewer": "Claude organization review",
+    "status": "accepted"
+   },
+   "role": "reusable",
+   "rule_id": "exact:ComputationalMathematics.MeasureTheory.Function.LpOrderIntervalClosed"
+  },
+  {
+   "exception": null,
+   "file_present": true,
+   "introduction": {
+    "base_commit": "c64fd4545c452141c7a921c069d00e51e2cbd61c",
+    "commit": "uncommitted",
+    "date": "2026-12-11T05:33:15.948413+00:00",
+    "determined_by": "reviewed_working_tree_addition"
+   },
+   "match_kind": "exact",
+   "module": "ComputationalMathematics.MeasureTheory.LocalL2Oscillation",
+   "rationale": "General-purpose measure-theory result; must not depend on source contracts.",
+   "review": {
+    "evidence": "ARCHITECTURE.md",
+    "review_date": "2026-12-11T05:33:15.948413+00:00",
+    "reviewer": "Claude organization review",
+    "status": "accepted"
+   },
+   "role": "reusable",
+   "rule_id": "exact:ComputationalMathematics.MeasureTheory.LocalL2Oscillation"
+  },
+  {
+   "exception": null,
+   "file_present": true,
+   "introduction": {
+    "base_commit": "c64fd4545c452141c7a921c069d00e51e2cbd61c",
+    "commit": "uncommitted",
+    "date": "2026-12-11T05:33:15.948413+00:00",
+    "determined_by": "reviewed_working_tree_addition"
+   },
+   "match_kind": "exact",
+   "module": "ComputationalMathematics.MeasureTheory.Measure.EuclideanIsoperimetry.Compact",
+   "rationale": "General-purpose measure-theory result; must not depend on source contracts.",
+   "review": {
+    "evidence": "ARCHITECTURE.md",
+    "review_date": "2026-12-11T05:33:15.948413+00:00",
+    "reviewer": "Claude organization review",
+    "status": "accepted"
+   },
+   "role": "reusable",
+   "rule_id": "exact:ComputationalMathematics.MeasureTheory.Measure.EuclideanIsoperimetry.Compact"
+  },
+  {
+   "exception": null,
+   "file_present": true,
+   "introduction": {
+    "base_commit": "c64fd4545c452141c7a921c069d00e51e2cbd61c",
+    "commit": "uncommitted",
+    "date": "2026-12-11T05:33:15.948413+00:00",
+    "determined_by": "reviewed_working_tree_addition"
+   },
+   "match_kind": "exact",
+   "module": "ComputationalMathematics.MeasureTheory.Measure.EuclideanIsoperimetry.Comparison",
+   "rationale": "General-purpose measure-theory result; must not depend on source contracts.",
+   "review": {
+    "evidence": "ARCHITECTURE.md",
+    "review_date": "2026-12-11T05:33:15.948413+00:00",
+    "reviewer": "Claude organization review",
+    "status": "accepted"
+   },
+   "role": "reusable",
+   "rule_id": "exact:ComputationalMathematics.MeasureTheory.Measure.EuclideanIsoperimetry.Comparison"
+  },
+  {
+   "exception": null,
+   "file_present": true,
+   "introduction": {
+    "base_commit": "c64fd4545c452141c7a921c069d00e51e2cbd61c",
+    "commit": "uncommitted",
+    "date": "2026-12-11T05:33:15.948413+00:00",
+    "determined_by": "reviewed_working_tree_addition"
+   },
+   "match_kind": "exact",
+   "module": "ComputationalMathematics.MeasureTheory.Measure.EuclideanIsoperimetry.MinkowskiContent",
+   "rationale": "General-purpose measure-theory result; must not depend on source contracts.",
+   "review": {
+    "evidence": "ARCHITECTURE.md",
+    "review_date": "2026-12-11T05:33:15.948413+00:00",
+    "reviewer": "Claude organization review",
+    "status": "accepted"
+   },
+   "role": "reusable",
+   "rule_id": "exact:ComputationalMathematics.MeasureTheory.Measure.EuclideanIsoperimetry.MinkowskiContent"
+  },
+  {
+   "exception": null,
+   "file_present": true,
+   "introduction": {
+    "base_commit": "c64fd4545c452141c7a921c069d00e51e2cbd61c",
+    "commit": "uncommitted",
+    "date": "2026-12-11T05:33:15.948413+00:00",
+    "determined_by": "reviewed_working_tree_addition"
+   },
+   "match_kind": "exact",
+   "module": "ComputationalMathematics.MeasureTheory.Measure.EuclideanIsoperimetry.Outer",
+   "rationale": "General-purpose measure-theory result; must not depend on source contracts.",
+   "review": {
+    "evidence": "ARCHITECTURE.md",
+    "review_date": "2026-12-11T05:33:15.948413+00:00",
+    "reviewer": "Claude organization review",
+    "status": "accepted"
+   },
+   "role": "reusable",
+   "rule_id": "exact:ComputationalMathematics.MeasureTheory.Measure.EuclideanIsoperimetry.Outer"
+  },
+  {
+   "exception": null,
+   "file_present": true,
+   "introduction": {
+    "base_commit": "c64fd4545c452141c7a921c069d00e51e2cbd61c",
+    "commit": "uncommitted",
+    "date": "2026-12-11T05:33:15.948413+00:00",
+    "determined_by": "reviewed_working_tree_addition"
+   },
+   "match_kind": "exact",
+   "module": "ComputationalMathematics.MeasureTheory.Measure.Lebesgue.EuclideanBall",
+   "rationale": "General-purpose measure-theory result; must not depend on source contracts.",
+   "review": {
+    "evidence": "ARCHITECTURE.md",
+    "review_date": "2026-12-11T05:33:15.948413+00:00",
+    "reviewer": "Claude organization review",
+    "status": "accepted"
+   },
+   "role": "reusable",
+   "rule_id": "exact:ComputationalMathematics.MeasureTheory.Measure.Lebesgue.EuclideanBall"
+  },
+  {
+   "exception": null,
+   "file_present": true,
+   "introduction": {
+    "base_commit": "c64fd4545c452141c7a921c069d00e51e2cbd61c",
+    "commit": "uncommitted",
+    "date": "2026-12-11T05:33:15.948413+00:00",
+    "determined_by": "reviewed_working_tree_addition"
+   },
+   "match_kind": "exact",
+   "module": "ComputationalMathematics.MeasureTheory.Measure.MinkowskiContent.Basic",
+   "rationale": "General-purpose measure-theory result; must not depend on source contracts.",
+   "review": {
+    "evidence": "ARCHITECTURE.md",
+    "review_date": "2026-12-11T05:33:15.948413+00:00",
+    "reviewer": "Claude organization review",
+    "status": "accepted"
+   },
+   "role": "reusable",
+   "rule_id": "exact:ComputationalMathematics.MeasureTheory.Measure.MinkowskiContent.Basic"
+  },
+  {
+   "exception": null,
+   "file_present": true,
+   "introduction": {
+    "base_commit": "c64fd4545c452141c7a921c069d00e51e2cbd61c",
+    "commit": "uncommitted",
+    "date": "2026-12-11T05:33:15.948413+00:00",
+    "determined_by": "reviewed_working_tree_addition"
+   },
+   "match_kind": "exact",
+   "module": "ComputationalMathematics.MeasureTheory.Measure.MinkowskiContent.Defs",
+   "rationale": "General-purpose measure-theory result; must not depend on source contracts.",
+   "review": {
+    "evidence": "ARCHITECTURE.md",
+    "review_date": "2026-12-11T05:33:15.948413+00:00",
+    "reviewer": "Claude organization review",
+    "status": "accepted"
+   },
+   "role": "reusable",
+   "rule_id": "exact:ComputationalMathematics.MeasureTheory.Measure.MinkowskiContent.Defs"
+  },
+  {
+   "exception": null,
+   "file_present": true,
+   "introduction": {
+    "base_commit": "c64fd4545c452141c7a921c069d00e51e2cbd61c",
+    "commit": "uncommitted",
+    "date": "2026-12-11T05:33:15.948413+00:00",
+    "determined_by": "reviewed_working_tree_addition"
+   },
+   "match_kind": "exact",
+   "module": "ComputationalMathematics.Source.MeasureConcentration",
+   "override_of": "prefix:ComputationalMathematics.Source",
+   "override_rationale": "Import-only topic entry point.",
+   "rationale": "Concentration of measure: isoperimetry, Gaussian space, spheres, discrete spaces, product measures and manifolds.",
+   "review": {
+    "evidence": "ARCHITECTURE.md",
+    "review_date": "2026-12-11T05:33:15.948413+00:00",
+    "reviewer": "Claude organization review",
+    "status": "accepted"
+   },
+   "role": "aggregate",
+   "rule_id": "exact:ComputationalMathematics.Source.MeasureConcentration"
+  },
+  {
+   "exception": null,
+   "file_present": true,
+   "introduction": {
+    "base_commit": "c64fd4545c452141c7a921c069d00e51e2cbd61c",
+    "commit": "uncommitted",
+    "date": "2026-12-11T05:33:15.948413+00:00",
+    "determined_by": "reviewed_working_tree_addition"
+   },
+   "match_kind": "exact",
+   "module": "ComputationalMathematics.Probability.Independence.ConditionalIntegration",
+   "rationale": "General-purpose probability result; must not depend on source contracts.",
+   "review": {
+    "evidence": "ARCHITECTURE.md",
+    "review_date": "2026-12-11T05:33:15.948413+00:00",
+    "reviewer": "Claude organization review",
+    "status": "accepted"
+   },
+   "role": "reusable",
+   "rule_id": "exact:ComputationalMathematics.Probability.Independence.ConditionalIntegration"
   }
  ],
  "prefix_rules": [
@@ -61193,6 +64495,28 @@
    "role": "upstream",
    "rule_id": "prefix:ComputationalMathematics.Upstream",
    "shared_default": true
+  },
+  {
+   "exception": null,
+   "introduction": {
+    "base_commit": "c64fd4545c452141c7a921c069d00e51e2cbd61c",
+    "commit": "uncommitted",
+    "date": "2026-12-11T05:33:15.948413+00:00",
+    "determined_by": "reviewed_working_tree_addition"
+   },
+   "match_kind": "prefix",
+   "matches_component_boundary_only": true,
+   "modules_decided": 187,
+   "prefix": "ComputationalMathematics.Geometry",
+   "rationale": "Differential-geometry foundation for Riemannian manifolds and spheres; must not depend on source contracts.",
+   "review": {
+    "evidence": "ARCHITECTURE.md",
+    "review_date": "2026-12-11T05:33:15.948413+00:00",
+    "reviewer": "Claude organization review",
+    "status": "accepted"
+   },
+   "role": "reusable",
+   "rule_id": "prefix:ComputationalMathematics.Geometry"
   }
  ],
  "prefixes": [
@@ -61307,6 +64631,10 @@
   {
    "prefix": "ComputationalMathematics.Upstream",
    "tier": "upstream"
+  },
+  {
+   "prefix": "ComputationalMathematics.Geometry",
+   "tier": "reusable"
   }
  ],
  "resolution": {

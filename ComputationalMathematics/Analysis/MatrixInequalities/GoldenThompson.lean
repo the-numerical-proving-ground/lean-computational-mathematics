@@ -20,6 +20,7 @@ namespace NumStability.MatrixInequalities.GoldenThompson
 
 variable {ι : Type*} [Fintype ι] [DecidableEq ι]
 
+/-- The normed `ℚ`-algebra on complex `CStarMatrix` matrices, by restricting scalars from `ℂ`. -/
 local instance cstarRatNormedAlgebra : NormedAlgebra ℚ (CStarMatrix ι ι ℂ) :=
   NormedAlgebra.restrictScalars ℚ ℂ (CStarMatrix ι ι ℂ)
 

@@ -1,4 +1,5 @@
 import ComputationalMathematics.HDP.Vector.Spherical
+import ComputationalMathematics.HDP.Vector.SphericalSubGaussian
 import ComputationalMathematics.HDP.Vector.SubGaussianDomination
 import ComputationalMathematics.HDP.Convex.LinearImage
 
@@ -382,23 +383,19 @@ theorem map_polarUnitVector (n : ℕ) (hn : 0 < n) :
 def functionUnitBall (n : ℕ) : Set (Fin n → ℝ) :=
   WithLp.ofLp '' Metric.ball (0 : EuclideanAmbient n) 1
 
-theorem norm_toLp_eq_vecNorm2 {n : ℕ} (x : Fin n → ℝ) :
-    ‖WithLp.toLp 2 x‖ = NumStability.vecNorm2 x := by
-  unfold NumStability.vecNorm2 NumStability.vecNorm2Sq
-  rw [EuclideanSpace.norm_eq]
-  simp [Real.norm_eq_abs, sq_abs]
-
 theorem functionUnitBall_eq (n : ℕ) :
     functionUnitBall n =
       {x : Fin n → ℝ | NumStability.vecNorm2 x < 1} := by
   ext x
   constructor
   · rintro ⟨y, hy, rfl⟩
-    simpa [Metric.mem_ball, dist_zero_right, ← norm_toLp_eq_vecNorm2]
+    simpa [Metric.mem_ball, dist_zero_right,
+      ← NumStability.HDP.Vector.Spherical.norm_toLp_eq_vecNorm2]
       using hy
   · intro hx
     refine ⟨WithLp.toLp 2 x, ?_, by simp⟩
-    simpa [Metric.mem_ball, dist_zero_right, norm_toLp_eq_vecNorm2]
+    simpa [Metric.mem_ball, dist_zero_right,
+      NumStability.HDP.Vector.Spherical.norm_toLp_eq_vecNorm2]
       using hx
 
 /-- Coordinate conversion transports normalized volume on the Euclidean unit

@@ -658,8 +658,8 @@
       "warn.classDefReducibility": 9
     },
     "by_role": {
-      "reusable": 995,
-      "source": 3353,
+      "reusable": 996,
+      "source": 3352,
       "test": 13,
       "upstream": 23
     },
@@ -101917,6 +101917,54 @@
       "path": "ComputationalMathematics/Source/RandomVectors/VectorLaws/UniformRandomCutExpectation/Signature.lean",
       "rationale": "Reviewed local escape hatch retained from before the warning baseline existed.",
       "reviewer": "primary-human",
+      "status": "accepted_baseline"
+    },
+    {
+      "anchor_sha256": "052a14a215ed31ba34ad29ad2cdad37bc5901ee1345c744e3a355e0e917de640",
+      "evidence": {
+        "line": 22,
+        "source": "set_option linter.dupNamespace false in"
+      },
+      "expires_at": null,
+      "expiry_trigger": "Reconsider on the next toolchain bump, or when the guarded declaration is next edited; remove the scope once the underlying diagnostic no longer fires.",
+      "introduced_at": null,
+      "occurrence": 0,
+      "option": "linter.dupNamespace",
+      "path": "ComputationalMathematics/HDP/Geometry/Grassmannian/Coordinates/Defs.lean",
+      "rationale": "The model type is declared inside its own namespace, which repeats one namespace component; the name is used throughout the surrounding development.",
+      "reviewer": "Claude organization review",
+      "status": "accepted_baseline"
+    },
+    {
+      "anchor_sha256": "e3f2df8907277f7ee668097a2601350907a61ffcf542805dd8d879de4cf8d338",
+      "evidence": {
+        "line": 18,
+        "source": "set_option linter.dupNamespace false in"
+      },
+      "expires_at": null,
+      "expiry_trigger": "Reconsider on the next toolchain bump, or when the guarded declaration is next edited; remove the scope once the underlying diagnostic no longer fires.",
+      "introduced_at": null,
+      "occurrence": 0,
+      "option": "linter.dupNamespace",
+      "path": "ComputationalMathematics/HDP/Geometry/SpecialOrthogonal/FrobeniusDefs.lean",
+      "rationale": "The model type is declared inside its own namespace, which repeats one namespace component; the name is used throughout the surrounding development.",
+      "reviewer": "Claude organization review",
+      "status": "accepted_baseline"
+    },
+    {
+      "anchor_sha256": "e1ce85a57ea97f01c4b4602158e0c5e77cf3896b7a37c7a2fdcbc6052732b90c",
+      "evidence": {
+        "line": 322,
+        "source": "set_option linter.dupNamespace false in"
+      },
+      "expires_at": null,
+      "expiry_trigger": "Reconsider on the next toolchain bump, or when the guarded declaration is next edited; remove the scope once the underlying diagnostic no longer fires.",
+      "introduced_at": null,
+      "occurrence": 0,
+      "option": "linter.dupNamespace",
+      "path": "ComputationalMathematics/HDP/Metric/Sphere/CapRearrangement.lean",
+      "rationale": "The model type is declared inside its own namespace, which repeats one namespace component; the name is used throughout the surrounding development.",
+      "reviewer": "Claude organization review",
       "status": "accepted_baseline"
     }
   ]
