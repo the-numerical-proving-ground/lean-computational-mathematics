@@ -2,16 +2,16 @@
  "counts": {
   "by_role": {
    "aggregate": 459,
-   "internal": 5,
-   "reusable": 2046,
-   "source": 3519,
+   "internal": 6,
+   "reusable": 2184,
+   "source": 3724,
    "upstream": 5
   },
-  "exact_rules": 2289,
+  "exact_rules": 2428,
   "exact_rules_with_absent_file": 0,
   "prefix_rules": 29,
   "prefix_rules_deciding_nothing": 0,
-  "production_modules": 6034
+  "production_modules": 6378
  },
  "exact": {
   "ComputationalMathematics": "aggregate",
@@ -2302,7 +2302,146 @@
   "ComputationalMathematics.MeasureTheory.Measure.MinkowskiContent.Basic": "reusable",
   "ComputationalMathematics.MeasureTheory.Measure.MinkowskiContent.Defs": "reusable",
   "ComputationalMathematics.Source.MeasureConcentration": "aggregate",
-  "ComputationalMathematics.Probability.Independence.ConditionalIntegration": "reusable"
+  "ComputationalMathematics.Probability.Independence.ConditionalIntegration": "reusable",
+  "ComputationalMathematics.Analysis.CStarMatrices.NormalCFC": "reusable",
+  "ComputationalMathematics.Analysis.CStarMatrices.NormalFunctionalCalculusEigenvectors": "reusable",
+  "ComputationalMathematics.Analysis.Combinatorics.MonotoneTuples": "reusable",
+  "ComputationalMathematics.Analysis.Combinatorics.StrictMonotoneTuples": "reusable",
+  "ComputationalMathematics.Analysis.Convex.SphereImages": "reusable",
+  "ComputationalMathematics.Analysis.InnerProductSpace.AdditiveTensorDerivative": "reusable",
+  "ComputationalMathematics.Analysis.InnerProductSpace.AlternatingTensors": "reusable",
+  "ComputationalMathematics.Analysis.InnerProductSpace.BilinearCoefficients": "reusable",
+  "ComputationalMathematics.Analysis.InnerProductSpace.BilinearRepresentations": "reusable",
+  "ComputationalMathematics.Analysis.InnerProductSpace.BlochSphere": "reusable",
+  "ComputationalMathematics.Analysis.InnerProductSpace.ComplexCoordinateOperations": "internal",
+  "ComputationalMathematics.Analysis.InnerProductSpace.CoreAbsoluteValue": "reusable",
+  "ComputationalMathematics.Analysis.InnerProductSpace.CoreOperatorEquations": "reusable",
+  "ComputationalMathematics.Analysis.InnerProductSpace.CoreOperatorNorm": "reusable",
+  "ComputationalMathematics.Analysis.InnerProductSpace.CoreOperatorNormCorrespondence": "reusable",
+  "ComputationalMathematics.Analysis.InnerProductSpace.DependentTensorPresentationFunctionals": "reusable",
+  "ComputationalMathematics.Analysis.InnerProductSpace.DependentTensorPresentationInnerProduct": "reusable",
+  "ComputationalMathematics.Analysis.InnerProductSpace.ExteriorTensorBasis": "reusable",
+  "ComputationalMathematics.Analysis.InnerProductSpace.ExteriorTensorNonvanishing": "reusable",
+  "ComputationalMathematics.Analysis.InnerProductSpace.ExteriorTensorSpan": "reusable",
+  "ComputationalMathematics.Analysis.InnerProductSpace.FiniteCoreOperators": "reusable",
+  "ComputationalMathematics.Analysis.InnerProductSpace.GramSchmidt.Decomposition": "reusable",
+  "ComputationalMathematics.Analysis.InnerProductSpace.GramSchmidt.Diagonal": "reusable",
+  "ComputationalMathematics.Analysis.InnerProductSpace.GramSchmidt.Normalization": "reusable",
+  "ComputationalMathematics.Analysis.InnerProductSpace.GramSchmidt.OrthogonalCompletion": "reusable",
+  "ComputationalMathematics.Analysis.InnerProductSpace.GramSchmidt.Triangularization": "reusable",
+  "ComputationalMathematics.Analysis.InnerProductSpace.IntrinsicTupleVolume": "reusable",
+  "ComputationalMathematics.Analysis.InnerProductSpace.LinearMap.AbsoluteValue": "reusable",
+  "ComputationalMathematics.Analysis.InnerProductSpace.LinearMap.AbsoluteValueBlocks": "reusable",
+  "ComputationalMathematics.Analysis.InnerProductSpace.LinearMap.ComplexEigenvalues": "reusable",
+  "ComputationalMathematics.Analysis.InnerProductSpace.LinearMap.ContractionBlocks": "reusable",
+  "ComputationalMathematics.Analysis.InnerProductSpace.LinearMap.ContractionForm": "reusable",
+  "ComputationalMathematics.Analysis.InnerProductSpace.LinearMap.Coordinates": "reusable",
+  "ComputationalMathematics.Analysis.InnerProductSpace.LinearMap.DerivativeBasis": "reusable",
+  "ComputationalMathematics.Analysis.InnerProductSpace.LinearMap.Frobenius": "reusable",
+  "ComputationalMathematics.Analysis.InnerProductSpace.LinearMap.FrobeniusComposition": "reusable",
+  "ComputationalMathematics.Analysis.InnerProductSpace.LinearMap.LinearRadii": "reusable",
+  "ComputationalMathematics.Analysis.InnerProductSpace.LinearMap.NumericalRadius": "reusable",
+  "ComputationalMathematics.Analysis.InnerProductSpace.LinearMap.NumericalRange": "reusable",
+  "ComputationalMathematics.Analysis.InnerProductSpace.LinearMap.NumericalRangeCompression": "reusable",
+  "ComputationalMathematics.Analysis.InnerProductSpace.LinearMap.NumericalRangeConvexity": "reusable",
+  "ComputationalMathematics.Analysis.InnerProductSpace.LinearMap.OperatorNorm": "reusable",
+  "ComputationalMathematics.Analysis.InnerProductSpace.LinearMap.OperatorNormSupremum": "reusable",
+  "ComputationalMathematics.Analysis.InnerProductSpace.LinearMap.OperatorSphereNorm": "reusable",
+  "ComputationalMathematics.Analysis.InnerProductSpace.LinearMap.OperatorSphereNormData": "reusable",
+  "ComputationalMathematics.Analysis.InnerProductSpace.LinearMap.OrthonormalCoordinateAdjoint": "reusable",
+  "ComputationalMathematics.Analysis.InnerProductSpace.LinearMap.Polar": "reusable",
+  "ComputationalMathematics.Analysis.InnerProductSpace.LinearMap.PositiveDefinite": "reusable",
+  "ComputationalMathematics.Analysis.InnerProductSpace.LinearMap.PositiveKernel": "reusable",
+  "ComputationalMathematics.Analysis.InnerProductSpace.LinearMap.PositiveSquareRoot": "reusable",
+  "ComputationalMathematics.Analysis.InnerProductSpace.LinearMap.PositiveSquareRootSingularValues": "reusable",
+  "ComputationalMathematics.Analysis.InnerProductSpace.LinearMap.RepeatedBlockDiagonalization": "reusable",
+  "ComputationalMathematics.Analysis.InnerProductSpace.LinearMap.RepeatedBlocks": "reusable",
+  "ComputationalMathematics.Analysis.InnerProductSpace.LinearMap.SingularBases": "reusable",
+  "ComputationalMathematics.Analysis.InnerProductSpace.LinearMap.SingularDecomposition": "reusable",
+  "ComputationalMathematics.Analysis.InnerProductSpace.LinearMap.SingularValueNorm": "reusable",
+  "ComputationalMathematics.Analysis.InnerProductSpace.LinearMap.SingularValueRank": "reusable",
+  "ComputationalMathematics.Analysis.InnerProductSpace.LinearMap.SpectralRadius": "reusable",
+  "ComputationalMathematics.Analysis.InnerProductSpace.LinearMap.TraceCoordinates": "reusable",
+  "ComputationalMathematics.Analysis.InnerProductSpace.MixedTensorFunctionalEquivalence": "reusable",
+  "ComputationalMathematics.Analysis.InnerProductSpace.MixedTensorFunctionals": "reusable",
+  "ComputationalMathematics.Analysis.InnerProductSpace.NumericalRange.TwoCoordinates": "reusable",
+  "ComputationalMathematics.Analysis.InnerProductSpace.OrthogonalShearReduction": "reusable",
+  "ComputationalMathematics.Analysis.InnerProductSpace.OrthogonalSummation": "reusable",
+  "ComputationalMathematics.Analysis.InnerProductSpace.PiTensorProduct": "reusable",
+  "ComputationalMathematics.Analysis.InnerProductSpace.PiTensorProductAbsoluteValue": "reusable",
+  "ComputationalMathematics.Analysis.InnerProductSpace.PiTensorProductCore": "reusable",
+  "ComputationalMathematics.Analysis.InnerProductSpace.PiTensorProductDependentOperators": "reusable",
+  "ComputationalMathematics.Analysis.InnerProductSpace.PiTensorProductDependentSingularValues": "reusable",
+  "ComputationalMathematics.Analysis.InnerProductSpace.PiTensorProductNormFormula": "reusable",
+  "ComputationalMathematics.Analysis.InnerProductSpace.PiTensorProductNullaryNorm": "reusable",
+  "ComputationalMathematics.Analysis.InnerProductSpace.PiTensorProductNullaryOperators": "reusable",
+  "ComputationalMathematics.Analysis.InnerProductSpace.PiTensorProductOperatorNorm": "reusable",
+  "ComputationalMathematics.Analysis.InnerProductSpace.PiTensorProductOperators": "reusable",
+  "ComputationalMathematics.Analysis.InnerProductSpace.QR.Decomposition": "reusable",
+  "ComputationalMathematics.Analysis.InnerProductSpace.QR.DependentConstruction": "reusable",
+  "ComputationalMathematics.Analysis.InnerProductSpace.QR.DependentMatrix": "reusable",
+  "ComputationalMathematics.Analysis.InnerProductSpace.QR.Uniqueness": "reusable",
+  "ComputationalMathematics.Analysis.InnerProductSpace.SchurCoordinateTransport": "reusable",
+  "ComputationalMathematics.Analysis.InnerProductSpace.SchurCoordinates": "reusable",
+  "ComputationalMathematics.Analysis.InnerProductSpace.SesquilinearRepresentation": "reusable",
+  "ComputationalMathematics.Analysis.InnerProductSpace.Submodule.BlockWith": "reusable",
+  "ComputationalMathematics.Analysis.InnerProductSpace.Submodule.InvariantCompressions": "reusable",
+  "ComputationalMathematics.Analysis.InnerProductSpace.Submodule.OrthogonalBlocks": "reusable",
+  "ComputationalMathematics.Analysis.InnerProductSpace.SymmetricTensorBasis": "reusable",
+  "ComputationalMathematics.Analysis.InnerProductSpace.SymmetricTensorInnerProducts": "reusable",
+  "ComputationalMathematics.Analysis.InnerProductSpace.SymmetricTensorMultiplicity": "reusable",
+  "ComputationalMathematics.Analysis.InnerProductSpace.SymmetricTensorNullary": "reusable",
+  "ComputationalMathematics.Analysis.InnerProductSpace.SymmetricTensorOrthonormality": "reusable",
+  "ComputationalMathematics.Analysis.InnerProductSpace.SymmetricTensorSpan": "reusable",
+  "ComputationalMathematics.Analysis.InnerProductSpace.SymmetryPowerClassPreservation": "reusable",
+  "ComputationalMathematics.Analysis.InnerProductSpace.SymmetryPowerCoordinates": "reusable",
+  "ComputationalMathematics.Analysis.InnerProductSpace.SymmetryPowerMatrix": "reusable",
+  "ComputationalMathematics.Analysis.InnerProductSpace.SymmetryPowerOperatorLaws": "reusable",
+  "ComputationalMathematics.Analysis.InnerProductSpace.SymmetryPowerSingularBases": "reusable",
+  "ComputationalMathematics.Analysis.InnerProductSpace.SymmetryPowerTrace": "reusable",
+  "ComputationalMathematics.Analysis.InnerProductSpace.TensorEigenvectors": "reusable",
+  "ComputationalMathematics.Analysis.InnerProductSpace.TensorFunctionals": "reusable",
+  "ComputationalMathematics.Analysis.InnerProductSpace.TensorGramDeterminants": "reusable",
+  "ComputationalMathematics.Analysis.InnerProductSpace.TensorNormal": "reusable",
+  "ComputationalMathematics.Analysis.InnerProductSpace.TensorOperatorClasses": "reusable",
+  "ComputationalMathematics.Analysis.InnerProductSpace.TensorPowerInvertibility": "reusable",
+  "ComputationalMathematics.Analysis.InnerProductSpace.TensorPresentation": "reusable",
+  "ComputationalMathematics.Analysis.InnerProductSpace.TensorPresentationInnerProduct": "reusable",
+  "ComputationalMathematics.Analysis.InnerProductSpace.TensorSubspaceOperators": "reusable",
+  "ComputationalMathematics.Analysis.InnerProductSpace.TensorSymmetryOperators": "reusable",
+  "ComputationalMathematics.Analysis.InnerProductSpace.TupleShears": "reusable",
+  "ComputationalMathematics.Analysis.InnerProductSpace.WedgeGramNorm": "reusable",
+  "ComputationalMathematics.Analysis.Matrix.PermanentMultiplicity": "reusable",
+  "ComputationalMathematics.Analysis.Matrix.PermanentSortedTuples": "reusable",
+  "ComputationalMathematics.Analysis.Matrix.PermanentStar": "reusable",
+  "ComputationalMathematics.Analysis.Matrix.PermanentTriangularFibers": "reusable",
+  "ComputationalMathematics.Analysis.Multilinear.ConjugateMultilinearEquivalence": "reusable",
+  "ComputationalMathematics.Analysis.Multilinear.Conjugation": "reusable",
+  "ComputationalMathematics.Analysis.Multilinear.ConjugationEquivalence": "reusable",
+  "ComputationalMathematics.Analysis.Multilinear.LinearCombination": "reusable",
+  "ComputationalMathematics.Analysis.Multilinear.ScalarTwist": "reusable",
+  "ComputationalMathematics.Analysis.Multilinear.ScalarTwistConjugation": "reusable",
+  "ComputationalMathematics.Analysis.Polynomials.RootMatching": "reusable",
+  "ComputationalMathematics.Analysis.TensorProduct.AdditiveMap": "reusable",
+  "ComputationalMathematics.Analysis.TensorProduct.AdditiveRestrictions": "reusable",
+  "ComputationalMathematics.Analysis.TensorProduct.AdditiveSpectrum": "reusable",
+  "ComputationalMathematics.Analysis.TensorProduct.DependentPresentation": "reusable",
+  "ComputationalMathematics.Analysis.TensorProduct.ExteriorLineDefinitions": "reusable",
+  "ComputationalMathematics.Analysis.TensorProduct.ExteriorRestrictionTrace": "reusable",
+  "ComputationalMathematics.Analysis.TensorProduct.FiniteDimension": "reusable",
+  "ComputationalMathematics.Analysis.TensorProduct.NormalizedEigenvectors": "reusable",
+  "ComputationalMathematics.Analysis.TensorProduct.NormalizedFunctoriality": "reusable",
+  "ComputationalMathematics.Analysis.TensorProduct.NormalizedNaturality": "reusable",
+  "ComputationalMathematics.Analysis.TensorProduct.NormalizedRestrictions": "reusable",
+  "ComputationalMathematics.Analysis.TensorProduct.NullaryEigenvector": "reusable",
+  "ComputationalMathematics.Analysis.TensorProduct.PiEigenvectors": "reusable",
+  "ComputationalMathematics.Analysis.TensorProduct.PiInvertibility": "reusable",
+  "ComputationalMathematics.Analysis.TensorProduct.PiNonzero": "reusable",
+  "ComputationalMathematics.Analysis.TensorProduct.Presentation": "reusable",
+  "ComputationalMathematics.Analysis.TensorProduct.PresentationMap": "reusable",
+  "ComputationalMathematics.Analysis.TensorProduct.PresentationMapAlgebra": "reusable",
+  "ComputationalMathematics.Analysis.TensorProduct.SymmetricNonvanishing": "reusable",
+  "ComputationalMathematics.Analysis.TensorProduct.SymmetryOperators": "reusable"
  },
  "exact_rules": [
   {
@@ -63643,6 +63782,2925 @@
    },
    "role": "reusable",
    "rule_id": "exact:ComputationalMathematics.Probability.Independence.ConditionalIntegration"
+  },
+  {
+   "rule_id": "exact:ComputationalMathematics.Analysis.CStarMatrices.NormalCFC",
+   "module": "ComputationalMathematics.Analysis.CStarMatrices.NormalCFC",
+   "role": "reusable",
+   "match_kind": "exact",
+   "file_present": true,
+   "exception": null,
+   "rationale": "Reusable results on cstar matrices with no application-specific dependencies.",
+   "introduction": {
+    "commit": "uncommitted",
+    "base_commit": "737c5597a9ce076ceaf2cc47d9366e80b0110977",
+    "determined_by": "reviewed_working_tree_addition",
+    "date": "2026-12-23"
+   },
+   "review": {
+    "status": "accepted",
+    "reviewer": "Codex",
+    "review_date": "2026-12-23",
+    "evidence": "ComputationalMathematics/Analysis/CStarMatrices/NormalCFC.lean"
+   }
+  },
+  {
+   "rule_id": "exact:ComputationalMathematics.Analysis.CStarMatrices.NormalFunctionalCalculusEigenvectors",
+   "module": "ComputationalMathematics.Analysis.CStarMatrices.NormalFunctionalCalculusEigenvectors",
+   "role": "reusable",
+   "match_kind": "exact",
+   "file_present": true,
+   "exception": null,
+   "rationale": "Reusable results on cstar matrices with no application-specific dependencies.",
+   "introduction": {
+    "commit": "uncommitted",
+    "base_commit": "737c5597a9ce076ceaf2cc47d9366e80b0110977",
+    "determined_by": "reviewed_working_tree_addition",
+    "date": "2026-12-23"
+   },
+   "review": {
+    "status": "accepted",
+    "reviewer": "Codex",
+    "review_date": "2026-12-23",
+    "evidence": "ComputationalMathematics/Analysis/CStarMatrices/NormalFunctionalCalculusEigenvectors.lean"
+   }
+  },
+  {
+   "rule_id": "exact:ComputationalMathematics.Analysis.Combinatorics.MonotoneTuples",
+   "module": "ComputationalMathematics.Analysis.Combinatorics.MonotoneTuples",
+   "role": "reusable",
+   "match_kind": "exact",
+   "file_present": true,
+   "exception": null,
+   "rationale": "Reusable results on combinatorics with no application-specific dependencies.",
+   "introduction": {
+    "commit": "uncommitted",
+    "base_commit": "737c5597a9ce076ceaf2cc47d9366e80b0110977",
+    "determined_by": "reviewed_working_tree_addition",
+    "date": "2026-12-23"
+   },
+   "review": {
+    "status": "accepted",
+    "reviewer": "Codex",
+    "review_date": "2026-12-23",
+    "evidence": "ComputationalMathematics/Analysis/Combinatorics/MonotoneTuples.lean"
+   }
+  },
+  {
+   "rule_id": "exact:ComputationalMathematics.Analysis.Combinatorics.StrictMonotoneTuples",
+   "module": "ComputationalMathematics.Analysis.Combinatorics.StrictMonotoneTuples",
+   "role": "reusable",
+   "match_kind": "exact",
+   "file_present": true,
+   "exception": null,
+   "rationale": "Reusable results on combinatorics with no application-specific dependencies.",
+   "introduction": {
+    "commit": "uncommitted",
+    "base_commit": "737c5597a9ce076ceaf2cc47d9366e80b0110977",
+    "determined_by": "reviewed_working_tree_addition",
+    "date": "2026-12-23"
+   },
+   "review": {
+    "status": "accepted",
+    "reviewer": "Codex",
+    "review_date": "2026-12-23",
+    "evidence": "ComputationalMathematics/Analysis/Combinatorics/StrictMonotoneTuples.lean"
+   }
+  },
+  {
+   "rule_id": "exact:ComputationalMathematics.Analysis.Convex.SphereImages",
+   "module": "ComputationalMathematics.Analysis.Convex.SphereImages",
+   "role": "reusable",
+   "match_kind": "exact",
+   "file_present": true,
+   "exception": null,
+   "rationale": "Reusable results on convex with no application-specific dependencies.",
+   "introduction": {
+    "commit": "uncommitted",
+    "base_commit": "737c5597a9ce076ceaf2cc47d9366e80b0110977",
+    "determined_by": "reviewed_working_tree_addition",
+    "date": "2026-12-23"
+   },
+   "review": {
+    "status": "accepted",
+    "reviewer": "Codex",
+    "review_date": "2026-12-23",
+    "evidence": "ComputationalMathematics/Analysis/Convex/SphereImages.lean"
+   }
+  },
+  {
+   "rule_id": "exact:ComputationalMathematics.Analysis.InnerProductSpace.AdditiveTensorDerivative",
+   "module": "ComputationalMathematics.Analysis.InnerProductSpace.AdditiveTensorDerivative",
+   "role": "reusable",
+   "match_kind": "exact",
+   "file_present": true,
+   "exception": null,
+   "rationale": "Reusable results on inner product space with no application-specific dependencies.",
+   "introduction": {
+    "commit": "uncommitted",
+    "base_commit": "737c5597a9ce076ceaf2cc47d9366e80b0110977",
+    "determined_by": "reviewed_working_tree_addition",
+    "date": "2026-12-23"
+   },
+   "review": {
+    "status": "accepted",
+    "reviewer": "Codex",
+    "review_date": "2026-12-23",
+    "evidence": "ComputationalMathematics/Analysis/InnerProductSpace/AdditiveTensorDerivative.lean"
+   }
+  },
+  {
+   "rule_id": "exact:ComputationalMathematics.Analysis.InnerProductSpace.AlternatingTensors",
+   "module": "ComputationalMathematics.Analysis.InnerProductSpace.AlternatingTensors",
+   "role": "reusable",
+   "match_kind": "exact",
+   "file_present": true,
+   "exception": null,
+   "rationale": "Reusable results on inner product space with no application-specific dependencies.",
+   "introduction": {
+    "commit": "uncommitted",
+    "base_commit": "737c5597a9ce076ceaf2cc47d9366e80b0110977",
+    "determined_by": "reviewed_working_tree_addition",
+    "date": "2026-12-23"
+   },
+   "review": {
+    "status": "accepted",
+    "reviewer": "Codex",
+    "review_date": "2026-12-23",
+    "evidence": "ComputationalMathematics/Analysis/InnerProductSpace/AlternatingTensors.lean"
+   }
+  },
+  {
+   "rule_id": "exact:ComputationalMathematics.Analysis.InnerProductSpace.BilinearCoefficients",
+   "module": "ComputationalMathematics.Analysis.InnerProductSpace.BilinearCoefficients",
+   "role": "reusable",
+   "match_kind": "exact",
+   "file_present": true,
+   "exception": null,
+   "rationale": "Reusable results on inner product space with no application-specific dependencies.",
+   "introduction": {
+    "commit": "uncommitted",
+    "base_commit": "737c5597a9ce076ceaf2cc47d9366e80b0110977",
+    "determined_by": "reviewed_working_tree_addition",
+    "date": "2026-12-23"
+   },
+   "review": {
+    "status": "accepted",
+    "reviewer": "Codex",
+    "review_date": "2026-12-23",
+    "evidence": "ComputationalMathematics/Analysis/InnerProductSpace/BilinearCoefficients.lean"
+   }
+  },
+  {
+   "rule_id": "exact:ComputationalMathematics.Analysis.InnerProductSpace.BilinearRepresentations",
+   "module": "ComputationalMathematics.Analysis.InnerProductSpace.BilinearRepresentations",
+   "role": "reusable",
+   "match_kind": "exact",
+   "file_present": true,
+   "exception": null,
+   "rationale": "Reusable results on inner product space with no application-specific dependencies.",
+   "introduction": {
+    "commit": "uncommitted",
+    "base_commit": "737c5597a9ce076ceaf2cc47d9366e80b0110977",
+    "determined_by": "reviewed_working_tree_addition",
+    "date": "2026-12-23"
+   },
+   "review": {
+    "status": "accepted",
+    "reviewer": "Codex",
+    "review_date": "2026-12-23",
+    "evidence": "ComputationalMathematics/Analysis/InnerProductSpace/BilinearRepresentations.lean"
+   }
+  },
+  {
+   "rule_id": "exact:ComputationalMathematics.Analysis.InnerProductSpace.BlochSphere",
+   "module": "ComputationalMathematics.Analysis.InnerProductSpace.BlochSphere",
+   "role": "reusable",
+   "match_kind": "exact",
+   "file_present": true,
+   "exception": null,
+   "rationale": "Reusable results on inner product space with no application-specific dependencies.",
+   "introduction": {
+    "commit": "uncommitted",
+    "base_commit": "737c5597a9ce076ceaf2cc47d9366e80b0110977",
+    "determined_by": "reviewed_working_tree_addition",
+    "date": "2026-12-23"
+   },
+   "review": {
+    "status": "accepted",
+    "reviewer": "Codex",
+    "review_date": "2026-12-23",
+    "evidence": "ComputationalMathematics/Analysis/InnerProductSpace/BlochSphere.lean"
+   }
+  },
+  {
+   "rule_id": "exact:ComputationalMathematics.Analysis.InnerProductSpace.ComplexCoordinateOperations",
+   "module": "ComputationalMathematics.Analysis.InnerProductSpace.ComplexCoordinateOperations",
+   "role": "internal",
+   "match_kind": "exact",
+   "file_present": true,
+   "exception": null,
+   "rationale": "Intermediate lemmas for inner product space computations.",
+   "introduction": {
+    "commit": "uncommitted",
+    "base_commit": "737c5597a9ce076ceaf2cc47d9366e80b0110977",
+    "determined_by": "reviewed_working_tree_addition",
+    "date": "2026-12-23"
+   },
+   "review": {
+    "status": "accepted",
+    "reviewer": "Codex",
+    "review_date": "2026-12-23",
+    "evidence": "ComputationalMathematics/Analysis/InnerProductSpace/ComplexCoordinateOperations.lean"
+   }
+  },
+  {
+   "rule_id": "exact:ComputationalMathematics.Analysis.InnerProductSpace.CoreAbsoluteValue",
+   "module": "ComputationalMathematics.Analysis.InnerProductSpace.CoreAbsoluteValue",
+   "role": "reusable",
+   "match_kind": "exact",
+   "file_present": true,
+   "exception": null,
+   "rationale": "Reusable results on inner product space with no application-specific dependencies.",
+   "introduction": {
+    "commit": "uncommitted",
+    "base_commit": "737c5597a9ce076ceaf2cc47d9366e80b0110977",
+    "determined_by": "reviewed_working_tree_addition",
+    "date": "2026-12-23"
+   },
+   "review": {
+    "status": "accepted",
+    "reviewer": "Codex",
+    "review_date": "2026-12-23",
+    "evidence": "ComputationalMathematics/Analysis/InnerProductSpace/CoreAbsoluteValue.lean"
+   }
+  },
+  {
+   "rule_id": "exact:ComputationalMathematics.Analysis.InnerProductSpace.CoreOperatorEquations",
+   "module": "ComputationalMathematics.Analysis.InnerProductSpace.CoreOperatorEquations",
+   "role": "reusable",
+   "match_kind": "exact",
+   "file_present": true,
+   "exception": null,
+   "rationale": "Reusable results on inner product space with no application-specific dependencies.",
+   "introduction": {
+    "commit": "uncommitted",
+    "base_commit": "737c5597a9ce076ceaf2cc47d9366e80b0110977",
+    "determined_by": "reviewed_working_tree_addition",
+    "date": "2026-12-23"
+   },
+   "review": {
+    "status": "accepted",
+    "reviewer": "Codex",
+    "review_date": "2026-12-23",
+    "evidence": "ComputationalMathematics/Analysis/InnerProductSpace/CoreOperatorEquations.lean"
+   }
+  },
+  {
+   "rule_id": "exact:ComputationalMathematics.Analysis.InnerProductSpace.CoreOperatorNorm",
+   "module": "ComputationalMathematics.Analysis.InnerProductSpace.CoreOperatorNorm",
+   "role": "reusable",
+   "match_kind": "exact",
+   "file_present": true,
+   "exception": null,
+   "rationale": "Reusable results on inner product space with no application-specific dependencies.",
+   "introduction": {
+    "commit": "uncommitted",
+    "base_commit": "737c5597a9ce076ceaf2cc47d9366e80b0110977",
+    "determined_by": "reviewed_working_tree_addition",
+    "date": "2026-12-23"
+   },
+   "review": {
+    "status": "accepted",
+    "reviewer": "Codex",
+    "review_date": "2026-12-23",
+    "evidence": "ComputationalMathematics/Analysis/InnerProductSpace/CoreOperatorNorm.lean"
+   }
+  },
+  {
+   "rule_id": "exact:ComputationalMathematics.Analysis.InnerProductSpace.CoreOperatorNormCorrespondence",
+   "module": "ComputationalMathematics.Analysis.InnerProductSpace.CoreOperatorNormCorrespondence",
+   "role": "reusable",
+   "match_kind": "exact",
+   "file_present": true,
+   "exception": null,
+   "rationale": "Reusable results on inner product space with no application-specific dependencies.",
+   "introduction": {
+    "commit": "uncommitted",
+    "base_commit": "737c5597a9ce076ceaf2cc47d9366e80b0110977",
+    "determined_by": "reviewed_working_tree_addition",
+    "date": "2026-12-23"
+   },
+   "review": {
+    "status": "accepted",
+    "reviewer": "Codex",
+    "review_date": "2026-12-23",
+    "evidence": "ComputationalMathematics/Analysis/InnerProductSpace/CoreOperatorNormCorrespondence.lean"
+   }
+  },
+  {
+   "rule_id": "exact:ComputationalMathematics.Analysis.InnerProductSpace.DependentTensorPresentationFunctionals",
+   "module": "ComputationalMathematics.Analysis.InnerProductSpace.DependentTensorPresentationFunctionals",
+   "role": "reusable",
+   "match_kind": "exact",
+   "file_present": true,
+   "exception": null,
+   "rationale": "Reusable results on inner product space with no application-specific dependencies.",
+   "introduction": {
+    "commit": "uncommitted",
+    "base_commit": "737c5597a9ce076ceaf2cc47d9366e80b0110977",
+    "determined_by": "reviewed_working_tree_addition",
+    "date": "2026-12-23"
+   },
+   "review": {
+    "status": "accepted",
+    "reviewer": "Codex",
+    "review_date": "2026-12-23",
+    "evidence": "ComputationalMathematics/Analysis/InnerProductSpace/DependentTensorPresentationFunctionals.lean"
+   }
+  },
+  {
+   "rule_id": "exact:ComputationalMathematics.Analysis.InnerProductSpace.DependentTensorPresentationInnerProduct",
+   "module": "ComputationalMathematics.Analysis.InnerProductSpace.DependentTensorPresentationInnerProduct",
+   "role": "reusable",
+   "match_kind": "exact",
+   "file_present": true,
+   "exception": null,
+   "rationale": "Reusable results on inner product space with no application-specific dependencies.",
+   "introduction": {
+    "commit": "uncommitted",
+    "base_commit": "737c5597a9ce076ceaf2cc47d9366e80b0110977",
+    "determined_by": "reviewed_working_tree_addition",
+    "date": "2026-12-23"
+   },
+   "review": {
+    "status": "accepted",
+    "reviewer": "Codex",
+    "review_date": "2026-12-23",
+    "evidence": "ComputationalMathematics/Analysis/InnerProductSpace/DependentTensorPresentationInnerProduct.lean"
+   }
+  },
+  {
+   "rule_id": "exact:ComputationalMathematics.Analysis.InnerProductSpace.ExteriorTensorBasis",
+   "module": "ComputationalMathematics.Analysis.InnerProductSpace.ExteriorTensorBasis",
+   "role": "reusable",
+   "match_kind": "exact",
+   "file_present": true,
+   "exception": null,
+   "rationale": "Reusable results on inner product space with no application-specific dependencies.",
+   "introduction": {
+    "commit": "uncommitted",
+    "base_commit": "737c5597a9ce076ceaf2cc47d9366e80b0110977",
+    "determined_by": "reviewed_working_tree_addition",
+    "date": "2026-12-23"
+   },
+   "review": {
+    "status": "accepted",
+    "reviewer": "Codex",
+    "review_date": "2026-12-23",
+    "evidence": "ComputationalMathematics/Analysis/InnerProductSpace/ExteriorTensorBasis.lean"
+   }
+  },
+  {
+   "rule_id": "exact:ComputationalMathematics.Analysis.InnerProductSpace.ExteriorTensorNonvanishing",
+   "module": "ComputationalMathematics.Analysis.InnerProductSpace.ExteriorTensorNonvanishing",
+   "role": "reusable",
+   "match_kind": "exact",
+   "file_present": true,
+   "exception": null,
+   "rationale": "Reusable results on inner product space with no application-specific dependencies.",
+   "introduction": {
+    "commit": "uncommitted",
+    "base_commit": "737c5597a9ce076ceaf2cc47d9366e80b0110977",
+    "determined_by": "reviewed_working_tree_addition",
+    "date": "2026-12-23"
+   },
+   "review": {
+    "status": "accepted",
+    "reviewer": "Codex",
+    "review_date": "2026-12-23",
+    "evidence": "ComputationalMathematics/Analysis/InnerProductSpace/ExteriorTensorNonvanishing.lean"
+   }
+  },
+  {
+   "rule_id": "exact:ComputationalMathematics.Analysis.InnerProductSpace.ExteriorTensorSpan",
+   "module": "ComputationalMathematics.Analysis.InnerProductSpace.ExteriorTensorSpan",
+   "role": "reusable",
+   "match_kind": "exact",
+   "file_present": true,
+   "exception": null,
+   "rationale": "Reusable results on inner product space with no application-specific dependencies.",
+   "introduction": {
+    "commit": "uncommitted",
+    "base_commit": "737c5597a9ce076ceaf2cc47d9366e80b0110977",
+    "determined_by": "reviewed_working_tree_addition",
+    "date": "2026-12-23"
+   },
+   "review": {
+    "status": "accepted",
+    "reviewer": "Codex",
+    "review_date": "2026-12-23",
+    "evidence": "ComputationalMathematics/Analysis/InnerProductSpace/ExteriorTensorSpan.lean"
+   }
+  },
+  {
+   "rule_id": "exact:ComputationalMathematics.Analysis.InnerProductSpace.FiniteCoreOperators",
+   "module": "ComputationalMathematics.Analysis.InnerProductSpace.FiniteCoreOperators",
+   "role": "reusable",
+   "match_kind": "exact",
+   "file_present": true,
+   "exception": null,
+   "rationale": "Reusable results on inner product space with no application-specific dependencies.",
+   "introduction": {
+    "commit": "uncommitted",
+    "base_commit": "737c5597a9ce076ceaf2cc47d9366e80b0110977",
+    "determined_by": "reviewed_working_tree_addition",
+    "date": "2026-12-23"
+   },
+   "review": {
+    "status": "accepted",
+    "reviewer": "Codex",
+    "review_date": "2026-12-23",
+    "evidence": "ComputationalMathematics/Analysis/InnerProductSpace/FiniteCoreOperators.lean"
+   }
+  },
+  {
+   "rule_id": "exact:ComputationalMathematics.Analysis.InnerProductSpace.GramSchmidt.Decomposition",
+   "module": "ComputationalMathematics.Analysis.InnerProductSpace.GramSchmidt.Decomposition",
+   "role": "reusable",
+   "match_kind": "exact",
+   "file_present": true,
+   "exception": null,
+   "rationale": "Reusable results on inner product space gram schmidt with no application-specific dependencies.",
+   "introduction": {
+    "commit": "uncommitted",
+    "base_commit": "737c5597a9ce076ceaf2cc47d9366e80b0110977",
+    "determined_by": "reviewed_working_tree_addition",
+    "date": "2026-12-23"
+   },
+   "review": {
+    "status": "accepted",
+    "reviewer": "Codex",
+    "review_date": "2026-12-23",
+    "evidence": "ComputationalMathematics/Analysis/InnerProductSpace/GramSchmidt/Decomposition.lean"
+   }
+  },
+  {
+   "rule_id": "exact:ComputationalMathematics.Analysis.InnerProductSpace.GramSchmidt.Diagonal",
+   "module": "ComputationalMathematics.Analysis.InnerProductSpace.GramSchmidt.Diagonal",
+   "role": "reusable",
+   "match_kind": "exact",
+   "file_present": true,
+   "exception": null,
+   "rationale": "Reusable results on inner product space gram schmidt with no application-specific dependencies.",
+   "introduction": {
+    "commit": "uncommitted",
+    "base_commit": "737c5597a9ce076ceaf2cc47d9366e80b0110977",
+    "determined_by": "reviewed_working_tree_addition",
+    "date": "2026-12-23"
+   },
+   "review": {
+    "status": "accepted",
+    "reviewer": "Codex",
+    "review_date": "2026-12-23",
+    "evidence": "ComputationalMathematics/Analysis/InnerProductSpace/GramSchmidt/Diagonal.lean"
+   }
+  },
+  {
+   "rule_id": "exact:ComputationalMathematics.Analysis.InnerProductSpace.GramSchmidt.Normalization",
+   "module": "ComputationalMathematics.Analysis.InnerProductSpace.GramSchmidt.Normalization",
+   "role": "reusable",
+   "match_kind": "exact",
+   "file_present": true,
+   "exception": null,
+   "rationale": "Reusable results on inner product space gram schmidt with no application-specific dependencies.",
+   "introduction": {
+    "commit": "uncommitted",
+    "base_commit": "737c5597a9ce076ceaf2cc47d9366e80b0110977",
+    "determined_by": "reviewed_working_tree_addition",
+    "date": "2026-12-23"
+   },
+   "review": {
+    "status": "accepted",
+    "reviewer": "Codex",
+    "review_date": "2026-12-23",
+    "evidence": "ComputationalMathematics/Analysis/InnerProductSpace/GramSchmidt/Normalization.lean"
+   }
+  },
+  {
+   "rule_id": "exact:ComputationalMathematics.Analysis.InnerProductSpace.GramSchmidt.OrthogonalCompletion",
+   "module": "ComputationalMathematics.Analysis.InnerProductSpace.GramSchmidt.OrthogonalCompletion",
+   "role": "reusable",
+   "match_kind": "exact",
+   "file_present": true,
+   "exception": null,
+   "rationale": "Reusable results on inner product space gram schmidt with no application-specific dependencies.",
+   "introduction": {
+    "commit": "uncommitted",
+    "base_commit": "737c5597a9ce076ceaf2cc47d9366e80b0110977",
+    "determined_by": "reviewed_working_tree_addition",
+    "date": "2026-12-23"
+   },
+   "review": {
+    "status": "accepted",
+    "reviewer": "Codex",
+    "review_date": "2026-12-23",
+    "evidence": "ComputationalMathematics/Analysis/InnerProductSpace/GramSchmidt/OrthogonalCompletion.lean"
+   }
+  },
+  {
+   "rule_id": "exact:ComputationalMathematics.Analysis.InnerProductSpace.GramSchmidt.Triangularization",
+   "module": "ComputationalMathematics.Analysis.InnerProductSpace.GramSchmidt.Triangularization",
+   "role": "reusable",
+   "match_kind": "exact",
+   "file_present": true,
+   "exception": null,
+   "rationale": "Reusable results on inner product space gram schmidt with no application-specific dependencies.",
+   "introduction": {
+    "commit": "uncommitted",
+    "base_commit": "737c5597a9ce076ceaf2cc47d9366e80b0110977",
+    "determined_by": "reviewed_working_tree_addition",
+    "date": "2026-12-23"
+   },
+   "review": {
+    "status": "accepted",
+    "reviewer": "Codex",
+    "review_date": "2026-12-23",
+    "evidence": "ComputationalMathematics/Analysis/InnerProductSpace/GramSchmidt/Triangularization.lean"
+   }
+  },
+  {
+   "rule_id": "exact:ComputationalMathematics.Analysis.InnerProductSpace.IntrinsicTupleVolume",
+   "module": "ComputationalMathematics.Analysis.InnerProductSpace.IntrinsicTupleVolume",
+   "role": "reusable",
+   "match_kind": "exact",
+   "file_present": true,
+   "exception": null,
+   "rationale": "Reusable results on inner product space with no application-specific dependencies.",
+   "introduction": {
+    "commit": "uncommitted",
+    "base_commit": "737c5597a9ce076ceaf2cc47d9366e80b0110977",
+    "determined_by": "reviewed_working_tree_addition",
+    "date": "2026-12-23"
+   },
+   "review": {
+    "status": "accepted",
+    "reviewer": "Codex",
+    "review_date": "2026-12-23",
+    "evidence": "ComputationalMathematics/Analysis/InnerProductSpace/IntrinsicTupleVolume.lean"
+   }
+  },
+  {
+   "rule_id": "exact:ComputationalMathematics.Analysis.InnerProductSpace.LinearMap.AbsoluteValue",
+   "module": "ComputationalMathematics.Analysis.InnerProductSpace.LinearMap.AbsoluteValue",
+   "role": "reusable",
+   "match_kind": "exact",
+   "file_present": true,
+   "exception": null,
+   "rationale": "Reusable results on inner product space linear map with no application-specific dependencies.",
+   "introduction": {
+    "commit": "uncommitted",
+    "base_commit": "737c5597a9ce076ceaf2cc47d9366e80b0110977",
+    "determined_by": "reviewed_working_tree_addition",
+    "date": "2026-12-23"
+   },
+   "review": {
+    "status": "accepted",
+    "reviewer": "Codex",
+    "review_date": "2026-12-23",
+    "evidence": "ComputationalMathematics/Analysis/InnerProductSpace/LinearMap/AbsoluteValue.lean"
+   }
+  },
+  {
+   "rule_id": "exact:ComputationalMathematics.Analysis.InnerProductSpace.LinearMap.AbsoluteValueBlocks",
+   "module": "ComputationalMathematics.Analysis.InnerProductSpace.LinearMap.AbsoluteValueBlocks",
+   "role": "reusable",
+   "match_kind": "exact",
+   "file_present": true,
+   "exception": null,
+   "rationale": "Reusable results on inner product space linear map with no application-specific dependencies.",
+   "introduction": {
+    "commit": "uncommitted",
+    "base_commit": "737c5597a9ce076ceaf2cc47d9366e80b0110977",
+    "determined_by": "reviewed_working_tree_addition",
+    "date": "2026-12-23"
+   },
+   "review": {
+    "status": "accepted",
+    "reviewer": "Codex",
+    "review_date": "2026-12-23",
+    "evidence": "ComputationalMathematics/Analysis/InnerProductSpace/LinearMap/AbsoluteValueBlocks.lean"
+   }
+  },
+  {
+   "rule_id": "exact:ComputationalMathematics.Analysis.InnerProductSpace.LinearMap.ComplexEigenvalues",
+   "module": "ComputationalMathematics.Analysis.InnerProductSpace.LinearMap.ComplexEigenvalues",
+   "role": "reusable",
+   "match_kind": "exact",
+   "file_present": true,
+   "exception": null,
+   "rationale": "Reusable results on inner product space linear map with no application-specific dependencies.",
+   "introduction": {
+    "commit": "uncommitted",
+    "base_commit": "737c5597a9ce076ceaf2cc47d9366e80b0110977",
+    "determined_by": "reviewed_working_tree_addition",
+    "date": "2026-12-23"
+   },
+   "review": {
+    "status": "accepted",
+    "reviewer": "Codex",
+    "review_date": "2026-12-23",
+    "evidence": "ComputationalMathematics/Analysis/InnerProductSpace/LinearMap/ComplexEigenvalues.lean"
+   }
+  },
+  {
+   "rule_id": "exact:ComputationalMathematics.Analysis.InnerProductSpace.LinearMap.ContractionBlocks",
+   "module": "ComputationalMathematics.Analysis.InnerProductSpace.LinearMap.ContractionBlocks",
+   "role": "reusable",
+   "match_kind": "exact",
+   "file_present": true,
+   "exception": null,
+   "rationale": "Reusable results on inner product space linear map with no application-specific dependencies.",
+   "introduction": {
+    "commit": "uncommitted",
+    "base_commit": "737c5597a9ce076ceaf2cc47d9366e80b0110977",
+    "determined_by": "reviewed_working_tree_addition",
+    "date": "2026-12-23"
+   },
+   "review": {
+    "status": "accepted",
+    "reviewer": "Codex",
+    "review_date": "2026-12-23",
+    "evidence": "ComputationalMathematics/Analysis/InnerProductSpace/LinearMap/ContractionBlocks.lean"
+   }
+  },
+  {
+   "rule_id": "exact:ComputationalMathematics.Analysis.InnerProductSpace.LinearMap.ContractionForm",
+   "module": "ComputationalMathematics.Analysis.InnerProductSpace.LinearMap.ContractionForm",
+   "role": "reusable",
+   "match_kind": "exact",
+   "file_present": true,
+   "exception": null,
+   "rationale": "Reusable results on inner product space linear map with no application-specific dependencies.",
+   "introduction": {
+    "commit": "uncommitted",
+    "base_commit": "737c5597a9ce076ceaf2cc47d9366e80b0110977",
+    "determined_by": "reviewed_working_tree_addition",
+    "date": "2026-12-23"
+   },
+   "review": {
+    "status": "accepted",
+    "reviewer": "Codex",
+    "review_date": "2026-12-23",
+    "evidence": "ComputationalMathematics/Analysis/InnerProductSpace/LinearMap/ContractionForm.lean"
+   }
+  },
+  {
+   "rule_id": "exact:ComputationalMathematics.Analysis.InnerProductSpace.LinearMap.Coordinates",
+   "module": "ComputationalMathematics.Analysis.InnerProductSpace.LinearMap.Coordinates",
+   "role": "reusable",
+   "match_kind": "exact",
+   "file_present": true,
+   "exception": null,
+   "rationale": "Reusable results on inner product space linear map with no application-specific dependencies.",
+   "introduction": {
+    "commit": "uncommitted",
+    "base_commit": "737c5597a9ce076ceaf2cc47d9366e80b0110977",
+    "determined_by": "reviewed_working_tree_addition",
+    "date": "2026-12-23"
+   },
+   "review": {
+    "status": "accepted",
+    "reviewer": "Codex",
+    "review_date": "2026-12-23",
+    "evidence": "ComputationalMathematics/Analysis/InnerProductSpace/LinearMap/Coordinates.lean"
+   }
+  },
+  {
+   "rule_id": "exact:ComputationalMathematics.Analysis.InnerProductSpace.LinearMap.DerivativeBasis",
+   "module": "ComputationalMathematics.Analysis.InnerProductSpace.LinearMap.DerivativeBasis",
+   "role": "reusable",
+   "match_kind": "exact",
+   "file_present": true,
+   "exception": null,
+   "rationale": "Reusable results on inner product space linear map with no application-specific dependencies.",
+   "introduction": {
+    "commit": "uncommitted",
+    "base_commit": "737c5597a9ce076ceaf2cc47d9366e80b0110977",
+    "determined_by": "reviewed_working_tree_addition",
+    "date": "2026-12-23"
+   },
+   "review": {
+    "status": "accepted",
+    "reviewer": "Codex",
+    "review_date": "2026-12-23",
+    "evidence": "ComputationalMathematics/Analysis/InnerProductSpace/LinearMap/DerivativeBasis.lean"
+   }
+  },
+  {
+   "rule_id": "exact:ComputationalMathematics.Analysis.InnerProductSpace.LinearMap.Frobenius",
+   "module": "ComputationalMathematics.Analysis.InnerProductSpace.LinearMap.Frobenius",
+   "role": "reusable",
+   "match_kind": "exact",
+   "file_present": true,
+   "exception": null,
+   "rationale": "Reusable results on inner product space linear map with no application-specific dependencies.",
+   "introduction": {
+    "commit": "uncommitted",
+    "base_commit": "737c5597a9ce076ceaf2cc47d9366e80b0110977",
+    "determined_by": "reviewed_working_tree_addition",
+    "date": "2026-12-23"
+   },
+   "review": {
+    "status": "accepted",
+    "reviewer": "Codex",
+    "review_date": "2026-12-23",
+    "evidence": "ComputationalMathematics/Analysis/InnerProductSpace/LinearMap/Frobenius.lean"
+   }
+  },
+  {
+   "rule_id": "exact:ComputationalMathematics.Analysis.InnerProductSpace.LinearMap.FrobeniusComposition",
+   "module": "ComputationalMathematics.Analysis.InnerProductSpace.LinearMap.FrobeniusComposition",
+   "role": "reusable",
+   "match_kind": "exact",
+   "file_present": true,
+   "exception": null,
+   "rationale": "Reusable results on inner product space linear map with no application-specific dependencies.",
+   "introduction": {
+    "commit": "uncommitted",
+    "base_commit": "737c5597a9ce076ceaf2cc47d9366e80b0110977",
+    "determined_by": "reviewed_working_tree_addition",
+    "date": "2026-12-23"
+   },
+   "review": {
+    "status": "accepted",
+    "reviewer": "Codex",
+    "review_date": "2026-12-23",
+    "evidence": "ComputationalMathematics/Analysis/InnerProductSpace/LinearMap/FrobeniusComposition.lean"
+   }
+  },
+  {
+   "rule_id": "exact:ComputationalMathematics.Analysis.InnerProductSpace.LinearMap.LinearRadii",
+   "module": "ComputationalMathematics.Analysis.InnerProductSpace.LinearMap.LinearRadii",
+   "role": "reusable",
+   "match_kind": "exact",
+   "file_present": true,
+   "exception": null,
+   "rationale": "Reusable results on inner product space linear map with no application-specific dependencies.",
+   "introduction": {
+    "commit": "uncommitted",
+    "base_commit": "737c5597a9ce076ceaf2cc47d9366e80b0110977",
+    "determined_by": "reviewed_working_tree_addition",
+    "date": "2026-12-23"
+   },
+   "review": {
+    "status": "accepted",
+    "reviewer": "Codex",
+    "review_date": "2026-12-23",
+    "evidence": "ComputationalMathematics/Analysis/InnerProductSpace/LinearMap/LinearRadii.lean"
+   }
+  },
+  {
+   "rule_id": "exact:ComputationalMathematics.Analysis.InnerProductSpace.LinearMap.NumericalRadius",
+   "module": "ComputationalMathematics.Analysis.InnerProductSpace.LinearMap.NumericalRadius",
+   "role": "reusable",
+   "match_kind": "exact",
+   "file_present": true,
+   "exception": null,
+   "rationale": "Reusable results on inner product space linear map with no application-specific dependencies.",
+   "introduction": {
+    "commit": "uncommitted",
+    "base_commit": "737c5597a9ce076ceaf2cc47d9366e80b0110977",
+    "determined_by": "reviewed_working_tree_addition",
+    "date": "2026-12-23"
+   },
+   "review": {
+    "status": "accepted",
+    "reviewer": "Codex",
+    "review_date": "2026-12-23",
+    "evidence": "ComputationalMathematics/Analysis/InnerProductSpace/LinearMap/NumericalRadius.lean"
+   }
+  },
+  {
+   "rule_id": "exact:ComputationalMathematics.Analysis.InnerProductSpace.LinearMap.NumericalRange",
+   "module": "ComputationalMathematics.Analysis.InnerProductSpace.LinearMap.NumericalRange",
+   "role": "reusable",
+   "match_kind": "exact",
+   "file_present": true,
+   "exception": null,
+   "rationale": "Reusable results on inner product space linear map with no application-specific dependencies.",
+   "introduction": {
+    "commit": "uncommitted",
+    "base_commit": "737c5597a9ce076ceaf2cc47d9366e80b0110977",
+    "determined_by": "reviewed_working_tree_addition",
+    "date": "2026-12-23"
+   },
+   "review": {
+    "status": "accepted",
+    "reviewer": "Codex",
+    "review_date": "2026-12-23",
+    "evidence": "ComputationalMathematics/Analysis/InnerProductSpace/LinearMap/NumericalRange.lean"
+   }
+  },
+  {
+   "rule_id": "exact:ComputationalMathematics.Analysis.InnerProductSpace.LinearMap.NumericalRangeCompression",
+   "module": "ComputationalMathematics.Analysis.InnerProductSpace.LinearMap.NumericalRangeCompression",
+   "role": "reusable",
+   "match_kind": "exact",
+   "file_present": true,
+   "exception": null,
+   "rationale": "Reusable results on inner product space linear map with no application-specific dependencies.",
+   "introduction": {
+    "commit": "uncommitted",
+    "base_commit": "737c5597a9ce076ceaf2cc47d9366e80b0110977",
+    "determined_by": "reviewed_working_tree_addition",
+    "date": "2026-12-23"
+   },
+   "review": {
+    "status": "accepted",
+    "reviewer": "Codex",
+    "review_date": "2026-12-23",
+    "evidence": "ComputationalMathematics/Analysis/InnerProductSpace/LinearMap/NumericalRangeCompression.lean"
+   }
+  },
+  {
+   "rule_id": "exact:ComputationalMathematics.Analysis.InnerProductSpace.LinearMap.NumericalRangeConvexity",
+   "module": "ComputationalMathematics.Analysis.InnerProductSpace.LinearMap.NumericalRangeConvexity",
+   "role": "reusable",
+   "match_kind": "exact",
+   "file_present": true,
+   "exception": null,
+   "rationale": "Reusable results on inner product space linear map with no application-specific dependencies.",
+   "introduction": {
+    "commit": "uncommitted",
+    "base_commit": "737c5597a9ce076ceaf2cc47d9366e80b0110977",
+    "determined_by": "reviewed_working_tree_addition",
+    "date": "2026-12-23"
+   },
+   "review": {
+    "status": "accepted",
+    "reviewer": "Codex",
+    "review_date": "2026-12-23",
+    "evidence": "ComputationalMathematics/Analysis/InnerProductSpace/LinearMap/NumericalRangeConvexity.lean"
+   }
+  },
+  {
+   "rule_id": "exact:ComputationalMathematics.Analysis.InnerProductSpace.LinearMap.OperatorNorm",
+   "module": "ComputationalMathematics.Analysis.InnerProductSpace.LinearMap.OperatorNorm",
+   "role": "reusable",
+   "match_kind": "exact",
+   "file_present": true,
+   "exception": null,
+   "rationale": "Reusable results on inner product space linear map with no application-specific dependencies.",
+   "introduction": {
+    "commit": "uncommitted",
+    "base_commit": "737c5597a9ce076ceaf2cc47d9366e80b0110977",
+    "determined_by": "reviewed_working_tree_addition",
+    "date": "2026-12-23"
+   },
+   "review": {
+    "status": "accepted",
+    "reviewer": "Codex",
+    "review_date": "2026-12-23",
+    "evidence": "ComputationalMathematics/Analysis/InnerProductSpace/LinearMap/OperatorNorm.lean"
+   }
+  },
+  {
+   "rule_id": "exact:ComputationalMathematics.Analysis.InnerProductSpace.LinearMap.OperatorNormSupremum",
+   "module": "ComputationalMathematics.Analysis.InnerProductSpace.LinearMap.OperatorNormSupremum",
+   "role": "reusable",
+   "match_kind": "exact",
+   "file_present": true,
+   "exception": null,
+   "rationale": "Reusable results on inner product space linear map with no application-specific dependencies.",
+   "introduction": {
+    "commit": "uncommitted",
+    "base_commit": "737c5597a9ce076ceaf2cc47d9366e80b0110977",
+    "determined_by": "reviewed_working_tree_addition",
+    "date": "2026-12-23"
+   },
+   "review": {
+    "status": "accepted",
+    "reviewer": "Codex",
+    "review_date": "2026-12-23",
+    "evidence": "ComputationalMathematics/Analysis/InnerProductSpace/LinearMap/OperatorNormSupremum.lean"
+   }
+  },
+  {
+   "rule_id": "exact:ComputationalMathematics.Analysis.InnerProductSpace.LinearMap.OperatorSphereNorm",
+   "module": "ComputationalMathematics.Analysis.InnerProductSpace.LinearMap.OperatorSphereNorm",
+   "role": "reusable",
+   "match_kind": "exact",
+   "file_present": true,
+   "exception": null,
+   "rationale": "Reusable results on inner product space linear map with no application-specific dependencies.",
+   "introduction": {
+    "commit": "uncommitted",
+    "base_commit": "737c5597a9ce076ceaf2cc47d9366e80b0110977",
+    "determined_by": "reviewed_working_tree_addition",
+    "date": "2026-12-23"
+   },
+   "review": {
+    "status": "accepted",
+    "reviewer": "Codex",
+    "review_date": "2026-12-23",
+    "evidence": "ComputationalMathematics/Analysis/InnerProductSpace/LinearMap/OperatorSphereNorm.lean"
+   }
+  },
+  {
+   "rule_id": "exact:ComputationalMathematics.Analysis.InnerProductSpace.LinearMap.OperatorSphereNormData",
+   "module": "ComputationalMathematics.Analysis.InnerProductSpace.LinearMap.OperatorSphereNormData",
+   "role": "reusable",
+   "match_kind": "exact",
+   "file_present": true,
+   "exception": null,
+   "rationale": "Reusable results on inner product space linear map with no application-specific dependencies.",
+   "introduction": {
+    "commit": "uncommitted",
+    "base_commit": "737c5597a9ce076ceaf2cc47d9366e80b0110977",
+    "determined_by": "reviewed_working_tree_addition",
+    "date": "2026-12-23"
+   },
+   "review": {
+    "status": "accepted",
+    "reviewer": "Codex",
+    "review_date": "2026-12-23",
+    "evidence": "ComputationalMathematics/Analysis/InnerProductSpace/LinearMap/OperatorSphereNormData.lean"
+   }
+  },
+  {
+   "rule_id": "exact:ComputationalMathematics.Analysis.InnerProductSpace.LinearMap.OrthonormalCoordinateAdjoint",
+   "module": "ComputationalMathematics.Analysis.InnerProductSpace.LinearMap.OrthonormalCoordinateAdjoint",
+   "role": "reusable",
+   "match_kind": "exact",
+   "file_present": true,
+   "exception": null,
+   "rationale": "Reusable results on inner product space linear map with no application-specific dependencies.",
+   "introduction": {
+    "commit": "uncommitted",
+    "base_commit": "737c5597a9ce076ceaf2cc47d9366e80b0110977",
+    "determined_by": "reviewed_working_tree_addition",
+    "date": "2026-12-23"
+   },
+   "review": {
+    "status": "accepted",
+    "reviewer": "Codex",
+    "review_date": "2026-12-23",
+    "evidence": "ComputationalMathematics/Analysis/InnerProductSpace/LinearMap/OrthonormalCoordinateAdjoint.lean"
+   }
+  },
+  {
+   "rule_id": "exact:ComputationalMathematics.Analysis.InnerProductSpace.LinearMap.Polar",
+   "module": "ComputationalMathematics.Analysis.InnerProductSpace.LinearMap.Polar",
+   "role": "reusable",
+   "match_kind": "exact",
+   "file_present": true,
+   "exception": null,
+   "rationale": "Reusable results on inner product space linear map with no application-specific dependencies.",
+   "introduction": {
+    "commit": "uncommitted",
+    "base_commit": "737c5597a9ce076ceaf2cc47d9366e80b0110977",
+    "determined_by": "reviewed_working_tree_addition",
+    "date": "2026-12-23"
+   },
+   "review": {
+    "status": "accepted",
+    "reviewer": "Codex",
+    "review_date": "2026-12-23",
+    "evidence": "ComputationalMathematics/Analysis/InnerProductSpace/LinearMap/Polar.lean"
+   }
+  },
+  {
+   "rule_id": "exact:ComputationalMathematics.Analysis.InnerProductSpace.LinearMap.PositiveDefinite",
+   "module": "ComputationalMathematics.Analysis.InnerProductSpace.LinearMap.PositiveDefinite",
+   "role": "reusable",
+   "match_kind": "exact",
+   "file_present": true,
+   "exception": null,
+   "rationale": "Reusable results on inner product space linear map with no application-specific dependencies.",
+   "introduction": {
+    "commit": "uncommitted",
+    "base_commit": "737c5597a9ce076ceaf2cc47d9366e80b0110977",
+    "determined_by": "reviewed_working_tree_addition",
+    "date": "2026-12-23"
+   },
+   "review": {
+    "status": "accepted",
+    "reviewer": "Codex",
+    "review_date": "2026-12-23",
+    "evidence": "ComputationalMathematics/Analysis/InnerProductSpace/LinearMap/PositiveDefinite.lean"
+   }
+  },
+  {
+   "rule_id": "exact:ComputationalMathematics.Analysis.InnerProductSpace.LinearMap.PositiveKernel",
+   "module": "ComputationalMathematics.Analysis.InnerProductSpace.LinearMap.PositiveKernel",
+   "role": "reusable",
+   "match_kind": "exact",
+   "file_present": true,
+   "exception": null,
+   "rationale": "Reusable results on inner product space linear map with no application-specific dependencies.",
+   "introduction": {
+    "commit": "uncommitted",
+    "base_commit": "737c5597a9ce076ceaf2cc47d9366e80b0110977",
+    "determined_by": "reviewed_working_tree_addition",
+    "date": "2026-12-23"
+   },
+   "review": {
+    "status": "accepted",
+    "reviewer": "Codex",
+    "review_date": "2026-12-23",
+    "evidence": "ComputationalMathematics/Analysis/InnerProductSpace/LinearMap/PositiveKernel.lean"
+   }
+  },
+  {
+   "rule_id": "exact:ComputationalMathematics.Analysis.InnerProductSpace.LinearMap.PositiveSquareRoot",
+   "module": "ComputationalMathematics.Analysis.InnerProductSpace.LinearMap.PositiveSquareRoot",
+   "role": "reusable",
+   "match_kind": "exact",
+   "file_present": true,
+   "exception": null,
+   "rationale": "Reusable results on inner product space linear map with no application-specific dependencies.",
+   "introduction": {
+    "commit": "uncommitted",
+    "base_commit": "737c5597a9ce076ceaf2cc47d9366e80b0110977",
+    "determined_by": "reviewed_working_tree_addition",
+    "date": "2026-12-23"
+   },
+   "review": {
+    "status": "accepted",
+    "reviewer": "Codex",
+    "review_date": "2026-12-23",
+    "evidence": "ComputationalMathematics/Analysis/InnerProductSpace/LinearMap/PositiveSquareRoot.lean"
+   }
+  },
+  {
+   "rule_id": "exact:ComputationalMathematics.Analysis.InnerProductSpace.LinearMap.PositiveSquareRootSingularValues",
+   "module": "ComputationalMathematics.Analysis.InnerProductSpace.LinearMap.PositiveSquareRootSingularValues",
+   "role": "reusable",
+   "match_kind": "exact",
+   "file_present": true,
+   "exception": null,
+   "rationale": "Reusable results on inner product space linear map with no application-specific dependencies.",
+   "introduction": {
+    "commit": "uncommitted",
+    "base_commit": "737c5597a9ce076ceaf2cc47d9366e80b0110977",
+    "determined_by": "reviewed_working_tree_addition",
+    "date": "2026-12-23"
+   },
+   "review": {
+    "status": "accepted",
+    "reviewer": "Codex",
+    "review_date": "2026-12-23",
+    "evidence": "ComputationalMathematics/Analysis/InnerProductSpace/LinearMap/PositiveSquareRootSingularValues.lean"
+   }
+  },
+  {
+   "rule_id": "exact:ComputationalMathematics.Analysis.InnerProductSpace.LinearMap.RepeatedBlockDiagonalization",
+   "module": "ComputationalMathematics.Analysis.InnerProductSpace.LinearMap.RepeatedBlockDiagonalization",
+   "role": "reusable",
+   "match_kind": "exact",
+   "file_present": true,
+   "exception": null,
+   "rationale": "Reusable results on inner product space linear map with no application-specific dependencies.",
+   "introduction": {
+    "commit": "uncommitted",
+    "base_commit": "737c5597a9ce076ceaf2cc47d9366e80b0110977",
+    "determined_by": "reviewed_working_tree_addition",
+    "date": "2026-12-23"
+   },
+   "review": {
+    "status": "accepted",
+    "reviewer": "Codex",
+    "review_date": "2026-12-23",
+    "evidence": "ComputationalMathematics/Analysis/InnerProductSpace/LinearMap/RepeatedBlockDiagonalization.lean"
+   }
+  },
+  {
+   "rule_id": "exact:ComputationalMathematics.Analysis.InnerProductSpace.LinearMap.RepeatedBlocks",
+   "module": "ComputationalMathematics.Analysis.InnerProductSpace.LinearMap.RepeatedBlocks",
+   "role": "reusable",
+   "match_kind": "exact",
+   "file_present": true,
+   "exception": null,
+   "rationale": "Reusable results on inner product space linear map with no application-specific dependencies.",
+   "introduction": {
+    "commit": "uncommitted",
+    "base_commit": "737c5597a9ce076ceaf2cc47d9366e80b0110977",
+    "determined_by": "reviewed_working_tree_addition",
+    "date": "2026-12-23"
+   },
+   "review": {
+    "status": "accepted",
+    "reviewer": "Codex",
+    "review_date": "2026-12-23",
+    "evidence": "ComputationalMathematics/Analysis/InnerProductSpace/LinearMap/RepeatedBlocks.lean"
+   }
+  },
+  {
+   "rule_id": "exact:ComputationalMathematics.Analysis.InnerProductSpace.LinearMap.SingularBases",
+   "module": "ComputationalMathematics.Analysis.InnerProductSpace.LinearMap.SingularBases",
+   "role": "reusable",
+   "match_kind": "exact",
+   "file_present": true,
+   "exception": null,
+   "rationale": "Reusable results on inner product space linear map with no application-specific dependencies.",
+   "introduction": {
+    "commit": "uncommitted",
+    "base_commit": "737c5597a9ce076ceaf2cc47d9366e80b0110977",
+    "determined_by": "reviewed_working_tree_addition",
+    "date": "2026-12-23"
+   },
+   "review": {
+    "status": "accepted",
+    "reviewer": "Codex",
+    "review_date": "2026-12-23",
+    "evidence": "ComputationalMathematics/Analysis/InnerProductSpace/LinearMap/SingularBases.lean"
+   }
+  },
+  {
+   "rule_id": "exact:ComputationalMathematics.Analysis.InnerProductSpace.LinearMap.SingularDecomposition",
+   "module": "ComputationalMathematics.Analysis.InnerProductSpace.LinearMap.SingularDecomposition",
+   "role": "reusable",
+   "match_kind": "exact",
+   "file_present": true,
+   "exception": null,
+   "rationale": "Reusable results on inner product space linear map with no application-specific dependencies.",
+   "introduction": {
+    "commit": "uncommitted",
+    "base_commit": "737c5597a9ce076ceaf2cc47d9366e80b0110977",
+    "determined_by": "reviewed_working_tree_addition",
+    "date": "2026-12-23"
+   },
+   "review": {
+    "status": "accepted",
+    "reviewer": "Codex",
+    "review_date": "2026-12-23",
+    "evidence": "ComputationalMathematics/Analysis/InnerProductSpace/LinearMap/SingularDecomposition.lean"
+   }
+  },
+  {
+   "rule_id": "exact:ComputationalMathematics.Analysis.InnerProductSpace.LinearMap.SingularValueNorm",
+   "module": "ComputationalMathematics.Analysis.InnerProductSpace.LinearMap.SingularValueNorm",
+   "role": "reusable",
+   "match_kind": "exact",
+   "file_present": true,
+   "exception": null,
+   "rationale": "Reusable results on inner product space linear map with no application-specific dependencies.",
+   "introduction": {
+    "commit": "uncommitted",
+    "base_commit": "737c5597a9ce076ceaf2cc47d9366e80b0110977",
+    "determined_by": "reviewed_working_tree_addition",
+    "date": "2026-12-23"
+   },
+   "review": {
+    "status": "accepted",
+    "reviewer": "Codex",
+    "review_date": "2026-12-23",
+    "evidence": "ComputationalMathematics/Analysis/InnerProductSpace/LinearMap/SingularValueNorm.lean"
+   }
+  },
+  {
+   "rule_id": "exact:ComputationalMathematics.Analysis.InnerProductSpace.LinearMap.SingularValueRank",
+   "module": "ComputationalMathematics.Analysis.InnerProductSpace.LinearMap.SingularValueRank",
+   "role": "reusable",
+   "match_kind": "exact",
+   "file_present": true,
+   "exception": null,
+   "rationale": "Reusable results on inner product space linear map with no application-specific dependencies.",
+   "introduction": {
+    "commit": "uncommitted",
+    "base_commit": "737c5597a9ce076ceaf2cc47d9366e80b0110977",
+    "determined_by": "reviewed_working_tree_addition",
+    "date": "2026-12-23"
+   },
+   "review": {
+    "status": "accepted",
+    "reviewer": "Codex",
+    "review_date": "2026-12-23",
+    "evidence": "ComputationalMathematics/Analysis/InnerProductSpace/LinearMap/SingularValueRank.lean"
+   }
+  },
+  {
+   "rule_id": "exact:ComputationalMathematics.Analysis.InnerProductSpace.LinearMap.SpectralRadius",
+   "module": "ComputationalMathematics.Analysis.InnerProductSpace.LinearMap.SpectralRadius",
+   "role": "reusable",
+   "match_kind": "exact",
+   "file_present": true,
+   "exception": null,
+   "rationale": "Reusable results on inner product space linear map with no application-specific dependencies.",
+   "introduction": {
+    "commit": "uncommitted",
+    "base_commit": "737c5597a9ce076ceaf2cc47d9366e80b0110977",
+    "determined_by": "reviewed_working_tree_addition",
+    "date": "2026-12-23"
+   },
+   "review": {
+    "status": "accepted",
+    "reviewer": "Codex",
+    "review_date": "2026-12-23",
+    "evidence": "ComputationalMathematics/Analysis/InnerProductSpace/LinearMap/SpectralRadius.lean"
+   }
+  },
+  {
+   "rule_id": "exact:ComputationalMathematics.Analysis.InnerProductSpace.LinearMap.TraceCoordinates",
+   "module": "ComputationalMathematics.Analysis.InnerProductSpace.LinearMap.TraceCoordinates",
+   "role": "reusable",
+   "match_kind": "exact",
+   "file_present": true,
+   "exception": null,
+   "rationale": "Reusable results on inner product space linear map with no application-specific dependencies.",
+   "introduction": {
+    "commit": "uncommitted",
+    "base_commit": "737c5597a9ce076ceaf2cc47d9366e80b0110977",
+    "determined_by": "reviewed_working_tree_addition",
+    "date": "2026-12-23"
+   },
+   "review": {
+    "status": "accepted",
+    "reviewer": "Codex",
+    "review_date": "2026-12-23",
+    "evidence": "ComputationalMathematics/Analysis/InnerProductSpace/LinearMap/TraceCoordinates.lean"
+   }
+  },
+  {
+   "rule_id": "exact:ComputationalMathematics.Analysis.InnerProductSpace.MixedTensorFunctionalEquivalence",
+   "module": "ComputationalMathematics.Analysis.InnerProductSpace.MixedTensorFunctionalEquivalence",
+   "role": "reusable",
+   "match_kind": "exact",
+   "file_present": true,
+   "exception": null,
+   "rationale": "Reusable results on inner product space with no application-specific dependencies.",
+   "introduction": {
+    "commit": "uncommitted",
+    "base_commit": "737c5597a9ce076ceaf2cc47d9366e80b0110977",
+    "determined_by": "reviewed_working_tree_addition",
+    "date": "2026-12-23"
+   },
+   "review": {
+    "status": "accepted",
+    "reviewer": "Codex",
+    "review_date": "2026-12-23",
+    "evidence": "ComputationalMathematics/Analysis/InnerProductSpace/MixedTensorFunctionalEquivalence.lean"
+   }
+  },
+  {
+   "rule_id": "exact:ComputationalMathematics.Analysis.InnerProductSpace.MixedTensorFunctionals",
+   "module": "ComputationalMathematics.Analysis.InnerProductSpace.MixedTensorFunctionals",
+   "role": "reusable",
+   "match_kind": "exact",
+   "file_present": true,
+   "exception": null,
+   "rationale": "Reusable results on inner product space with no application-specific dependencies.",
+   "introduction": {
+    "commit": "uncommitted",
+    "base_commit": "737c5597a9ce076ceaf2cc47d9366e80b0110977",
+    "determined_by": "reviewed_working_tree_addition",
+    "date": "2026-12-23"
+   },
+   "review": {
+    "status": "accepted",
+    "reviewer": "Codex",
+    "review_date": "2026-12-23",
+    "evidence": "ComputationalMathematics/Analysis/InnerProductSpace/MixedTensorFunctionals.lean"
+   }
+  },
+  {
+   "rule_id": "exact:ComputationalMathematics.Analysis.InnerProductSpace.NumericalRange.TwoCoordinates",
+   "module": "ComputationalMathematics.Analysis.InnerProductSpace.NumericalRange.TwoCoordinates",
+   "role": "reusable",
+   "match_kind": "exact",
+   "file_present": true,
+   "exception": null,
+   "rationale": "Reusable results on inner product space numerical range with no application-specific dependencies.",
+   "introduction": {
+    "commit": "uncommitted",
+    "base_commit": "737c5597a9ce076ceaf2cc47d9366e80b0110977",
+    "determined_by": "reviewed_working_tree_addition",
+    "date": "2026-12-23"
+   },
+   "review": {
+    "status": "accepted",
+    "reviewer": "Codex",
+    "review_date": "2026-12-23",
+    "evidence": "ComputationalMathematics/Analysis/InnerProductSpace/NumericalRange/TwoCoordinates.lean"
+   }
+  },
+  {
+   "rule_id": "exact:ComputationalMathematics.Analysis.InnerProductSpace.OrthogonalShearReduction",
+   "module": "ComputationalMathematics.Analysis.InnerProductSpace.OrthogonalShearReduction",
+   "role": "reusable",
+   "match_kind": "exact",
+   "file_present": true,
+   "exception": null,
+   "rationale": "Reusable results on inner product space with no application-specific dependencies.",
+   "introduction": {
+    "commit": "uncommitted",
+    "base_commit": "737c5597a9ce076ceaf2cc47d9366e80b0110977",
+    "determined_by": "reviewed_working_tree_addition",
+    "date": "2026-12-23"
+   },
+   "review": {
+    "status": "accepted",
+    "reviewer": "Codex",
+    "review_date": "2026-12-23",
+    "evidence": "ComputationalMathematics/Analysis/InnerProductSpace/OrthogonalShearReduction.lean"
+   }
+  },
+  {
+   "rule_id": "exact:ComputationalMathematics.Analysis.InnerProductSpace.OrthogonalSummation",
+   "module": "ComputationalMathematics.Analysis.InnerProductSpace.OrthogonalSummation",
+   "role": "reusable",
+   "match_kind": "exact",
+   "file_present": true,
+   "exception": null,
+   "rationale": "Reusable results on inner product space with no application-specific dependencies.",
+   "introduction": {
+    "commit": "uncommitted",
+    "base_commit": "737c5597a9ce076ceaf2cc47d9366e80b0110977",
+    "determined_by": "reviewed_working_tree_addition",
+    "date": "2026-12-23"
+   },
+   "review": {
+    "status": "accepted",
+    "reviewer": "Codex",
+    "review_date": "2026-12-23",
+    "evidence": "ComputationalMathematics/Analysis/InnerProductSpace/OrthogonalSummation.lean"
+   }
+  },
+  {
+   "rule_id": "exact:ComputationalMathematics.Analysis.InnerProductSpace.PiTensorProduct",
+   "module": "ComputationalMathematics.Analysis.InnerProductSpace.PiTensorProduct",
+   "role": "reusable",
+   "match_kind": "exact",
+   "file_present": true,
+   "exception": null,
+   "rationale": "Reusable results on inner product space with no application-specific dependencies.",
+   "introduction": {
+    "commit": "uncommitted",
+    "base_commit": "737c5597a9ce076ceaf2cc47d9366e80b0110977",
+    "determined_by": "reviewed_working_tree_addition",
+    "date": "2026-12-23"
+   },
+   "review": {
+    "status": "accepted",
+    "reviewer": "Codex",
+    "review_date": "2026-12-23",
+    "evidence": "ComputationalMathematics/Analysis/InnerProductSpace/PiTensorProduct.lean"
+   }
+  },
+  {
+   "rule_id": "exact:ComputationalMathematics.Analysis.InnerProductSpace.PiTensorProductAbsoluteValue",
+   "module": "ComputationalMathematics.Analysis.InnerProductSpace.PiTensorProductAbsoluteValue",
+   "role": "reusable",
+   "match_kind": "exact",
+   "file_present": true,
+   "exception": null,
+   "rationale": "Reusable results on inner product space with no application-specific dependencies.",
+   "introduction": {
+    "commit": "uncommitted",
+    "base_commit": "737c5597a9ce076ceaf2cc47d9366e80b0110977",
+    "determined_by": "reviewed_working_tree_addition",
+    "date": "2026-12-23"
+   },
+   "review": {
+    "status": "accepted",
+    "reviewer": "Codex",
+    "review_date": "2026-12-23",
+    "evidence": "ComputationalMathematics/Analysis/InnerProductSpace/PiTensorProductAbsoluteValue.lean"
+   }
+  },
+  {
+   "rule_id": "exact:ComputationalMathematics.Analysis.InnerProductSpace.PiTensorProductCore",
+   "module": "ComputationalMathematics.Analysis.InnerProductSpace.PiTensorProductCore",
+   "role": "reusable",
+   "match_kind": "exact",
+   "file_present": true,
+   "exception": null,
+   "rationale": "Reusable results on inner product space with no application-specific dependencies.",
+   "introduction": {
+    "commit": "uncommitted",
+    "base_commit": "737c5597a9ce076ceaf2cc47d9366e80b0110977",
+    "determined_by": "reviewed_working_tree_addition",
+    "date": "2026-12-23"
+   },
+   "review": {
+    "status": "accepted",
+    "reviewer": "Codex",
+    "review_date": "2026-12-23",
+    "evidence": "ComputationalMathematics/Analysis/InnerProductSpace/PiTensorProductCore.lean"
+   }
+  },
+  {
+   "rule_id": "exact:ComputationalMathematics.Analysis.InnerProductSpace.PiTensorProductDependentOperators",
+   "module": "ComputationalMathematics.Analysis.InnerProductSpace.PiTensorProductDependentOperators",
+   "role": "reusable",
+   "match_kind": "exact",
+   "file_present": true,
+   "exception": null,
+   "rationale": "Reusable results on inner product space with no application-specific dependencies.",
+   "introduction": {
+    "commit": "uncommitted",
+    "base_commit": "737c5597a9ce076ceaf2cc47d9366e80b0110977",
+    "determined_by": "reviewed_working_tree_addition",
+    "date": "2026-12-23"
+   },
+   "review": {
+    "status": "accepted",
+    "reviewer": "Codex",
+    "review_date": "2026-12-23",
+    "evidence": "ComputationalMathematics/Analysis/InnerProductSpace/PiTensorProductDependentOperators.lean"
+   }
+  },
+  {
+   "rule_id": "exact:ComputationalMathematics.Analysis.InnerProductSpace.PiTensorProductDependentSingularValues",
+   "module": "ComputationalMathematics.Analysis.InnerProductSpace.PiTensorProductDependentSingularValues",
+   "role": "reusable",
+   "match_kind": "exact",
+   "file_present": true,
+   "exception": null,
+   "rationale": "Reusable results on inner product space with no application-specific dependencies.",
+   "introduction": {
+    "commit": "uncommitted",
+    "base_commit": "737c5597a9ce076ceaf2cc47d9366e80b0110977",
+    "determined_by": "reviewed_working_tree_addition",
+    "date": "2026-12-23"
+   },
+   "review": {
+    "status": "accepted",
+    "reviewer": "Codex",
+    "review_date": "2026-12-23",
+    "evidence": "ComputationalMathematics/Analysis/InnerProductSpace/PiTensorProductDependentSingularValues.lean"
+   }
+  },
+  {
+   "rule_id": "exact:ComputationalMathematics.Analysis.InnerProductSpace.PiTensorProductNormFormula",
+   "module": "ComputationalMathematics.Analysis.InnerProductSpace.PiTensorProductNormFormula",
+   "role": "reusable",
+   "match_kind": "exact",
+   "file_present": true,
+   "exception": null,
+   "rationale": "Reusable results on inner product space with no application-specific dependencies.",
+   "introduction": {
+    "commit": "uncommitted",
+    "base_commit": "737c5597a9ce076ceaf2cc47d9366e80b0110977",
+    "determined_by": "reviewed_working_tree_addition",
+    "date": "2026-12-23"
+   },
+   "review": {
+    "status": "accepted",
+    "reviewer": "Codex",
+    "review_date": "2026-12-23",
+    "evidence": "ComputationalMathematics/Analysis/InnerProductSpace/PiTensorProductNormFormula.lean"
+   }
+  },
+  {
+   "rule_id": "exact:ComputationalMathematics.Analysis.InnerProductSpace.PiTensorProductNullaryNorm",
+   "module": "ComputationalMathematics.Analysis.InnerProductSpace.PiTensorProductNullaryNorm",
+   "role": "reusable",
+   "match_kind": "exact",
+   "file_present": true,
+   "exception": null,
+   "rationale": "Reusable results on inner product space with no application-specific dependencies.",
+   "introduction": {
+    "commit": "uncommitted",
+    "base_commit": "737c5597a9ce076ceaf2cc47d9366e80b0110977",
+    "determined_by": "reviewed_working_tree_addition",
+    "date": "2026-12-23"
+   },
+   "review": {
+    "status": "accepted",
+    "reviewer": "Codex",
+    "review_date": "2026-12-23",
+    "evidence": "ComputationalMathematics/Analysis/InnerProductSpace/PiTensorProductNullaryNorm.lean"
+   }
+  },
+  {
+   "rule_id": "exact:ComputationalMathematics.Analysis.InnerProductSpace.PiTensorProductNullaryOperators",
+   "module": "ComputationalMathematics.Analysis.InnerProductSpace.PiTensorProductNullaryOperators",
+   "role": "reusable",
+   "match_kind": "exact",
+   "file_present": true,
+   "exception": null,
+   "rationale": "Reusable results on inner product space with no application-specific dependencies.",
+   "introduction": {
+    "commit": "uncommitted",
+    "base_commit": "737c5597a9ce076ceaf2cc47d9366e80b0110977",
+    "determined_by": "reviewed_working_tree_addition",
+    "date": "2026-12-23"
+   },
+   "review": {
+    "status": "accepted",
+    "reviewer": "Codex",
+    "review_date": "2026-12-23",
+    "evidence": "ComputationalMathematics/Analysis/InnerProductSpace/PiTensorProductNullaryOperators.lean"
+   }
+  },
+  {
+   "rule_id": "exact:ComputationalMathematics.Analysis.InnerProductSpace.PiTensorProductOperatorNorm",
+   "module": "ComputationalMathematics.Analysis.InnerProductSpace.PiTensorProductOperatorNorm",
+   "role": "reusable",
+   "match_kind": "exact",
+   "file_present": true,
+   "exception": null,
+   "rationale": "Reusable results on inner product space with no application-specific dependencies.",
+   "introduction": {
+    "commit": "uncommitted",
+    "base_commit": "737c5597a9ce076ceaf2cc47d9366e80b0110977",
+    "determined_by": "reviewed_working_tree_addition",
+    "date": "2026-12-23"
+   },
+   "review": {
+    "status": "accepted",
+    "reviewer": "Codex",
+    "review_date": "2026-12-23",
+    "evidence": "ComputationalMathematics/Analysis/InnerProductSpace/PiTensorProductOperatorNorm.lean"
+   }
+  },
+  {
+   "rule_id": "exact:ComputationalMathematics.Analysis.InnerProductSpace.PiTensorProductOperators",
+   "module": "ComputationalMathematics.Analysis.InnerProductSpace.PiTensorProductOperators",
+   "role": "reusable",
+   "match_kind": "exact",
+   "file_present": true,
+   "exception": null,
+   "rationale": "Reusable results on inner product space with no application-specific dependencies.",
+   "introduction": {
+    "commit": "uncommitted",
+    "base_commit": "737c5597a9ce076ceaf2cc47d9366e80b0110977",
+    "determined_by": "reviewed_working_tree_addition",
+    "date": "2026-12-23"
+   },
+   "review": {
+    "status": "accepted",
+    "reviewer": "Codex",
+    "review_date": "2026-12-23",
+    "evidence": "ComputationalMathematics/Analysis/InnerProductSpace/PiTensorProductOperators.lean"
+   }
+  },
+  {
+   "rule_id": "exact:ComputationalMathematics.Analysis.InnerProductSpace.QR.Decomposition",
+   "module": "ComputationalMathematics.Analysis.InnerProductSpace.QR.Decomposition",
+   "role": "reusable",
+   "match_kind": "exact",
+   "file_present": true,
+   "exception": null,
+   "rationale": "Reusable results on inner product space qr with no application-specific dependencies.",
+   "introduction": {
+    "commit": "uncommitted",
+    "base_commit": "737c5597a9ce076ceaf2cc47d9366e80b0110977",
+    "determined_by": "reviewed_working_tree_addition",
+    "date": "2026-12-23"
+   },
+   "review": {
+    "status": "accepted",
+    "reviewer": "Codex",
+    "review_date": "2026-12-23",
+    "evidence": "ComputationalMathematics/Analysis/InnerProductSpace/QR/Decomposition.lean"
+   }
+  },
+  {
+   "rule_id": "exact:ComputationalMathematics.Analysis.InnerProductSpace.QR.DependentConstruction",
+   "module": "ComputationalMathematics.Analysis.InnerProductSpace.QR.DependentConstruction",
+   "role": "reusable",
+   "match_kind": "exact",
+   "file_present": true,
+   "exception": null,
+   "rationale": "Reusable results on inner product space qr with no application-specific dependencies.",
+   "introduction": {
+    "commit": "uncommitted",
+    "base_commit": "737c5597a9ce076ceaf2cc47d9366e80b0110977",
+    "determined_by": "reviewed_working_tree_addition",
+    "date": "2026-12-23"
+   },
+   "review": {
+    "status": "accepted",
+    "reviewer": "Codex",
+    "review_date": "2026-12-23",
+    "evidence": "ComputationalMathematics/Analysis/InnerProductSpace/QR/DependentConstruction.lean"
+   }
+  },
+  {
+   "rule_id": "exact:ComputationalMathematics.Analysis.InnerProductSpace.QR.DependentMatrix",
+   "module": "ComputationalMathematics.Analysis.InnerProductSpace.QR.DependentMatrix",
+   "role": "reusable",
+   "match_kind": "exact",
+   "file_present": true,
+   "exception": null,
+   "rationale": "Reusable results on inner product space qr with no application-specific dependencies.",
+   "introduction": {
+    "commit": "uncommitted",
+    "base_commit": "737c5597a9ce076ceaf2cc47d9366e80b0110977",
+    "determined_by": "reviewed_working_tree_addition",
+    "date": "2026-12-23"
+   },
+   "review": {
+    "status": "accepted",
+    "reviewer": "Codex",
+    "review_date": "2026-12-23",
+    "evidence": "ComputationalMathematics/Analysis/InnerProductSpace/QR/DependentMatrix.lean"
+   }
+  },
+  {
+   "rule_id": "exact:ComputationalMathematics.Analysis.InnerProductSpace.QR.Uniqueness",
+   "module": "ComputationalMathematics.Analysis.InnerProductSpace.QR.Uniqueness",
+   "role": "reusable",
+   "match_kind": "exact",
+   "file_present": true,
+   "exception": null,
+   "rationale": "Reusable results on inner product space qr with no application-specific dependencies.",
+   "introduction": {
+    "commit": "uncommitted",
+    "base_commit": "737c5597a9ce076ceaf2cc47d9366e80b0110977",
+    "determined_by": "reviewed_working_tree_addition",
+    "date": "2026-12-23"
+   },
+   "review": {
+    "status": "accepted",
+    "reviewer": "Codex",
+    "review_date": "2026-12-23",
+    "evidence": "ComputationalMathematics/Analysis/InnerProductSpace/QR/Uniqueness.lean"
+   }
+  },
+  {
+   "rule_id": "exact:ComputationalMathematics.Analysis.InnerProductSpace.SchurCoordinateTransport",
+   "module": "ComputationalMathematics.Analysis.InnerProductSpace.SchurCoordinateTransport",
+   "role": "reusable",
+   "match_kind": "exact",
+   "file_present": true,
+   "exception": null,
+   "rationale": "Reusable results on inner product space with no application-specific dependencies.",
+   "introduction": {
+    "commit": "uncommitted",
+    "base_commit": "737c5597a9ce076ceaf2cc47d9366e80b0110977",
+    "determined_by": "reviewed_working_tree_addition",
+    "date": "2026-12-23"
+   },
+   "review": {
+    "status": "accepted",
+    "reviewer": "Codex",
+    "review_date": "2026-12-23",
+    "evidence": "ComputationalMathematics/Analysis/InnerProductSpace/SchurCoordinateTransport.lean"
+   }
+  },
+  {
+   "rule_id": "exact:ComputationalMathematics.Analysis.InnerProductSpace.SchurCoordinates",
+   "module": "ComputationalMathematics.Analysis.InnerProductSpace.SchurCoordinates",
+   "role": "reusable",
+   "match_kind": "exact",
+   "file_present": true,
+   "exception": null,
+   "rationale": "Reusable results on inner product space with no application-specific dependencies.",
+   "introduction": {
+    "commit": "uncommitted",
+    "base_commit": "737c5597a9ce076ceaf2cc47d9366e80b0110977",
+    "determined_by": "reviewed_working_tree_addition",
+    "date": "2026-12-23"
+   },
+   "review": {
+    "status": "accepted",
+    "reviewer": "Codex",
+    "review_date": "2026-12-23",
+    "evidence": "ComputationalMathematics/Analysis/InnerProductSpace/SchurCoordinates.lean"
+   }
+  },
+  {
+   "rule_id": "exact:ComputationalMathematics.Analysis.InnerProductSpace.SesquilinearRepresentation",
+   "module": "ComputationalMathematics.Analysis.InnerProductSpace.SesquilinearRepresentation",
+   "role": "reusable",
+   "match_kind": "exact",
+   "file_present": true,
+   "exception": null,
+   "rationale": "Reusable results on inner product space with no application-specific dependencies.",
+   "introduction": {
+    "commit": "uncommitted",
+    "base_commit": "737c5597a9ce076ceaf2cc47d9366e80b0110977",
+    "determined_by": "reviewed_working_tree_addition",
+    "date": "2026-12-23"
+   },
+   "review": {
+    "status": "accepted",
+    "reviewer": "Codex",
+    "review_date": "2026-12-23",
+    "evidence": "ComputationalMathematics/Analysis/InnerProductSpace/SesquilinearRepresentation.lean"
+   }
+  },
+  {
+   "rule_id": "exact:ComputationalMathematics.Analysis.InnerProductSpace.Submodule.BlockWith",
+   "module": "ComputationalMathematics.Analysis.InnerProductSpace.Submodule.BlockWith",
+   "role": "reusable",
+   "match_kind": "exact",
+   "file_present": true,
+   "exception": null,
+   "rationale": "Reusable results on inner product space submodule with no application-specific dependencies.",
+   "introduction": {
+    "commit": "uncommitted",
+    "base_commit": "737c5597a9ce076ceaf2cc47d9366e80b0110977",
+    "determined_by": "reviewed_working_tree_addition",
+    "date": "2026-12-23"
+   },
+   "review": {
+    "status": "accepted",
+    "reviewer": "Codex",
+    "review_date": "2026-12-23",
+    "evidence": "ComputationalMathematics/Analysis/InnerProductSpace/Submodule/BlockWith.lean"
+   }
+  },
+  {
+   "rule_id": "exact:ComputationalMathematics.Analysis.InnerProductSpace.Submodule.InvariantCompressions",
+   "module": "ComputationalMathematics.Analysis.InnerProductSpace.Submodule.InvariantCompressions",
+   "role": "reusable",
+   "match_kind": "exact",
+   "file_present": true,
+   "exception": null,
+   "rationale": "Reusable results on inner product space submodule with no application-specific dependencies.",
+   "introduction": {
+    "commit": "uncommitted",
+    "base_commit": "737c5597a9ce076ceaf2cc47d9366e80b0110977",
+    "determined_by": "reviewed_working_tree_addition",
+    "date": "2026-12-23"
+   },
+   "review": {
+    "status": "accepted",
+    "reviewer": "Codex",
+    "review_date": "2026-12-23",
+    "evidence": "ComputationalMathematics/Analysis/InnerProductSpace/Submodule/InvariantCompressions.lean"
+   }
+  },
+  {
+   "rule_id": "exact:ComputationalMathematics.Analysis.InnerProductSpace.Submodule.OrthogonalBlocks",
+   "module": "ComputationalMathematics.Analysis.InnerProductSpace.Submodule.OrthogonalBlocks",
+   "role": "reusable",
+   "match_kind": "exact",
+   "file_present": true,
+   "exception": null,
+   "rationale": "Reusable results on inner product space submodule with no application-specific dependencies.",
+   "introduction": {
+    "commit": "uncommitted",
+    "base_commit": "737c5597a9ce076ceaf2cc47d9366e80b0110977",
+    "determined_by": "reviewed_working_tree_addition",
+    "date": "2026-12-23"
+   },
+   "review": {
+    "status": "accepted",
+    "reviewer": "Codex",
+    "review_date": "2026-12-23",
+    "evidence": "ComputationalMathematics/Analysis/InnerProductSpace/Submodule/OrthogonalBlocks.lean"
+   }
+  },
+  {
+   "rule_id": "exact:ComputationalMathematics.Analysis.InnerProductSpace.SymmetricTensorBasis",
+   "module": "ComputationalMathematics.Analysis.InnerProductSpace.SymmetricTensorBasis",
+   "role": "reusable",
+   "match_kind": "exact",
+   "file_present": true,
+   "exception": null,
+   "rationale": "Reusable results on inner product space with no application-specific dependencies.",
+   "introduction": {
+    "commit": "uncommitted",
+    "base_commit": "737c5597a9ce076ceaf2cc47d9366e80b0110977",
+    "determined_by": "reviewed_working_tree_addition",
+    "date": "2026-12-23"
+   },
+   "review": {
+    "status": "accepted",
+    "reviewer": "Codex",
+    "review_date": "2026-12-23",
+    "evidence": "ComputationalMathematics/Analysis/InnerProductSpace/SymmetricTensorBasis.lean"
+   }
+  },
+  {
+   "rule_id": "exact:ComputationalMathematics.Analysis.InnerProductSpace.SymmetricTensorInnerProducts",
+   "module": "ComputationalMathematics.Analysis.InnerProductSpace.SymmetricTensorInnerProducts",
+   "role": "reusable",
+   "match_kind": "exact",
+   "file_present": true,
+   "exception": null,
+   "rationale": "Reusable results on inner product space with no application-specific dependencies.",
+   "introduction": {
+    "commit": "uncommitted",
+    "base_commit": "737c5597a9ce076ceaf2cc47d9366e80b0110977",
+    "determined_by": "reviewed_working_tree_addition",
+    "date": "2026-12-23"
+   },
+   "review": {
+    "status": "accepted",
+    "reviewer": "Codex",
+    "review_date": "2026-12-23",
+    "evidence": "ComputationalMathematics/Analysis/InnerProductSpace/SymmetricTensorInnerProducts.lean"
+   }
+  },
+  {
+   "rule_id": "exact:ComputationalMathematics.Analysis.InnerProductSpace.SymmetricTensorMultiplicity",
+   "module": "ComputationalMathematics.Analysis.InnerProductSpace.SymmetricTensorMultiplicity",
+   "role": "reusable",
+   "match_kind": "exact",
+   "file_present": true,
+   "exception": null,
+   "rationale": "Reusable results on inner product space with no application-specific dependencies.",
+   "introduction": {
+    "commit": "uncommitted",
+    "base_commit": "737c5597a9ce076ceaf2cc47d9366e80b0110977",
+    "determined_by": "reviewed_working_tree_addition",
+    "date": "2026-12-23"
+   },
+   "review": {
+    "status": "accepted",
+    "reviewer": "Codex",
+    "review_date": "2026-12-23",
+    "evidence": "ComputationalMathematics/Analysis/InnerProductSpace/SymmetricTensorMultiplicity.lean"
+   }
+  },
+  {
+   "rule_id": "exact:ComputationalMathematics.Analysis.InnerProductSpace.SymmetricTensorNullary",
+   "module": "ComputationalMathematics.Analysis.InnerProductSpace.SymmetricTensorNullary",
+   "role": "reusable",
+   "match_kind": "exact",
+   "file_present": true,
+   "exception": null,
+   "rationale": "Reusable results on inner product space with no application-specific dependencies.",
+   "introduction": {
+    "commit": "uncommitted",
+    "base_commit": "737c5597a9ce076ceaf2cc47d9366e80b0110977",
+    "determined_by": "reviewed_working_tree_addition",
+    "date": "2026-12-23"
+   },
+   "review": {
+    "status": "accepted",
+    "reviewer": "Codex",
+    "review_date": "2026-12-23",
+    "evidence": "ComputationalMathematics/Analysis/InnerProductSpace/SymmetricTensorNullary.lean"
+   }
+  },
+  {
+   "rule_id": "exact:ComputationalMathematics.Analysis.InnerProductSpace.SymmetricTensorOrthonormality",
+   "module": "ComputationalMathematics.Analysis.InnerProductSpace.SymmetricTensorOrthonormality",
+   "role": "reusable",
+   "match_kind": "exact",
+   "file_present": true,
+   "exception": null,
+   "rationale": "Reusable results on inner product space with no application-specific dependencies.",
+   "introduction": {
+    "commit": "uncommitted",
+    "base_commit": "737c5597a9ce076ceaf2cc47d9366e80b0110977",
+    "determined_by": "reviewed_working_tree_addition",
+    "date": "2026-12-23"
+   },
+   "review": {
+    "status": "accepted",
+    "reviewer": "Codex",
+    "review_date": "2026-12-23",
+    "evidence": "ComputationalMathematics/Analysis/InnerProductSpace/SymmetricTensorOrthonormality.lean"
+   }
+  },
+  {
+   "rule_id": "exact:ComputationalMathematics.Analysis.InnerProductSpace.SymmetricTensorSpan",
+   "module": "ComputationalMathematics.Analysis.InnerProductSpace.SymmetricTensorSpan",
+   "role": "reusable",
+   "match_kind": "exact",
+   "file_present": true,
+   "exception": null,
+   "rationale": "Reusable results on inner product space with no application-specific dependencies.",
+   "introduction": {
+    "commit": "uncommitted",
+    "base_commit": "737c5597a9ce076ceaf2cc47d9366e80b0110977",
+    "determined_by": "reviewed_working_tree_addition",
+    "date": "2026-12-23"
+   },
+   "review": {
+    "status": "accepted",
+    "reviewer": "Codex",
+    "review_date": "2026-12-23",
+    "evidence": "ComputationalMathematics/Analysis/InnerProductSpace/SymmetricTensorSpan.lean"
+   }
+  },
+  {
+   "rule_id": "exact:ComputationalMathematics.Analysis.InnerProductSpace.SymmetryPowerClassPreservation",
+   "module": "ComputationalMathematics.Analysis.InnerProductSpace.SymmetryPowerClassPreservation",
+   "role": "reusable",
+   "match_kind": "exact",
+   "file_present": true,
+   "exception": null,
+   "rationale": "Reusable results on inner product space with no application-specific dependencies.",
+   "introduction": {
+    "commit": "uncommitted",
+    "base_commit": "737c5597a9ce076ceaf2cc47d9366e80b0110977",
+    "determined_by": "reviewed_working_tree_addition",
+    "date": "2026-12-23"
+   },
+   "review": {
+    "status": "accepted",
+    "reviewer": "Codex",
+    "review_date": "2026-12-23",
+    "evidence": "ComputationalMathematics/Analysis/InnerProductSpace/SymmetryPowerClassPreservation.lean"
+   }
+  },
+  {
+   "rule_id": "exact:ComputationalMathematics.Analysis.InnerProductSpace.SymmetryPowerCoordinates",
+   "module": "ComputationalMathematics.Analysis.InnerProductSpace.SymmetryPowerCoordinates",
+   "role": "reusable",
+   "match_kind": "exact",
+   "file_present": true,
+   "exception": null,
+   "rationale": "Reusable results on inner product space with no application-specific dependencies.",
+   "introduction": {
+    "commit": "uncommitted",
+    "base_commit": "737c5597a9ce076ceaf2cc47d9366e80b0110977",
+    "determined_by": "reviewed_working_tree_addition",
+    "date": "2026-12-23"
+   },
+   "review": {
+    "status": "accepted",
+    "reviewer": "Codex",
+    "review_date": "2026-12-23",
+    "evidence": "ComputationalMathematics/Analysis/InnerProductSpace/SymmetryPowerCoordinates.lean"
+   }
+  },
+  {
+   "rule_id": "exact:ComputationalMathematics.Analysis.InnerProductSpace.SymmetryPowerMatrix",
+   "module": "ComputationalMathematics.Analysis.InnerProductSpace.SymmetryPowerMatrix",
+   "role": "reusable",
+   "match_kind": "exact",
+   "file_present": true,
+   "exception": null,
+   "rationale": "Reusable results on inner product space with no application-specific dependencies.",
+   "introduction": {
+    "commit": "uncommitted",
+    "base_commit": "737c5597a9ce076ceaf2cc47d9366e80b0110977",
+    "determined_by": "reviewed_working_tree_addition",
+    "date": "2026-12-23"
+   },
+   "review": {
+    "status": "accepted",
+    "reviewer": "Codex",
+    "review_date": "2026-12-23",
+    "evidence": "ComputationalMathematics/Analysis/InnerProductSpace/SymmetryPowerMatrix.lean"
+   }
+  },
+  {
+   "rule_id": "exact:ComputationalMathematics.Analysis.InnerProductSpace.SymmetryPowerOperatorLaws",
+   "module": "ComputationalMathematics.Analysis.InnerProductSpace.SymmetryPowerOperatorLaws",
+   "role": "reusable",
+   "match_kind": "exact",
+   "file_present": true,
+   "exception": null,
+   "rationale": "Reusable results on inner product space with no application-specific dependencies.",
+   "introduction": {
+    "commit": "uncommitted",
+    "base_commit": "737c5597a9ce076ceaf2cc47d9366e80b0110977",
+    "determined_by": "reviewed_working_tree_addition",
+    "date": "2026-12-23"
+   },
+   "review": {
+    "status": "accepted",
+    "reviewer": "Codex",
+    "review_date": "2026-12-23",
+    "evidence": "ComputationalMathematics/Analysis/InnerProductSpace/SymmetryPowerOperatorLaws.lean"
+   }
+  },
+  {
+   "rule_id": "exact:ComputationalMathematics.Analysis.InnerProductSpace.SymmetryPowerSingularBases",
+   "module": "ComputationalMathematics.Analysis.InnerProductSpace.SymmetryPowerSingularBases",
+   "role": "reusable",
+   "match_kind": "exact",
+   "file_present": true,
+   "exception": null,
+   "rationale": "Reusable results on inner product space with no application-specific dependencies.",
+   "introduction": {
+    "commit": "uncommitted",
+    "base_commit": "737c5597a9ce076ceaf2cc47d9366e80b0110977",
+    "determined_by": "reviewed_working_tree_addition",
+    "date": "2026-12-23"
+   },
+   "review": {
+    "status": "accepted",
+    "reviewer": "Codex",
+    "review_date": "2026-12-23",
+    "evidence": "ComputationalMathematics/Analysis/InnerProductSpace/SymmetryPowerSingularBases.lean"
+   }
+  },
+  {
+   "rule_id": "exact:ComputationalMathematics.Analysis.InnerProductSpace.SymmetryPowerTrace",
+   "module": "ComputationalMathematics.Analysis.InnerProductSpace.SymmetryPowerTrace",
+   "role": "reusable",
+   "match_kind": "exact",
+   "file_present": true,
+   "exception": null,
+   "rationale": "Reusable results on inner product space with no application-specific dependencies.",
+   "introduction": {
+    "commit": "uncommitted",
+    "base_commit": "737c5597a9ce076ceaf2cc47d9366e80b0110977",
+    "determined_by": "reviewed_working_tree_addition",
+    "date": "2026-12-23"
+   },
+   "review": {
+    "status": "accepted",
+    "reviewer": "Codex",
+    "review_date": "2026-12-23",
+    "evidence": "ComputationalMathematics/Analysis/InnerProductSpace/SymmetryPowerTrace.lean"
+   }
+  },
+  {
+   "rule_id": "exact:ComputationalMathematics.Analysis.InnerProductSpace.TensorEigenvectors",
+   "module": "ComputationalMathematics.Analysis.InnerProductSpace.TensorEigenvectors",
+   "role": "reusable",
+   "match_kind": "exact",
+   "file_present": true,
+   "exception": null,
+   "rationale": "Reusable results on inner product space with no application-specific dependencies.",
+   "introduction": {
+    "commit": "uncommitted",
+    "base_commit": "737c5597a9ce076ceaf2cc47d9366e80b0110977",
+    "determined_by": "reviewed_working_tree_addition",
+    "date": "2026-12-23"
+   },
+   "review": {
+    "status": "accepted",
+    "reviewer": "Codex",
+    "review_date": "2026-12-23",
+    "evidence": "ComputationalMathematics/Analysis/InnerProductSpace/TensorEigenvectors.lean"
+   }
+  },
+  {
+   "rule_id": "exact:ComputationalMathematics.Analysis.InnerProductSpace.TensorFunctionals",
+   "module": "ComputationalMathematics.Analysis.InnerProductSpace.TensorFunctionals",
+   "role": "reusable",
+   "match_kind": "exact",
+   "file_present": true,
+   "exception": null,
+   "rationale": "Reusable results on inner product space with no application-specific dependencies.",
+   "introduction": {
+    "commit": "uncommitted",
+    "base_commit": "737c5597a9ce076ceaf2cc47d9366e80b0110977",
+    "determined_by": "reviewed_working_tree_addition",
+    "date": "2026-12-23"
+   },
+   "review": {
+    "status": "accepted",
+    "reviewer": "Codex",
+    "review_date": "2026-12-23",
+    "evidence": "ComputationalMathematics/Analysis/InnerProductSpace/TensorFunctionals.lean"
+   }
+  },
+  {
+   "rule_id": "exact:ComputationalMathematics.Analysis.InnerProductSpace.TensorGramDeterminants",
+   "module": "ComputationalMathematics.Analysis.InnerProductSpace.TensorGramDeterminants",
+   "role": "reusable",
+   "match_kind": "exact",
+   "file_present": true,
+   "exception": null,
+   "rationale": "Reusable results on inner product space with no application-specific dependencies.",
+   "introduction": {
+    "commit": "uncommitted",
+    "base_commit": "737c5597a9ce076ceaf2cc47d9366e80b0110977",
+    "determined_by": "reviewed_working_tree_addition",
+    "date": "2026-12-23"
+   },
+   "review": {
+    "status": "accepted",
+    "reviewer": "Codex",
+    "review_date": "2026-12-23",
+    "evidence": "ComputationalMathematics/Analysis/InnerProductSpace/TensorGramDeterminants.lean"
+   }
+  },
+  {
+   "rule_id": "exact:ComputationalMathematics.Analysis.InnerProductSpace.TensorNormal",
+   "module": "ComputationalMathematics.Analysis.InnerProductSpace.TensorNormal",
+   "role": "reusable",
+   "match_kind": "exact",
+   "file_present": true,
+   "exception": null,
+   "rationale": "Reusable results on inner product space with no application-specific dependencies.",
+   "introduction": {
+    "commit": "uncommitted",
+    "base_commit": "737c5597a9ce076ceaf2cc47d9366e80b0110977",
+    "determined_by": "reviewed_working_tree_addition",
+    "date": "2026-12-23"
+   },
+   "review": {
+    "status": "accepted",
+    "reviewer": "Codex",
+    "review_date": "2026-12-23",
+    "evidence": "ComputationalMathematics/Analysis/InnerProductSpace/TensorNormal.lean"
+   }
+  },
+  {
+   "rule_id": "exact:ComputationalMathematics.Analysis.InnerProductSpace.TensorOperatorClasses",
+   "module": "ComputationalMathematics.Analysis.InnerProductSpace.TensorOperatorClasses",
+   "role": "reusable",
+   "match_kind": "exact",
+   "file_present": true,
+   "exception": null,
+   "rationale": "Reusable results on inner product space with no application-specific dependencies.",
+   "introduction": {
+    "commit": "uncommitted",
+    "base_commit": "737c5597a9ce076ceaf2cc47d9366e80b0110977",
+    "determined_by": "reviewed_working_tree_addition",
+    "date": "2026-12-23"
+   },
+   "review": {
+    "status": "accepted",
+    "reviewer": "Codex",
+    "review_date": "2026-12-23",
+    "evidence": "ComputationalMathematics/Analysis/InnerProductSpace/TensorOperatorClasses.lean"
+   }
+  },
+  {
+   "rule_id": "exact:ComputationalMathematics.Analysis.InnerProductSpace.TensorPowerInvertibility",
+   "module": "ComputationalMathematics.Analysis.InnerProductSpace.TensorPowerInvertibility",
+   "role": "reusable",
+   "match_kind": "exact",
+   "file_present": true,
+   "exception": null,
+   "rationale": "Reusable results on inner product space with no application-specific dependencies.",
+   "introduction": {
+    "commit": "uncommitted",
+    "base_commit": "737c5597a9ce076ceaf2cc47d9366e80b0110977",
+    "determined_by": "reviewed_working_tree_addition",
+    "date": "2026-12-23"
+   },
+   "review": {
+    "status": "accepted",
+    "reviewer": "Codex",
+    "review_date": "2026-12-23",
+    "evidence": "ComputationalMathematics/Analysis/InnerProductSpace/TensorPowerInvertibility.lean"
+   }
+  },
+  {
+   "rule_id": "exact:ComputationalMathematics.Analysis.InnerProductSpace.TensorPresentation",
+   "module": "ComputationalMathematics.Analysis.InnerProductSpace.TensorPresentation",
+   "role": "reusable",
+   "match_kind": "exact",
+   "file_present": true,
+   "exception": null,
+   "rationale": "Reusable results on inner product space with no application-specific dependencies.",
+   "introduction": {
+    "commit": "uncommitted",
+    "base_commit": "737c5597a9ce076ceaf2cc47d9366e80b0110977",
+    "determined_by": "reviewed_working_tree_addition",
+    "date": "2026-12-23"
+   },
+   "review": {
+    "status": "accepted",
+    "reviewer": "Codex",
+    "review_date": "2026-12-23",
+    "evidence": "ComputationalMathematics/Analysis/InnerProductSpace/TensorPresentation.lean"
+   }
+  },
+  {
+   "rule_id": "exact:ComputationalMathematics.Analysis.InnerProductSpace.TensorPresentationInnerProduct",
+   "module": "ComputationalMathematics.Analysis.InnerProductSpace.TensorPresentationInnerProduct",
+   "role": "reusable",
+   "match_kind": "exact",
+   "file_present": true,
+   "exception": null,
+   "rationale": "Reusable results on inner product space with no application-specific dependencies.",
+   "introduction": {
+    "commit": "uncommitted",
+    "base_commit": "737c5597a9ce076ceaf2cc47d9366e80b0110977",
+    "determined_by": "reviewed_working_tree_addition",
+    "date": "2026-12-23"
+   },
+   "review": {
+    "status": "accepted",
+    "reviewer": "Codex",
+    "review_date": "2026-12-23",
+    "evidence": "ComputationalMathematics/Analysis/InnerProductSpace/TensorPresentationInnerProduct.lean"
+   }
+  },
+  {
+   "rule_id": "exact:ComputationalMathematics.Analysis.InnerProductSpace.TensorSubspaceOperators",
+   "module": "ComputationalMathematics.Analysis.InnerProductSpace.TensorSubspaceOperators",
+   "role": "reusable",
+   "match_kind": "exact",
+   "file_present": true,
+   "exception": null,
+   "rationale": "Reusable results on inner product space with no application-specific dependencies.",
+   "introduction": {
+    "commit": "uncommitted",
+    "base_commit": "737c5597a9ce076ceaf2cc47d9366e80b0110977",
+    "determined_by": "reviewed_working_tree_addition",
+    "date": "2026-12-23"
+   },
+   "review": {
+    "status": "accepted",
+    "reviewer": "Codex",
+    "review_date": "2026-12-23",
+    "evidence": "ComputationalMathematics/Analysis/InnerProductSpace/TensorSubspaceOperators.lean"
+   }
+  },
+  {
+   "rule_id": "exact:ComputationalMathematics.Analysis.InnerProductSpace.TensorSymmetryOperators",
+   "module": "ComputationalMathematics.Analysis.InnerProductSpace.TensorSymmetryOperators",
+   "role": "reusable",
+   "match_kind": "exact",
+   "file_present": true,
+   "exception": null,
+   "rationale": "Reusable results on inner product space with no application-specific dependencies.",
+   "introduction": {
+    "commit": "uncommitted",
+    "base_commit": "737c5597a9ce076ceaf2cc47d9366e80b0110977",
+    "determined_by": "reviewed_working_tree_addition",
+    "date": "2026-12-23"
+   },
+   "review": {
+    "status": "accepted",
+    "reviewer": "Codex",
+    "review_date": "2026-12-23",
+    "evidence": "ComputationalMathematics/Analysis/InnerProductSpace/TensorSymmetryOperators.lean"
+   }
+  },
+  {
+   "rule_id": "exact:ComputationalMathematics.Analysis.InnerProductSpace.TupleShears",
+   "module": "ComputationalMathematics.Analysis.InnerProductSpace.TupleShears",
+   "role": "reusable",
+   "match_kind": "exact",
+   "file_present": true,
+   "exception": null,
+   "rationale": "Reusable results on inner product space with no application-specific dependencies.",
+   "introduction": {
+    "commit": "uncommitted",
+    "base_commit": "737c5597a9ce076ceaf2cc47d9366e80b0110977",
+    "determined_by": "reviewed_working_tree_addition",
+    "date": "2026-12-23"
+   },
+   "review": {
+    "status": "accepted",
+    "reviewer": "Codex",
+    "review_date": "2026-12-23",
+    "evidence": "ComputationalMathematics/Analysis/InnerProductSpace/TupleShears.lean"
+   }
+  },
+  {
+   "rule_id": "exact:ComputationalMathematics.Analysis.InnerProductSpace.WedgeGramNorm",
+   "module": "ComputationalMathematics.Analysis.InnerProductSpace.WedgeGramNorm",
+   "role": "reusable",
+   "match_kind": "exact",
+   "file_present": true,
+   "exception": null,
+   "rationale": "Reusable results on inner product space with no application-specific dependencies.",
+   "introduction": {
+    "commit": "uncommitted",
+    "base_commit": "737c5597a9ce076ceaf2cc47d9366e80b0110977",
+    "determined_by": "reviewed_working_tree_addition",
+    "date": "2026-12-23"
+   },
+   "review": {
+    "status": "accepted",
+    "reviewer": "Codex",
+    "review_date": "2026-12-23",
+    "evidence": "ComputationalMathematics/Analysis/InnerProductSpace/WedgeGramNorm.lean"
+   }
+  },
+  {
+   "rule_id": "exact:ComputationalMathematics.Analysis.Matrix.PermanentMultiplicity",
+   "module": "ComputationalMathematics.Analysis.Matrix.PermanentMultiplicity",
+   "role": "reusable",
+   "match_kind": "exact",
+   "file_present": true,
+   "exception": null,
+   "rationale": "Reusable results on matrix with no application-specific dependencies.",
+   "introduction": {
+    "commit": "uncommitted",
+    "base_commit": "737c5597a9ce076ceaf2cc47d9366e80b0110977",
+    "determined_by": "reviewed_working_tree_addition",
+    "date": "2026-12-23"
+   },
+   "review": {
+    "status": "accepted",
+    "reviewer": "Codex",
+    "review_date": "2026-12-23",
+    "evidence": "ComputationalMathematics/Analysis/Matrix/PermanentMultiplicity.lean"
+   }
+  },
+  {
+   "rule_id": "exact:ComputationalMathematics.Analysis.Matrix.PermanentSortedTuples",
+   "module": "ComputationalMathematics.Analysis.Matrix.PermanentSortedTuples",
+   "role": "reusable",
+   "match_kind": "exact",
+   "file_present": true,
+   "exception": null,
+   "rationale": "Reusable results on matrix with no application-specific dependencies.",
+   "introduction": {
+    "commit": "uncommitted",
+    "base_commit": "737c5597a9ce076ceaf2cc47d9366e80b0110977",
+    "determined_by": "reviewed_working_tree_addition",
+    "date": "2026-12-23"
+   },
+   "review": {
+    "status": "accepted",
+    "reviewer": "Codex",
+    "review_date": "2026-12-23",
+    "evidence": "ComputationalMathematics/Analysis/Matrix/PermanentSortedTuples.lean"
+   }
+  },
+  {
+   "rule_id": "exact:ComputationalMathematics.Analysis.Matrix.PermanentStar",
+   "module": "ComputationalMathematics.Analysis.Matrix.PermanentStar",
+   "role": "reusable",
+   "match_kind": "exact",
+   "file_present": true,
+   "exception": null,
+   "rationale": "Reusable results on matrix with no application-specific dependencies.",
+   "introduction": {
+    "commit": "uncommitted",
+    "base_commit": "737c5597a9ce076ceaf2cc47d9366e80b0110977",
+    "determined_by": "reviewed_working_tree_addition",
+    "date": "2026-12-23"
+   },
+   "review": {
+    "status": "accepted",
+    "reviewer": "Codex",
+    "review_date": "2026-12-23",
+    "evidence": "ComputationalMathematics/Analysis/Matrix/PermanentStar.lean"
+   }
+  },
+  {
+   "rule_id": "exact:ComputationalMathematics.Analysis.Matrix.PermanentTriangularFibers",
+   "module": "ComputationalMathematics.Analysis.Matrix.PermanentTriangularFibers",
+   "role": "reusable",
+   "match_kind": "exact",
+   "file_present": true,
+   "exception": null,
+   "rationale": "Reusable results on matrix with no application-specific dependencies.",
+   "introduction": {
+    "commit": "uncommitted",
+    "base_commit": "737c5597a9ce076ceaf2cc47d9366e80b0110977",
+    "determined_by": "reviewed_working_tree_addition",
+    "date": "2026-12-23"
+   },
+   "review": {
+    "status": "accepted",
+    "reviewer": "Codex",
+    "review_date": "2026-12-23",
+    "evidence": "ComputationalMathematics/Analysis/Matrix/PermanentTriangularFibers.lean"
+   }
+  },
+  {
+   "rule_id": "exact:ComputationalMathematics.Analysis.Multilinear.ConjugateMultilinearEquivalence",
+   "module": "ComputationalMathematics.Analysis.Multilinear.ConjugateMultilinearEquivalence",
+   "role": "reusable",
+   "match_kind": "exact",
+   "file_present": true,
+   "exception": null,
+   "rationale": "Reusable results on multilinear with no application-specific dependencies.",
+   "introduction": {
+    "commit": "uncommitted",
+    "base_commit": "737c5597a9ce076ceaf2cc47d9366e80b0110977",
+    "determined_by": "reviewed_working_tree_addition",
+    "date": "2026-12-23"
+   },
+   "review": {
+    "status": "accepted",
+    "reviewer": "Codex",
+    "review_date": "2026-12-23",
+    "evidence": "ComputationalMathematics/Analysis/Multilinear/ConjugateMultilinearEquivalence.lean"
+   }
+  },
+  {
+   "rule_id": "exact:ComputationalMathematics.Analysis.Multilinear.Conjugation",
+   "module": "ComputationalMathematics.Analysis.Multilinear.Conjugation",
+   "role": "reusable",
+   "match_kind": "exact",
+   "file_present": true,
+   "exception": null,
+   "rationale": "Reusable results on multilinear with no application-specific dependencies.",
+   "introduction": {
+    "commit": "uncommitted",
+    "base_commit": "737c5597a9ce076ceaf2cc47d9366e80b0110977",
+    "determined_by": "reviewed_working_tree_addition",
+    "date": "2026-12-23"
+   },
+   "review": {
+    "status": "accepted",
+    "reviewer": "Codex",
+    "review_date": "2026-12-23",
+    "evidence": "ComputationalMathematics/Analysis/Multilinear/Conjugation.lean"
+   }
+  },
+  {
+   "rule_id": "exact:ComputationalMathematics.Analysis.Multilinear.ConjugationEquivalence",
+   "module": "ComputationalMathematics.Analysis.Multilinear.ConjugationEquivalence",
+   "role": "reusable",
+   "match_kind": "exact",
+   "file_present": true,
+   "exception": null,
+   "rationale": "Reusable results on multilinear with no application-specific dependencies.",
+   "introduction": {
+    "commit": "uncommitted",
+    "base_commit": "737c5597a9ce076ceaf2cc47d9366e80b0110977",
+    "determined_by": "reviewed_working_tree_addition",
+    "date": "2026-12-23"
+   },
+   "review": {
+    "status": "accepted",
+    "reviewer": "Codex",
+    "review_date": "2026-12-23",
+    "evidence": "ComputationalMathematics/Analysis/Multilinear/ConjugationEquivalence.lean"
+   }
+  },
+  {
+   "rule_id": "exact:ComputationalMathematics.Analysis.Multilinear.LinearCombination",
+   "module": "ComputationalMathematics.Analysis.Multilinear.LinearCombination",
+   "role": "reusable",
+   "match_kind": "exact",
+   "file_present": true,
+   "exception": null,
+   "rationale": "Reusable results on multilinear with no application-specific dependencies.",
+   "introduction": {
+    "commit": "uncommitted",
+    "base_commit": "737c5597a9ce076ceaf2cc47d9366e80b0110977",
+    "determined_by": "reviewed_working_tree_addition",
+    "date": "2026-12-23"
+   },
+   "review": {
+    "status": "accepted",
+    "reviewer": "Codex",
+    "review_date": "2026-12-23",
+    "evidence": "ComputationalMathematics/Analysis/Multilinear/LinearCombination.lean"
+   }
+  },
+  {
+   "rule_id": "exact:ComputationalMathematics.Analysis.Multilinear.ScalarTwist",
+   "module": "ComputationalMathematics.Analysis.Multilinear.ScalarTwist",
+   "role": "reusable",
+   "match_kind": "exact",
+   "file_present": true,
+   "exception": null,
+   "rationale": "Reusable results on multilinear with no application-specific dependencies.",
+   "introduction": {
+    "commit": "uncommitted",
+    "base_commit": "737c5597a9ce076ceaf2cc47d9366e80b0110977",
+    "determined_by": "reviewed_working_tree_addition",
+    "date": "2026-12-23"
+   },
+   "review": {
+    "status": "accepted",
+    "reviewer": "Codex",
+    "review_date": "2026-12-23",
+    "evidence": "ComputationalMathematics/Analysis/Multilinear/ScalarTwist.lean"
+   }
+  },
+  {
+   "rule_id": "exact:ComputationalMathematics.Analysis.Multilinear.ScalarTwistConjugation",
+   "module": "ComputationalMathematics.Analysis.Multilinear.ScalarTwistConjugation",
+   "role": "reusable",
+   "match_kind": "exact",
+   "file_present": true,
+   "exception": null,
+   "rationale": "Reusable results on multilinear with no application-specific dependencies.",
+   "introduction": {
+    "commit": "uncommitted",
+    "base_commit": "737c5597a9ce076ceaf2cc47d9366e80b0110977",
+    "determined_by": "reviewed_working_tree_addition",
+    "date": "2026-12-23"
+   },
+   "review": {
+    "status": "accepted",
+    "reviewer": "Codex",
+    "review_date": "2026-12-23",
+    "evidence": "ComputationalMathematics/Analysis/Multilinear/ScalarTwistConjugation.lean"
+   }
+  },
+  {
+   "rule_id": "exact:ComputationalMathematics.Analysis.Polynomials.RootMatching",
+   "module": "ComputationalMathematics.Analysis.Polynomials.RootMatching",
+   "role": "reusable",
+   "match_kind": "exact",
+   "file_present": true,
+   "exception": null,
+   "rationale": "Reusable results on polynomials with no application-specific dependencies.",
+   "introduction": {
+    "commit": "uncommitted",
+    "base_commit": "737c5597a9ce076ceaf2cc47d9366e80b0110977",
+    "determined_by": "reviewed_working_tree_addition",
+    "date": "2026-12-23"
+   },
+   "review": {
+    "status": "accepted",
+    "reviewer": "Codex",
+    "review_date": "2026-12-23",
+    "evidence": "ComputationalMathematics/Analysis/Polynomials/RootMatching.lean"
+   }
+  },
+  {
+   "rule_id": "exact:ComputationalMathematics.Analysis.TensorProduct.AdditiveMap",
+   "module": "ComputationalMathematics.Analysis.TensorProduct.AdditiveMap",
+   "role": "reusable",
+   "match_kind": "exact",
+   "file_present": true,
+   "exception": null,
+   "rationale": "Reusable results on tensor product with no application-specific dependencies.",
+   "introduction": {
+    "commit": "uncommitted",
+    "base_commit": "737c5597a9ce076ceaf2cc47d9366e80b0110977",
+    "determined_by": "reviewed_working_tree_addition",
+    "date": "2026-12-23"
+   },
+   "review": {
+    "status": "accepted",
+    "reviewer": "Codex",
+    "review_date": "2026-12-23",
+    "evidence": "ComputationalMathematics/Analysis/TensorProduct/AdditiveMap.lean"
+   }
+  },
+  {
+   "rule_id": "exact:ComputationalMathematics.Analysis.TensorProduct.AdditiveRestrictions",
+   "module": "ComputationalMathematics.Analysis.TensorProduct.AdditiveRestrictions",
+   "role": "reusable",
+   "match_kind": "exact",
+   "file_present": true,
+   "exception": null,
+   "rationale": "Reusable results on tensor product with no application-specific dependencies.",
+   "introduction": {
+    "commit": "uncommitted",
+    "base_commit": "737c5597a9ce076ceaf2cc47d9366e80b0110977",
+    "determined_by": "reviewed_working_tree_addition",
+    "date": "2026-12-23"
+   },
+   "review": {
+    "status": "accepted",
+    "reviewer": "Codex",
+    "review_date": "2026-12-23",
+    "evidence": "ComputationalMathematics/Analysis/TensorProduct/AdditiveRestrictions.lean"
+   }
+  },
+  {
+   "rule_id": "exact:ComputationalMathematics.Analysis.TensorProduct.AdditiveSpectrum",
+   "module": "ComputationalMathematics.Analysis.TensorProduct.AdditiveSpectrum",
+   "role": "reusable",
+   "match_kind": "exact",
+   "file_present": true,
+   "exception": null,
+   "rationale": "Reusable results on tensor product with no application-specific dependencies.",
+   "introduction": {
+    "commit": "uncommitted",
+    "base_commit": "737c5597a9ce076ceaf2cc47d9366e80b0110977",
+    "determined_by": "reviewed_working_tree_addition",
+    "date": "2026-12-23"
+   },
+   "review": {
+    "status": "accepted",
+    "reviewer": "Codex",
+    "review_date": "2026-12-23",
+    "evidence": "ComputationalMathematics/Analysis/TensorProduct/AdditiveSpectrum.lean"
+   }
+  },
+  {
+   "rule_id": "exact:ComputationalMathematics.Analysis.TensorProduct.DependentPresentation",
+   "module": "ComputationalMathematics.Analysis.TensorProduct.DependentPresentation",
+   "role": "reusable",
+   "match_kind": "exact",
+   "file_present": true,
+   "exception": null,
+   "rationale": "Reusable results on tensor product with no application-specific dependencies.",
+   "introduction": {
+    "commit": "uncommitted",
+    "base_commit": "737c5597a9ce076ceaf2cc47d9366e80b0110977",
+    "determined_by": "reviewed_working_tree_addition",
+    "date": "2026-12-23"
+   },
+   "review": {
+    "status": "accepted",
+    "reviewer": "Codex",
+    "review_date": "2026-12-23",
+    "evidence": "ComputationalMathematics/Analysis/TensorProduct/DependentPresentation.lean"
+   }
+  },
+  {
+   "rule_id": "exact:ComputationalMathematics.Analysis.TensorProduct.ExteriorLineDefinitions",
+   "module": "ComputationalMathematics.Analysis.TensorProduct.ExteriorLineDefinitions",
+   "role": "reusable",
+   "match_kind": "exact",
+   "file_present": true,
+   "exception": null,
+   "rationale": "Reusable results on tensor product with no application-specific dependencies.",
+   "introduction": {
+    "commit": "uncommitted",
+    "base_commit": "737c5597a9ce076ceaf2cc47d9366e80b0110977",
+    "determined_by": "reviewed_working_tree_addition",
+    "date": "2026-12-23"
+   },
+   "review": {
+    "status": "accepted",
+    "reviewer": "Codex",
+    "review_date": "2026-12-23",
+    "evidence": "ComputationalMathematics/Analysis/TensorProduct/ExteriorLineDefinitions.lean"
+   }
+  },
+  {
+   "rule_id": "exact:ComputationalMathematics.Analysis.TensorProduct.ExteriorRestrictionTrace",
+   "module": "ComputationalMathematics.Analysis.TensorProduct.ExteriorRestrictionTrace",
+   "role": "reusable",
+   "match_kind": "exact",
+   "file_present": true,
+   "exception": null,
+   "rationale": "Reusable results on tensor product with no application-specific dependencies.",
+   "introduction": {
+    "commit": "uncommitted",
+    "base_commit": "737c5597a9ce076ceaf2cc47d9366e80b0110977",
+    "determined_by": "reviewed_working_tree_addition",
+    "date": "2026-12-23"
+   },
+   "review": {
+    "status": "accepted",
+    "reviewer": "Codex",
+    "review_date": "2026-12-23",
+    "evidence": "ComputationalMathematics/Analysis/TensorProduct/ExteriorRestrictionTrace.lean"
+   }
+  },
+  {
+   "rule_id": "exact:ComputationalMathematics.Analysis.TensorProduct.FiniteDimension",
+   "module": "ComputationalMathematics.Analysis.TensorProduct.FiniteDimension",
+   "role": "reusable",
+   "match_kind": "exact",
+   "file_present": true,
+   "exception": null,
+   "rationale": "Reusable results on tensor product with no application-specific dependencies.",
+   "introduction": {
+    "commit": "uncommitted",
+    "base_commit": "737c5597a9ce076ceaf2cc47d9366e80b0110977",
+    "determined_by": "reviewed_working_tree_addition",
+    "date": "2026-12-23"
+   },
+   "review": {
+    "status": "accepted",
+    "reviewer": "Codex",
+    "review_date": "2026-12-23",
+    "evidence": "ComputationalMathematics/Analysis/TensorProduct/FiniteDimension.lean"
+   }
+  },
+  {
+   "rule_id": "exact:ComputationalMathematics.Analysis.TensorProduct.NormalizedEigenvectors",
+   "module": "ComputationalMathematics.Analysis.TensorProduct.NormalizedEigenvectors",
+   "role": "reusable",
+   "match_kind": "exact",
+   "file_present": true,
+   "exception": null,
+   "rationale": "Reusable results on tensor product with no application-specific dependencies.",
+   "introduction": {
+    "commit": "uncommitted",
+    "base_commit": "737c5597a9ce076ceaf2cc47d9366e80b0110977",
+    "determined_by": "reviewed_working_tree_addition",
+    "date": "2026-12-23"
+   },
+   "review": {
+    "status": "accepted",
+    "reviewer": "Codex",
+    "review_date": "2026-12-23",
+    "evidence": "ComputationalMathematics/Analysis/TensorProduct/NormalizedEigenvectors.lean"
+   }
+  },
+  {
+   "rule_id": "exact:ComputationalMathematics.Analysis.TensorProduct.NormalizedFunctoriality",
+   "module": "ComputationalMathematics.Analysis.TensorProduct.NormalizedFunctoriality",
+   "role": "reusable",
+   "match_kind": "exact",
+   "file_present": true,
+   "exception": null,
+   "rationale": "Reusable results on tensor product with no application-specific dependencies.",
+   "introduction": {
+    "commit": "uncommitted",
+    "base_commit": "737c5597a9ce076ceaf2cc47d9366e80b0110977",
+    "determined_by": "reviewed_working_tree_addition",
+    "date": "2026-12-23"
+   },
+   "review": {
+    "status": "accepted",
+    "reviewer": "Codex",
+    "review_date": "2026-12-23",
+    "evidence": "ComputationalMathematics/Analysis/TensorProduct/NormalizedFunctoriality.lean"
+   }
+  },
+  {
+   "rule_id": "exact:ComputationalMathematics.Analysis.TensorProduct.NormalizedNaturality",
+   "module": "ComputationalMathematics.Analysis.TensorProduct.NormalizedNaturality",
+   "role": "reusable",
+   "match_kind": "exact",
+   "file_present": true,
+   "exception": null,
+   "rationale": "Reusable results on tensor product with no application-specific dependencies.",
+   "introduction": {
+    "commit": "uncommitted",
+    "base_commit": "737c5597a9ce076ceaf2cc47d9366e80b0110977",
+    "determined_by": "reviewed_working_tree_addition",
+    "date": "2026-12-23"
+   },
+   "review": {
+    "status": "accepted",
+    "reviewer": "Codex",
+    "review_date": "2026-12-23",
+    "evidence": "ComputationalMathematics/Analysis/TensorProduct/NormalizedNaturality.lean"
+   }
+  },
+  {
+   "rule_id": "exact:ComputationalMathematics.Analysis.TensorProduct.NormalizedRestrictions",
+   "module": "ComputationalMathematics.Analysis.TensorProduct.NormalizedRestrictions",
+   "role": "reusable",
+   "match_kind": "exact",
+   "file_present": true,
+   "exception": null,
+   "rationale": "Reusable results on tensor product with no application-specific dependencies.",
+   "introduction": {
+    "commit": "uncommitted",
+    "base_commit": "737c5597a9ce076ceaf2cc47d9366e80b0110977",
+    "determined_by": "reviewed_working_tree_addition",
+    "date": "2026-12-23"
+   },
+   "review": {
+    "status": "accepted",
+    "reviewer": "Codex",
+    "review_date": "2026-12-23",
+    "evidence": "ComputationalMathematics/Analysis/TensorProduct/NormalizedRestrictions.lean"
+   }
+  },
+  {
+   "rule_id": "exact:ComputationalMathematics.Analysis.TensorProduct.NullaryEigenvector",
+   "module": "ComputationalMathematics.Analysis.TensorProduct.NullaryEigenvector",
+   "role": "reusable",
+   "match_kind": "exact",
+   "file_present": true,
+   "exception": null,
+   "rationale": "Reusable results on tensor product with no application-specific dependencies.",
+   "introduction": {
+    "commit": "uncommitted",
+    "base_commit": "737c5597a9ce076ceaf2cc47d9366e80b0110977",
+    "determined_by": "reviewed_working_tree_addition",
+    "date": "2026-12-23"
+   },
+   "review": {
+    "status": "accepted",
+    "reviewer": "Codex",
+    "review_date": "2026-12-23",
+    "evidence": "ComputationalMathematics/Analysis/TensorProduct/NullaryEigenvector.lean"
+   }
+  },
+  {
+   "rule_id": "exact:ComputationalMathematics.Analysis.TensorProduct.PiEigenvectors",
+   "module": "ComputationalMathematics.Analysis.TensorProduct.PiEigenvectors",
+   "role": "reusable",
+   "match_kind": "exact",
+   "file_present": true,
+   "exception": null,
+   "rationale": "Reusable results on tensor product with no application-specific dependencies.",
+   "introduction": {
+    "commit": "uncommitted",
+    "base_commit": "737c5597a9ce076ceaf2cc47d9366e80b0110977",
+    "determined_by": "reviewed_working_tree_addition",
+    "date": "2026-12-23"
+   },
+   "review": {
+    "status": "accepted",
+    "reviewer": "Codex",
+    "review_date": "2026-12-23",
+    "evidence": "ComputationalMathematics/Analysis/TensorProduct/PiEigenvectors.lean"
+   }
+  },
+  {
+   "rule_id": "exact:ComputationalMathematics.Analysis.TensorProduct.PiInvertibility",
+   "module": "ComputationalMathematics.Analysis.TensorProduct.PiInvertibility",
+   "role": "reusable",
+   "match_kind": "exact",
+   "file_present": true,
+   "exception": null,
+   "rationale": "Reusable results on tensor product with no application-specific dependencies.",
+   "introduction": {
+    "commit": "uncommitted",
+    "base_commit": "737c5597a9ce076ceaf2cc47d9366e80b0110977",
+    "determined_by": "reviewed_working_tree_addition",
+    "date": "2026-12-23"
+   },
+   "review": {
+    "status": "accepted",
+    "reviewer": "Codex",
+    "review_date": "2026-12-23",
+    "evidence": "ComputationalMathematics/Analysis/TensorProduct/PiInvertibility.lean"
+   }
+  },
+  {
+   "rule_id": "exact:ComputationalMathematics.Analysis.TensorProduct.PiNonzero",
+   "module": "ComputationalMathematics.Analysis.TensorProduct.PiNonzero",
+   "role": "reusable",
+   "match_kind": "exact",
+   "file_present": true,
+   "exception": null,
+   "rationale": "Reusable results on tensor product with no application-specific dependencies.",
+   "introduction": {
+    "commit": "uncommitted",
+    "base_commit": "737c5597a9ce076ceaf2cc47d9366e80b0110977",
+    "determined_by": "reviewed_working_tree_addition",
+    "date": "2026-12-23"
+   },
+   "review": {
+    "status": "accepted",
+    "reviewer": "Codex",
+    "review_date": "2026-12-23",
+    "evidence": "ComputationalMathematics/Analysis/TensorProduct/PiNonzero.lean"
+   }
+  },
+  {
+   "rule_id": "exact:ComputationalMathematics.Analysis.TensorProduct.Presentation",
+   "module": "ComputationalMathematics.Analysis.TensorProduct.Presentation",
+   "role": "reusable",
+   "match_kind": "exact",
+   "file_present": true,
+   "exception": null,
+   "rationale": "Reusable results on tensor product with no application-specific dependencies.",
+   "introduction": {
+    "commit": "uncommitted",
+    "base_commit": "737c5597a9ce076ceaf2cc47d9366e80b0110977",
+    "determined_by": "reviewed_working_tree_addition",
+    "date": "2026-12-23"
+   },
+   "review": {
+    "status": "accepted",
+    "reviewer": "Codex",
+    "review_date": "2026-12-23",
+    "evidence": "ComputationalMathematics/Analysis/TensorProduct/Presentation.lean"
+   }
+  },
+  {
+   "rule_id": "exact:ComputationalMathematics.Analysis.TensorProduct.PresentationMap",
+   "module": "ComputationalMathematics.Analysis.TensorProduct.PresentationMap",
+   "role": "reusable",
+   "match_kind": "exact",
+   "file_present": true,
+   "exception": null,
+   "rationale": "Reusable results on tensor product with no application-specific dependencies.",
+   "introduction": {
+    "commit": "uncommitted",
+    "base_commit": "737c5597a9ce076ceaf2cc47d9366e80b0110977",
+    "determined_by": "reviewed_working_tree_addition",
+    "date": "2026-12-23"
+   },
+   "review": {
+    "status": "accepted",
+    "reviewer": "Codex",
+    "review_date": "2026-12-23",
+    "evidence": "ComputationalMathematics/Analysis/TensorProduct/PresentationMap.lean"
+   }
+  },
+  {
+   "rule_id": "exact:ComputationalMathematics.Analysis.TensorProduct.PresentationMapAlgebra",
+   "module": "ComputationalMathematics.Analysis.TensorProduct.PresentationMapAlgebra",
+   "role": "reusable",
+   "match_kind": "exact",
+   "file_present": true,
+   "exception": null,
+   "rationale": "Reusable results on tensor product with no application-specific dependencies.",
+   "introduction": {
+    "commit": "uncommitted",
+    "base_commit": "737c5597a9ce076ceaf2cc47d9366e80b0110977",
+    "determined_by": "reviewed_working_tree_addition",
+    "date": "2026-12-23"
+   },
+   "review": {
+    "status": "accepted",
+    "reviewer": "Codex",
+    "review_date": "2026-12-23",
+    "evidence": "ComputationalMathematics/Analysis/TensorProduct/PresentationMapAlgebra.lean"
+   }
+  },
+  {
+   "rule_id": "exact:ComputationalMathematics.Analysis.TensorProduct.SymmetricNonvanishing",
+   "module": "ComputationalMathematics.Analysis.TensorProduct.SymmetricNonvanishing",
+   "role": "reusable",
+   "match_kind": "exact",
+   "file_present": true,
+   "exception": null,
+   "rationale": "Reusable results on tensor product with no application-specific dependencies.",
+   "introduction": {
+    "commit": "uncommitted",
+    "base_commit": "737c5597a9ce076ceaf2cc47d9366e80b0110977",
+    "determined_by": "reviewed_working_tree_addition",
+    "date": "2026-12-23"
+   },
+   "review": {
+    "status": "accepted",
+    "reviewer": "Codex",
+    "review_date": "2026-12-23",
+    "evidence": "ComputationalMathematics/Analysis/TensorProduct/SymmetricNonvanishing.lean"
+   }
+  },
+  {
+   "rule_id": "exact:ComputationalMathematics.Analysis.TensorProduct.SymmetryOperators",
+   "module": "ComputationalMathematics.Analysis.TensorProduct.SymmetryOperators",
+   "role": "reusable",
+   "match_kind": "exact",
+   "file_present": true,
+   "exception": null,
+   "rationale": "Reusable results on tensor product with no application-specific dependencies.",
+   "introduction": {
+    "commit": "uncommitted",
+    "base_commit": "737c5597a9ce076ceaf2cc47d9366e80b0110977",
+    "determined_by": "reviewed_working_tree_addition",
+    "date": "2026-12-23"
+   },
+   "review": {
+    "status": "accepted",
+    "reviewer": "Codex",
+    "review_date": "2026-12-23",
+    "evidence": "ComputationalMathematics/Analysis/TensorProduct/SymmetryOperators.lean"
+   }
   }
  ],
  "prefix_rules": [
@@ -64396,7 +67454,7 @@
    "review": {
     "evidence": "docs/architecture/nocedal-optimization-integration-20261109.md",
     "review_date": "2026-11-09T02:10:02.750023Z",
-    "reviewer": "Codex architecture review under the user\u2019s Chapter 1 publication request",
+    "reviewer": "Codex architecture review under the user’s Chapter 1 publication request",
     "status": "accepted"
    },
    "role": "reusable",
@@ -64421,7 +67479,7 @@
    },
    "match_kind": "prefix",
    "matches_component_boundary_only": true,
-   "modules_decided": 2506,
+   "modules_decided": 2711,
    "prefix": "ComputationalMathematics.Source",
    "rationale": "Chapter-specific formalization of the printed source argument.",
    "review": {
